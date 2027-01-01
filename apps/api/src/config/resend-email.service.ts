@@ -1,0 +1,95 @@
+import {
+  EmailService,
+  type EmailVerificationEmailParams,
+  type InvitationEmailParams,
+  type PasswordResetEmailParams,
+  renderEmailVerificationEmail,
+  renderInvitationEmail,
+  renderPasswordResetEmail,
+  renderWelcomeEmail,
+  type WelcomeEmailParams,
+} from '@dopaminita/backend-email';
+import { Injectable, Logger } from '@nestjs/common';
+import type { ConfigService } from '@nestjs/config';
+import { type CreateEmailOptions, Resend } from 'resend';
+
+@Injectable()
+export class ResendEmailService extends EmailService {
+  private readonly logger = new Logger(ResendEmailService.name);
+  private resend: Resend;
+
+  constructor(private readonly configService: ConfigService) {
+    super();
+    this.resend = new Resend(this.configService.get('resend.apiKey'));
+  }
+
+  /**
+   * Send an email through Resend.
+   *
+   * `resend.emails.send()` resolves with `{ data, error }` instead of throwing,
+   * so a failure (misconfigured sender domain, rate limit, invalid recipient)
+   * would otherwise be silently swallowed. Inspect the response and throw so the
+   * failure propagates to the caller (e.g. the email queue processor) instead of
+   * being reported as a successful send.
+   */
+  private async send(options: CreateEmailOptions): Promise<void> {
+    const { data, error } = await this.resend.emails.send(options);
+
+    // Neither line names the recipient or the subject, and the refusal is
+    // logged by its code: Resend's own words quote the address they refuse.
+    if (error) {
+      this.logger.error({
+        message: 'Resend failed to send an email',
+        code: error.name,
+        status: error.statusCode,
+      });
+      throw new Error(`Resend failed to send email: ${error.message}`);
+    }
+
+    this.logger.debug({ message: 'Resend sent an email', emailId: data?.id });
+  }
+
+  private get from(): string {
+    return this.configService.get('email.from') || 'noreply@dopaminita.example';
+  }
+
+  async sendPasswordReset(to: string, params: PasswordResetEmailParams): Promise<void> {
+    const html = await renderPasswordResetEmail(params);
+    await this.send({
+      from: this.from,
+      to,
+      subject: params.subject,
+      html,
+    });
+  }
+
+  async sendEmailVerification(to: string, params: EmailVerificationEmailParams): Promise<void> {
+    const html = await renderEmailVerificationEmail(params);
+    await this.send({
+      from: this.from,
+      to,
+      subject: params.subject,
+      html,
+    });
+  }
+
+  async sendWelcome(to: string, params: WelcomeEmailParams): Promise<void> {
+    const html = await renderWelcomeEmail(params);
+    await this.send({
+      from: this.from,
+      to,
+      subject: params.subject,
+      html,
+    });
+  }
+
+  async sendInvitation(to: string, params: InvitationEmailParams): Promise<void> {
+    const html = await renderInvitationEmail(params);
+    await this.send({
+      from: this.from,
+      to,
+      subject: params.subject,
+      html,
+    });
+  }
+}

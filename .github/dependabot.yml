@@ -1,0 +1,25 @@
+# One grouped pull request a month per ecosystem: it moves the pinned actions
+# and the npm packages forward in a batch to review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    open-pull-requests-limit: 1
+    groups:
+      npm:
+        patterns: ["*"]
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore

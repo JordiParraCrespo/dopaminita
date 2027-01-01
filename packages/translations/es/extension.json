@@ -1,0 +1,40 @@
+{
+  "chrome": {
+    "extName": "Dopaminita",
+    "extShortName": "Dopaminita",
+    "extDescription": "Tu cuenta de Dopaminita, a un clic desde cualquier pestaña."
+  },
+  "signIn": {
+    "title": "Inicia sesión en Dopaminita",
+    "description": "Usa tu cuenta de Dopaminita para llegar a tu espacio de trabajo desde cualquier pestaña.",
+    "noAccount": "¿Eres nuevo en Dopaminita?",
+    "createAccount": "Crea una cuenta"
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "connectedTo": "Conectado a {{host}}",
+    "loadError": "Dopaminita no ha podido cargar tu cuenta.",
+    "retry": "Volver a intentarlo"
+  },
+  "nav": {
+    "account": "Cuenta",
+    "openSidePanel": "Abrir el panel lateral",
+    "openWorkspace": "Abrir Dopaminita",
+    "settings": "Ajustes",
+    "signOut": "Cerrar sesión"
+  },
+  "options": {
+    "title": "Ajustes",
+    "description": "Cómo se comporta Dopaminita en este navegador.",
+    "accountTitle": "Cuenta",
+    "appearanceTitle": "Apariencia",
+    "theme": "Tema",
+    "language": "Idioma",
+    "shortcutsTitle": "Atajo de teclado",
+    "shortcutsDescription": "Abre Dopaminita desde cualquier pestaña con <kbd>{{open}}</kbd>.",
+    "manageShortcuts": "Cambiar el atajo",
+    "privacyTitle": "Privacidad",
+    "privacyDescription": "Dopaminita solo se comunica con tu servidor de Dopaminita, para iniciar tu sesión y cargar tu cuenta. No pide a Chrome acceso a ningún sitio web ni lee las páginas que visitas.",
+    "version": "Versión {{version}}"
+  }
+}

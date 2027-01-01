@@ -1,0 +1,19 @@
+import type { ErrorDefinition } from '@dopaminita/backend-ddd';
+
+/**
+ * User domain error catalog. Surfaced as HTTP responses by the global
+ * `AllExceptionsFilter` via `AppError`. `httpStatus` is a plain status code so
+ * the domain stays free of any HTTP framework.
+ */
+export const UserErrors = {
+  NOT_FOUND: {
+    code: 'USER_001',
+    message: 'User not found',
+    httpStatus: 404,
+  },
+  SUPERADMIN_PROTECTED: {
+    code: 'USER_005',
+    message: 'Only a superadmin can change a superadmin’s account',
+    httpStatus: 403,
+  },
+} as const satisfies Record<string, ErrorDefinition>;
