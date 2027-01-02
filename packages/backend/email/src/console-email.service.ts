@@ -2,7 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import {
   EmailService,
   type EmailVerificationEmailParams,
-  type InvitationEmailParams,
+  type GuardianNoteEmailParams,
   type PasswordResetEmailParams,
   type WelcomeEmailParams,
 } from './email.service';
@@ -25,7 +25,7 @@ export class ConsoleEmailService extends EmailService {
     this.logger.log(`[WELCOME] To: ${to} | Locale: ${params.locale}`);
   }
 
-  async sendInvitation(to: string, params: InvitationEmailParams): Promise<void> {
-    this.logger.log(`[INVITATION] To: ${to} | Locale: ${params.locale} | URL: ${params.url}`);
+  async sendGuardianNote(to: string, params: GuardianNoteEmailParams): Promise<void> {
+    this.logger.log(`[GUARDIAN NOTE] To: ${to} | Locale: ${params.locale} | URL: ${params.url}`);
   }
 }

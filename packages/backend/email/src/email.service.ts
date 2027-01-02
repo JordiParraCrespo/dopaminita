@@ -22,6 +22,8 @@ export interface ActionEmailParams extends EmailFrameParams {
 
 export type PasswordResetEmailParams = ActionEmailParams;
 export type EmailVerificationEmailParams = ActionEmailParams;
+/** Something a guardian has to know, with their page one tap away. */
+export type GuardianNoteEmailParams = ActionEmailParams;
 
 export interface WelcomeEmailParams extends EmailFrameParams {
   eyebrow: string;
@@ -32,26 +34,9 @@ export interface WelcomeEmailParams extends EmailFrameParams {
   signoff: string;
 }
 
-/** Data needed to render/send an organization invitation email. */
-export interface InvitationEmailParams extends EmailFrameParams {
-  heroLabel: string;
-  heading: string;
-  body: string;
-  inviterInitials: string;
-  inviterLine: string;
-  roleLine: string;
-  benefitsTitle: string;
-  benefits: readonly string[];
-  actionLabel: string;
-  url: string;
-  expiryText: string;
-  fallbackLabel: string;
-  ignoreText: string;
-}
-
 export abstract class EmailService {
   abstract sendPasswordReset(to: string, params: PasswordResetEmailParams): Promise<void>;
   abstract sendEmailVerification(to: string, params: EmailVerificationEmailParams): Promise<void>;
   abstract sendWelcome(to: string, params: WelcomeEmailParams): Promise<void>;
-  abstract sendInvitation(to: string, params: InvitationEmailParams): Promise<void>;
+  abstract sendGuardianNote(to: string, params: GuardianNoteEmailParams): Promise<void>;
 }

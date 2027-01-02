@@ -1,3 +1,5 @@
+export * from './lock';
+
 export const PAGINATION = {
   DEFAULT_PAGE: 1,
   /**
@@ -44,5 +46,6 @@ export const ORGANIZATION_ROLES = {
 
 export const QUEUE_NAMES = {
   EMAIL: 'email',
-  FILE_PROCESSING: 'file-processing',
+  DEVICES: 'devices',
+  NOTES: 'notes',
 } as const;

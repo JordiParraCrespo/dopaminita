@@ -2,12 +2,12 @@ import { render } from '@react-email/render';
 import * as React from 'react';
 import type {
   EmailVerificationEmailParams,
-  InvitationEmailParams,
+  GuardianNoteEmailParams,
   PasswordResetEmailParams,
   WelcomeEmailParams,
 } from './email.service';
 import { EmailVerificationEmail } from './templates/email-verification';
-import { InvitationEmail } from './templates/invitation';
+import { GuardianNoteEmail } from './templates/guardian-note';
 import { PasswordResetEmail } from './templates/password-reset';
 import { WelcomeEmail } from './templates/welcome';
 
@@ -25,6 +25,6 @@ export async function renderWelcomeEmail(params: WelcomeEmailParams): Promise<st
   return render(React.createElement(WelcomeEmail, params));
 }
 
-export async function renderInvitationEmail(params: InvitationEmailParams): Promise<string> {
-  return render(React.createElement(InvitationEmail, params));
+export async function renderGuardianNoteEmail(params: GuardianNoteEmailParams): Promise<string> {
+  return render(React.createElement(GuardianNoteEmail, params));
 }

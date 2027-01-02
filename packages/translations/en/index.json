@@ -122,7 +122,28 @@
       "TOTP_NOT_ENABLED": "Two-factor authentication is not set up for this account.",
       "USER_005": "Only a superadmin can change a superadmin’s account.",
       "ROLE_009": "Only a superadmin can change the superadmin role.",
-      "BLANK_NAME": "Enter a name."
+      "BLANK_NAME": "Enter a name.",
+      "LOCK_001": "The rules are locked. Ask a guardian before you change them.",
+      "LOCK_002": "That is no longer on your list.",
+      "LOCK_003": "That is already on your list.",
+      "LOCK_004": "Your list is full. Remove something first.",
+      "LOCK_005": "Block something and wait for a guardian to accept before you hand over the keys.",
+      "GUARDIAN_001": "That guardian is no longer here.",
+      "GUARDIAN_002": "You cannot have more guardians than this.",
+      "GUARDIAN_003": "This link was already used. Ask for a new one.",
+      "GUARDIAN_004": "This link has expired. Ask for a new one.",
+      "GUARDIAN_005": "This is your own lock. Nobody can be their own guardian.",
+      "GUARDIAN_006": "This browser no longer opens this page. Ask for a new link.",
+      "REQUEST_001": "That request is no longer here.",
+      "REQUEST_002": "You already have a request waiting for an answer.",
+      "REQUEST_003": "This request is no longer waiting for an answer.",
+      "REQUEST_004": "That is not the PIN.",
+      "REQUEST_005": "There is no PIN for this request right now. Ask a guardian for a new one.",
+      "REQUEST_006": "Only a PIN opens this for now.",
+      "REQUEST_007": "You reminded them a moment ago. Give them a few minutes.",
+      "REQUEST_008": "Your guardians do not hold the keys yet, so nothing is locked.",
+      "REQUEST_009": "Something you asked for is no longer on your list.",
+      "DEVICE_001": "That device is no longer on your list."
     }
   },
   "auth": {
@@ -937,26 +958,104 @@
       "support": "If you have any questions, reply to this email and our team will help.",
       "signoff": "— The Dopaminita team"
     },
-    "invitation": {
-      "subject": "You're invited to {{organizationName}}",
-      "preview": "{{inviterName}} invited you to the {{organizationName}} workspace — set up your account.",
-      "hero": "You're invited",
-      "heading": "Join the {{organizationName}} workspace",
-      "body": "Accept the invitation to start working with your team.",
-      "inviterLine": "{{inviterName}} invited you",
-      "roleLine": "Joining as {{role}}",
-      "roles": {
-        "owner": "Owner",
-        "admin": "Admin",
-        "member": "Member"
+    "guardianNote": {
+      "footer": "You are receiving this because you are a guardian on Dopaminita.",
+      "helper": "Open it where you accepted being a guardian.",
+      "closing": "You can stop being a guardian whenever you want, from the settings of that page."
+    }
+  },
+  "guardian": {
+    "app": {
+      "name": "{{owner}}’s key",
+      "shortName": "{{owner}}’s key"
+    },
+    "notes": {
+      "action": "Open my page",
+      "asked": {
+        "title": "{{owner}} wants to open {{things}}",
+        "body": "For {{time}}: “{{reason}}”"
       },
-      "benefitsTitle": "What you get:",
-      "benefitWorkspace": "Everything your team has filed in this workspace, in one place",
-      "benefitCollaboration": "A place to work with the people who invited you",
-      "benefitAccount": "One account for every workspace you belong to",
-      "action": "Accept invite",
-      "helper": "This invite expires in 2 days.",
-      "ignore": "Not expecting this invite? You can safely ignore this email."
+      "askedBare": {
+        "title": "{{owner}} wants to open {{things}}",
+        "body": "For {{time}}. Will you give a PIN?"
+      },
+      "askedChange": {
+        "title": "{{owner}} wants to change the rules",
+        "body": "“{{reason}}”"
+      },
+      "askedChangeBare": {
+        "title": "{{owner}} wants to change the rules",
+        "body": "Will you give a PIN?"
+      },
+      "nudged": {
+        "title": "{{owner}} is still waiting for you",
+        "body": "To open {{things}} for {{time}}."
+      },
+      "nudgedChange": {
+        "title": "{{owner}} is still waiting for you",
+        "body": "To change the rules."
+      },
+      "opened": {
+        "title": "{{owner}} opened {{things}}",
+        "body": "{{guardian}} gave the PIN. It locks again in {{time}}."
+      },
+      "openedChange": {
+        "title": "{{owner}} can change the rules",
+        "body": "{{guardian}} gave the PIN. They lock again in {{time}}."
+      },
+      "openedAlone": {
+        "title": "{{owner}} opened {{things}} without a PIN",
+        "body": "Nobody answered for a day. It locks again in {{time}}."
+      },
+      "openedAloneChange": {
+        "title": "{{owner}} can change the rules",
+        "body": "Nobody answered for a day, so no PIN was needed."
+      },
+      "lockOn": {
+        "title": "You hold {{owner}}’s key now",
+        "body": "When {{owner}} wants to open something, you will hear about it here."
+      },
+      "lockOff": {
+        "title": "{{owner}} switched the lock off",
+        "body": "Nothing is blocked any more."
+      },
+      "blockRemoved": {
+        "title": "{{owner}} stopped blocking {{things}}",
+        "body": "It opens without a PIN from now on."
+      },
+      "guardianJoined": {
+        "title": "{{guardian}} holds a key too",
+        "body": "Any of you can give {{owner}} a PIN."
+      },
+      "guardianLeft": {
+        "title": "{{guardian}} gave the key back",
+        "body": "The rest of you can still give {{owner}} a PIN."
+      },
+      "guardianRemoved": {
+        "title": "{{guardian}} no longer holds a key",
+        "body": "{{owner}} took it back."
+      },
+      "deviceOn": {
+        "title": "{{device}} is blocking again",
+        "body": "Everything {{owner}} locked is locked there."
+      },
+      "deviceOff": {
+        "title": "{{owner}} switched blocking off",
+        "body": "Nothing is blocked on {{device}}."
+      },
+      "deviceQuiet": {
+        "title": "No news from {{device}}",
+        "body": "It has said nothing for two days. {{owner}} may have deleted the app."
+      },
+      "deviceGone": {
+        "title": "{{owner}} removed Dopaminita",
+        "body": "Nothing is blocked on {{device}} any more."
+      },
+      "link": {
+        "title": "Your link to {{owner}}’s key",
+        "body": "Open it where you want to answer {{owner}}. It works once, for the next 7 days.",
+        "action": "Open my page"
+      }
     }
   }
 }

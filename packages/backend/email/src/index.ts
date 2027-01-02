@@ -5,13 +5,13 @@ export {
   type EmailFrameParams,
   EmailService,
   type EmailVerificationEmailParams,
-  type InvitationEmailParams,
+  type GuardianNoteEmailParams,
   type PasswordResetEmailParams,
   type WelcomeEmailParams,
 } from './email.service';
 export {
   renderEmailVerificationEmail,
-  renderInvitationEmail,
+  renderGuardianNoteEmail,
   renderPasswordResetEmail,
   renderWelcomeEmail,
 } from './render';

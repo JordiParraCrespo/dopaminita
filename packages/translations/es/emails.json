@@ -34,25 +34,9 @@
     "support": "Si tienes alguna pregunta, responde a este correo y nuestro equipo te ayudará.",
     "signoff": "— El equipo de Dopaminita"
   },
-  "invitation": {
-    "subject": "Te han invitado a {{organizationName}}",
-    "preview": "{{inviterName}} te ha invitado al espacio {{organizationName}}; configura tu cuenta.",
-    "hero": "Te han invitado",
-    "heading": "Únete al espacio {{organizationName}}",
-    "body": "Acepta la invitación para empezar a trabajar con tu equipo.",
-    "inviterLine": "{{inviterName}} te ha invitado",
-    "roleLine": "Te unirás como {{role}}",
-    "roles": {
-      "owner": "Propietario",
-      "admin": "Administrador",
-      "member": "Miembro"
-    },
-    "benefitsTitle": "Qué tendrás:",
-    "benefitWorkspace": "Todo lo que tu equipo ha guardado en este espacio, en un solo lugar",
-    "benefitCollaboration": "Un lugar donde trabajar con las personas que te han invitado",
-    "benefitAccount": "Una sola cuenta para todos los espacios a los que pertenezcas",
-    "action": "Aceptar invitación",
-    "helper": "Esta invitación caduca en 2 días.",
-    "ignore": "¿No esperabas esta invitación? Puedes ignorar este correo."
+  "guardianNote": {
+    "footer": "Recibes esto porque guardas una llave en Dopaminita.",
+    "helper": "Ábrelo donde aceptaste guardar la llave.",
+    "closing": "Puedes dejar de guardarla cuando quieras, en los ajustes de esa página."
   }
 }

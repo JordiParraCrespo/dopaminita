@@ -74,6 +74,34 @@
       "import": "./dist/scopes/index.js",
       "require": "./dist/scopes/index.js",
       "default": "./dist/scopes/index.js"
+    },
+    "./schemas/lock": {
+      "types": "./dist/schemas/lock.schema.d.ts",
+      "dopaminita-source": "./src/schemas/lock.schema.ts",
+      "import": "./dist/schemas/lock.schema.js",
+      "require": "./dist/schemas/lock.schema.js",
+      "default": "./dist/schemas/lock.schema.js"
+    },
+    "./schemas/guardian": {
+      "types": "./dist/schemas/guardian.schema.d.ts",
+      "dopaminita-source": "./src/schemas/guardian.schema.ts",
+      "import": "./dist/schemas/guardian.schema.js",
+      "require": "./dist/schemas/guardian.schema.js",
+      "default": "./dist/schemas/guardian.schema.js"
+    },
+    "./schemas/domain-name": {
+      "types": "./dist/schemas/domain-name.d.ts",
+      "dopaminita-source": "./src/schemas/domain-name.ts",
+      "import": "./dist/schemas/domain-name.js",
+      "require": "./dist/schemas/domain-name.js",
+      "default": "./dist/schemas/domain-name.js"
+    },
+    "./constants/lock": {
+      "types": "./dist/constants/lock.d.ts",
+      "dopaminita-source": "./src/constants/lock.ts",
+      "import": "./dist/constants/lock.js",
+      "require": "./dist/constants/lock.js",
+      "default": "./dist/constants/lock.js"
     }
   },
   "scripts": {

@@ -76,6 +76,27 @@
     "TOTP_NOT_ENABLED": "Two-factor authentication is not set up for this account.",
     "USER_005": "Only a superadmin can change a superadmin’s account.",
     "ROLE_009": "Only a superadmin can change the superadmin role.",
-    "BLANK_NAME": "Enter a name."
+    "BLANK_NAME": "Enter a name.",
+    "LOCK_001": "The rules are locked. Ask a guardian before you change them.",
+    "LOCK_002": "That is no longer on your list.",
+    "LOCK_003": "That is already on your list.",
+    "LOCK_004": "Your list is full. Remove something first.",
+    "LOCK_005": "Block something and wait for a guardian to accept before you hand over the keys.",
+    "GUARDIAN_001": "That guardian is no longer here.",
+    "GUARDIAN_002": "You cannot have more guardians than this.",
+    "GUARDIAN_003": "This link was already used. Ask for a new one.",
+    "GUARDIAN_004": "This link has expired. Ask for a new one.",
+    "GUARDIAN_005": "This is your own lock. Nobody can be their own guardian.",
+    "GUARDIAN_006": "This browser no longer opens this page. Ask for a new link.",
+    "REQUEST_001": "That request is no longer here.",
+    "REQUEST_002": "You already have a request waiting for an answer.",
+    "REQUEST_003": "This request is no longer waiting for an answer.",
+    "REQUEST_004": "That is not the PIN.",
+    "REQUEST_005": "There is no PIN for this request right now. Ask a guardian for a new one.",
+    "REQUEST_006": "Only a PIN opens this for now.",
+    "REQUEST_007": "You reminded them a moment ago. Give them a few minutes.",
+    "REQUEST_008": "Your guardians do not hold the keys yet, so nothing is locked.",
+    "REQUEST_009": "Something you asked for is no longer on your list.",
+    "DEVICE_001": "That device is no longer on your list."
   }
 }

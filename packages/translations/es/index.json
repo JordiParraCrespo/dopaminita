@@ -122,7 +122,28 @@
       "TOTP_NOT_ENABLED": "Esta cuenta no tiene configurada la verificación en dos pasos.",
       "USER_005": "Solo un superadministrador puede cambiar la cuenta de otro superadministrador.",
       "ROLE_009": "Solo un superadministrador puede cambiar el rol de superadministrador.",
-      "BLANK_NAME": "Introduce un nombre."
+      "BLANK_NAME": "Introduce un nombre.",
+      "LOCK_001": "Las reglas están bloqueadas. Pide permiso a un guardián antes de cambiarlas.",
+      "LOCK_002": "Eso ya no está en tu lista.",
+      "LOCK_003": "Eso ya está en tu lista.",
+      "LOCK_004": "Tu lista está llena. Quita algo primero.",
+      "LOCK_005": "Bloquea algo y espera a que un guardián acepte antes de entregar las llaves.",
+      "GUARDIAN_001": "Ese guardián ya no está aquí.",
+      "GUARDIAN_002": "No puedes tener más guardianes.",
+      "GUARDIAN_003": "Este enlace ya se ha usado. Pide uno nuevo.",
+      "GUARDIAN_004": "Este enlace ha caducado. Pide uno nuevo.",
+      "GUARDIAN_005": "Este es tu propio candado. Nadie puede ser su propio guardián.",
+      "GUARDIAN_006": "Este navegador ya no abre esta página. Pide un enlace nuevo.",
+      "REQUEST_001": "Esa petición ya no está aquí.",
+      "REQUEST_002": "Ya tienes una petición esperando respuesta.",
+      "REQUEST_003": "Esta petición ya no espera respuesta.",
+      "REQUEST_004": "Ese no es el PIN.",
+      "REQUEST_005": "Ahora mismo no hay ningún PIN para esta petición. Pide uno nuevo a un guardián.",
+      "REQUEST_006": "De momento, esto solo se abre con un PIN.",
+      "REQUEST_007": "Se lo acabas de recordar. Dales unos minutos.",
+      "REQUEST_008": "Tus guardianes aún no tienen las llaves, así que no hay nada bloqueado.",
+      "REQUEST_009": "Algo de lo que pides ya no está en tu lista.",
+      "DEVICE_001": "Ese dispositivo ya no está en tu lista."
     }
   },
   "auth": {
@@ -937,26 +958,104 @@
       "support": "Si tienes alguna pregunta, responde a este correo y nuestro equipo te ayudará.",
       "signoff": "— El equipo de Dopaminita"
     },
-    "invitation": {
-      "subject": "Te han invitado a {{organizationName}}",
-      "preview": "{{inviterName}} te ha invitado al espacio {{organizationName}}; configura tu cuenta.",
-      "hero": "Te han invitado",
-      "heading": "Únete al espacio {{organizationName}}",
-      "body": "Acepta la invitación para empezar a trabajar con tu equipo.",
-      "inviterLine": "{{inviterName}} te ha invitado",
-      "roleLine": "Te unirás como {{role}}",
-      "roles": {
-        "owner": "Propietario",
-        "admin": "Administrador",
-        "member": "Miembro"
+    "guardianNote": {
+      "footer": "Recibes esto porque guardas una llave en Dopaminita.",
+      "helper": "Ábrelo donde aceptaste guardar la llave.",
+      "closing": "Puedes dejar de guardarla cuando quieras, en los ajustes de esa página."
+    }
+  },
+  "guardian": {
+    "app": {
+      "name": "La llave de {{owner}}",
+      "shortName": "{{owner}}"
+    },
+    "notes": {
+      "action": "Abrir mi página",
+      "asked": {
+        "title": "{{owner}} quiere abrir {{things}}",
+        "body": "Durante {{time}}: «{{reason}}»"
       },
-      "benefitsTitle": "Qué tendrás:",
-      "benefitWorkspace": "Todo lo que tu equipo ha guardado en este espacio, en un solo lugar",
-      "benefitCollaboration": "Un lugar donde trabajar con las personas que te han invitado",
-      "benefitAccount": "Una sola cuenta para todos los espacios a los que pertenezcas",
-      "action": "Aceptar invitación",
-      "helper": "Esta invitación caduca en 2 días.",
-      "ignore": "¿No esperabas esta invitación? Puedes ignorar este correo."
+      "askedBare": {
+        "title": "{{owner}} quiere abrir {{things}}",
+        "body": "Durante {{time}}. ¿Le das un PIN?"
+      },
+      "askedChange": {
+        "title": "{{owner}} quiere cambiar las reglas",
+        "body": "«{{reason}}»"
+      },
+      "askedChangeBare": {
+        "title": "{{owner}} quiere cambiar las reglas",
+        "body": "¿Le das un PIN?"
+      },
+      "nudged": {
+        "title": "{{owner}} sigue esperándote",
+        "body": "Para abrir {{things}} durante {{time}}."
+      },
+      "nudgedChange": {
+        "title": "{{owner}} sigue esperándote",
+        "body": "Para cambiar las reglas."
+      },
+      "opened": {
+        "title": "{{owner}} ha abierto {{things}}",
+        "body": "{{guardian}} le ha dado el PIN. Se vuelve a bloquear en {{time}}."
+      },
+      "openedChange": {
+        "title": "{{owner}} puede cambiar las reglas",
+        "body": "{{guardian}} le ha dado el PIN. Se vuelven a bloquear en {{time}}."
+      },
+      "openedAlone": {
+        "title": "{{owner}} ha abierto {{things}} sin PIN",
+        "body": "Nadie ha contestado en un día. Se vuelve a bloquear en {{time}}."
+      },
+      "openedAloneChange": {
+        "title": "{{owner}} puede cambiar las reglas",
+        "body": "Nadie ha contestado en un día, así que no ha hecho falta un PIN."
+      },
+      "lockOn": {
+        "title": "Ya tienes la llave de {{owner}}",
+        "body": "Cuando {{owner}} quiera abrir algo, te avisaremos aquí."
+      },
+      "lockOff": {
+        "title": "{{owner}} ha quitado el candado",
+        "body": "Ya no hay nada bloqueado."
+      },
+      "blockRemoved": {
+        "title": "{{owner}} ya no bloquea {{things}}",
+        "body": "A partir de ahora se abre sin PIN."
+      },
+      "guardianJoined": {
+        "title": "{{guardian}} también tiene una llave",
+        "body": "Cualquiera de vosotros puede darle un PIN a {{owner}}."
+      },
+      "guardianLeft": {
+        "title": "{{guardian}} ha devuelto la llave",
+        "body": "Los demás aún podéis darle un PIN a {{owner}}."
+      },
+      "guardianRemoved": {
+        "title": "{{guardian}} ya no tiene una llave",
+        "body": "{{owner}} se la ha retirado."
+      },
+      "deviceOn": {
+        "title": "{{device}} vuelve a bloquear",
+        "body": "Todo lo que {{owner}} bloqueó vuelve a estar bloqueado ahí."
+      },
+      "deviceOff": {
+        "title": "{{owner}} ha desactivado el bloqueo",
+        "body": "No hay nada bloqueado en {{device}}."
+      },
+      "deviceQuiet": {
+        "title": "Sin noticias de {{device}}",
+        "body": "Lleva dos días sin decir nada. Puede que {{owner}} haya borrado la app."
+      },
+      "deviceGone": {
+        "title": "{{owner}} ha quitado Dopaminita",
+        "body": "Ya no hay nada bloqueado en {{device}}."
+      },
+      "link": {
+        "title": "Tu enlace a la llave de {{owner}}",
+        "body": "Ábrelo donde quieras contestar a {{owner}}. Funciona una sola vez, durante los próximos 7 días.",
+        "action": "Abrir mi página"
+      }
     }
   }
 }

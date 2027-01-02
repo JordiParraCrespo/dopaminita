@@ -30,6 +30,7 @@ export const namespaces = namespaceList as unknown as readonly [
   'theme',
   'toasts',
   'emails',
+  'guardian',
 ];
 
 export type Namespace = (typeof namespaces)[number];
