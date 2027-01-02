@@ -54,6 +54,7 @@ jobs:
         name: Start it all
         run: |
           mkdir -p shots
+          export NODE_OPTIONS=--network-family-autoselection-attempt-timeout=10000
           (cd apps/api && nohup node dist/main > /tmp/api.log 2>&1 &)
           (cd apps/web && nohup pnpm exec vite preview --strictPort --port 3010 > /tmp/web.log 2>&1 &)
           (nohup node e2e/iphone-safari/spy.mjs 3000 3010 > /tmp/spy.log 2>&1 &)

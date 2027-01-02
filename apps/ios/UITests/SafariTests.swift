@@ -88,7 +88,13 @@ final class SafariTests: XCTestCase {
       find(hello, in: safari).tap()
     }
     open(invite)
-    XCTAssertTrue(find("I will hold the key", in: safari).waitForExistence(timeout: 40))
+    for _ in 0..<3 {
+      if find("I will hold the key", in: safari).waitForExistence(timeout: 30) { break }
+      picture("has-not-come")
+      let again = find("Try again", in: safari)
+      if again.exists { again.tap() } else { open(invite) }
+    }
+    XCTAssertTrue(find("I will hold the key", in: safari).waitForExistence(timeout: 10))
     picture("join")
     tree(safari, "safari")
     tap("I will hold the key", in: safari)

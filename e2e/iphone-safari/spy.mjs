@@ -4,6 +4,10 @@
  * down what that says.
  */
 import { request as ask, createServer } from 'node:http';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
+
+// A busy Mac takes longer than the quarter of a second Node gives each address.
+setDefaultAutoSelectFamilyAttemptTimeout(10_000);
 
 const [port, behind] = process.argv.slice(2).map(Number);
 const PORT = 3009;
@@ -108,7 +112,10 @@ createServer((request, response) => {
       response.end(html.replace('<head>', `<head><script>(${spy})(${PORT})</script>`));
     });
   });
-  passed.on('error', (error) => response.writeHead(502).end(error.message));
+  passed.on('error', (error) => {
+    console.log('LOST', method, url, error.message);
+    response.writeHead(502).end(error.message);
+  });
   request.pipe(passed);
 }).listen(port);
 
