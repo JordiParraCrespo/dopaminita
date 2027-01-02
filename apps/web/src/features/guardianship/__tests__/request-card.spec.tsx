@@ -87,6 +87,18 @@ it('cannot show again a PIN that another page made, so it offers a new one', () 
   expect(screen.getByRole('button', { name: 'Make a new one' })).toBeTruthy();
 });
 
+it('stops showing its PIN once another page of theirs made a newer one', async () => {
+  const { update } = show(pageWith([]));
+  press('Give a PIN');
+  const text = () => document.body.textContent?.replace(/\s/g, '');
+  update(pageWith([yes('mum', 10)]));
+  await waitFor(() => expect(text()).toContain('0481'));
+
+  update(pageWith([yes('mum', 12)]));
+  expect(text()).not.toContain('0481');
+  expect(screen.getByRole('button', { name: 'Make a new one' })).toBeTruthy();
+});
+
 it('says no with a ready answer, or none', async () => {
   const { service } = show(pageWith([]));
   press('Not now');
