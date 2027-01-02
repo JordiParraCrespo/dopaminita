@@ -48,6 +48,9 @@ struct SignUpForm: View {
           .foregroundStyle(.secondary)
           .multilineTextAlignment(.center)
           .padding([.horizontal, .top], 20)
+          // On a small iPhone the password is right behind it while one types
+          // what comes before. It keeps its room, so that nothing moves.
+          .opacity(field == nil || field == .password ? 1 : 0)
         SubmitButton(
           copy("auth.register.submit"), isRunning: attempt.isRunning, action: createAccount
         )
