@@ -5,6 +5,7 @@ import {
   type HookMutationOptions,
   shareEntities,
   useEntityQuery,
+  useSteadyError,
   withCacheOnSuccess,
 } from '@dopaminita/frontend-core/react';
 import type { UpdateGuardianInput } from '@dopaminita/shared/schemas/guardian';
@@ -56,7 +57,7 @@ export function useLockActivity() {
   const app = useConsumerApp();
   const queryClient = useQueryClient();
 
-  return useInfiniteQuery({
+  const story = useInfiniteQuery({
     queryKey: locksKeys.activity(),
     queryFn: ({ pageParam }) => app.locks.listActivity(pageParam),
     initialPageParam: null as string | null,
@@ -73,6 +74,7 @@ export function useLockActivity() {
     staleTime: 0,
     select: ({ pages }) => storyOf(pages),
   });
+  return useSteadyError(story, locksKeys.activity());
 }
 
 /** Every write can add a line to the story, so both reads are asked again. */

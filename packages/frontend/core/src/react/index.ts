@@ -52,4 +52,5 @@ export {
 export { useRefetchOnReturn } from './refetch-on-return';
 export { useSessionEnd } from './session-end';
 export { shareEntities } from './share-entities';
+export { useSteadyError } from './steady-error';
 export { userSettingsKeys, useUpdateUserSettings, useUserSettings } from './user-settings.queries';

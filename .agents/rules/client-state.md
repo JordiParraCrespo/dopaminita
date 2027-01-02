@@ -71,6 +71,9 @@ elsewhere.
 - **Every request has an end.** A query asks again only once its last request
   is over, and a phone can leave one without an answer for good. The API client
   gives up after `PATIENCE`; whatever does not go through it does the same.
+- **What failed says so until there is an answer.** A query forgets its error
+  each time it asks again, and the message would blink. `useEntityQuery` keeps
+  it; a read that is no entity query goes through `useSteadyError`.
 - **State kept per device in `localStorage` listens to the `storage` event**,
   so every open tab agrees.
 
