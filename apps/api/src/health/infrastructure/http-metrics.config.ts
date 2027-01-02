@@ -25,6 +25,7 @@ export const apiHttpMetricsOptions: HttpMetricsOptions = {
     { templatePrefix: '/v1/activity', group: 'lock' },
     { templatePrefix: '/v1/requests', group: 'requests' },
     { templatePrefix: '/v1/devices', group: 'devices' },
+    { templatePrefix: '/v1/farewells', group: 'devices' },
     { templatePrefix: '/v1/invites', group: 'guardian' },
     { templatePrefix: '/v1/guardian', group: 'guardian' },
   ],
