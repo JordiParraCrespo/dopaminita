@@ -6,6 +6,7 @@ import { QueueModule } from '../queue/queue.module';
 import { UsersModule } from '../users/user.module';
 import { AcceptInviteCommandHandler } from './commands/accept-invite/accept-invite.command-handler';
 import { AcceptInviteHttpController } from './commands/accept-invite/accept-invite.http.controller';
+import { ArriveGuardianCommandHandler } from './commands/arrive-guardian/arrive-guardian.command-handler';
 import { EmailNewLinkCommandHandler } from './commands/email-new-link/email-new-link.command-handler';
 import { EmailNewLinkHttpController } from './commands/email-new-link/email-new-link.http.controller';
 import { ForgetPushCommandHandler } from './commands/forget-push/forget-push.command-handler';
@@ -64,6 +65,7 @@ const httpControllers = [
 
 const handlers: Provider[] = [
   AcceptInviteCommandHandler,
+  ArriveGuardianCommandHandler,
   EmailNewLinkCommandHandler,
   ForgetPushCommandHandler,
   HandOffSessionCommandHandler,

@@ -102,14 +102,26 @@ describe('A lock whose keys friends hold (integration)', () => {
       });
     });
 
-    it('seats one browser per invitation, and never the owner’s own', async () => {
+    /** Somebody asked to hold the key, and each time they say yes, the browser that did. */
+    async function invited() {
       const owner = await world.owner();
-      const invite = await owner.call<{ id: string; url: string }>('POST', '/guardians', {
+      const { body } = await owner.call<{ id: string; url: string }>('POST', '/guardians', {
         name: 'Mum',
         character: 'bruna',
       });
-      expect(invite.body.url).toMatch(/^http:\/\/localhost:3000\/g\/join#[\w-]{43}$/);
-      const token = invite.body.url.split('#')[1];
+      const accept = async (url = body.url) => {
+        const answer = { token: url.split('#')[1], locale: 'en' };
+        const said = await world.call()('POST', '/invites/accept', answer);
+        const cookie = said.headers.get('set-cookie') ?? '';
+        const call = world.call({ cookie: cookie.split(';')[0] });
+        return { said, cookie, open: () => call('GET', `/guardian/${body.id}`) };
+      };
+      return { owner, ...body, token: body.url.split('#')[1], accept };
+    }
+
+    it('seats one browser per invitation, and never the owner’s own', async () => {
+      const { owner, id, url, token, accept } = await invited();
+      expect(url).toMatch(/^http:\/\/localhost:3000\/g\/join#[\w-]{43}$/);
       const anyone = world.call();
 
       expect((await anyone('POST', '/invites/preview', { token })).body).toMatchObject({
@@ -120,19 +132,56 @@ describe('A lock whose keys friends hold (integration)', () => {
       const own = await owner.call('POST', '/invites/accept', { token, locale: 'en' });
       expect(own).toMatchObject({ status: 403, body: { code: 'GUARDIAN_005' } });
 
-      const [first, second] = await Promise.all([
-        anyone('POST', '/invites/accept', { token, locale: 'en' }),
-        anyone('POST', '/invites/accept', { token, locale: 'en' }),
-      ]);
-      expect([first.status, second.status].sort()).toEqual([200, 404]);
-      const seated = first.status === 200 ? first : second;
-      const cookie = seated.headers.get('set-cookie') ?? '';
-      expect(cookie).toContain(`Path=/api/v1/guardian/${invite.body.id};`);
-      expect(cookie).toContain('HttpOnly');
-      expect(cookie).toContain('SameSite=Lax');
-      expect((await anyone('POST', '/invites/preview', { token })).body).toMatchObject({
-        code: 'GUARDIAN_003',
-      });
+      const both = await Promise.all([accept(), accept()]);
+      expect(both[0].cookie).toContain(`Path=/api/v1/guardian/${id};`);
+      expect(both[0].cookie).toContain('HttpOnly');
+      expect(both[0].cookie).toContain('SameSite=Lax');
+
+      const arrivals = await Promise.all(both.map(({ open }) => open()));
+      expect(arrivals.map(({ status }) => status).sort()).toEqual([200, 401]);
+      const isGone = { status: 404, body: { code: 'GUARDIAN_003' } };
+      expect(await anyone('POST', '/invites/preview', { token })).toMatchObject(isGone);
+      expect((await accept()).said).toMatchObject(isGone);
+      expect((await lockOf(owner)).guardians[0].browsers).toHaveLength(1);
+    });
+
+    it('keeps the link good until the browser that accepted comes with its cookie', async () => {
+      const { owner, token, accept } = await invited();
+      // The answer got lost, or the browser keeps no cookies.
+      expect((await accept()).said.status).toBe(200);
+      const waiting = { joinedAt: null, inviteExpiresAt: expect.any(String), browsers: [] };
+      expect((await lockOf(owner)).guardians).toMatchObject([waiting]);
+      await owner.call('POST', '/blocks', { name: 'X', service: 'x' });
+      const alone = await owner.call('POST', '/lock/hand-over');
+      expect(alone.status).toBe(409);
+
+      const preview = await world.call()('POST', '/invites/preview', { token });
+      expect(preview).toMatchObject({ status: 200, body: { name: 'Mum' } });
+      const again = await accept();
+      expect((await again.open()).status).toBe(200);
+      const [mum] = (await lockOf(owner)).guardians;
+      expect(mum).toMatchObject({ joinedAt: expect.any(String), inviteExpiresAt: null });
+      expect(mum.browsers).toHaveLength(1);
+      expect((await owner.call('POST', '/lock/hand-over')).status).toBe(204);
+    });
+
+    it('lets in everything a page asks for at once, and tells of its guardian once', async () => {
+      const { owner, accept } = await invited();
+      const { open } = await accept();
+      const answers = await Promise.all([open(), open(), open(), open()]);
+      expect(answers.map(({ status }) => status)).toEqual([200, 200, 200, 200]);
+      await world.settled();
+      const { body } = await owner.call<{ items: { type: string }[] }>('GET', '/activity');
+      expect(body.items.filter(({ type }) => type === 'guardian.joined')).toHaveLength(1);
+    });
+
+    it('turns away a browser that accepted a link which was replaced since', async () => {
+      const { owner, id, accept } = await invited();
+      const old = await accept();
+      const renewed = await owner.call<{ url: string }>('POST', `/guardians/${id}/invite`);
+      expect(await old.open()).toMatchObject({ status: 401, body: { code: 'GUARDIAN_006' } });
+      expect((await (await accept(renewed.body.url)).open()).status).toBe(200);
+      expect((await old.open()).status).toBe(401);
     });
 
     it('lets an invitation run out', async () => {
@@ -766,6 +815,8 @@ describe('A lock whose keys friends hold (integration)', () => {
         locale: 'en',
       });
       expect(back.body).toEqual({ guardianId: mum.id });
+      const cookie = (back.headers.get('set-cookie') ?? '').split(';')[0];
+      expect((await world.call({ cookie })('GET', `/guardian/${mum.id}`)).status).toBe(200);
       // The browser set up before is still Mum's.
       expect((await mum.call('GET', `/guardian/${mum.id}`)).status).toBe(200);
       expect((await lockOf(owner)).guardians[0].browsers).toHaveLength(2);

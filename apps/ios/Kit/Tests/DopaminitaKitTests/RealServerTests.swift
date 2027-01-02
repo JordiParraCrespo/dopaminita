@@ -169,22 +169,25 @@ private actor GuardianBrowser {
   func accept(_ link: InviteLink) async throws {
     struct Accepted: Decodable { var guardianId: String }
     let token = link.url.fragment() ?? ""
-    let (data, response) = try await post("invites/accept", ["token": token, "locale": "es"])
+    let (data, response) = try await send(
+      "POST", "invites/accept", ["token": token, "locale": "es"])
     id = try JSONDecoder().decode(Accepted.self, from: data).guardianId
     cookie = response.value(forHTTPHeaderField: "Set-Cookie")?.components(separatedBy: ";")[0] ?? ""
+    // Their page opens next, and with it they are the guardian.
+    _ = try await send("GET", "guardian/\(id)")
   }
 
   func approve(_ requestId: String) async throws -> String {
     struct Given: Decodable { var pin: String }
-    let (data, _) = try await post("guardian/\(id)/requests/\(requestId)/approve", nil)
+    let (data, _) = try await send("POST", "guardian/\(id)/requests/\(requestId)/approve")
     return try JSONDecoder().decode(Given.self, from: data).pin
   }
 
-  private func post(_ path: String, _ body: [String: String]?) async throws -> (
-    Data, HTTPURLResponse
-  ) {
+  private func send(
+    _ method: String, _ path: String, _ body: [String: String]? = nil
+  ) async throws -> (Data, HTTPURLResponse) {
     var request = URLRequest(url: address!.appending(path: "api/v1/\(path)"))
-    request.httpMethod = "POST"
+    request.httpMethod = method
     request.httpBody = try body.map(JSONEncoder().encode)
     if body != nil { request.setValue("application/json", forHTTPHeaderField: "Content-Type") }
     request.setValue(cookie, forHTTPHeaderField: "Cookie")

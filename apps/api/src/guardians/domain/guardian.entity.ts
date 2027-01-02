@@ -25,7 +25,7 @@ export interface GuardianProps {
   email: string | null;
   inviteHash: string | null;
   inviteExpiresAt: Date | null;
-  /** When they first accepted; null while the invitation is out. */
+  /** When their browser first came with the key; null while the invitation is out. */
   joinedAt: Date | null;
 }
 
@@ -84,6 +84,10 @@ export class GuardianEntity extends AggregateRoot<GuardianProps> {
     return this.props.joinedAt;
   }
 
+  get inviteHash(): string | null {
+    return this.props.inviteHash;
+  }
+
   get inviteExpiresAt(): Date | null {
     return this.props.inviteExpiresAt;
   }
@@ -123,10 +127,9 @@ export class GuardianEntity extends AggregateRoot<GuardianProps> {
   }
 
   /** Uses the invitation up. Someone who joined before is back on a new browser, not new. */
-  accept(locale: Locale, now: Date): void {
+  arrive(now: Date): void {
     this.props.inviteHash = null;
     this.props.inviteExpiresAt = null;
-    this.props.locale = locale;
     if (!this.props.joinedAt) {
       this.props.joinedAt = now;
       this.raise('joined', 'the owner and the other guardians have to know who holds a key');

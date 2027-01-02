@@ -32,7 +32,8 @@ export class AcceptInviteHttpController {
   @Version('1')
   @ApiOperation({
     summary: 'Become a guardian',
-    description: 'Uses the link up and sets up this browser as the guardian, with a cookie.',
+    description:
+      'Sets up this browser as the guardian, with a cookie. The link is used up once the browser comes back with it.',
   })
   @ApiResponse({ status: 200, type: AcceptedInviteResponseDto })
   @ApiProblemResponse({ status: 403, description: 'It is your own lock', code: 'GUARDIAN_005' })

@@ -18,12 +18,22 @@ export interface GuardianRepositoryPort {
   findByInvite(inviteHash: string): Promise<Option<GuardianEntity>>;
   /**
    * Hands the guardian whose invitation this is to `accept` while nobody else
-   * can use it, then keeps the change and the seat together. `None` when the
-   * invitation is gone, which is what the second of two taps finds.
+   * can touch it, then keeps the change and the seat together. `None` when the
+   * invitation is gone.
    */
-  useInvite(
+  seatInvited(
     inviteHash: string,
     seat: NewSeat,
     accept: (guardian: GuardianEntity) => void,
   ): Promise<Option<GuardianEntity>>;
+  /**
+   * Hands the guardian to `arrive` if the invitation that seated the browser is
+   * still theirs, and ends the other seats it made. False when it is not: another
+   * browser was here first, or there is a newer link.
+   */
+  letIn(
+    guardianId: string,
+    deviceId: string,
+    arrive: (guardian: GuardianEntity) => void,
+  ): Promise<boolean>;
 }

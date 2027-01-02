@@ -23,8 +23,10 @@ async function send<T>(api: APIRequestContext, path: string, data: object = {}):
 export async function takeTheKey(browser: Browser, url: string, locale?: string): Promise<Page> {
   const page = await phone(browser, { locale });
   await page.goto(url);
+  const isIn = page.waitForResponse(/\/guardian\/[0-9a-f-]{36}$/);
   await page.getByRole('button', { name: /I will hold the key|Guardaré la llave/ }).click();
   await expect(page).toHaveURL(/\/g\/[0-9a-f-]{36}$/);
+  await isIn;
   return page;
 }
 

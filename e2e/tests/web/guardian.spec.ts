@@ -42,6 +42,29 @@ test('whoever takes the key on a slow line is not told that their link is wrong'
   await expect(page.getByRole('heading', { name: /^You will hold/ })).toBeVisible();
 });
 
+test('a yes whose answer gets lost on its way can be said again', async ({ browser }) => {
+  const { url } = await invitation();
+  const page = await phone(browser);
+  await page.goto(url);
+  await page.route(
+    '**/invites/accept',
+    async (route) => {
+      const body = route.request().postData();
+      const headers = { 'content-type': 'application/json' };
+      const { ok } = await fetch(route.request().url(), { method: 'POST', headers, body });
+      expect(ok).toBe(true);
+      await route.abort();
+    },
+    { times: 1 },
+  );
+  const take = page.getByRole('button', { name: 'I will hold the key' });
+  await take.click();
+  await expect(page.getByRole('alert')).toContainText('Could not reach the server');
+
+  await take.click();
+  await expect(page.getByRole('heading', { name: /^You will hold/ })).toBeVisible();
+});
+
 test('a phone that was never here fetches no script twice', async ({ browser }) => {
   const { url } = await invitation();
   const page = await phone(browser);

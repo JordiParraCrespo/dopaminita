@@ -448,7 +448,7 @@ export const previewInvite = <ThrowOnError extends boolean = false>(options: Opt
 /**
  * Become a guardian
  *
- * Uses the link up and sets up this browser as the guardian, with a cookie.
+ * Sets up this browser as the guardian, with a cookie. The link is used up once the browser comes back with it.
  */
 export const acceptInvite = <ThrowOnError extends boolean = false>(options: Options<AcceptInviteData, ThrowOnError>): RequestResult<AcceptInviteResponses, AcceptInviteErrors, ThrowOnError> => (options.client ?? client).post<AcceptInviteResponses, AcceptInviteErrors, ThrowOnError>({
     url: '/api/v1/invites/accept',

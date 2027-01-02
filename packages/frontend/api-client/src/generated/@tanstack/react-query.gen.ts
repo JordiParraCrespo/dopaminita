@@ -834,7 +834,7 @@ export const previewInviteMutation = (options?: Partial<Options<PreviewInviteDat
 /**
  * Become a guardian
  *
- * Uses the link up and sets up this browser as the guardian, with a cookie.
+ * Sets up this browser as the guardian, with a cookie. The link is used up once the browser comes back with it.
  */
 export const acceptInviteMutation = (options?: Partial<Options<AcceptInviteData>>): UseMutationOptions<AcceptInviteResponse, AcceptInviteError, Options<AcceptInviteData>> => {
     const mutationOptions: UseMutationOptions<AcceptInviteResponse, AcceptInviteError, Options<AcceptInviteData>> = {

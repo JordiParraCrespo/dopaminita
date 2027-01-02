@@ -16,6 +16,10 @@ export class GuardianDeviceOrmEntity {
   @Column({ type: 'varchar', length: 80, default: '' })
   label!: string;
 
+  /** The link it accepted with, until it comes back with its cookie. */
+  @Column({ type: 'varchar', length: 64, nullable: true })
+  inviteHash!: string | null;
+
   @Column({ type: 'text', nullable: true })
   pushEndpoint!: string | null;
 

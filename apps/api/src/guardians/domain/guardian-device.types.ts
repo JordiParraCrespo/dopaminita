@@ -6,6 +6,8 @@ export interface GuardianDevice {
   label: string;
   hasPush: boolean;
   lastSeenAt: Date;
+  /** Whether it came back with its cookie since it accepted. */
+  hasArrived: boolean;
 }
 
 /** Where a browser's notifications go. */

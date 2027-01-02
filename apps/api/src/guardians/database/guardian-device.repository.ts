@@ -36,7 +36,7 @@ export class GuardianDeviceRepository implements GuardianDeviceRepositoryPort {
   async findByGuardians(guardianIds: readonly string[]): Promise<GuardianDevice[]> {
     if (!guardianIds.length) return [];
     const rows = await this.repository.find({
-      where: { guardianId: In([...guardianIds]) },
+      where: { guardianId: In([...guardianIds]), inviteHash: IsNull() },
       order: { lastSeenAt: 'DESC', id: 'ASC' },
     });
     return rows.map(toDevice);
@@ -74,5 +74,6 @@ export class GuardianDeviceRepository implements GuardianDeviceRepositoryPort {
 
 function toDevice(row: GuardianDeviceOrmEntity): GuardianDevice {
   const { id, guardianId, label, lastSeenAt } = row;
-  return { id, guardianId, label, lastSeenAt, hasPush: row.pushEndpoint !== null };
+  const hasPush = row.pushEndpoint !== null;
+  return { id, guardianId, label, lastSeenAt, hasPush, hasArrived: row.inviteHash === null };
 }

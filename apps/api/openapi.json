@@ -2290,7 +2290,7 @@
     },
     "/api/v1/invites/accept": {
       "post": {
-        "description": "Uses the link up and sets up this browser as the guardian, with a cookie.",
+        "description": "Sets up this browser as the guardian, with a cookie. The link is used up once the browser comes back with it.",
         "operationId": "acceptInvite",
         "parameters": [],
         "requestBody": {

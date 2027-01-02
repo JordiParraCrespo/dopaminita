@@ -2,7 +2,7 @@ import { OutboxService } from '@dopaminita/backend-ddd';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { None, type Option, Some } from 'oxide.ts';
-import { DataSource, type FindOptionsWhere, type Repository } from 'typeorm';
+import { DataSource, type EntityManager, type FindOptionsWhere, type Repository } from 'typeorm';
 import type { GuardianEntity } from '../domain/guardian.entity';
 import { GuardianMapper } from '../guardian.mapper';
 import { GuardianOrmEntity } from './guardian.orm-entity';
@@ -66,32 +66,65 @@ export class GuardianRepository implements GuardianRepositoryPort {
     return this.findBy({ inviteHash });
   }
 
-  async useInvite(
+  seatInvited(
     inviteHash: string,
     { tokenHash, label }: NewSeat,
     accept: (guardian: GuardianEntity) => void,
   ): Promise<Option<GuardianEntity>> {
-    const used = await this.dataSource.transaction(async (manager) => {
-      const row = await manager.getRepository(GuardianOrmEntity).findOne({
-        where: { inviteHash },
-        lock: { mode: 'pessimistic_write' },
-      });
-      if (!row) return null;
-      const guardian = this.mapper.toDomain(row);
+    return this.dataSource.transaction(async (manager) => {
+      const guardian = await this.lock(manager, { inviteHash });
+      if (!guardian) return None;
       accept(guardian);
-      await manager
-        .getRepository(GuardianOrmEntity)
-        .update({ id: guardian.id }, this.mapper.toPersistence(guardian));
+      await this.keep(manager, guardian);
       await manager
         .getRepository(GuardianDeviceOrmEntity)
-        .insert({ guardianId: guardian.id, tokenHash, label });
-      await this.outbox.stageEvents(manager, guardian.domainEvents);
-      return guardian;
+        .insert({ guardianId: guardian.id, tokenHash, label, inviteHash });
+      return Some(guardian);
     });
-    if (!used) return None;
-    used.clearEvents();
-    await this.outbox.wake();
-    return Some(used);
+  }
+
+  async letIn(
+    guardianId: string,
+    deviceId: string,
+    arrive: (guardian: GuardianEntity) => void,
+  ): Promise<boolean> {
+    const isIn = await this.dataSource.transaction(async (manager) => {
+      // The browser is read once the guardian is ours: a page asks for several
+      // things at once, and each of them arrives.
+      const guardian = await this.lock(manager, { id: guardianId });
+      const devices = manager.getRepository(GuardianDeviceOrmEntity);
+      const device = await devices.findOneBy({ id: deviceId, guardianId });
+      if (!guardian || !device) return false;
+      const { inviteHash } = device;
+      if (!inviteHash) return true;
+      if (guardian.inviteHash !== inviteHash) return false;
+      arrive(guardian);
+      await this.keep(manager, guardian);
+      await devices.update({ id: deviceId }, { inviteHash: null });
+      await devices.delete({ guardianId, inviteHash });
+      return true;
+    });
+    if (isIn) await this.outbox.wake();
+    return isIn;
+  }
+
+  /** The guardian, whom nobody else can change until the transaction ends. */
+  private async lock(
+    manager: EntityManager,
+    where: FindOptionsWhere<GuardianOrmEntity>,
+  ): Promise<GuardianEntity | null> {
+    const row = await manager
+      .getRepository(GuardianOrmEntity)
+      .findOne({ where, lock: { mode: 'pessimistic_write' } });
+    return row && this.mapper.toDomain(row);
+  }
+
+  private async keep(manager: EntityManager, guardian: GuardianEntity): Promise<void> {
+    await manager
+      .getRepository(GuardianOrmEntity)
+      .update({ id: guardian.id }, this.mapper.toPersistence(guardian));
+    await this.outbox.stageEvents(manager, guardian.domainEvents);
+    guardian.clearEvents();
   }
 
   private async findBy(

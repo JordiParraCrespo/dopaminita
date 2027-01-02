@@ -7,6 +7,7 @@ export interface GuardianDeviceRepositoryPort {
   seat(guardianId: string, seat: NewSeat): Promise<void>;
   /** The browser holding that cookie, if it is this guardian's. Notes that it was here. */
   visit(guardianId: string, tokenHash: string, now: Date): Promise<GuardianDevice | null>;
+  /** Those that arrived, the last one here first. */
   findByGuardians(guardianIds: readonly string[]): Promise<GuardianDevice[]>;
   savePush(deviceId: string, guardianId: string, push: PushSubscriptionInput): Promise<void>;
   forgetPush(deviceId: string): Promise<void>;

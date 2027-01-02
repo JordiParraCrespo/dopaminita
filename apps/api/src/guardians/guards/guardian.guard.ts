@@ -1,8 +1,10 @@
 import { AppError } from '@dopaminita/backend-core';
 import { type CanActivate, type ExecutionContext, Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { CommandBus } from '@nestjs/cqrs';
 import type { Request, Response } from 'express';
 import { hashSecret } from '../../locks/domain/secret.factory';
+import { ArriveGuardianCommand } from '../commands/arrive-guardian/arrive-guardian.command';
 import type { GuardianRepositoryPort } from '../database/guardian.repository.port';
 import type { GuardianDeviceRepositoryPort } from '../database/guardian-device.repository.port';
 import type { GuardianEntity } from '../domain/guardian.entity';
@@ -34,6 +36,7 @@ export class GuardianGuard implements CanActivate {
   constructor(
     @Inject(GUARDIAN_REPOSITORY) private readonly guardians: GuardianRepositoryPort,
     @Inject(GUARDIAN_DEVICE_REPOSITORY) private readonly devices: GuardianDeviceRepositoryPort,
+    private readonly commandBus: CommandBus,
     private readonly config: ConfigService,
   ) {}
 
@@ -43,8 +46,12 @@ export class GuardianGuard implements CanActivate {
     const token = readGuardianCookie(request);
     if (!token || !UUID.test(guardianId)) throw new AppError(GuardianErrors.SIGNED_OUT);
     const device = await this.devices.visit(guardianId, hashSecret(token), new Date());
-    const guardian = device && (await this.guardians.findOne(guardianId)).unwrapOr(null as never);
-    if (!device || !guardian) throw new AppError(GuardianErrors.SIGNED_OUT);
+    if (!device) throw new AppError(GuardianErrors.SIGNED_OUT);
+    if (!device.hasArrived) {
+      await this.commandBus.execute(new ArriveGuardianCommand({ guardianId, deviceId: device.id }));
+    }
+    const guardian = (await this.guardians.findOne(guardianId)).unwrapOr(null as never);
+    if (!guardian) throw new AppError(GuardianErrors.SIGNED_OUT);
     request.seated = { guardian, device };
     setGuardianCookie(context.switchToHttp().getResponse<Response>(), {
       guardianId,

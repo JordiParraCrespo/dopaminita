@@ -69,7 +69,7 @@ export class LockWorld {
     return { id, call: this.call({ authorization: `Bearer ${token}` }) };
   }
 
-  /** Invites someone and accepts for them; `push` also allows notifications. */
+  /** Invites someone, accepts for them and opens their page; `push` also allows notifications. */
   async guardian(
     owner: Owner,
     name: string,
@@ -86,6 +86,7 @@ export class LockWorld {
     const call = this.call({ cookie });
     const notes: ReceivedNote[] = [];
     const { id } = invite.body;
+    await call('GET', `/guardian/${id}`);
     if (push) {
       const browser = new PushBrowser(randomUUID());
       this.browsers.set(browser.endpoint, { browser, notes });

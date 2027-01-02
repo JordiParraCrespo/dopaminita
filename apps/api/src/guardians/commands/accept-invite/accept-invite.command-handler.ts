@@ -9,9 +9,10 @@ import { GUARDIAN_REPOSITORY } from '../../guardians.di-tokens';
 import { AcceptInviteCommand } from './accept-invite.command';
 
 /**
- * Seats this browser as the guardian the link was made for, and uses the link
- * up. An owner who opens it where they are signed in is turned away: that
- * browser would be giving itself PINs.
+ * Seats this browser as the guardian the link was made for. The link stays good
+ * until the browser comes back with its cookie (`ArriveGuardianCommand`). An
+ * owner who opens it where they are signed in is turned away: that browser would
+ * be giving itself PINs.
  */
 @CommandHandler(AcceptInviteCommand)
 export class AcceptInviteCommandHandler
@@ -21,12 +22,12 @@ export class AcceptInviteCommandHandler
 
   async execute({ token, locale, userId, seat }: AcceptInviteCommand): Promise<AggregateID> {
     const now = new Date();
-    const used = await this.guardians.useInvite(hashSecret(token), seat, (guardian) => {
+    const seated = await this.guardians.seatInvited(hashSecret(token), seat, (guardian) => {
       if (!guardian.isInviteOpen(now)) throw new AppError(GuardianErrors.INVITE_EXPIRED);
       if (guardian.ownerId === userId) throw new AppError(GuardianErrors.OWN_GUARDIAN);
-      guardian.accept(locale, now);
+      guardian.updateSelf({ locale });
     });
-    if (used.isNone()) throw new AppError(GuardianErrors.INVITE_INVALID);
-    return used.unwrap().id;
+    if (seated.isNone()) throw new AppError(GuardianErrors.INVITE_INVALID);
+    return seated.unwrap().id;
   }
 }
