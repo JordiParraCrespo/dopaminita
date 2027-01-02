@@ -1,5 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { LANDING_URL, WEB_URL } from '../../playwright.config';
+import { expectForEverybody } from '../../support/accessibility';
 
 /** The public page: it has no API behind it, and reads the same without scripts. */
 
@@ -115,3 +116,15 @@ test('an address that does not exist says so, and leads back', async ({ page }) 
   await page.getByRole('main').getByRole('link').first().click();
   await expect(ask(page)).toBeVisible();
 });
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`everybody can read and use it, ${colorScheme}`, async ({ page }) => {
+    // With less motion, everything is there from the start.
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const path of ['/', '/es/', '/no/such/door']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      await expectForEverybody(page, path);
+    }
+  });
+}

@@ -6,7 +6,7 @@ import { cn } from '../lib/utils';
 
 /** A filled field with no border; the border appears when its value is refused. */
 const inputVariants = cva(
-  'w-full min-w-0 rounded-md border border-transparent bg-surface-sunken text-base text-ink-900 transition-[background-color,border-color] file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground read-only:text-ink-600 placeholder:text-ink-400 hover:bg-surface-hover focus-visible:border-focus-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 aria-invalid:border-destructive',
+  'w-full min-w-0 rounded-md border border-transparent bg-surface-sunken text-base text-ink-900 transition-[background-color,border-color] file:inline-flex file:border-0 file:bg-transparent file:font-medium file:text-foreground read-only:text-ink-600 placeholder:text-ink-600 hover:bg-surface-hover focus-visible:border-focus-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 aria-invalid:border-destructive',
   {
     variants: {
       size: {

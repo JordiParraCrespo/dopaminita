@@ -39,10 +39,11 @@
   :root {
     color-scheme: light;
 
-    /* ---- Inks ----------------------------------------------------------- */
+    /* ---- Inks: each can be read on the page and on a card, which
+       `scripts/check-contrast.mjs` measures ------------------------------ */
     --ink-900: #111214;
     --ink-600: #5e6167;
-    --ink-400: #7a7d84;
+    --ink-400: #6b6e75;
 
     /* ---- Surfaces ------------------------------------------------------- */
     --surface-canvas: #ffffff; /* the page */
@@ -67,7 +68,7 @@
     --border-strong: rgba(0, 0, 0, 0.18);
 
     /* ---- Accents --------------------------------------------------------- */
-    --accent-blue: #2374ee; /* links, progress, what is on */
+    --accent-blue: #1669e3; /* links, progress, what is on */
     --accent-pink: #e8559a; /* the plush's own colour */
     --accent-gold: #f2a11f; /* the key */
 
@@ -76,13 +77,13 @@
     --on-bubble-own: #ffffff;
 
     /* ---- Status ----------------------------------------------------------- */
-    --status-active: #1c8f50;
+    --status-active: #007538;
     --status-active-bg: rgba(28, 143, 80, 0.12);
-    --status-paused: #a8650c;
+    --status-paused: #975500;
     --status-paused-bg: rgba(199, 122, 22, 0.14);
-    --status-ended: #d3373d;
+    --status-ended: #c2232f;
     --status-ended-bg: rgba(229, 72, 77, 0.12);
-    --status-draft: #2374ee;
+    --status-draft: #045fd7;
     --status-draft-bg: rgba(47, 128, 246, 0.12);
 
     --on-inverse: #ffffff;
@@ -133,7 +134,7 @@
 
     --ink-900: #f7f7f8;
     --ink-600: #a5a8ad;
-    --ink-400: #84878d;
+    --ink-400: #8e9197;
 
     --surface-canvas: #181819;
     --surface-card: #232325;
@@ -174,17 +175,27 @@
   }
 
   /* A card on a dialog has to be a step lighter than the dialog, as a card on
-     the page is a step away from the page. The aliases are restated because an
-     alias keeps the value it had where it was declared. */
+     the page is a step away from the page, and then so has what is written on
+     it. The aliases are restated because an alias keeps the value it had where
+     it was declared. */
   :is(.dark, [data-theme="dark"]) :is([data-slot="dialog-content"], [data-surface="panel"]) {
     --surface-card: #37383b;
     --surface-sunken: #434549;
     --surface-hover: #4b4d52;
     --surface-knob: #65686e;
+    --ink-600: #b0b3b8;
+    --ink-400: #9fa2a8;
+    --accent-blue: #58a4ff;
+    --status-active: #51d18a;
+    --status-paused: #f4b14f;
+    --status-ended: #ff9799;
+    --status-draft: #84baff;
     --card: var(--surface-card);
     --secondary: var(--surface-sunken);
     --muted: var(--surface-sunken);
+    --muted-foreground: var(--ink-600);
     --accent: var(--surface-hover);
+    --destructive: var(--status-ended);
   }
 }
 

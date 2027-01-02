@@ -1,5 +1,4 @@
 import { Card } from '@dopaminita/design-system-web';
-import { useTranslation } from 'react-i18next';
 import { SignInScreen } from '@/features/auth/screens/sign-in';
 import { SessionGate } from '@/features/auth/sections/session-gate';
 import { Doorways } from '@/features/locks/sections/doorways';
@@ -16,12 +15,9 @@ import { mount } from '@/providers/mount';
  * extension can and cannot see before it is ever used.
  */
 function Options() {
-  const { t } = useTranslation();
-
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 px-6 py-12">
       <LockBadge />
-      <h1 className="sr-only">{t('extension.options.title')}</h1>
 
       <SessionGate
         signedOut={

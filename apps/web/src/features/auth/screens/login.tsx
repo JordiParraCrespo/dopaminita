@@ -88,7 +88,10 @@ export function LoginScreen({
 
       <AuthFooterNote>
         {t('auth.login.noAccount')}{' '}
-        <Link to="/register" className="text-accent-blue transition-opacity hover:opacity-80">
+        <Link
+          to="/register"
+          className="font-medium text-accent-blue transition-opacity hover:opacity-80"
+        >
           {t('auth.login.signUp')}
         </Link>
       </AuthFooterNote>

@@ -58,7 +58,10 @@ export function RegisterScreen({
 
       <AuthFooterNote>
         {t('auth.register.hasAccount')}{' '}
-        <Link to="/login" className="text-accent-blue transition-opacity hover:opacity-80">
+        <Link
+          to="/login"
+          className="font-medium text-accent-blue transition-opacity hover:opacity-80"
+        >
           {t('auth.register.signIn')}
         </Link>
       </AuthFooterNote>

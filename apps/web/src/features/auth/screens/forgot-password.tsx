@@ -34,7 +34,7 @@ export function ForgotPasswordScreen() {
                 <button
                   type="button"
                   onClick={() => setSentTo(null)}
-                  className="text-accent-blue transition-opacity hover:opacity-80"
+                  className="font-medium text-accent-blue transition-opacity hover:opacity-80"
                 />
               ),
             }}

@@ -5,7 +5,7 @@ import type { ProfileEntity } from '@dopaminita/frontend-consumer';
 export function Person({ user }: { user: ProfileEntity }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar className="size-9">
+      <Avatar className="size-9" aria-hidden="true">
         <AvatarFallback>{user.initials}</AvatarFallback>
       </Avatar>
       <div className="min-w-0">

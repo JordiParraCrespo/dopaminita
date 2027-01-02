@@ -39,7 +39,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "clean": "rimraf .turbo node_modules",
-    "test": "node scripts/check-exports.mjs"
+    "test": "node scripts/check-exports.mjs && node scripts/check-contrast.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

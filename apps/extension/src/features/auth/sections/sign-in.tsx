@@ -45,7 +45,7 @@ export function SignIn() {
         <button
           type="button"
           onClick={() => void LINKS.register()}
-          className="text-accent-blue transition-opacity hover:opacity-80"
+          className="font-medium text-accent-blue transition-opacity hover:opacity-80"
         >
           {t('auth.login.signUp')}
         </button>

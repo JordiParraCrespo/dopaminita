@@ -77,6 +77,7 @@ export function SectionNav<TKey extends string>({
             isChosen ? 'block' : 'hidden',
           )}
         >
+          <h1 className="sr-only md:hidden">{title}</h1>
           <Link
             {...backTo}
             className="mb-5 inline-flex items-center gap-1 text-base text-accent-blue md:hidden"

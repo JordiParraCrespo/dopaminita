@@ -30,5 +30,8 @@ A quiet room with one loud character in it.
   `--status-*`, `--bubble-own`), then the shadcn names aliased onto them. Change
   the brand there and components follow.
 - Prefer a token to a value, and never a raw hex in a component.
+- Everything written can be read on what it is written on, at 4.5 to 1:
+  `pnpm --filter @dopaminita/design-system-web test` measures the tokens, and the
+  browser suites go over every page.
 - Both themes live in the same file. Look at a change in both, in `apps/web` and
   in the extension's popup.

@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '../lib/utils';
 
-/** One icon in a circle. It needs an `aria-label`: nothing else says what it does. */
+/** One icon in a circle. It needs an `aria-label`, or `sr-only` words: nothing else says what it does. */
 const iconButtonVariants = cva(
   "inline-flex shrink-0 items-center justify-center rounded-full border border-transparent text-ink-900 transition-[background-color,border-color,opacity,scale] duration-150 select-none active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {

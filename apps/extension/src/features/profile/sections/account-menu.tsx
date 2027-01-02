@@ -26,11 +26,9 @@ export function AccountMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <IconButton variant="ghost" size="default" aria-label={t('extension.nav.account')} />
-        }
-      >
+      <DropdownMenuTrigger render={<IconButton variant="ghost" size="default" />}>
+        {/* Said as well as the initials, and not in their place: who talks to Chrome says what they see. */}
+        <span className="sr-only">{t('extension.nav.account')}</span>
         <Avatar className="size-9">
           <AvatarFallback>{user?.initials ?? ''}</AvatarFallback>
         </Avatar>

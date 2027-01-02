@@ -9,7 +9,7 @@ import { cn } from "../lib/utils";
 
 /** The same heights and fill as `Input`, so that the two line up in one row. */
 const selectTriggerVariants = cva(
-  "group/select-trigger flex w-fit items-center justify-between gap-1.5 rounded-md border border-transparent bg-surface-sunken text-base hover:bg-surface-hover whitespace-nowrap transition-[color,box-shadow,background-color] outline-none data-popup-open:border-ring data-popup-open:ring-3 data-popup-open:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-ink-400 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/select-trigger flex w-fit items-center justify-between gap-1.5 rounded-md border border-transparent bg-surface-sunken text-base hover:bg-surface-hover whitespace-nowrap transition-[color,box-shadow,background-color] outline-none data-popup-open:border-ring data-popup-open:ring-3 data-popup-open:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-ink-600 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {

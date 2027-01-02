@@ -8,7 +8,7 @@ export function SignInScreen() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-xl font-semibold text-ink-900">{t('extension.signIn.title')}</h1>
+        <h2 className="text-xl font-semibold text-ink-900">{t('extension.signIn.title')}</h2>
         <p className="text-sm leading-normal text-ink-600">{t('extension.signIn.description')}</p>
       </div>
       <div>

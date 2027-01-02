@@ -183,7 +183,7 @@ const smallText: CSSProperties = {
 };
 
 const address: CSSProperties = {
-  color: '#2374ee',
+  color: '#1669e3',
   textDecoration: 'none',
   wordBreak: 'break-all',
 };
