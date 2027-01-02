@@ -1,20 +1,11 @@
 import { Button, buttonVariants } from '@dopaminita/design-system-web';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import {
-  LoadFailed,
-  RowControl,
-  RowMeta,
-  SectionCard,
-  SectionHead,
-  SectionRow,
-  useLockWords,
-} from '@dopaminita/frontend-web';
+import { LoadFailed, RowControl, RowMeta, SectionCard, SectionHead, SectionRow, useLockNow, useLockWords } from '@dopaminita/frontend-web';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListSkeleton } from '@/features/locks/components/list-skeleton';
 import { TurnOffDialog } from '@/features/locks/dialogs/turn-off';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 import { RulesNote } from '@/features/locks/sections/rules-note';
 import { RulesWindow } from '@/features/locks/sections/rules-window';
 

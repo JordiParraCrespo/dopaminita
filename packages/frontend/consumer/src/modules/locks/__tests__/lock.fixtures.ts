@@ -39,6 +39,7 @@ export function requestDto(change: Partial<RequestDto> = {}): RequestDto {
 
 export function lockDto(change: Partial<LockResponseDto> = {}): LockResponseDto {
   return {
+    ownerId: '0b6f2c1e-3d47-4f0a-9a53-5f0c6f1f2a11',
     now: iso(0),
     lock: { isOn: true, lockedAt: iso(-60), changesUntil: null },
     blocks: [

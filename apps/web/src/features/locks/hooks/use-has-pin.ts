@@ -1,5 +1,5 @@
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { useLockNow } from './use-lock-now';
+import { useLockNow } from '@dopaminita/frontend-web';
 
 /** Whether a guardian's PIN is there to be used. */
 export function useHasPin(): boolean {

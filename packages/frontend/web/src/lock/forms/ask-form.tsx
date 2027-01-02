@@ -30,7 +30,7 @@ export interface AskValues {
 /** Asks the guardians: to open something for a while, or to change the rules. */
 export function AskForm({
   things,
-  initialThingId,
+  initialThingIds,
   canAskForRules = false,
   isPending,
   problem,
@@ -39,7 +39,7 @@ export function AskForm({
   /** What is locked right now. */
   things: readonly ThingView[];
   /** Already chosen, where it is clear what is wanted. */
-  initialThingId?: string;
+  initialThingIds?: readonly string[];
   canAskForRules?: boolean;
   isPending: boolean;
   /** Why the last try did not get through. Already translated. */
@@ -50,8 +50,8 @@ export function AskForm({
   const words = useLockWords();
   const reasonId = useId();
   const [wantsRules, setWantsRules] = useState(false);
-  const [chosen, setChosen] = useState<readonly string[]>(() =>
-    initialThingId ? [initialThingId] : things.length === 1 ? [things[0].id] : [],
+  const [chosen, setChosen] = useState<readonly string[]>(
+    () => initialThingIds ?? (things.length === 1 ? [things[0].id] : []),
   );
   const [minutes, setMinutes] = useState<OpenMinutes>(OPEN_MINUTES[0]);
   const [reason, setReason] = useState('');

@@ -2,22 +2,13 @@ import { buttonVariants } from '@dopaminita/design-system-web';
 import { Trash2 } from '@dopaminita/design-system-web/icons';
 import type { DeviceEntity } from '@dopaminita/frontend-consumer';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import {
-  DeviceMark,
-  DeviceRow,
-  LoadFailed,
-  RowControl,
-  RowMeta,
-  SectionCard,
-  SectionRow,
-} from '@dopaminita/frontend-web';
+import { DeviceMark, DeviceRow, LoadFailed, RowControl, RowMeta, SectionCard, SectionRow, useLockNow } from '@dopaminita/frontend-web';
 import { DEVICE_KINDS } from '@dopaminita/shared/constants/lock';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListSkeleton } from '@/features/locks/components/list-skeleton';
 import { RowMenu } from '@/features/locks/components/row-menu';
 import { RemoveDeviceDialog } from '@/features/locks/dialogs/remove-device';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 import { STORE_LINKS } from '@/features/locks/lib/store-links';
 
 /** Where the lock is kept, and how to get it where it is not. */

@@ -55,6 +55,7 @@ export function lock(
   blocks: Record<string, Partial<BlockDto>> = {},
 ): LockEntity {
   const data: LockResponseDto = {
+    ownerId: '0b6f2c1e-3d47-4f0a-9a53-5f0c6f1f2a11',
     now: iso(0),
     lock: { isOn: true, lockedAt: iso(-60), changesUntil: null },
     blocks: [block('x', 'X', blocks.x), block('news', 'News', blocks.news)],

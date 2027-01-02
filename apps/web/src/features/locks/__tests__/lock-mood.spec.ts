@@ -1,8 +1,8 @@
 import type { LockEntity } from '@dopaminita/frontend-consumer';
 import type { LockWords } from '@dopaminita/frontend-web';
+import { lockMood } from '@dopaminita/frontend-web';
 import type { TFunction } from 'i18next';
 import { expect, it } from 'vitest';
-import { lockMood } from '@/features/locks/lib/lock-mood';
 import { at, lock, NOW, requestDto } from './lock.fixtures';
 
 const t = ((key: string, values?: { things?: string }) =>

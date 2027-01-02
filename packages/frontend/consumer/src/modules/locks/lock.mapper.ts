@@ -94,6 +94,7 @@ function toGuardian(data: GuardianDto): GuardianEntity {
 
 export function toLock(data: LockResponseDto, deviceNow: number): LockEntity {
   return new LockEntity(
+    data.ownerId,
     data.lock.isOn,
     dateOrNull(data.lock.lockedAt),
     dateOrNull(data.lock.changesUntil),

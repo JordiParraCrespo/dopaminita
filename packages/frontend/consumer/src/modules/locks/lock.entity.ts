@@ -145,6 +145,7 @@ export class DeviceEntity {
 /** Everything an owner's screen shows. */
 export class LockEntity {
   constructor(
+    public readonly ownerId: string,
     /** Whether the guardians hold the keys. Nothing is blocked before. */
     public readonly isOn: boolean,
     public readonly lockedAt: Date | null,

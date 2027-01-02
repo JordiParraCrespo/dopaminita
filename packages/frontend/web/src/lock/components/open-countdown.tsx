@@ -21,7 +21,7 @@ export function OpenCountdown({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="flex min-w-0 flex-[1_1_13rem] items-center gap-3">
         {media}
         <div className="flex min-w-0 flex-col gap-1">
           <span className="text-md font-semibold text-pretty text-ink-900">{title}</span>

@@ -1,13 +1,12 @@
 import { Globe, Trash2 } from '@dopaminita/design-system-web/icons';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { LoadFailed, SectionCard, ThingRow } from '@dopaminita/frontend-web';
+import { LoadFailed, SectionCard, ThingRow, useLockNow } from '@dopaminita/frontend-web';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ListSkeleton } from '@/features/locks/components/list-skeleton';
 import { RowMenu } from '@/features/locks/components/row-menu';
 import { EditAppDialog } from '@/features/locks/dialogs/edit-app';
 import { RemoveAppDialog } from '@/features/locks/dialogs/remove-app';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 
 /** Everything that is blocked. The menu offers only what the lock lets the owner do. */
 export function AppList() {

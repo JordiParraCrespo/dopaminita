@@ -1,8 +1,7 @@
 import { Alert, AlertDescription, Button, Card, cn } from '@dopaminita/design-system-web';
 import { useHandOverKeys, useLock } from '@dopaminita/frontend-consumer/react';
-import { OpenCountdown, useErrorMessage } from '@dopaminita/frontend-web';
+import { OpenCountdown, useErrorMessage, useLockNow } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 
 /** The while a guardian gave to change the rules. Nothing outside of it. */
 export function RulesWindow({ className }: { className?: string }) {

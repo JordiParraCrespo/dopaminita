@@ -1,11 +1,10 @@
 import { Button } from '@dopaminita/design-system-web';
 import { Plus } from '@dopaminita/design-system-web/icons';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { Page } from '@dopaminita/frontend-web';
+import { Page, useLockNow } from '@dopaminita/frontend-web';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { InviteGuardianDialog } from '@/features/locks/dialogs/invite-guardian';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 import { GuardianList } from '@/features/locks/sections/guardian-list';
 import { RulesNote } from '@/features/locks/sections/rules-note';
 import { RulesWindow } from '@/features/locks/sections/rules-window';

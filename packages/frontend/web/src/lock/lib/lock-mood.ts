@@ -1,10 +1,18 @@
-import type { LockEntity } from '@dopaminita/frontend-consumer';
-import type { LockWords, Mood } from '@dopaminita/frontend-web';
 import type { TFunction } from 'i18next';
+import type { Mood } from '../../mascot';
+import type { LockWords } from './lock-words';
+
+/** As much of a lock as it takes to know what Dopaminita is up to. */
+export interface MoodSource {
+  readonly isOn: boolean;
+  readonly request: { readonly isWaiting: boolean; pins(now: Date): readonly unknown[] } | null;
+  isLoose(now: Date): boolean;
+  openBlocks(now: Date): readonly { readonly name: string }[];
+}
 
 /** What Dopaminita is up to, which is what the lock is. */
 export function lockMood(
-  lock: LockEntity,
+  lock: MoodSource,
   now: Date,
   t: TFunction,
   words: LockWords,

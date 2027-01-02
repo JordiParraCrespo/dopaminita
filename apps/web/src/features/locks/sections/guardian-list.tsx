@@ -1,6 +1,6 @@
 import { KeyRound, Link2, Pencil } from '@dopaminita/design-system-web/icons';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { LoadFailed, SectionCard } from '@dopaminita/frontend-web';
+import { LoadFailed, SectionCard, useLockNow } from '@dopaminita/frontend-web';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GuardianRow } from '@/features/locks/components/guardian-row';
@@ -9,7 +9,6 @@ import { RowMenu } from '@/features/locks/components/row-menu';
 import { EditGuardianDialog } from '@/features/locks/dialogs/edit-guardian';
 import { NewLinkDialog } from '@/features/locks/dialogs/new-link';
 import { RemoveGuardianDialog } from '@/features/locks/dialogs/remove-guardian';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 
 const DIALOGS = {
   edit: EditGuardianDialog,

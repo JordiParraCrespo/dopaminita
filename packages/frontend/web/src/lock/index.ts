@@ -8,8 +8,11 @@ export { PinEntry } from './components/pin-entry';
 export { RequestSummary } from './components/request-summary';
 export { ThingRow } from './components/thing-row';
 export { ThingTiles } from './components/thing-tiles';
+export { WaitingCard } from './components/waiting-card';
 export { AskForm, type AskValues } from './forms/ask-form';
+export { useLockNow } from './hooks/use-lock-now';
 export { useLockWords } from './hooks/use-lock-words';
+export { lockMood } from './lib/lock-mood';
 export type {
   AnswerView,
   BlockView,

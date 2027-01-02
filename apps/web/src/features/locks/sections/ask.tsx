@@ -1,10 +1,9 @@
 import { Card, IconButton } from '@dopaminita/design-system-web';
 import { KeyRound, X } from '@dopaminita/design-system-web/icons';
 import { useAskGuardians, useLock } from '@dopaminita/frontend-consumer/react';
-import { AskForm, useErrorMessage } from '@dopaminita/frontend-web';
+import { AskForm, useErrorMessage, useLockNow } from '@dopaminita/frontend-web';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
 
 /**
  * Where the chat is written: a quiet line that becomes the question. It is gone

@@ -58,13 +58,13 @@ describe('AskForm', () => {
     expect(only.onAsk).toHaveBeenCalledWith(expect.objectContaining({ blockIds: ['x'] }));
     cleanup();
 
-    const named = show({ initialThingId: 'ig' });
+    const named = show({ initialThingIds: ['ig'] });
     fireEvent.click(send());
     expect(named.onAsk).toHaveBeenCalledWith(expect.objectContaining({ blockIds: ['ig'] }));
   });
 
   it('does not ask for something that opened or went while this was being written', () => {
-    const { onAsk, change } = show({ initialThingId: 'x' });
+    const { onAsk, change } = show({ initialThingIds: ['x'] });
     change({ things: [instagram] });
     expect(send().disabled).toBe(true);
 
@@ -91,7 +91,7 @@ describe('AskForm', () => {
   });
 
   it('waits for its answer before it can be sent again, and says what went wrong', () => {
-    const { change } = show({ initialThingId: 'x' });
+    const { change } = show({ initialThingIds: ['x'] });
     change({ isPending: true });
     expect(send().disabled).toBe(true);
 

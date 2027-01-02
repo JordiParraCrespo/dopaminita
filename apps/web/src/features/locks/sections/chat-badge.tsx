@@ -1,8 +1,6 @@
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { MascotBadge, useLockWords } from '@dopaminita/frontend-web';
+import { lockMood, MascotBadge, useLockNow, useLockWords } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
-import { useLockNow } from '@/features/locks/hooks/use-lock-now';
-import { lockMood } from '@/features/locks/lib/lock-mood';
 
 /** Dopaminita over the chat, doing what the lock is doing. */
 export function ChatBadge() {
