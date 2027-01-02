@@ -17,6 +17,7 @@ export {
   useForgetPush,
   useGivePin,
   useGuardianship,
+  useHomeScreenManifest,
   useInvitePreview,
   useResignGuardian,
   useSavePush,

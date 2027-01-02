@@ -9,6 +9,7 @@ import {
   guardianshipKeys,
   useGivePin,
   useGuardianship,
+  useHomeScreenManifest,
   useInvitePreview,
 } from '../guardianship.queries';
 import { fakeKernel } from './fake-kernel';
@@ -151,5 +152,87 @@ describe('useGivePin', () => {
     await act(() => result.current.mutateAsync('request').catch(() => {}));
 
     expect(invalidate).toHaveBeenCalledWith({ queryKey: guardianshipKeys.page('mum') });
+  });
+});
+
+describe('useHomeScreenManifest', () => {
+  afterEach(() => vi.useRealTimers());
+
+  const MUM = {
+    id: 'mum',
+    name: 'Mum',
+    character: 'bruna',
+    locale: 'en',
+    email: null,
+    hasPush: false,
+  } as const;
+  const MANIFEST = { start_url: '/g/mum?from=the-code' };
+
+  it('gives the cache the address and never what lets somebody in', async () => {
+    const manifest = vi.fn().mockResolvedValue(MANIFEST);
+    const keep = vi.fn(() => 'blob:kept');
+    const { wrapper, queryClient } = setup({ manifest });
+    const { result, unmount } = renderHook(() => useHomeScreenManifest(MUM, keep), { wrapper });
+
+    await waitFor(() => expect(result.current.data).toBe('blob:kept'));
+    expect(manifest).toHaveBeenCalledWith('mum');
+    expect(keep).toHaveBeenCalledWith(MANIFEST);
+    const cached = queryClient.getQueryCache().getAll();
+    expect(cached).toHaveLength(1);
+    expect(JSON.stringify(cached.map(({ queryKey, state }) => [queryKey, state]))).not.toContain(
+      'the-code',
+    );
+
+    unmount();
+    await waitFor(() => expect(queryClient.getQueryCache().getAll()).toEqual([]));
+  });
+
+  it('asks for none until it is known whose page this is', async () => {
+    const manifest = vi.fn().mockResolvedValue(MANIFEST);
+    const { wrapper } = setup({ manifest });
+    const { result, rerender } = renderHook(
+      ({ guardian }: { guardian: typeof MUM | undefined }) =>
+        useHomeScreenManifest(guardian, () => 'blob:kept'),
+      { wrapper, initialProps: { guardian: undefined as typeof MUM | undefined } },
+    );
+    expect(manifest).not.toHaveBeenCalled();
+
+    rerender({ guardian: MUM });
+    await waitFor(() => expect(result.current.data).toBe('blob:kept'));
+  });
+
+  it('asks again after a failure, and no more once it is there', async () => {
+    vi.useFakeTimers();
+    const manifest = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('no network'))
+      .mockResolvedValue(MANIFEST);
+    const { wrapper } = setup({ manifest });
+    const { result } = renderHook(() => useHomeScreenManifest(MUM, () => 'blob:kept'), { wrapper });
+    await act(() => vi.advanceTimersByTimeAsync(10));
+    expect(result.current.data).toBeUndefined();
+
+    await act(() => vi.advanceTimersByTimeAsync(GUARDIANSHIP_POLL.quiet));
+    expect(result.current.data).toBe('blob:kept');
+    await act(() => vi.advanceTimersByTimeAsync(GUARDIANSHIP_POLL.quiet * 5));
+    expect(manifest).toHaveBeenCalledTimes(2);
+  });
+
+  it('is another one in another language or with another plush, and the same for other news', async () => {
+    const manifest = vi.fn().mockResolvedValue(MANIFEST);
+    let count = 0;
+    const { wrapper } = setup({ manifest });
+    const { result, rerender } = renderHook(
+      ({ change }: { change: object }) =>
+        useHomeScreenManifest({ ...MUM, ...change }, () => `blob:${++count}`),
+      { wrapper, initialProps: { change: {} } },
+    );
+    await waitFor(() => expect(result.current.data).toBe('blob:1'));
+    rerender({ change: { hasPush: true } });
+    expect(result.current.data).toBe('blob:1');
+    rerender({ change: { locale: 'es' } });
+    await waitFor(() => expect(result.current.data).toBe('blob:2'));
+    rerender({ change: { locale: 'es', character: 'nil' } });
+    await waitFor(() => expect(result.current.data).toBe('blob:3'));
   });
 });
