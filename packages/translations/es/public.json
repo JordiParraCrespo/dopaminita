@@ -11,6 +11,11 @@
     "body": "He mirado dos veces.",
     "home": "Volver al principio"
   },
+  "notLoaded": {
+    "title": "No he podido abrir esta página",
+    "body": "Puede que no tengas internet, o que algo se haya roto por mi parte."
+  },
+  "late": "Estoy tardando demasiado. Mira si tienes internet y vuelve a abrir esta página. Si sigo sin venir, prueba con un móvil más nuevo o con un ordenador.",
   "updated": "Último cambio: 2 de enero de 2027",
   "privacy": {
     "title": "Privacidad",

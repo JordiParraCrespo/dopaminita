@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import en from '@dopaminita/translations/en/index.json' with { type: 'json' };
+import es from '@dopaminita/translations/es/index.json' with { type: 'json' };
 import { vendorChunks } from '@dopaminita/tsconfig/vite-chunks.mjs';
 import tailwindcss from '@tailwindcss/vite';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
@@ -26,6 +28,9 @@ export default defineConfig({
   // that may not match the new response shapes.
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    // For `index.html`, which speaks before the app and its catalogs are there.
+    'import.meta.env.LATE_EN': JSON.stringify(en.public.late),
+    'import.meta.env.LATE_ES': JSON.stringify(es.public.late),
   },
   plugins: [
     // Options in `tsr.config.json`, which `pnpm routes` reads as well.

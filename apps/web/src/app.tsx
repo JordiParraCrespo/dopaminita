@@ -4,6 +4,7 @@ import { useTheme } from '@dopaminita/frontend-web';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { SessionGate } from '@/features/auth/sections/session-gate';
+import { NotLoadedScreen } from '@/features/public/screens/not-loaded';
 import { app } from '@/lib/dopaminita';
 import { routeTree } from './routeTree.gen';
 
@@ -27,6 +28,7 @@ const router = createRouter({
   // not through a route loader. Leaving the router's own preload cache at 30s
   // would give a second, disagreeing staleness rule the day a loader appears.
   defaultPreloadStaleTime: 0,
+  defaultErrorComponent: NotLoadedScreen,
 });
 
 declare module '@tanstack/react-router' {

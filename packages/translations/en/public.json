@@ -11,6 +11,11 @@
     "body": "I looked twice.",
     "home": "Back to the start"
   },
+  "notLoaded": {
+    "title": "I could not open this page",
+    "body": "You may have no internet, or something broke on my side."
+  },
+  "late": "I am taking too long. Check your internet and open this page again. If I still do not come, try a newer phone or a computer.",
   "updated": "Last changed on 2 January 2027",
   "privacy": {
     "title": "Privacy",
