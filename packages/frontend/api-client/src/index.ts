@@ -44,6 +44,7 @@ export type {
   DependencyStatusDto,
   DeviceDto,
   EmailNewLinkRequest,
+  FarewellResponseDto,
   GivenPinResponseDto,
   GuardianBrowserDto,
   GuardianDto,

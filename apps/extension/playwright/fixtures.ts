@@ -40,6 +40,8 @@ export interface FakeApi {
   signedIn: boolean;
   twoFactor: boolean;
   isDown: boolean;
+  /** When the account was deleted; null while it is there. */
+  leftAt: string | null;
   lock: LockResponseDto;
   /** What changed something, as `POST /requests`. */
   calls: string[];
@@ -160,6 +162,7 @@ async function serve(context: BrowserContext, api: FakeApi) {
     const [resource, , action] = new URL(request.url()).pathname.replace('/api/v1/', '').split('/');
     const call = `${request.method()} /${action ? `${resource}/${action}` : resource}`;
     if (api.isDown) return route.abort();
+    if (resource === 'farewells') return json(route, { leftAt: api.leftAt });
     if (!api.signedIn) return problem(route, 401, 'AUTH_001');
     if (request.method() !== 'GET') api.calls.push(call);
     return answers[call]?.(route, request.postDataJSON() ?? {}) ?? problem(route, 404, 'GEN_404');
@@ -217,7 +220,7 @@ export const test = base.extend<{
   twoFactor: [false, { option: true }],
 
   api: async ({ signedIn, twoFactor }, use) => {
-    await use({ signedIn, twoFactor, isDown: false, lock: lock(), calls: [] });
+    await use({ signedIn, twoFactor, isDown: false, leftAt: null, lock: lock(), calls: [] });
   },
 
   context: async ({ api }, use) => {

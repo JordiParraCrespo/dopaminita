@@ -3463,6 +3463,36 @@
         "summary": "What happened to the lock, newest first",
         "tags": ["Activity"]
       }
+    },
+    "/api/v1/farewells/{ownerId}": {
+      "get": {
+        "description": "For a device that nobody is signed in on. It keeps everything asleep until it knows that the account is gone, and with it the guardians who could open it.",
+        "operationId": "getFarewell",
+        "parameters": [
+          {
+            "name": "ownerId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FarewellResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Whether an account was deleted",
+        "tags": ["Devices"]
+      }
     }
   },
   "info": {
@@ -5288,6 +5318,18 @@
             "maxLength": 128
           }
         }
+      },
+      "FarewellResponseDto": {
+        "type": "object",
+        "properties": {
+          "leftAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "When the account was deleted; null while it is there, and for one that never existed. Only a date opens anything."
+          }
+        },
+        "required": ["leftAt"]
       }
     }
   }

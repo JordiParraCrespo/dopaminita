@@ -28,7 +28,7 @@ public actor Keeper {
   private let phone: ThisPhone
   private let copy: Copy
   private let clock: @Sendable () -> Date
-  private var last: Task<Look, Never>?
+  private var last: Task<Void, Never>?
 
   public init(
     server: Server, memory: Memory, engine: any Engine, teller: any Teller, phone: ThisPhone,
@@ -47,14 +47,22 @@ public actor Keeper {
   /// changed the lock and then asks for this knows that what they changed is in
   /// place when it is done.
   @discardableResult
-  public func look() async -> Look {
+  public func look() async -> Look { await inTurn { await self.lookNow() } }
+
+  /// The account is gone, and its lock with it: everything opens, and nothing
+  /// is left of whose phone this was.
+  public func letGo() async { await inTurn { await self.letGoNow() } }
+
+  private func inTurn<Result: Sendable>(
+    _ work: @escaping @Sendable () async -> Result
+  ) async -> Result {
     let before = last
-    let look = Task {
-      _ = await before?.value
-      return await lookNow()
+    let turn = Task {
+      await before?.value
+      return await work()
     }
-    last = look
-    return await look.value
+    last = Task { _ = await turn.value }
+    return await turn.value
   }
 
   /// Puts in place what is already known, for a moment when there is no time
@@ -69,6 +77,7 @@ public actor Keeper {
 
   private func lookNow() async -> Look {
     let (read, failure) = await read()
+    if await isOrphan(read, failure) { await letGoNow() }
     let now = clock()
     let before = memory.snapshot
     let snapshot = settle(before, with: read, at: now)
@@ -94,6 +103,26 @@ public actor Keeper {
     } catch {
       return (nil, error as? Failure ?? .unreachable)
     }
+  }
+
+  /// The account behind the lock that is kept was deleted. Nobody can sign in
+  /// to it again and no guardian is left to ask, so what it shut would stay shut.
+  private func isOrphan(_ read: Lock?, _ failure: Failure?) async -> Bool {
+    guard let owner = memory.snapshot?.lock.ownerId, owner != read?.ownerId,
+      failure == nil || failure == .signedOut
+    else { return false }
+    return await server.hasLeft(owner)
+  }
+
+  private func letGoNow() async {
+    memory.snapshot = nil
+    memory.choices = [:]
+    memory.keepsApps = false
+    memory.device = nil
+    memory.told = []
+    engine.shut(.nothing)
+    engine.wake(at: [])
+    await teller.plan([])
   }
 
   /// The apps of what is no longer blocked.

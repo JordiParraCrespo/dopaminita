@@ -784,6 +784,22 @@ describe('A lock whose keys friends hold (integration)', () => {
       }
     });
 
+    it('tells the devices, where nobody can sign in to it any more', async () => {
+      const { owner } = await world.locked('Mum');
+      const leftAt = async (id: string) =>
+        (await world.call()<{ leftAt: string | null }>('GET', `/farewells/${id}`)).body.leftAt;
+      expect(await leftAt(owner.id)).toBeNull();
+
+      await owner.call('DELETE', '/profile', { password });
+      await world.settled();
+      const left = Date.parse(String(await leftAt(owner.id)));
+      expect(Math.abs(Date.now() - left)).toBeLessThan(60_000);
+
+      // Not knowing an account is not knowing that it was deleted.
+      expect(await leftAt(randomUUID())).toBeNull();
+      expect((await world.call()('GET', '/farewells/somebody')).status).toBe(400);
+    });
+
     it('writes to a guardian who allowed no notifications', async () => {
       const owner = await world.owner();
       const mum = await world.guardian(owner, 'Mum', { locale: 'es', push: false });

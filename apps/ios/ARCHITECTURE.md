@@ -48,6 +48,7 @@ open for longer.
 | Signing in with another account | The lock of the first one stays (`LockStore.Phase.another`). |
 | Choosing fewer apps | Refused while the guardians hold the keys (`ChoiceProblem.loosens`). |
 | Switching Screen Time off | Everything opens, and the guardians are told. Switching it on again is not enough: iOS forgets the apps, and the guardians see the iPhone as off until they are chosen again (`Lock.forgotten`). |
+| Deleting the account | Everything opens, for nobody is left to ask, and the guardians are told. By then the phone is signed out, so it asks the server whether the account is gone (`Server.hasLeft`), and no answer is a no. |
 | Deleting the app | It opens everything. "No deleting apps" prevents it, and without it the guardians are told when nothing was heard of the iPhone for two days. |
 
 ## What iOS allows

@@ -16,6 +16,12 @@ export function deviceName(userAgent: string, os: string): string {
   return system ? `${browser} (${system})` : browser;
 }
 
+/** With the account gone there is no list to be on, and nobody to say goodbye to. */
+export async function forgetDevice(): Promise<void> {
+  await chrome.runtime.setUninstallURL('');
+  await deviceItem.set(null);
+}
+
 /**
  * Keeps this Chrome on its owner's list of devices, and says whether it can
  * still block: the guardians are told when it no longer can, and when it is

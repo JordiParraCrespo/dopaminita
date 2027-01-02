@@ -334,7 +334,7 @@
         },
         "time": {
           "title": "How long",
-          "body": "For as long as you have an account. Delete it in Settings and your lock, your guardians and everything that happened go with it, at once. A backup, if there is one, loses it when it is replaced by a newer one."
+          "body": "For as long as you have an account. Delete it in Settings and your lock, your guardians and everything that happened go with it, at once. What stays is the random number your account had and the day it went, so that your phone and your browser know that they may open everything. A backup, if there is one, loses the rest when it is replaced by a newer one."
         },
         "rights": {
           "title": "Your rights",

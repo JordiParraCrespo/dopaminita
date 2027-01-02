@@ -30,6 +30,8 @@ public actor FakeServer: Transport {
 
   private var person: Person
   private var token: String?
+  /// When each account was deleted.
+  private var leftAt: [String: Date] = [:]
   private var isDown = false
   /// A PIN each guardian can read out.
   private var pins: [String: String] = [:]
@@ -77,6 +79,12 @@ public actor FakeServer: Transport {
   }
 
   public func endSession() { token = nil }
+
+  /// Somebody deletes their account on another screen.
+  public func leave() {
+    token = nil
+    leftAt[person.profile.id] = clock()
+  }
 
   public func accept(_ guardianId: String) {
     guard let index = lock.guardians.firstIndex(where: { $0.id == guardianId }) else { return }
@@ -138,6 +146,8 @@ public actor FakeServer: Transport {
     let answer: Answer
     if call.contains(" auth/") {
       answer = authenticate(call, request)
+    } else if call == "GET farewells/:id" {
+      answer = .yes(["leftAt": leftAt[ids[0]]])
     } else if token == nil
       || request.value(forHTTPHeaderField: "Authorization") != "Bearer \(token ?? "")"
     {
@@ -204,9 +214,9 @@ public actor FakeServer: Transport {
     let form = form(request)
     switch call {
     case "POST auth/sign-in/email":
-      guard form.email == person.profile.email, form.password == person.password else {
-        return .no(401, "INVALID_EMAIL_OR_PASSWORD")
-      }
+      guard form.email == person.profile.email, form.password == person.password,
+        leftAt[person.profile.id] == nil
+      else { return .no(401, "INVALID_EMAIL_OR_PASSWORD") }
       guard person.code == nil else {
         var answer = Answer.yes(["twoFactorRedirect": true])
         answer.headers["Set-Cookie"] =
@@ -348,7 +358,7 @@ public actor FakeServer: Transport {
     case "GET profile": return .yes(person.profile)
     case "DELETE profile":
       guard form.password == person.password else { return .no(400, "PROFILE_002") }
-      token = nil
+      leave()
       return .done
     default: return .no(404, "NOT_FOUND")
     }

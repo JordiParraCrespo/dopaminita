@@ -116,6 +116,18 @@ test('neither signing out nor a second account opens anything', async ({
   await expect(tab.getByText('This Chrome has other guardians')).toBeVisible();
 });
 
+test('deleting the account wakes up every site', async ({ api, context, extension }) => {
+  const tab = await context.newPage();
+  await tab.goto('https://x.com/home');
+  await expect(tab.getByRole('heading', { name: 'X is asleep' })).toBeVisible();
+
+  api.signedIn = false;
+  api.leftAt = new Date().toISOString();
+  await extension.look();
+  await tab.getByRole('button', { name: 'Go to x.com' }).click({ timeout: 15_000 });
+  await expect(tab.getByText('This is x.com')).toBeVisible();
+});
+
 test('the server being down opens nothing, and the page says so', async ({
   api,
   context,

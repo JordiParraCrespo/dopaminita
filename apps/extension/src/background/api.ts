@@ -19,6 +19,15 @@ export async function readLock(): Promise<LockResponseDto | null> {
   return data ?? null;
 }
 
+/**
+ * Whether that account was deleted. Only a date says so: no answer, or one
+ * that is not understood, is not a yes.
+ */
+export async function hasLeft(ownerId: string): Promise<boolean> {
+  const { data } = await api.getFarewell({ path: { ownerId }, signal: soon() });
+  return !Number.isNaN(Date.parse(data?.leftAt ?? ''));
+}
+
 export async function registerDevice(
   body: RegisterDeviceRequest,
 ): Promise<RegisteredDeviceResponseDto | null> {

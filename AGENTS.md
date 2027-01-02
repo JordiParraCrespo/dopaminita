@@ -37,7 +37,8 @@ decision for the owner of the product, not for whoever writes the code.
 
 - **Silence opens nothing.** Signed out, another account, no network, a wrong
   clock, an answer nobody understands: everything stays asleep. Only a right
-  PIN opens something, or a day in which nobody answered.
+  PIN opens something, or a day in which nobody answered, or deleting the
+  account, which the guardians are told about.
 - **Adding is free, taking away needs a PIN.** That includes removing an app or
   a guardian, inviting one more, and turning the lock off.
 - **The owner never gets a PIN from us.** It is shown once, to the guardian who

@@ -12,6 +12,7 @@
   "DELETE /v1/users/:id": ["users:write"],
   "GET /v1/activity": "session-only",
   "GET /v1/authz/catalog": ["roles:read"],
+  "GET /v1/farewells/:ownerId": "session-only",
   "GET /v1/guardian/:guardianId": "session-only",
   "GET /v1/guardian/:guardianId/manifest.webmanifest": "session-only",
   "GET /v1/health": "session-only",

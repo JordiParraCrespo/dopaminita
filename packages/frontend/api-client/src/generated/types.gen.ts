@@ -725,6 +725,13 @@ export type DeleteAccountRequest = {
     password?: string;
 };
 
+export type FarewellResponseDto = {
+    /**
+     * When the account was deleted; null while it is there, and for one that never existed. Only a date opens anything.
+     */
+    leftAt: string | null;
+};
+
 export type GetSettingsData = {
     body?: never;
     path?: never;
@@ -2608,3 +2615,18 @@ export type ListActivityResponses = {
 };
 
 export type ListActivityResponse = ListActivityResponses[keyof ListActivityResponses];
+
+export type GetFarewellData = {
+    body?: never;
+    path: {
+        ownerId: string;
+    };
+    query?: never;
+    url: '/api/v1/farewells/{ownerId}';
+};
+
+export type GetFarewellResponses = {
+    200: FarewellResponseDto;
+};
+
+export type GetFarewellResponse = GetFarewellResponses[keyof GetFarewellResponses];

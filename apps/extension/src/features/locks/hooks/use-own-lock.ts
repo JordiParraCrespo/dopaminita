@@ -29,6 +29,8 @@ export function useOwnLock() {
     error,
     isFetching,
     refetch,
+    /** Nobody is signed in and the worker keeps nothing, so nothing is shut here. */
+    isFree: !isAuthenticated && snapshot === null,
     /** Somebody else signed in. This Chrome stays with the guardians it has. */
     isAnothers:
       keptLock !== undefined &&

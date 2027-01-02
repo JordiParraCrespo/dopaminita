@@ -169,6 +169,14 @@ extension Server {
     try await tell(.delete, "api/v1/devices/\(id)")
   }
 
+  /// Whether somebody deleted their account, which a phone has to hear also
+  /// when nobody is signed in on it. No answer is a no.
+  public func hasLeft(_ ownerId: String) async -> Bool {
+    struct Farewell: Decodable { var leftAt: Date? }
+    let farewell: Farewell? = try? await ask(.get, "api/v1/farewells/\(ownerId)")
+    return farewell?.leftAt != nil
+  }
+
   // MARK: What happened
 
   public func activity(before: String? = nil, limit: Int = 30) async throws -> ActivityPage {

@@ -51,6 +51,15 @@ it('says what sleeps with nobody signed in, from what the worker keeps', async (
   expect(screen.getByText('sign in here')).toBeTruthy();
 });
 
+it('lets them in when the worker keeps no lock any more', async () => {
+  await show(<AsleepScreen address={ADDRESS}>sign in here</AsleepScreen>, { stored: null });
+
+  expect(await heading('x.com is awake')).toBeTruthy();
+  expect(screen.queryByText('sign in here')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Go to x.com' }));
+  await waitFor(() => expect(replace).toHaveBeenCalledExactlyOnceWith(ADDRESS));
+});
+
 it('asks for what keeps this site asleep, and for nothing else', async () => {
   const { locks, looked } = await show(page(), { server: lockDto() });
   const send = await screen.findByRole('button', { name: 'Ask my guardians' });

@@ -81,6 +81,57 @@ struct KeeperTests {
     #expect(phone.memory.device == device)
   }
 
+  @Test("deleting the account on another screen opens everything and leaves nothing behind")
+  func deleted() async {
+    let phone = Phone(
+      lock(blocks: [block(10, .x), block(11, .instagram, until: noon + minutes(15), by: id(30))]))
+    phone.memory.choices = [id(10): apps("x"), id(11): apps("instagram")]
+    phone.memory.keepsApps = true
+    await phone.keeper.look()
+    #expect(phone.engine.plan.shut == [apps("x")] && phone.engine.plan.keepsApps)
+    #expect(!phone.engine.moments.isEmpty && !phone.teller.planned.isEmpty)
+
+    await phone.fake.leave()
+    // Nobody can say so yet.
+    await phone.fake.setDown(true)
+    await phone.keeper.look()
+    #expect(phone.engine.plan.shut == [apps("x")])
+
+    await phone.fake.setDown(false)
+    let look = await phone.keeper.look()
+    #expect(look.failure == .signedOut && look.snapshot == nil)
+    #expect(phone.engine.plan == .nothing)
+    #expect(phone.engine.moments.isEmpty && phone.teller.planned.isEmpty)
+    #expect(phone.memory.snapshot == nil && phone.memory.device == nil)
+    #expect(phone.memory.choices.isEmpty && !phone.memory.keepsApps)
+  }
+
+  @Test("whoever signs in after an account was deleted gets a phone of their own")
+  func next() async throws {
+    let phone = Phone()
+    phone.memory.choices = [id(10): apps("x")]
+    phone.memory.keepsApps = true
+    await phone.keeper.look()
+    await phone.fake.leave()
+    try await phone.server.signUp(
+      .init(firstName: "Bo", lastName: "Li", email: "bo@example.com", password: "long enough"))
+    let look = await phone.keeper.look()
+
+    #expect(look.snapshot?.lock.ownerId == look.readOwnerId && look.readOwnerId != owner)
+    #expect(phone.engine.plan == .nothing)
+    #expect(phone.memory.choices.isEmpty && !phone.memory.keepsApps)
+    #expect(phone.memory.device?.ownerId == look.readOwnerId)
+  }
+
+  @Test("nobody asks whether the account is gone while it answers, or while nothing does")
+  func stays() async {
+    let phone = Phone()
+    await phone.keeper.look()
+    await phone.fake.setDown(true)
+    await phone.keeper.look()
+    #expect(await !phone.fake.calls.contains("GET farewells/:id"))
+  }
+
   @Test("the apps of something that is no longer blocked are forgotten")
   func forgets() async {
     let phone = Phone()

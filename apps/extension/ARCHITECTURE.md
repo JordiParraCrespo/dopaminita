@@ -48,6 +48,7 @@ stopped. No page that somebody visits passes through this code.
 | blocks a site of their own, and gives no access to it | Chrome refuses it with its own error page, and the popup says how to get ours |
 | takes the access to a known site away | the site is still refused, and the guardians are told that this Chrome is off |
 | opens an Incognito window | nothing holds there until they allow it in `chrome://extensions`. The popup and the options ask for it. Once allowed, sites are refused with Chrome's own page |
+| deletes their account | everything wakes up, for nobody is left to ask, and the guardians are told. By then every Chrome is signed out, so it asks the server whether the account is gone (`hasLeft`), and no answer is a no |
 | uninstalls the extension | Chrome opens the web app's goodbye page, which tells the guardians |
 | disables the extension | the server hears nothing more, and tells the guardians after two days |
 

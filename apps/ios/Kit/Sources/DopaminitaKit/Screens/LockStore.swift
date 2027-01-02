@@ -102,7 +102,8 @@ public final class LockStore {
   }
 
   private func phase(after look: Keeper.Look) -> Phase {
-    if look.failure == .signedOut { return .signedOut }
+    // Somebody may have signed out while the answer was on its way.
+    if look.failure == .signedOut || !server.isSignedIn { return .signedOut }
     if let owner = look.readOwnerId, let kept = look.snapshot?.lock.ownerId, owner != kept {
       return .another
     }
@@ -191,13 +192,7 @@ public final class LockStore {
 
   public func deleteAccount(password: String?) async throws {
     try await server.deleteAccount(password: password)
-    // The lock went with the account, so there is nothing left to keep.
-    memory.snapshot = nil
-    memory.choices = [:]
-    memory.device = nil
-    memory.keepsApps = false
-    engine.shut(.nothing)
-    engine.wake(at: [])
+    await keeper.letGo()
     snapshot = nil
     state = .guarding
     chosen = []

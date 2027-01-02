@@ -3,6 +3,21 @@ import DopaminitaKit
 import Foundation
 import Testing
 
+/// Something else happens while it thinks about whether it may block.
+private final class BusyEngine: Engine, @unchecked Sendable {
+  var meanwhile: @Sendable () async -> Void = {}
+
+  func protection() async -> Protection {
+    await meanwhile()
+    return .on
+  }
+
+  func shut(_ plan: ShieldPlan) {}
+  func wake(at moments: [Date]) {}
+  func loosens(_ old: Data, to new: Data) -> Bool { false }
+  func count(_ choices: [Data]) -> Int { 0 }
+}
+
 @MainActor
 @Suite("What the screens show")
 struct StoreTests {
@@ -218,6 +233,38 @@ struct StoreTests {
     #expect(store.lock == nil)
     #expect(phone.engine.plan == .nothing)
     #expect(phone.memory.choices.isEmpty)
+  }
+
+  @Test("an account that was deleted on another screen leaves a phone with nothing to keep")
+  func deletedElsewhere() async throws {
+    let phone = Phone()
+    let store = phone.store()
+    await store.look()
+    try await store.choose(apps("x"), for: id(10))
+    store.keepApps(true)
+
+    await phone.fake.leave()
+    await store.look()
+    #expect(store.phase == .signedOut)
+    #expect(store.lock == nil && store.state == .guarding)
+    #expect(store.chosen.isEmpty && !store.keepsApps)
+    #expect(phone.engine.plan == .nothing)
+  }
+
+  @Test("signing out while an answer is on its way stays signed out")
+  func signsOutMeanwhile() async {
+    let phone = Phone()
+    let engine = BusyEngine()
+    let store = LockStore(
+      server: phone.server, keeper: phone.keeper, memory: phone.memory, engine: engine,
+      copy: Copy(.en), clock: { noon })
+    await store.look()
+    #expect(store.phase == .ready)
+
+    engine.meanwhile = { await store.signOut() }
+    await store.look()
+    #expect(store.phase == .signedOut)
+    #expect(store.profile == nil)
   }
 
   @Test("what was tapped in front of a locked app is asked for once, and not an hour later")

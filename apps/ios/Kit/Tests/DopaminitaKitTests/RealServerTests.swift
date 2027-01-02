@@ -126,6 +126,39 @@ struct RealServerTests {
     #expect(try await server.signIn(email: email, password: "Long-enough-1") == .done)
     try await server.deleteAccount(password: "Long-enough-1")
   }
+
+  @Test("an account deleted on another screen opens this phone, which is signed out by then")
+  func deletedElsewhere() async throws {
+    let email = "phone-\(UUID().uuidString.lowercased())@example.com"
+    try await server.signUp(
+      .init(firstName: "Ada", lastName: "Byron", email: email, password: "Long-enough-1"))
+    let (memory, engine) = (Memory(MemoryShelf()), StandInEngine())
+    let keeper = Keeper(
+      server: server, memory: memory, engine: engine, teller: StandInTeller(),
+      phone: ThisPhone(name: "iPhone", version: "1.0.0"), copy: Copy(.en))
+    try await server.addBlock(.x, name: "X")
+    let link = try await server.inviteGuardian(
+      name: "Mum", character: Plush(rawValue: "mar"), locale: "en")
+    try await GuardianBrowser().accept(link)
+    try await server.handOver()
+    await keeper.look()
+    #expect(engine.plan.domains == ["x.com", "twitter.com"])
+
+    let screen = Server(
+      address: server.address, transport: NetworkTransport(), tokens: MemoryToken())
+    #expect(try await screen.signIn(email: email, password: "Long-enough-1") == .done)
+    let owner = try await screen.lock().ownerId
+    #expect(await !server.hasLeft(owner))
+    try await screen.deleteAccount(password: "Long-enough-1")
+
+    // What happens when somebody leaves is told a moment later, to guardians and phones alike.
+    for _ in 0..<20 where engine.plan != .nothing {
+      #expect(await keeper.look().failure == .signedOut)
+      try await Task.sleep(for: .milliseconds(500))
+    }
+    #expect(engine.plan == .nothing)
+    #expect(memory.snapshot == nil)
+  }
 }
 
 /// A guardian with their own browser, which keeps the cookie that says who they are.

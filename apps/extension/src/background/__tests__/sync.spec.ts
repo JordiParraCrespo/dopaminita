@@ -7,17 +7,20 @@ import {
   kept,
   lockDto,
   NOW,
+  newsBlock,
+  OWNER,
   requestDto,
   SOMEBODY_ELSE,
   xBlock,
 } from '@/runtime/__tests__/lock.fixtures';
 import { KNOWN_SITES } from '@/runtime/access';
-import { snapshotItem } from '@/runtime/items';
-import { readLock, registerDevice } from '../api';
+import { deviceItem, snapshotItem } from '@/runtime/items';
+import { hasLeft, readLock, registerDevice } from '../api';
 import { sync } from '../sync';
 
 vi.mock('../api', () => ({
   readLock: vi.fn(async () => null),
+  hasLeft: vi.fn(async () => false),
   registerDevice: vi.fn(async () => ({ id: 'device', goodbyeToken: 'token' })),
   checkIn: vi.fn(async () => 'heard'),
 }));
@@ -93,6 +96,44 @@ it('neither opens for another account nor says anything in its name', async () =
   await sync();
   expect(asleep()).toEqual(['x.com', 'twitter.com', 'marca.com']);
   expect(registerDevice).toHaveBeenCalledOnce();
+});
+
+it('opens everything once the account is gone, and forgets that it was here', async () => {
+  fake.browser.tabs = [{ id: 1, url: 'https://x.com/home' }];
+  says(lockDto(), null);
+  await sync();
+  vi.mocked(hasLeft).mockResolvedValueOnce(true);
+  await sync();
+
+  expect(hasLeft).toHaveBeenCalledExactlyOnceWith(OWNER);
+  expect(asleep()).toEqual([]);
+  expect(fake.browser.badge).toBe('');
+  expect(fake.browser.uninstallUrl).toBe('');
+  expect(await snapshotItem.get()).toBeNull();
+  expect(await deviceItem.get()).toBeNull();
+
+  // There is nothing left to ask about.
+  await sync();
+  expect(hasLeft).toHaveBeenCalledOnce();
+});
+
+it('takes the lock of the account that follows one that is gone', async () => {
+  const next = lockDto({ ownerId: SOMEBODY_ELSE, blocks: [newsBlock()] });
+  says(lockDto(), next);
+  await sync();
+  vi.mocked(hasLeft).mockResolvedValueOnce(true);
+  await sync();
+
+  expect(asleep()).toEqual(['marca.com']);
+  expect((await snapshotItem.get())?.lock.ownerId).toBe(SOMEBODY_ELSE);
+  expect((await deviceItem.get())?.ownerId).toBe(SOMEBODY_ELSE);
+});
+
+it('asks whether the account is gone only while it does not answer itself', async () => {
+  says(lockDto(), lockDto());
+  await sync();
+  await sync();
+  expect(hasLeft).not.toHaveBeenCalled();
 });
 
 it('opens everything once the owner has the keys back', async () => {
