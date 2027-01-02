@@ -1,4 +1,4 @@
-import { BRAND_PATHS, type Brand } from '../lib/glyphs';
+import { BRAND_PATHS, type Brand } from '@dopaminita/design-system-web/glyphs';
 
 /** A brand's mark in the colour of the text beside it. */
 export function BrandIcon({ brand, className }: { brand: Brand; className?: string }) {

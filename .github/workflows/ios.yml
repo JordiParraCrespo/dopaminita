@@ -5,7 +5,7 @@ on:
     branches: [main, feat/guardian-lock]
     paths: &paths
       - apps/ios/**
-      - packages/frontend/web/src/services/lib/glyphs.ts
+      - packages/frontend/design-system/web/src/lib/glyphs.ts
       - packages/mascots/assets/**
       - packages/shared/src/constants/**
       - packages/translations/**

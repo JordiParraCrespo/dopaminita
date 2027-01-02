@@ -18,6 +18,7 @@
     "./dialog": "./src/components/dialog.tsx",
     "./dropdown-menu": "./src/components/dropdown-menu.tsx",
     "./field": "./src/components/field.tsx",
+    "./glyphs": "./src/lib/glyphs.ts",
     "./icon-button": "./src/components/icon-button.tsx",
     "./icons": "./src/components/icons.tsx",
     "./input": "./src/components/input.tsx",

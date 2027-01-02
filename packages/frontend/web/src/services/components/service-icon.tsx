@@ -1,6 +1,6 @@
 import { cn } from '@dopaminita/design-system-web';
+import { SERVICE_GLYPHS } from '@dopaminita/design-system-web/glyphs';
 import type { BlockService } from '@dopaminita/shared/constants/lock';
-import { SERVICE_GLYPHS } from '../lib/glyphs';
 
 /**
  * A blocked app, as it looks on a phone: its mark on its colour. One the owner

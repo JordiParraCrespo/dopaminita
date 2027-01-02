@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import {
   BRAND_PATHS,
   SERVICE_GLYPHS,
-} from '../../../packages/frontend/web/src/services/lib/glyphs.ts';
+} from '../../../packages/frontend/design-system/web/src/lib/glyphs.ts';
 import * as shared from '../../../packages/shared/src/constants/lock.ts';
 import { glyphCatalog, tileColors } from './glyphs.mjs';
 import { pickNames, pickWords } from './words.mjs';
