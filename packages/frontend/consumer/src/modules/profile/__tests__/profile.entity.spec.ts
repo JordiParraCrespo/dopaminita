@@ -9,7 +9,6 @@ function profile(firstName: string, lastName: string): ProfileEntity {
     lastName,
     null,
     null,
-    null,
     'owner',
     true,
     false,

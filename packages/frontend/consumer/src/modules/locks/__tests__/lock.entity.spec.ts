@@ -39,6 +39,41 @@ describe('what a lock keeps shut', () => {
   });
 });
 
+describe('what is open', () => {
+  const opened = (requestId: string, minutes: number) => ({
+    openUntil: open(minutes),
+    openRequestId: requestId,
+  });
+
+  it('is told by the request that opened it', () => {
+    const both = lockOf({
+      blocks: [
+        { ...x, ...opened('ask', 30) },
+        { ...news, ...opened('ask', 30) },
+      ],
+    }).openSpells(NOW);
+    expect(both).toHaveLength(1);
+    expect(both[0]).toMatchObject({ requestId: 'ask', until: at(30) });
+    expect(both[0].blocks.map(({ id }) => id)).toEqual(['x', 'news']);
+  });
+
+  it('keeps two requests apart, and drops each as its time ends', () => {
+    const lock = lockOf({
+      blocks: [
+        { ...x, ...opened('first', 60) },
+        { ...news, ...opened('second', 15) },
+      ],
+    });
+    expect(lock.openSpells(NOW).map(({ requestId }) => requestId)).toEqual(['first', 'second']);
+    expect(lock.openSpells(at(15)).map(({ requestId }) => requestId)).toEqual(['first']);
+    expect(lock.openSpells(at(60))).toEqual([]);
+  });
+
+  it('is nothing while everything is locked', () => {
+    expect(lockOf().openSpells(NOW)).toEqual([]);
+  });
+});
+
 describe('the next moment something changes by itself', () => {
   it('is the first thing to lock again', () => {
     const lock = lockOf({

@@ -7,7 +7,11 @@ import {
   usersKeys,
   withCacheOnSuccess,
 } from '@dopaminita/frontend-core/react';
-import type { ChangeOwnPasswordDto, UpdateProfileDto } from '@dopaminita/shared/schemas/profile';
+import type {
+  ChangeOwnPasswordDto,
+  DeleteAccountDto,
+  UpdateProfileDto,
+} from '@dopaminita/shared/schemas/profile';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ProfileEntity, UserSessionEntity } from '../modules/profile/profile.entity';
 import { useConsumerApp } from './context';
@@ -71,18 +75,6 @@ export function useUpdateMyProfile(
   return useProfileWrite((dto: UpdateProfileDto) => app.profile.update(dto), options);
 }
 
-export function useUploadAvatar(options?: HookMutationOptions<ProfileEntity, Error, Blob>) {
-  const app = useConsumerApp();
-
-  return useProfileWrite((file: Blob) => app.profile.uploadAvatar(file), options);
-}
-
-export function useDeleteAvatar(options?: HookMutationOptions<ProfileEntity, Error, void>) {
-  const app = useConsumerApp();
-
-  return useProfileWrite(() => app.profile.deleteAvatar(), options);
-}
-
 /**
  * Changing your own password.
  *
@@ -101,6 +93,19 @@ export function useChangeOwnPassword(
     ...withCacheOnSuccess(options, () => {
       queryClient.invalidateQueries({ queryKey: profileKeys.sessions() });
     }),
+  });
+}
+
+/**
+ * Deletes the account and all that hangs from it. It leaves this browser signed
+ * in to nothing: whoever calls it signs out next.
+ */
+export function useDeleteAccount(options?: HookMutationOptions<void, Error, DeleteAccountDto>) {
+  const app = useConsumerApp();
+
+  return useMutation({
+    mutationFn: (dto: DeleteAccountDto) => app.profile.deleteAccount(dto),
+    ...options,
   });
 }
 

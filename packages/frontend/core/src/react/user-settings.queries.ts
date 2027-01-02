@@ -34,15 +34,8 @@ export function useUpdateUserSettings(
 
   return useMutation({
     mutationFn: async (change: Partial<UpdateUserSettingsDto>) => {
-      const { theme, locale, density, weeklyDigest, productUpdates } = await app.userSettings.get();
-      return app.userSettings.update({
-        theme,
-        locale,
-        density,
-        weeklyDigest,
-        productUpdates,
-        ...change,
-      });
+      const { theme, locale } = await app.userSettings.get();
+      return app.userSettings.update({ theme, locale, ...change });
     },
     ...withCacheOnSuccess(options, async (settings) => {
       // A read that left before the write would land on top of its answer.

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  compactAge,
   dateFormatter,
   formatDateTime,
   formatMediumDate,
@@ -90,48 +89,6 @@ describe('formatRelativeTime', () => {
     expect(formatRelativeTime(ago(3 * HOUR), 'es', NOW)).not.toBe(
       formatRelativeTime(ago(3 * HOUR), 'en', NOW),
     );
-  });
-});
-
-describe('compactAge', () => {
-  it('returns null under a minute', () => {
-    expect(compactAge(ago(59 * SECOND), NOW)).toBeNull();
-  });
-
-  it.each([
-    [MINUTE, { unit: 'minute', count: 1 }],
-    [59 * MINUTE, { unit: 'minute', count: 59 }],
-    [HOUR, { unit: 'hour', count: 1 }],
-    [23 * HOUR, { unit: 'hour', count: 23 }],
-    [DAY, { unit: 'day', count: 1 }],
-    [6 * DAY, { unit: 'day', count: 6 }],
-    [7 * DAY, { unit: 'week', count: 1 }],
-    [40 * DAY, { unit: 'month', count: 1 }],
-    [400 * DAY, { unit: 'year', count: 1 }],
-  ])('reports %ims as its coarsest whole unit', (elapsed, expected) => {
-    expect(compactAge(ago(elapsed), NOW)).toEqual(expected);
-  });
-
-  it('floors rather than rounds', () => {
-    // "2h" must mean at least two hours have passed. Rounding up would show a
-    // message posted 91 minutes ago as two hours old.
-    expect(compactAge(ago(91 * MINUTE), NOW)).toEqual({
-      unit: 'hour',
-      count: 1,
-    });
-  });
-
-  it('clamps a future timestamp to null rather than reporting a negative age', () => {
-    // Clock skew again. `Math.max(0, …)` is what keeps this from rendering
-    // "-1 minutes".
-    expect(compactAge(new Date(NOW.getTime() + HOUR), NOW)).toBeNull();
-  });
-
-  it('crosses each boundary exactly once', () => {
-    expect(compactAge(ago(60 * SECOND - 1), NOW)).toBeNull();
-    expect(compactAge(ago(60 * SECOND), NOW)?.unit).toBe('minute');
-    expect(compactAge(ago(60 * MINUTE - 1), NOW)?.unit).toBe('minute');
-    expect(compactAge(ago(60 * MINUTE), NOW)?.unit).toBe('hour');
   });
 });
 

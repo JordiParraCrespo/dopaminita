@@ -11,9 +11,6 @@ function toSettings(data: UserSettingsResponseDto): UserSettingsEntity {
     data.userId,
     data.theme,
     data.locale,
-    data.density,
-    data.weeklyDigest,
-    data.productUpdates,
     new Date(data.createdAt),
     new Date(data.updatedAt),
   );

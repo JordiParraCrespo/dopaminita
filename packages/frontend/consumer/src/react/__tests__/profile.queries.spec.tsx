@@ -8,13 +8,11 @@ import { UserSessionEntity } from '../../modules/profile/profile.entity';
 import {
   profileKeys,
   useChangeOwnPassword,
-  useDeleteAvatar,
   useMyProfile,
   useProfileSessions,
   useRevokeOtherProfileSessions,
   useRevokeProfileSession,
   useUpdateMyProfile,
-  useUploadAvatar,
 } from '../profile.queries';
 import { fakeKernel } from './fake-kernel';
 
@@ -23,8 +21,6 @@ function setup() {
   const profile = {
     get: vi.fn().mockResolvedValue({ id: 'user-1' }),
     update: vi.fn().mockResolvedValue(SAVED_PROFILE),
-    uploadAvatar: vi.fn().mockResolvedValue(SAVED_PROFILE),
-    deleteAvatar: vi.fn().mockResolvedValue(SAVED_PROFILE),
     changePassword: vi.fn().mockResolvedValue(undefined),
     getSessions: vi.fn().mockResolvedValue([]),
     revokeSession: vi.fn().mockResolvedValue(undefined),
@@ -193,22 +189,6 @@ describe('profile writes', () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(invalidated(invalidate, usersKeys.me())).toBe(true);
-  });
-
-  it('treats an avatar upload and removal as the same kind of write', async () => {
-    const { wrapper, profile, queryClient } = setup();
-    const upload = renderHook(() => useUploadAvatar(), { wrapper });
-    const remove = renderHook(() => useDeleteAvatar(), { wrapper });
-
-    const file = new Blob(['x'], { type: 'image/png' });
-    act(() => upload.result.current.mutate(file));
-    await waitFor(() => expect(upload.result.current.isSuccess).toBe(true));
-    expect(profile.uploadAvatar).toHaveBeenCalledWith(file);
-    expect(queryClient.getQueryData(profileKeys.me())).toBe(SAVED_PROFILE);
-
-    act(() => remove.result.current.mutate());
-    await waitFor(() => expect(remove.result.current.isSuccess).toBe(true));
-    expect(profile.deleteAvatar).toHaveBeenCalled();
   });
 
   it('still calls a caller-supplied onSuccess', async () => {

@@ -4,7 +4,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { TOKENS } from '../../di/tokens';
-import { lockDto, NOW, requestDto } from '../../modules/locks/__tests__/lock.fixtures';
+import { guardianDto, lockDto, NOW, requestDto } from '../../modules/locks/__tests__/lock.fixtures';
 import { ActivityEntity } from '../../modules/locks/activity.entity';
 import { toLock } from '../../modules/locks/lock.mapper';
 import {
@@ -43,6 +43,19 @@ describe('how often the lock is read', () => {
     expect(lockPollInterval(lockOf(requestDto({ status: 'opened' })))).toBe(LOCK_POLL.quiet);
     expect(lockPollInterval(lockOf(null))).toBe(LOCK_POLL.quiet);
     expect(lockPollInterval(undefined)).toBe(LOCK_POLL.quiet);
+  });
+
+  it('is often while the setup waits for somebody to accept, and not once it is done', () => {
+    const invited = guardianDto({ joinedAt: null, inviteExpiresAt: NOW.toISOString() });
+    const paceOf = (isOn: boolean, ...guardians: ReturnType<typeof guardianDto>[]) => {
+      const { lock } = lockDto();
+      const dto = lockDto({ lock: { ...lock, isOn }, guardians });
+      return lockPollInterval(toLock(dto, NOW.getTime()));
+    };
+    expect(paceOf(false, guardianDto(), invited)).toBe(LOCK_POLL.waiting);
+    expect(paceOf(false, guardianDto())).toBe(LOCK_POLL.quiet);
+    expect(paceOf(false)).toBe(LOCK_POLL.quiet);
+    expect(paceOf(true, guardianDto(), invited)).toBe(LOCK_POLL.quiet);
   });
 });
 

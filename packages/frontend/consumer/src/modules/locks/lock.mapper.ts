@@ -38,6 +38,7 @@ export function toBlock(data: BlockDto): BlockEntity {
     data.domains,
     data.onPhone,
     dateOrNull(data.openUntil),
+    data.openRequestId,
   );
 }
 

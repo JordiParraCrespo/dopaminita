@@ -18,6 +18,8 @@ export class BlockEntity {
     /** Whether apps were chosen for it on the iPhone. */
     public readonly onPhone: boolean,
     public readonly openUntil: Date | null,
+    /** The request that keeps it open: closing that one locks it again. */
+    public readonly openRequestId: string | null,
   ) {}
 
   isOpen(now: Date): boolean {
@@ -120,6 +122,13 @@ export class RequestEntity {
   }
 }
 
+/** What one request left open, and until when. */
+export interface OpenSpell {
+  readonly requestId: string;
+  readonly blocks: readonly BlockEntity[];
+  readonly until: Date;
+}
+
 export type DeviceState = 'on' | 'off' | 'quiet' | 'gone';
 
 /** An iPhone or a Chrome that keeps the lock. */
@@ -166,6 +175,19 @@ export class LockEntity {
 
   openBlocks(now: Date): BlockEntity[] {
     return this.isOn ? this.blocks.filter((block) => block.isOpen(now)) : [];
+  }
+
+  /** What is open, by the request that opened it: each ends, and can be ended, on its own. */
+  openSpells(now: Date): OpenSpell[] {
+    const spells = new Map<string, { requestId: string; blocks: BlockEntity[]; until: Date }>();
+    for (const block of this.openBlocks(now)) {
+      const { openRequestId: requestId, openUntil: until } = block;
+      if (!requestId || !until) continue;
+      const spell = spells.get(requestId);
+      if (spell) spell.blocks.push(block);
+      else spells.set(requestId, { requestId, blocks: [block], until });
+    }
+    return [...spells.values()];
   }
 
   /**

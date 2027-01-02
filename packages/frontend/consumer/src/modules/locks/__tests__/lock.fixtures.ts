@@ -49,6 +49,7 @@ export function lockDto(change: Partial<LockResponseDto> = {}): LockResponseDto 
         domains: ['x.com', 'twitter.com'],
         onPhone: true,
         openUntil: null,
+        openRequestId: null,
       },
       {
         id: 'news',
@@ -57,6 +58,7 @@ export function lockDto(change: Partial<LockResponseDto> = {}): LockResponseDto 
         domains: ['news.example.com', 'x.com'],
         onPhone: false,
         openUntil: null,
+        openRequestId: null,
       },
     ],
     guardians: [guardianDto()],

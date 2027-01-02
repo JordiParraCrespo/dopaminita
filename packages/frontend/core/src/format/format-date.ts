@@ -49,45 +49,6 @@ export function formatRelativeTime(date: Date, locale: string, now = new Date())
 }
 
 /**
- * The age of something, as a unit and a count — "2 hours old" as
- * `{ unit: 'hour', count: 2 }`.
- *
- * Returns the pieces rather than a string because the compact rendering the
- * product wants ("2h", "3d") is not one `Intl.RelativeTimeFormat` produces:
- * its `narrow` style still says "2 hr. ago". The words live in
- * `common.relative.*` instead, so the caller translates and this stays pure
- * date arithmetic. `null` means "less than a minute", which the caller words
- * itself — a thread list says "now", a session list says "Active now".
- */
-export function compactAge(
-  date: Date,
-  now = new Date(),
-): {
-  unit: 'minute' | 'hour' | 'day' | 'week' | 'month' | 'year';
-  count: number;
-} | null {
-  const seconds = Math.max(0, (now.getTime() - date.getTime()) / 1000);
-  if (seconds < 60) return null;
-
-  const minutes = seconds / 60;
-  if (minutes < 60) return { unit: 'minute', count: Math.floor(minutes) };
-
-  const hours = minutes / 60;
-  if (hours < 24) return { unit: 'hour', count: Math.floor(hours) };
-
-  const days = hours / 24;
-  if (days < 7) return { unit: 'day', count: Math.floor(days) };
-
-  const weeks = days / 7;
-  if (weeks < 4.34524) return { unit: 'week', count: Math.floor(weeks) };
-
-  const months = days / 30.4375;
-  if (months < 12) return { unit: 'month', count: Math.floor(months) };
-
-  return { unit: 'year', count: Math.floor(days / 365.25) };
-}
-
-/**
  * `Intl.DateTimeFormat` is expensive to construct and the tables were building
  * one per row. Formatters are pure for a given (locale, options), so they are
  * cached here and every helper below goes through this.

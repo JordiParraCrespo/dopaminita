@@ -7,6 +7,7 @@ export {
   GuardianBrowserEntity,
   GuardianEntity,
   LockEntity,
+  type OpenSpell,
   RequestEntity,
   type RequestedBlock,
 } from './lock.entity';

@@ -29,8 +29,10 @@ export const locksKeys = {
 /** While a guardian may answer any second, and while nothing is going on. */
 export const LOCK_POLL = { waiting: 4_000, quiet: 30_000 } as const;
 
+/** Often while somebody is about to answer: a request, or an invitation the setup waits for. */
 export function lockPollInterval(lock: LockEntity | undefined): number {
-  return lock?.request?.isWaiting ? LOCK_POLL.waiting : LOCK_POLL.quiet;
+  const isSettingUp = lock && !lock.isOn && lock.guardians.some(({ hasJoined }) => !hasJoined);
+  return lock?.request?.isWaiting || isSettingUp ? LOCK_POLL.waiting : LOCK_POLL.quiet;
 }
 
 /** The lock, kept fresh: the other side of it moves on somebody else's phone. */
@@ -52,12 +54,16 @@ const storyOf = (pages: readonly ActivityPage[]): ActivityEntity[] =>
 /** What happened, oldest first, as a chat tells it. Each page is the one before. */
 export function useLockActivity() {
   const app = useConsumerApp();
+  const queryClient = useQueryClient();
 
   return useInfiniteQuery({
     queryKey: locksKeys.activity(),
     queryFn: ({ pageParam }) => app.locks.listActivity(pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (page) => page.before,
+    // What a guardian answers is a line of it, so it keeps the lock's pace.
+    refetchInterval: () =>
+      lockPollInterval(queryClient.getQueryData<LockEntity>(locksKeys.current())),
     structuralSharing: shareEntities,
     staleTime: 0,
     select: ({ pages }) => storyOf(pages),

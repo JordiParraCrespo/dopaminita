@@ -15,7 +15,6 @@ export class ProfileEntity {
     public readonly lastName: string,
     public readonly phone: string | null,
     public readonly jobTitle: string | null,
-    public readonly avatarUrl: string | null,
     public readonly role: string,
     public readonly emailVerified: boolean,
     public readonly twoFactorEnabled: boolean,

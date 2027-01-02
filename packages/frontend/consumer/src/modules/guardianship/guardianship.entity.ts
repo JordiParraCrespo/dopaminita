@@ -13,7 +13,7 @@ export interface GuardianFace {
 export interface OwnGuardian extends GuardianFace {
   readonly locale: GuardianLocale;
   readonly email: string | null;
-  /** Whether any of their browsers gets notifications, which need not be this one. */
+  /** Whether the browser this is open in gets notifications. */
   readonly hasPush: boolean;
 }
 

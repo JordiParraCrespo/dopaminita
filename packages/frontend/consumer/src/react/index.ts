@@ -52,11 +52,10 @@ export { CONSUMER_NON_PERSISTED_FEATURES } from './persistence';
 export {
   profileKeys,
   useChangeOwnPassword,
-  useDeleteAvatar,
+  useDeleteAccount,
   useMyProfile,
   useProfileSessions,
   useRevokeOtherProfileSessions,
   useRevokeProfileSession,
   useUpdateMyProfile,
-  useUploadAvatar,
 } from './profile.queries';
