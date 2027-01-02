@@ -2,6 +2,9 @@ import type { Plugin } from 'vite';
 
 /** Where Vite's own helper asks for a file that a lazy page will need. */
 const ASKS_AHEAD = 'return preloadOnce(seen, dep.href, () => {';
+const AS_A_SCRIPT = `${ASKS_AHEAD} if (!isCss) return void document.head.append(
+  Object.assign(document.createElement('script'), { type: 'module', crossOrigin: '', src: dep.href }),
+);`;
 
 /**
  * Asks for everything a page needs at once, without `modulepreload`.
@@ -12,9 +15,9 @@ const ASKS_AHEAD = 'return preloadOnce(seen, dep.href, () => {';
  * 2026, which the iPhones out there will not have for years:
  * https://bugs.webkit.org/show_bug.cgi?id=270357
  *
- * So the files of the start are scripts of the page, and those of a lazy page
- * are imported next to it. Both are asked for as early as the links were, and
- * asked for again when they failed.
+ * So every one of them is a script of the page. They are asked for as early as
+ * the links were, and again when they failed. `import()` would do too, but
+ * Safari fetches a file twice when a page imports what is still on its way.
  */
 export const sideBySide = (): Plugin => ({
   name: 'side-by-side',
@@ -23,10 +26,7 @@ export const sideBySide = (): Plugin => ({
     filter: { id: /\0vite\/preload-helper\.js$/ },
     handler(code) {
       if (!code.includes(ASKS_AHEAD)) this.error('Vite asks for files ahead in another way now');
-      return code.replace(
-        ASKS_AHEAD,
-        `${ASKS_AHEAD} if (!isCss) return void import(dep.href).catch(() => {});`,
-      );
+      return code.replace(ASKS_AHEAD, AS_A_SCRIPT);
     },
   },
   transformIndexHtml: {
