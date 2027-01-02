@@ -2,7 +2,7 @@ import type { BlockEntity } from '@dopaminita/frontend-consumer';
 import { useAskGuardians } from '@dopaminita/frontend-consumer/react';
 import { AskForm, useErrorMessage } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
-import { lockChanged } from '@/features/locks/lib/worker';
+import { tellWorker } from '@/features/locks/lib/worker';
 
 /** Asks the guardians to open some of these for a while. */
 export function Ask({
@@ -15,7 +15,7 @@ export function Ask({
 }) {
   const { t } = useTranslation();
   const resolveError = useErrorMessage();
-  const ask = useAskGuardians({ onSuccess: lockChanged });
+  const ask = useAskGuardians(tellWorker);
 
   return (
     <AskForm

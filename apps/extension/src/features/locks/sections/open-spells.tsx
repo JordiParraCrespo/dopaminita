@@ -4,7 +4,7 @@ import { useCloseRequest } from '@dopaminita/frontend-consumer/react';
 import { OpenCountdown, ThingTiles, useErrorMessage, useLockWords } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
 import { useOwnLock } from '@/features/locks/hooks/use-own-lock';
-import { lockChanged } from '@/features/locks/lib/worker';
+import { tellWorker } from '@/features/locks/lib/worker';
 
 /** What is open, and until when. */
 export function OpenSpells() {
@@ -18,7 +18,7 @@ function Spell({ spell: { requestId, blocks, until }, now }: { spell: OpenSpell;
   const { t } = useTranslation();
   const words = useLockWords();
   const resolveError = useErrorMessage();
-  const close = useCloseRequest({ onSuccess: lockChanged });
+  const close = useCloseRequest(tellWorker);
 
   return (
     <div className="flex flex-col gap-3">

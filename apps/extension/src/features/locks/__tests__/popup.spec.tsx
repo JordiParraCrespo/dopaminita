@@ -98,11 +98,13 @@ it('keeps asking for more out of the way while something is open', async () => {
   expect(screen.queryByRole('button', { name: 'X' })).toBeNull();
 });
 
-it('says what went wrong when locking again fails', async () => {
-  const { locks } = await popup(lockDto({ blocks: [xBlock(open(15))] }));
+it('says what went wrong when locking again fails, and has the worker look all the same', async () => {
+  const { locks, looked } = await popup(lockDto({ blocks: [xBlock(open(15))] }));
+  // The server may have done it, and its answer got lost.
   locks.close.mockRejectedValue(new Error('offline'));
   fireEvent.click(await button('Lock it now'));
   expect((await screen.findByRole('alert')).textContent).toBeTruthy();
+  expect(looked).toHaveBeenCalledOnce();
 });
 
 it('opens nothing for a second account', async () => {

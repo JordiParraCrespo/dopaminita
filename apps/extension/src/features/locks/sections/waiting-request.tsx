@@ -6,7 +6,7 @@ import {
 } from '@dopaminita/frontend-consumer/react';
 import { RequestSummary, WaitingCard } from '@dopaminita/frontend-web';
 import { useOwnLock } from '@/features/locks/hooks/use-own-lock';
-import { lockChanged } from '@/features/locks/lib/worker';
+import { tellWorker } from '@/features/locks/lib/worker';
 import { guardianPageUrl } from '@/lib/nav';
 
 /** The request that waits for its PIN, whatever it was made for. */
@@ -20,9 +20,9 @@ export function WaitingRequest() {
 }
 
 function Waiting({ lock, request, now }: { lock: LockEntity; request: RequestEntity; now: Date }) {
-  const open = useOpenRequest({ onSuccess: lockChanged });
+  const open = useOpenRequest(tellWorker);
   const nudge = useNudgeGuardians();
-  const cancel = useCancelRequest({ onSuccess: lockChanged });
+  const cancel = useCancelRequest(tellWorker);
   const { id: requestId } = request;
 
   return (
