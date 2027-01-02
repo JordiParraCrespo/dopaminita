@@ -2,7 +2,7 @@ name: iPhone app
 
 on:
   push:
-    branches: [main, feat/guardian-lock]
+    branches: [main]
     paths: &paths
       - apps/ios/**
       - packages/frontend/design-system/web/src/lib/glyphs.ts
@@ -124,14 +124,3 @@ jobs:
             apps/ios/shots
             apps/ios/test.log
           if-no-files-found: ignore
-      - name: Show the pictures in the log
-        if: always()
-        run: |
-          find shots -name '*.png' 2>/dev/null | sort | while read -r file; do
-            size=1300; quality=60
-            case $file in */landing/*) size=2622; quality=90 ;; esac
-            sips -s format jpeg -s formatOptions $quality -Z $size "$file" --out small.jpg > /dev/null
-            echo "PICTURE ${file#shots/}"
-            base64 -b 4000 -i small.jpg
-            echo "PICTURE END"
-          done
