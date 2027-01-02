@@ -96,12 +96,18 @@ docker compose --env-file .env -f docker/docker-compose.prod.yml exec -T postgre
   pg_dump -U dopaminita -Fc dopaminita > dopaminita-$(date +%F).dump
 ```
 
-To go back to one of them:
+To go back to one of them, even one from an older version:
 
 ```bash
+docker compose --env-file .env -f docker/docker-compose.prod.yml stop api
 docker compose --env-file .env -f docker/docker-compose.prod.yml exec -T postgres \
-  pg_restore -U dopaminita -d dopaminita --clean --if-exists --single-transaction < dopaminita-2027-01-31.dump
+  pg_restore -U dopaminita -d postgres --create --clean --if-exists --exit-on-error < dopaminita-2027-01-31.dump
+docker compose --env-file .env -f docker/docker-compose.prod.yml start api
 ```
+
+What the database holds now is replaced, so save that first. The API has to be
+away meanwhile, or nothing happens, and it brings an older database up to date
+when it starts.
 
 ## When something is wrong
 
