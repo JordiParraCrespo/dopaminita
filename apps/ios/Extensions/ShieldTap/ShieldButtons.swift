@@ -45,7 +45,7 @@ final class ShieldButtons: ShieldActionDelegate {
   }
 
   private func callOver(_ memory: Memory, _ blockId: String?) {
-    let copy = Copy(memory.language ?? .preferred(among: Bundle.main.preferredLocalizations))
+    let copy = Copy(memory.language ?? Copy.preferred(among: Bundle.main.preferredLocalizations))
     let name = memory.snapshot?.lock.blocks.first { $0.id == blockId }?.name
     let content = UNMutableNotificationContent()
     content.title =

@@ -29,7 +29,7 @@ final class ShieldPage: ShieldConfigurationDataSource {
 
   private func page(for name: String?) -> ShieldConfiguration {
     let memory = Memory(GroupShelf())
-    let copy = Copy(memory.language ?? .preferred(among: Bundle.main.preferredLocalizations))
+    let copy = Copy(memory.language ?? Copy.preferred(among: Bundle.main.preferredLocalizations))
     let state = memory.snapshot.map { $0.lock.state(at: $0.serverTime(Date())) } ?? .guarding
     let (body, button) = words(memory, state, copy)
     return ShieldConfiguration(

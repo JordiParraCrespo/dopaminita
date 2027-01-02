@@ -14,7 +14,7 @@ struct Widgets: WidgetBundle {
 
 /// The app's words, in the language the app is in.
 let widgetCopy = Copy(
-  Memory(GroupShelf()).language ?? .preferred(among: Bundle.main.preferredLocalizations))
+  Memory(GroupShelf()).language ?? Copy.preferred(among: Bundle.main.preferredLocalizations))
 
 /// "Ask for a PIN", for Control Center, the Lock Screen and the Action button.
 struct AskControl: ControlWidget {
