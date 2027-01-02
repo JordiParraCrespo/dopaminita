@@ -29,6 +29,10 @@ export function SessionGate({ children }: { children: ReactNode }) {
           aria-label={t('common.loading')}
           className="size-8 animate-spin rounded-full border-2 border-border-subtle border-t-surface-inverse"
         />
+        {/* `late` is a style of `index.html`, which draws the same until this does. */}
+        <p className="late fixed inset-x-0 top-1/2 mx-auto mt-10 max-w-sm px-6 text-center text-base leading-normal text-balance text-ink-600">
+          {t('public.late')}
+        </p>
       </div>
     );
   }
