@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider, useInfiniteQuery } from '@tanstack/react-query';
-import { act, renderHook } from '@testing-library/react';
+import { renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { describe, expect, it } from 'vitest';
 import { useEntityQuery } from '../entity-query';
@@ -10,112 +10,112 @@ const thingsKeys = {
   one: (id: number) => [...thingsKeys.all, 'one', id] as const,
 };
 
-/** Does it, and waits until whoever reads has heard of it. */
-const then = (what: () => unknown) =>
-  act(async () => {
-    what();
-    await new Promise((done) => setTimeout(done, 5));
-  });
-
-/** A server whose every answer is given by hand. */
+/** A server whose every answer is given by hand, once it was asked. */
 function server() {
-  let last: { resolve: (what: string) => void; reject: (why: Error) => void };
+  const asked: { resolve: (what: string) => void; reject: (why: Error) => void }[] = [];
+  const next = async () => {
+    await waitFor(() => expect(asked).not.toEqual([]));
+    return asked.splice(0, 1)[0];
+  };
   return {
-    ask: () =>
-      new Promise<string>((resolve, reject) => {
-        last = { resolve, reject };
-      }),
-    fails: (why: string) => then(() => last.reject(new Error(why))),
-    answers: (what: string) => then(() => last.resolve(what)),
+    ask: () => new Promise<string>((resolve, reject) => asked.push({ resolve, reject })),
+    fails: async (why: string) => (await next()).reject(new Error(why)),
+    answers: async (what: string) => (await next()).resolve(what),
   };
 }
-
-const again = (query: { refetch: () => unknown }) => then(() => query.refetch());
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: 0 } } });
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }
 
+/** Reads, and keeps what was said at every moment in between. */
+function reading<TProps, TRead extends { isError: boolean }>(
+  read: (props: TProps) => TRead,
+  initialProps?: TProps,
+) {
+  const said: boolean[] = [];
+  const { result, rerender } = renderHook(
+    (props: TProps) => {
+      const query = read(props);
+      said.push(query.isError);
+      return query;
+    },
+    { wrapper, initialProps },
+  );
+  const shows = (what: object) => waitFor(() => expect(result.current).toMatchObject(what));
+  return { result, rerender, said, shows };
+}
+
 describe('useSteadyError', () => {
   it('keeps saying that the first try failed while it asks again', async () => {
     const { ask, fails, answers } = server();
-    const { result } = renderHook(
-      () => useEntityQuery({ queryKey: thingsKeys.one(1), queryFn: ask }),
-      {
-        wrapper,
-      },
+    const { result, said, shows } = reading(() =>
+      useEntityQuery({ queryKey: thingsKeys.one(1), queryFn: ask }),
     );
     expect(result.current).toMatchObject({ isPending: true, isError: false, error: null });
 
     await fails('away');
-    await again(result.current);
-    expect(result.current).toMatchObject({
-      isFetching: true,
-      isPending: false,
-      isError: true,
-      error: { message: 'away' },
-    });
+    await shows({ isFetching: false, isError: true, error: { message: 'away' } });
+    void result.current.refetch();
+    await shows({ isFetching: true, isPending: false, isError: true, error: { message: 'away' } });
 
     await fails('still away');
-    expect(result.current).toMatchObject({ isFetching: false, error: { message: 'still away' } });
+    await shows({ isFetching: false, isError: true, error: { message: 'still away' } });
 
-    await again(result.current);
+    void result.current.refetch();
     await answers('here');
-    expect(result.current).toMatchObject({ isSuccess: true, isError: false, error: null });
-    expect(result.current.data).toBe('here');
+    await shows({ isSuccess: true, isError: false, error: null, data: 'here' });
+    expect(said.join()).toMatch(/^(false,)+(true,)+false(,false)*$/);
   });
 
   it('leaves alone what is there when a later try fails', async () => {
     const { ask, fails, answers } = server();
-    const { result } = renderHook(
-      () => useEntityQuery({ queryKey: thingsKeys.one(1), queryFn: ask }),
-      {
-        wrapper,
-      },
+    const { result, shows } = reading(() =>
+      useEntityQuery({ queryKey: thingsKeys.one(1), queryFn: ask }),
     );
     await answers('here');
-    await again(result.current);
+    await shows({ data: 'here' });
+    void result.current.refetch();
     await fails('away');
-    expect(result.current).toMatchObject({ data: 'here', isError: true });
+    await shows({ data: 'here', isError: true });
 
-    await again(result.current);
+    void result.current.refetch();
     await answers('here again');
-    expect(result.current).toMatchObject({ data: 'here again', isError: false, error: null });
+    await shows({ data: 'here again', isError: false, error: null });
   });
 
   it('says nothing about another one that was never tried', async () => {
     const { ask, fails } = server();
-    const { result, rerender } = renderHook(
+    const { result, rerender, shows } = reading(
       ({ id }) => useEntityQuery({ queryKey: thingsKeys.one(id), queryFn: ask }),
-      { wrapper, initialProps: { id: 1 } },
+      { id: 1 },
     );
     await fails('away');
-    expect(result.current.isError).toBe(true);
+    await shows({ isError: true });
 
     rerender({ id: 2 });
     expect(result.current).toMatchObject({ isPending: true, isError: false, error: null });
     await fails('away too');
-    expect(result.current.error).toMatchObject({ message: 'away too' });
+    await shows({ error: { message: 'away too' } });
   });
 
   it('does the same for a list that comes in pages', async () => {
     const { ask, fails } = server();
-    const { result } = renderHook(
-      () =>
-        useSteadyError(
-          useInfiniteQuery({
-            queryKey: thingsKeys.one(1),
-            queryFn: ask,
-            initialPageParam: null,
-            getNextPageParam: () => null,
-          }),
-          thingsKeys.one(1),
-        ),
-      { wrapper },
+    const { result, shows } = reading(() =>
+      useSteadyError(
+        useInfiniteQuery({
+          queryKey: thingsKeys.one(1),
+          queryFn: ask,
+          initialPageParam: null,
+          getNextPageParam: () => null,
+        }),
+        thingsKeys.one(1),
+      ),
     );
     await fails('away');
-    await again(result.current);
-    expect(result.current).toMatchObject({ isFetching: true, isError: true });
+    await shows({ isFetching: false, isError: true });
+    void result.current.refetch();
+    await shows({ isFetching: true, isError: true });
   });
 });
