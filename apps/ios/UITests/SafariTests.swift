@@ -63,6 +63,16 @@ final class SafariTests: XCTestCase {
     return true
   }
 
+  private func fill(_ field: XCUIElement, with text: String) {
+    for _ in 0..<4 {
+      field.tap()
+      Thread.sleep(forTimeInterval: 1.5)
+      if (field.value(forKey: "hasKeyboardFocus") as? Bool) == true { break }
+      tree(safari, "no-keyboard")
+    }
+    field.typeText(text)
+  }
+
   private func open(_ address: String) {
     safari.open(URL(string: address)!)
     Thread.sleep(forTimeInterval: 2)
@@ -96,29 +106,16 @@ final class SafariTests: XCTestCase {
   }
 
   private func putOnTheHomeScreen() {
-    // As the page says it: Share, and if it is not there, the three dots first.
-    var share = find("Share", in: safari)
-    if !share.waitForExistence(timeout: 3) {
-      for dots in ["More", "MoreMenuButton", "Page Menu", "PageFormatMenuButton"] {
-        let button = find(dots, in: safari)
-        if button.exists {
-          button.tap()
-          break
-        }
-      }
-      picture("after-the-dots")
-      tree(safari, "after-the-dots")
-      share = find("Share", in: safari)
-    }
-    guard share.waitForExistence(timeout: 5) else { return XCTFail("There is no Share") }
-    share.tap()
+    tap("MoreMenuButton", in: safari)
+    picture("page-menu")
+    tree(safari, "page-menu")
+    tap("ShareButton", in: safari)
     picture("share", after: 3)
-    tree(safari, "share")
 
-    let add = says("Add to Home Screen", in: safari)
+    let add = find("Add to Home Screen", in: safari)
+    if !add.exists { tap("View More", in: safari) }
     for _ in 0..<5 where !(add.exists && add.isHittable) {
-      let more = find("View More", in: safari)
-      if more.exists && more.isHittable { more.tap() } else { safari.swipeUp() }
+      safari.swipeUp()
       Thread.sleep(forTimeInterval: 1)
     }
     picture("share-further")
@@ -140,8 +137,11 @@ final class SafariTests: XCTestCase {
     ).firstMatch
     guard icon.waitForExistence(timeout: 10) else { return XCTFail("It is not on the Home Screen") }
     icon.tap()
-    picture("installed", after: 7)
+    let isThere = installed.wait(for: .runningForeground, timeout: 10)
+    write("In front: \(isThere), \(installed.state.rawValue)", to: "state.txt")
+    picture("installed", after: 5)
     tree(installed, "installed")
+    tree(home, "around-the-installed")
 
     if find("Turn on notifications", in: installed).waitForExistence(timeout: 15) {
       tap("Turn on notifications", in: installed)
@@ -186,16 +186,6 @@ final class SafariTests: XCTestCase {
 
   // MARK: - The rest of it in Safari
 
-  func test2TheLanding() {
-    safari.launch()
-    open("http://localhost:3004/")
-    picture("landing", after: 4)
-    for _ in 0..<7 {
-      safari.swipeUp()
-      picture("landing", after: 1.5)
-    }
-  }
-
   func test3TheOwner() throws {
     let owner = try XCTUnwrap(waits(for: "owner")).split(separator: " ").map(String.init)
     safari.launch()
@@ -203,11 +193,9 @@ final class SafariTests: XCTestCase {
     let email = safari.webViews.textFields.firstMatch
     XCTAssertTrue(email.waitForExistence(timeout: 30))
     picture("login")
-    email.tap()
-    email.typeText(owner[0])
+    fill(email, with: owner[0])
     let password = safari.webViews.secureTextFields.firstMatch
-    password.tap()
-    password.typeText(owner[1])
+    fill(password, with: owner[1])
     picture("login-typed")
     password.typeText("\n")
     for _ in 0..<2 {
@@ -224,9 +212,9 @@ final class SafariTests: XCTestCase {
       picture("owner-asks", after: 2)
       let why = safari.webViews.textFields.firstMatch
       if why.waitForExistence(timeout: 5) {
-        why.tap()
+        fill(why, with: "One message")
         picture("owner-asks-keyboard", after: 2)
-        why.typeText("One message\n")
+        why.typeText("\n")
         picture("owner-asked", after: 4)
       }
     }
@@ -234,5 +222,47 @@ final class SafariTests: XCTestCase {
       open("http://localhost:3000/\(page)")
       picture("owner-\(page)", after: 3)
     }
+  }
+
+  /// Where the page sends whoever said no: "in Settings, under Notifications".
+  func test4WhereToAllowThem() {
+    let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+    settings.launch()
+    let list = find("Notifications", in: settings)
+    for _ in 0..<6 where !(list.exists && list.isHittable) { settings.swipeUp() }
+    picture("settings")
+    guard list.exists else { return tree(settings, "settings") }
+    list.tap()
+    picture("settings-notifications", after: 2)
+    tree(settings, "settings-notifications")
+    let page = says("Alex", in: settings)
+    for _ in 0..<4 where !(page.exists && page.isHittable) { settings.swipeUp() }
+    guard page.exists else { return XCTFail("The page is not under Notifications") }
+    page.tap()
+    picture("settings-page", after: 2)
+  }
+
+  /// On an iPhone in Spanish, with the words that iOS has for it there.
+  func test5InSpanish() throws {
+    let invite = try XCTUnwrap(waits(for: "invite-es"))
+    safari.launch()
+    Thread.sleep(forTimeInterval: 5)
+    open(invite)
+    XCTAssertTrue(find("Guardaré la llave", in: safari).waitForExistence(timeout: 40))
+    picture("es-join")
+    tap("Guardaré la llave", in: safari)
+    picture("es-taken", after: 5)
+    safari.swipeUp()
+    picture("es-how-to-install")
+    tap("MoreMenuButton", in: safari)
+    picture("es-page-menu")
+    tree(safari, "es-page-menu")
+    tap("ShareButton", in: safari)
+    picture("es-share", after: 3)
+    tree(safari, "es-share")
+    let actions = safari.cells.matching(identifier: "actionGroupCell")
+    if actions.count > 3 { actions.element(boundBy: 3).tap() }
+    picture("es-share-further", after: 2)
+    tree(safari, "es-share-further")
   }
 }

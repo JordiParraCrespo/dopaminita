@@ -41,8 +41,26 @@ const note = (name) =>
     return existsSync(path) && readFileSync(path, 'utf8').trim();
   });
 
-const email = `owner-${Date.now().toString(36)}@e2e.dopaminita.test`;
 const password = 'Sup3rSecret!Pass';
+
+// Somebody else, whose guardian reads Spanish.
+await send('POST', '/api/auth/sign-up/email', {
+  email: `ada-${Date.now().toString(36)}@e2e.dopaminita.test`,
+  password,
+  name: 'Ada User',
+  firstName: 'Ada',
+  lastName: 'User',
+});
+await send('POST', '/api/v1/blocks', { service: 'x', name: 'X' });
+const enEspanol = await send('POST', '/api/v1/guardians', {
+  name: 'Mamá',
+  character: 'bruna',
+  locale: 'es',
+});
+writeFileSync(`${folder}/invite-es`, enEspanol.url);
+jar.clear();
+
+const email = `owner-${Date.now().toString(36)}@e2e.dopaminita.test`;
 await send('POST', '/api/auth/sign-up/email', {
   email,
   password,
