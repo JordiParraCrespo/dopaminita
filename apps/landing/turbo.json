@@ -1,0 +1,17 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "env": [
+        "VITE_LANDING_URL",
+        "FRONTEND_URL",
+        "VITE_IPHONE_APP_URL",
+        "VITE_CHROME_EXTENSION_URL"
+      ],
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "dependsOn": ["build"]
+    }
+  }
+}

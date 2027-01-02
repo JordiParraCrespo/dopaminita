@@ -4,7 +4,7 @@ node_modules/
 # Build outputs
 dist/
 build/
-.next/
+.astro/
 *.tsbuildinfo
 node-compile-cache/
 
@@ -39,8 +39,6 @@ coverage/
 
 # Claude Code scratchpad (temp workflow scripts, not part of the repo)
 scratchpad/
-
-
 
 # Redis snapshot, written when a local redis-server is used instead of docker.
 dump.rdb

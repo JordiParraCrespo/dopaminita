@@ -6,7 +6,7 @@
     "build": {
       "dependsOn": ["^build"],
       "env": ["VITE_*", "EXTENSION_PUBLIC_*"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "build/**"]
+      "outputs": ["dist/**"]
     },
     "dev": {
       "cache": false,
