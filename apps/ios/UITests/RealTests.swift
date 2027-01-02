@@ -46,8 +46,7 @@ final class RealTests: Walk {
     XCTFail("\(service) was not added")
   }
 
-  /// Letter by letter, as a thumb does it. What XCTest types at once into a new
-  /// password does not arrive: iOS has an offer of its own over the field.
+  /// Letter by letter, as a thumb does it.
   private func thumb(_ text: String, on phone: Phone) {
     for letter in text {
       let key = phone.app.keyboards.keys[String(letter)].firstMatch
@@ -68,6 +67,11 @@ final class RealTests: Walk {
     Thread.sleep(forTimeInterval: 2)
     Phone.picture("real/01-signing-up")
     write(phone.app.debugDescription, to: "tree-new-password.txt")
+    // iOS offers a password of its own where the keyboard would be, and takes one
+    // letter of what XCTest types while it does.
+    let offer = phone.app.buttons["xmark"].firstMatch
+    if offer.waitForExistence(timeout: 5) { offer.tap() }
+    Phone.picture("real/01-keyboard")
     thumb(password, on: phone)
     Phone.picture("real/01-typed")
     let create = phone.app.buttons["Create account"].firstMatch
@@ -88,7 +92,7 @@ final class RealTests: Walk {
     phone.keepsNoPassword()
     write("\(email) \(password)", to: "real-owner")
     Phone.picture("real/02-signed-up")
-    if !phone["allow-screen-time"].waitForExistence(timeout: 15) {
+    if !phone["setup-add-app"].waitForExistence(timeout: 20), !phone["allow-screen-time"].exists {
       XCTFail("There is no new account")
       write(phone.app.debugDescription, to: "tree-not-signed-up.txt")
       write("yes", to: "no-account")
@@ -101,9 +105,12 @@ final class RealTests: Walk {
       phone.keepsNoPassword()
     }
 
-    phone.tap("allow-screen-time")
-    allowsWhateverIsAsked(phone)
-    Phone.picture("real/03-screen-time")
+    Phone.picture("real/03-first-step")
+    // A simulated iPhone has no Screen Time to allow.
+    if phone["allow-screen-time"].exists {
+      phone.tap("allow-screen-time")
+      allowsWhateverIsAsked(phone)
+    }
     phone.tap("setup-add-app")
     add("x", on: phone)
     add("instagram", on: phone)
@@ -178,5 +185,59 @@ final class RealTests: Walk {
 
     safari.activate()
     Phone.picture("real/20-safari-knows")
+  }
+}
+
+/// TEMPORARY: every form with the keyboard up, where there is the least room.
+@MainActor
+final class SmallTests: Walk {
+  override func setUp() async throws { continueAfterFailure = true }
+
+  /// The keyboard is there, and whatever iOS offers over it is not.
+  private func settles(_ phone: Phone) {
+    let offer = phone.app.buttons["xmark"].firstMatch
+    if offer.waitForExistence(timeout: 4) { offer.tap() }
+    _ = phone.app.keyboards.firstMatch.waitForExistence(timeout: 10)
+  }
+
+  func testForms() {
+    let new = Phone("welcome", language: "es")
+    new.tap("welcome-start")
+    new.tap(new.app.textFields.firstMatch)
+    for text in ["Alex\n", "User\n"] { new.app.typeText(text) }
+    settles(new)
+    new.picture("small/new-email")
+    new.app.typeText("alex@example.com\n")
+    settles(new)
+    new.picture("small/new-password")
+
+    let back = Phone("welcome", language: "es")
+    back.tap("welcome-sign-in")
+    back.type("alex@example.com\n", in: "email")
+    settles(back)
+    back.picture("small/sign-in")
+
+    let asks = Phone("guarding", language: "es")
+    asks.tap("lock-bar")
+    asks.tap(button: "X")
+    asks.type("Leo me ha mandado una receta", in: "reason")
+    asks.picture("small/asks")
+
+    let adds = Phone("rules", language: "es")
+    adds.open(tab: 1)
+    adds.tap("add-app")
+    adds.tap("custom-app")
+    adds.type("Marca", in: "app-name")
+    adds.picture("small/adds")
+
+    let invites = Phone("rules", language: "es")
+    invites.open(tab: 2)
+    invites.tap("invite")
+    invites.type("Leo", in: "guardian-name")
+    invites.picture("small/invites")
+
+    let pin = Phone("pin", language: "es")
+    pin.type("42", in: "pin")
+    pin.picture("small/pin")
   }
 }

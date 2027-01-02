@@ -129,7 +129,7 @@ jobs:
   app:
     name: The app with the API behind it
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - *checkout
       - *pnpm
@@ -162,6 +162,16 @@ jobs:
           outcome=0
           walk dark RealTests || outcome=1
           xcrun simctl ui "$PHONE" appearance light
+          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState discharging \
+            --batteryLevel 100 --cellularBars 4 --wifiBars 3
           walk light TourTests/testForTheLanding || outcome=1
+          xcrun simctl shutdown "$PHONE"
+          PHONE=$(xcrun simctl create Small 'iPhone SE (3rd generation)')
+          xcrun simctl boot "$PHONE"
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl ui "$PHONE" content_size accessibility-medium
+          xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
+            DidShowContinuousPathIntroduction -bool true
+          walk light SmallTests || outcome=1
           exit $outcome
       - *show
