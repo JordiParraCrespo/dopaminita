@@ -72,6 +72,8 @@ test('a real notification', async () => {
       const registration = await navigator.serviceWorker.getRegistration('/g/');
       await (await registration?.pushManager.getSubscription())?.unsubscribe();
     });
+    // Google needs a moment to hear of it.
+    await page.waitForTimeout(45_000);
     await post(`/requests/${first.id}/cancel`);
     const again = Date.now();
     await ask('And another one');

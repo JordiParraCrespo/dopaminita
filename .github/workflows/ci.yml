@@ -105,6 +105,7 @@ jobs:
       - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
       - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps ${{ matrix.engine }}
       - run: pnpm test:e2e ${{ matrix.only }}
+        timeout-minutes: 8
         env:
           E2E_BROWSER: ${{ matrix.engine }}
       # TEMPORARY: to be looked at.
