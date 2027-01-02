@@ -81,8 +81,14 @@ test('another browser can be signed out from here', async ({ browser, page }) =>
   await page.getByRole('dialog').getByRole('button', { name: 'Sign out everywhere else' }).click();
   await expect(page.getByRole('button', { name: 'Sign out everywhere else' })).toHaveCount(0);
 
-  await other.reload();
+  // It finds out by itself, and comes back to where it was going.
+  await other.getByRole('link', { name: 'Apps' }).click();
   await expect(other).toHaveURL(/\/login/);
+  await other.fill('#email', user.email);
+  await other.fill('#password', user.password);
+  await other.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(other).toHaveURL(/\/apps/);
+
   await page.reload();
   await expect(page.getByText('This one')).toBeVisible();
 });

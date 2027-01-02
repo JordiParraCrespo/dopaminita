@@ -49,5 +49,6 @@ export {
   reconcileCacheOwner,
   shouldDehydrateQuery,
 } from './persistence';
+export { useSessionEnd } from './session-end';
 export { shareEntities } from './share-entities';
 export { userSettingsKeys, useUpdateUserSettings, useUserSettings } from './user-settings.queries';

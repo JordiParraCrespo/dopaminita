@@ -1,4 +1,4 @@
-import { useSessionRestore } from '@dopaminita/frontend-core/react';
+import { useSessionEnd, useSessionRestore } from '@dopaminita/frontend-core/react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SessionRestoreError } from '@/features/auth/components/session-restore-error';
@@ -16,6 +16,7 @@ import { SessionRestoreError } from '@/features/auth/components/session-restore-
  */
 export function SessionGate({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
+  useSessionEnd();
   const { isPending, isError, isFetching, refetch } = useSessionRestore();
 
   if (isPending) {
