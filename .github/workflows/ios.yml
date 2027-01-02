@@ -110,12 +110,19 @@ jobs:
       - name: Walk through it
         run: |
           set -o pipefail
-          TEST_RUNNER_SHOTS="$PWD/shots" TEST_RUNNER_LOOK=${{ matrix.look }} \
-            xcodebuild test-without-building \
-            -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
-            -destination "id=$PHONE" -only-testing:UITests/${{ matrix.tests }} \
-            -collect-test-diagnostics never -retry-tests-on-failure -test-iterations 2 \
-            | tee test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
+          walk() {
+            TEST_RUNNER_SHOTS="$PWD/shots" TEST_RUNNER_LOOK=${{ matrix.look }} \
+              xcodebuild test-without-building \
+              -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
+              -destination "id=$PHONE" -collect-test-diagnostics never "$@" \
+              | tee -a test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
+          }
+          walk -only-testing:UITests/${{ matrix.tests }} && exit
+          # Now and then the simulator stops answering, so what failed walks once
+          # more. `-retry-tests-on-failure` says that it does this, and runs nothing.
+          grep -m 1 -B 40 "error: -\[" test.log || true
+          failed=$(sed -nE 's#^[[:space:]]+([A-Za-z]+)\.([A-Za-z]+)\(\)$#-only-testing:UITests/\1/\2#p' test.log)
+          walk ${failed:--only-testing:UITests/${{ matrix.tests }}}
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -124,14 +131,61 @@ jobs:
             apps/ios/shots
             apps/ios/test.log
           if-no-files-found: ignore
-      - name: Show the pictures in the log
+
+  # TEMPORARY: a walk stopped for four minutes. Was it the app or the simulator?
+  stall:
+    name: A hundred launches (${{ matrix.part }})
+    runs-on: xcode-27
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { part: [1, 2, 3] }
+    steps:
+      - *checkout
+      - *project
+      - name: Start an iPhone
+        run: |
+          phone=$(xcrun simctl create Small 'iPhone SE (3rd generation)')
+          echo "PHONE=$phone" >> "$GITHUB_ENV"
+          xcrun simctl boot "$phone"
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Dopaminita.xcodeproj -scheme Dopaminita \
+            -destination "id=$PHONE" -derivedDataPath build \
+            | xcbeautify --renderer github-actions
+      - name: Wait for the iPhone
+        run: |
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl ui "$PHONE" content_size accessibility-medium
+      - name: Open it over and over
+        run: |
+          set -o pipefail
+          (
+            while sleep 1; do
+              ps -Ao pid=,etime=,time=,pcpu=,comm= | grep 'Dopaminita.app/Dopaminita$' \
+                | while read -r pid etime time cpu _; do
+                echo "$(date +%T) $pid $etime $time $cpu"
+                if [[ $etime > 00:40 && ! -e sample-$pid.txt ]]; then
+                  sample "$pid" 5 -file "sample-$pid.txt" > /dev/null 2>&1
+                  ps -Ao pid,pcpu,etime,comm -r | head -15 > "top-$pid.txt"
+                fi
+              done
+            done > probe.log
+          ) &
+          xcodebuild test-without-building \
+            -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
+            -destination "id=$PHONE" -collect-test-diagnostics never \
+            -only-testing:UITests/StallTests \
+            | tee test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped|OPENED"
+      - name: What the app was doing
         if: always()
         run: |
-          find shots -name '*.png' 2>/dev/null | sort | while read -r file; do
-            size=1300; quality=60
-            case $file in */landing/*) size=2622; quality=90 ;; esac
-            sips -s format jpeg -s formatOptions $quality -Z $size "$file" --out small.jpg > /dev/null
-            echo "PICTURE ${file#shots/}"
-            base64 -b 4000 -i small.jpg
-            echo "PICTURE END"
+          grep -m 1 -B 60 "error: -\[" test.log || true
+          for file in top-*.txt sample-*.txt; do
+            [ -e "$file" ] || continue
+            echo "=== $file"
+            head -150 "$file"
           done
+          echo "=== how busy each one was, when it had been open for some seconds"
+          awk '{ last[$2] = $0 } END { for (pid in last) print last[pid] }' probe.log | sort
