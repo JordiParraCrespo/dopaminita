@@ -141,7 +141,8 @@ private struct ThisPhone: View {
   }
 
   private var ring: (() -> Void)? {
-    hasNotifications == true ? nil : allowNotifications
+    guard hasNotifications != true else { return nil }
+    return { allowNotifications() }
   }
 
   private func allowNotifications() {
