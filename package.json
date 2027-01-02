@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --concurrency 50",
     "lint": "turbo run lint",
     "lint:design": "pnpm -r run lint:design",
     "arch": "turbo run arch",
