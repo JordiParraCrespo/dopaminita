@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { askForX, ownerWith, takeTheKey } from '../../support/lock';
+import { askForX, ownerWith, readPin, takeTheKey } from '../../support/lock';
 import { emailWasSent } from '../../support/mail';
 import { phone, provisionedUser, slowLine, test } from '../../support/web';
 
@@ -170,6 +170,37 @@ test('who comes back to the page sees what was asked, whatever hangs since befor
   await askForX(page);
   await comesBack(mum);
   await expect(mum.getByRole('button', { name: 'Give a PIN' })).toBeVisible();
+});
+
+test('the copy on the Home Screen comes up with the key', async ({ browser }) => {
+  const { page, guardians } = await ownerWith(browser);
+  const [mum] = guardians;
+  const [id] = new URL(mum.url()).pathname.split('/').slice(-1);
+  const manifest = await mum.request.get(`/api/v1/guardian/${id}/manifest.webmanifest`);
+  const { start_url: start } = await manifest.json();
+
+  // An iPhone gives the copy a storage of its own, with nothing in it.
+  const copy = await phone(browser);
+  await copy.goto(start);
+  await expect(copy.getByRole('heading', { name: /^You hold/ })).toBeVisible();
+  await askForX(page);
+  expect(await readPin(copy)).toMatch(/^\d{4}$/);
+});
+
+test('the browser can read the manifest that the page made', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'No other browser says what it read');
+  const { guardians } = await ownerWith(browser);
+  const [mum] = guardians;
+  await expect(mum.locator('link[rel="manifest"]')).toBeAttached();
+
+  const devtools = await mum.context().newCDPSession(mum);
+  const { errors, data = '{}' } = await devtools.send('Page.getAppManifest');
+  expect(errors).toEqual([]);
+  const { name, start_url: start, icons } = JSON.parse(data);
+  expect(name).toMatch(/’s key$/);
+  expect(start).toContain(`${mum.url()}?from=`);
+  const { src } = icons[0];
+  expect((await mum.request.get(src)).headers()['content-type']).toBe('image/png');
 });
 
 test('a yes without a network says so, and counts once it is back', async ({ browser }) => {

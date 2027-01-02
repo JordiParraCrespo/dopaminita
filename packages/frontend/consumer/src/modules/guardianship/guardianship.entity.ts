@@ -61,3 +61,14 @@ export interface GivenPin {
   readonly pin: string;
   readonly expiresAt: Date;
 }
+
+/**
+ * What puts a guardian's page on a Home Screen (https://www.w3.org/TR/appmanifest/),
+ * as far as anybody here looks into it. Whoever reads `start_url` is let in.
+ */
+export interface HomeScreenManifest {
+  readonly id: string;
+  readonly start_url: string;
+  readonly scope: string;
+  readonly icons: readonly { readonly src: string }[];
+}

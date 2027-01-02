@@ -13,13 +13,21 @@ import type {
   UpdateGuardianSelfInput,
 } from '@dopaminita/shared/schemas/guardian';
 import { skipToken, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { GivenPin, GuardianshipEntity } from '../modules/guardianship/guardianship.entity';
+import type {
+  GivenPin,
+  GuardianshipEntity,
+  HomeScreenManifest,
+  OwnGuardian,
+} from '../modules/guardianship/guardianship.entity';
 import { useConsumerApp } from './context';
 
 export const guardianshipKeys = {
   all: ['guardianship'] as const,
   invite: (token: string) => [...guardianshipKeys.all, 'invite', token] as const,
   page: (guardianId: string) => [...guardianshipKeys.all, 'page', guardianId] as const,
+  /** It has their plush on it, and is in their language. */
+  manifest: ({ id, character, locale }: Partial<OwnGuardian>) =>
+    [...guardianshipKeys.all, 'manifest', id, character, locale] as const,
 };
 
 /** Often while somebody waits for their answer, and after a try that failed. */
@@ -98,6 +106,27 @@ export function useGuardianship(
     staleTime: 0,
     retry: false,
     ...options,
+  });
+}
+
+/**
+ * Where the manifest is that puts this page on a Home Screen. Its start address
+ * lets whoever has it in, so it is not for the cache: `keep` puts it somewhere
+ * else, and the cache is told where.
+ */
+export function useHomeScreenManifest(
+  guardian: OwnGuardian | undefined,
+  keep: (manifest: HomeScreenManifest) => string,
+) {
+  const app = useConsumerApp();
+
+  return useQuery({
+    queryKey: guardianshipKeys.manifest(guardian ?? {}),
+    queryFn: guardian ? async () => keep(await app.guardianship.manifest(guardian.id)) : skipToken,
+    staleTime: Number.POSITIVE_INFINITY,
+    gcTime: 0,
+    // Without one, what is put on the Home Screen is a page that knows nobody.
+    refetchInterval: ({ state }) => (state.data ? false : GUARDIANSHIP_POLL.quiet),
   });
 }
 

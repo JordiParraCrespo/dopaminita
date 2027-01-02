@@ -7,7 +7,12 @@ import type {
 } from '@dopaminita/shared/schemas/guardian';
 import { injectable } from 'inversify';
 import { toActivity, toBlock, toClockLag, toDevice, toRequest } from '../locks/lock.mapper';
-import { type GivenPin, GuardianshipEntity, type InvitePreview } from './guardianship.entity';
+import {
+  type GivenPin,
+  GuardianshipEntity,
+  type HomeScreenManifest,
+  type InvitePreview,
+} from './guardianship.entity';
 import { GuardianshipErrors } from './guardianship.errors';
 
 const throwOnError = true;
@@ -58,6 +63,12 @@ export class GuardianshipRepository {
   async get(guardianId: string): Promise<GuardianshipEntity> {
     const { data } = await api.getGuardianPage({ path: { guardianId }, throwOnError });
     return toGuardianship(data);
+  }
+
+  @MapApiError(GuardianshipErrors.FETCH_FAILED)
+  async manifest(guardianId: string): Promise<HomeScreenManifest> {
+    const { data } = await api.getManifest({ path: { guardianId }, throwOnError });
+    return data;
   }
 
   @MapApiError(GuardianshipErrors.ANSWER_FAILED)

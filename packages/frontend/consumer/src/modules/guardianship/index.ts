@@ -2,6 +2,7 @@ export {
   type GivenPin,
   type GuardianFace,
   GuardianshipEntity,
+  type HomeScreenManifest,
   type InvitePreview,
   type OwnGuardian,
 } from './guardianship.entity';
