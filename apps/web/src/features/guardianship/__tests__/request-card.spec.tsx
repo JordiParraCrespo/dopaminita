@@ -18,7 +18,7 @@ const yes = (id: string, minutes: number) =>
   new AnswerEntity(id, 'yes', '', now, inMinutes(minutes));
 const no = (id: string) => new AnswerEntity(id, 'no', 'walk', now, null);
 
-const pageWith = (answers: AnswerEntity[], isWaiting = true) =>
+const pageWith = (answers: AnswerEntity[], isWaiting = true, requestId = 'request') =>
   new GuardianshipEntity(
     { ...mum, locale: 'en', email: null, hasPush: false },
     'Alex',
@@ -27,7 +27,7 @@ const pageWith = (answers: AnswerEntity[], isWaiting = true) =>
     null,
     [],
     new RequestEntity(
-      'request',
+      requestId,
       'open',
       isWaiting ? 'waiting' : 'cancelled',
       [{ id: 'x', name: 'X', service: 'x' }],
@@ -108,6 +108,24 @@ it('tells what the others said, but not of a PIN that ran out', () => {
   expect(document.body.textContent).toMatch(/Nil/);
   update(pageWith([yes('nil', 0)]));
   expect(document.body.textContent).not.toMatch(/Nil/);
+});
+
+it('starts the next request without the PIN or the trouble of the last', async () => {
+  const { service, update } = show(pageWith([]));
+  service.approve.mockRejectedValueOnce(new Error('no network'));
+  press('Give a PIN');
+  expect(await screen.findByRole('alert')).toBeTruthy();
+
+  update(pageWith([], false));
+  update(pageWith([], true, 'next'));
+  expect(screen.queryByRole('alert')).toBeNull();
+  press('Give a PIN');
+  await waitFor(() => expect(service.approve).toHaveBeenLastCalledWith('mum', 'next'));
+  update(pageWith([yes('mum', 10)], true, 'next'));
+  await waitFor(() => expect(document.body.textContent?.replace(/\s/g, '')).toContain('0481'));
+
+  update(pageWith([yes('mum', 10)], true, 'the one after'));
+  expect(document.body.textContent).not.toMatch(/0\s*4\s*8\s*1/);
 });
 
 it('goes away with the request', () => {

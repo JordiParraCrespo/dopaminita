@@ -105,6 +105,21 @@ it('goes in once the PIN is right, after Chrome lets it through', async () => {
   expect(looked).toHaveBeenCalled();
 });
 
+it('starts the next request without what went wrong with the last', async () => {
+  const waiting = lockDto({ request: requestDto({ answers: [answer('yes')] }) });
+  const { locks, says } = await show(page(), { server: waiting });
+  locks.openWithPin.mockRejectedValue(new AppError({ code: 'REQUEST_003', message: 'over' }));
+  fireEvent.change(await screen.findByLabelText('Ask Mum for the PIN'), {
+    target: { value: '4711' },
+  });
+  expect(await screen.findByRole('alert')).toBeTruthy();
+
+  says(lockDto({ request: requestDto({ id: 'next' }) }));
+  fireEvent.click(screen.getByRole('button', { name: 'Never mind' }));
+  expect(await screen.findByRole('heading', { name: 'Waiting for Mum' })).toBeTruthy();
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
 it('offers the way in, and does not take it, when it was awake to begin with', async () => {
   const awake = { blocks: [openX] };
   await show(page(), { stored: kept(awake), server: lockDto(awake) });

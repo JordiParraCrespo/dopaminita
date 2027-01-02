@@ -1,6 +1,6 @@
 import { Alert, AlertDescription, Button, Card } from '@dopaminita/design-system-web';
 import { KeyRound } from '@dopaminita/design-system-web/icons';
-import type { GuardianshipEntity } from '@dopaminita/frontend-consumer';
+import type { GuardianshipEntity, RequestEntity } from '@dopaminita/frontend-consumer';
 import { useGivePin } from '@dopaminita/frontend-consumer/react';
 import { useErrorMessage, useLockWords } from '@dopaminita/frontend-web';
 import { useState } from 'react';
@@ -11,19 +11,33 @@ import { DeclineDialog } from '@/features/guardianship/dialogs/decline';
 
 /** What waits for this guardian: the question, their PIN once they said yes, or the way back from a no. */
 export function RequestCard({ page, now }: { page: GuardianshipEntity; now: Date }) {
+  const { waiting } = page;
+  if (!waiting) return null;
+
+  // One card each, or the next would start with what went wrong with the last.
+  return <Waiting key={waiting.id} page={page} waiting={waiting} now={now} />;
+}
+
+function Waiting({
+  page,
+  waiting,
+  now,
+}: {
+  page: GuardianshipEntity;
+  waiting: RequestEntity;
+  now: Date;
+}) {
   const { t } = useTranslation();
   const words = useLockWords();
   const resolveError = useErrorMessage();
-  const { guardian, ownerName: owner, guardians, waiting } = page;
+  const { guardian, ownerName: owner, guardians } = page;
   const give = useGivePin(guardian.id);
   const [isDeclining, setDeclining] = useState(false);
-
-  if (!waiting) return null;
 
   const own = waiting.answers.find(({ guardianId }) => guardianId === guardian.id);
   const hasPin = own?.hasPin(now) ?? false;
   // The server keeps no PIN that can be read, so only the page that made it can show it.
-  const shown = hasPin && give.data && give.variables === waiting.id ? give.data : null;
+  const shown = hasPin && give.data ? give.data : null;
   const namesWho = (answer: 'yes' | 'no') =>
     guardians
       .filter(({ id }) => id !== guardian.id)

@@ -105,6 +105,22 @@ it('says that the last try took the PIN away, until somebody gives a new one', a
   expect(screen.queryByRole('alert')).toBeNull();
 });
 
+it('starts the next request without what went wrong with the last', async () => {
+  const get = vi.fn(async () =>
+    lock({ guardians, request: requestDto({ answers: [yes('mum')] }) }),
+  );
+  show(lock(), { get, openWithPin: vi.fn(async () => Promise.reject(wrong(4))) });
+  fireEvent.change(await screen.findByLabelText('Ask Mum for the PIN'), {
+    target: { value: '1111' },
+  });
+  expect((await screen.findByRole('alert')).textContent).toBe('That is not it. 4 tries left.');
+
+  get.mockResolvedValue(lock({ guardians, request: requestDto({ id: 'next' }) }));
+  await act(() => client.invalidateQueries());
+  expect(await screen.findByRole('heading', { name: 'Waiting for Mum or Nil' })).toBeTruthy();
+  expect(screen.queryByRole('alert')).toBeNull();
+});
+
 it('forgets a PIN that ran out', async () => {
   show(lock({ guardians, request: requestDto({ answers: [yes('mum', 0)] }) }));
 

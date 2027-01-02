@@ -1,3 +1,4 @@
+import type { LockEntity, RequestEntity } from '@dopaminita/frontend-consumer';
 import {
   useCancelRequest,
   useNudgeGuardians,
@@ -11,12 +12,17 @@ import { guardianPageUrl } from '@/lib/nav';
 /** The request that waits for its PIN, whatever it was made for. */
 export function WaitingRequest() {
   const { lock, now } = useOwnLock();
+  const request = lock?.request;
+  if (!lock || !request?.isWaiting) return null;
+
+  // One card each, or the next would start with what went wrong with the last.
+  return <Waiting key={request.id} lock={lock} request={request} now={now} />;
+}
+
+function Waiting({ lock, request, now }: { lock: LockEntity; request: RequestEntity; now: Date }) {
   const open = useOpenRequest({ onSuccess: lockChanged });
   const nudge = useNudgeGuardians();
   const cancel = useCancelRequest({ onSuccess: lockChanged });
-
-  const request = lock?.request;
-  if (!lock || !request?.isWaiting) return null;
   const { id: requestId } = request;
 
   return (
