@@ -655,6 +655,10 @@ export type DeviceDto = {
 
 export type LockResponseDto = {
     /**
+     * Whose lock it is: a device keeps to the one it took
+     */
+    ownerId: string;
+    /**
      * The server’s clock, for countdowns that do not trust the device’s
      */
     now: string;

@@ -4881,7 +4881,7 @@
         "properties": {
           "label": {
             "type": "string",
-            "example": "Safari on iPhone"
+            "example": "Safari (iPhone)"
           },
           "lastSeenAt": {
             "format": "date-time",
@@ -5110,6 +5110,11 @@
       "LockResponseDto": {
         "type": "object",
         "properties": {
+          "ownerId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Whose lock it is: a device keeps to the one it took"
+          },
           "now": {
             "format": "date-time",
             "type": "string",
@@ -5147,7 +5152,7 @@
             }
           }
         },
-        "required": ["now", "lock", "blocks", "guardians", "request", "devices"]
+        "required": ["ownerId", "now", "lock", "blocks", "guardians", "request", "devices"]
       },
       "OwnGuardianDto": {
         "type": "object",

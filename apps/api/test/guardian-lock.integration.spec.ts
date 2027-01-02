@@ -63,6 +63,8 @@ describe('A lock whose keys friends hold (integration)', () => {
       const empty = await lockOf(owner);
       expect(empty.lock).toEqual({ isOn: false, lockedAt: null, changesUntil: null });
       expect(empty).toMatchObject({ blocks: [], guardians: [], request: null, devices: [] });
+      // A browser that was locked with one account tells it from the next one by this.
+      expect(empty.ownerId).toBe(owner.id);
 
       const x = await owner.call<{ id: string }>('POST', '/blocks', { name: 'X', service: 'x' });
       expect(x.status).toBe(201);

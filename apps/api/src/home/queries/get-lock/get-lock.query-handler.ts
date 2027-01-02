@@ -42,6 +42,7 @@ export class GetLockQueryHandler implements IQueryHandler<GetLockQuery, LockResp
     ]);
     const browsers = await this.browsers.findByGuardians(guardians.map(({ id }) => id));
     return {
+      ownerId,
       now,
       lock: toLockState(lock, now),
       blocks: toBlocks(blocks, open, now),
