@@ -18,6 +18,7 @@ describe('pushReadiness', () => {
     ['a browser that can', browser(MAC), 'ready'],
     ['a page on the Home Screen', browser(IPHONE), 'ready'],
     ['one that was told no', browser(MAC, { permission: 'denied' }), 'blocked'],
+    ['a Home Screen told no', browser(IPHONE, { permission: 'denied' }), 'blockedOnIos'],
     ['Safari on an iPhone', browser(IPHONE, { canPush: false }), 'install'],
     ['an iPad', browser(MAC, { canPush: false, maxTouchPoints: 5 }), 'install'],
     ['a private window on a Mac', browser(MAC, { canPush: false }), 'unsupported'],

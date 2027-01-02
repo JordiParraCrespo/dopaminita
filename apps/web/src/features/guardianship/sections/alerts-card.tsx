@@ -56,8 +56,10 @@ export function AlertsCard({
           {t('guardianship.alerts.off')}
         </Button>
       ) : null}
-      {alerts.readiness === 'blocked' ? (
-        <p className="text-base leading-normal text-ink-900">{t('guardianship.alerts.blocked')}</p>
+      {alerts.readiness === 'blocked' || alerts.readiness === 'blockedOnIos' ? (
+        <p className="text-base leading-normal text-ink-900">
+          {t(`guardianship.alerts.${alerts.readiness}`)}
+        </p>
       ) : null}
       {alerts.readiness === 'install' ? (
         <div className="flex flex-col gap-3.5">

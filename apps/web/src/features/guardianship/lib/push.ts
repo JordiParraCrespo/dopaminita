@@ -6,8 +6,9 @@ import type { PushSubscriptionInput } from '@dopaminita/shared/schemas/guardian'
  * - `install`: an iPhone gives them only to pages on its Home Screen.
  * - `unsupported`: it has no such thing, as in a private window.
  * - `blocked`: the reader said no to the browser, and only they can undo it.
+ * - `blockedOnIos`: the same, where there is no browser around the page to undo it in.
  */
-export type PushReadiness = 'ready' | 'blocked' | 'install' | 'unsupported';
+export type PushReadiness = 'ready' | 'blocked' | 'blockedOnIos' | 'install' | 'unsupported';
 
 /** An iPad calls itself a Mac; no Mac has more than one touch point. */
 export function isIos({
@@ -20,8 +21,10 @@ export function isIos({
 export function pushReadiness(scope: Window & typeof globalThis = window): PushReadiness {
   const canPush =
     'serviceWorker' in scope.navigator && 'PushManager' in scope && 'Notification' in scope;
-  if (!canPush) return isIos(scope.navigator) ? 'install' : 'unsupported';
-  return scope.Notification.permission === 'denied' ? 'blocked' : 'ready';
+  const ios = isIos(scope.navigator);
+  if (!canPush) return ios ? 'install' : 'unsupported';
+  if (scope.Notification.permission !== 'denied') return 'ready';
+  return ios ? 'blockedOnIos' : 'blocked';
 }
 
 /** The server's public key, in the bytes `PushManager.subscribe` takes. */

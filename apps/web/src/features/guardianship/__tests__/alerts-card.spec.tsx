@@ -50,13 +50,21 @@ it('offers notifications first, and an email beside them', () => {
 it('says what an iPhone needs first, and offers nothing it would refuse', () => {
   show('install');
   expect(turnOn()).toBeNull();
+  expect(screen.getByText(/Tap Share/)).toBeTruthy();
   expect(screen.getByText('Choose “Add to Home Screen”')).toBeTruthy();
 });
 
-it('says where to allow them once they were refused', () => {
-  show('blocked');
+it.each([
+  ['in a browser', 'blocked', /next to the address/],
+  [
+    'on a Home Screen, where there is no address',
+    'blockedOnIos',
+    /in Settings, under Notifications/,
+  ],
+] as const)('says where to allow them once they were refused %s', (_, readiness, place) => {
+  show(readiness);
   expect(turnOn()).toBeNull();
-  expect(screen.getByText(/Notifications are blocked for this page/)).toBeTruthy();
+  expect(screen.getByText(place)).toBeTruthy();
 });
 
 it.each([

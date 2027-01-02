@@ -79,9 +79,9 @@
     "title": "Tus guardianes no instalan nada",
     "body": "Les basta un enlace. Se abre en cualquier navegador, en cualquier móvil.",
     "facts": {
-      "told": "Se enteran en cuanto lo pides.",
+      "told": "Se enteran en cuanto lo pides, con una notificación o un correo.",
       "why": "Ven qué quieres, cuánto rato y por qué.",
-      "no": "Pueden decir que no con un toque: sal a pasear, vete a dormir, llámame."
+      "no": "Pueden decir que no en dos toques: respira, sal a dar una vuelta, mejor llámame."
     },
     "alt": "La página de un guardián en un móvil, con una petición para abrir X y los botones para decir que sí o que no"
   },
@@ -95,7 +95,7 @@
     },
     "chrome": {
       "title": "En Chrome",
-      "body": "La misma lista y la misma llave. También en las ventanas de incógnito.",
+      "body": "La misma lista y la misma llave. También en las ventanas de incógnito, si me dejas entrar.",
       "alt": "Una ventana del navegador con un peluche dormido donde habría una web",
       "get": "Añádela a Chrome"
     },

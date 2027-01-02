@@ -79,9 +79,9 @@
     "title": "They install nothing",
     "body": "A link is all they need. It opens in any browser, on any phone.",
     "facts": {
-      "told": "They hear about it the moment you ask.",
+      "told": "They hear about it the moment you ask, by notification or by email.",
       "why": "They see what you want, for how long and why.",
-      "no": "They can say no with one tap: take a walk, go to bed, call me."
+      "no": "They can say no in two taps: take a breath, go for a walk, call me instead."
     },
     "alt": "A guardian’s page on a phone, with a request to open X and the buttons to say yes or no"
   },
@@ -95,7 +95,7 @@
     },
     "chrome": {
       "title": "In Chrome",
-      "body": "The same list and the same key. In private windows too.",
+      "body": "The same list and the same key. In private windows too, if you let me in.",
       "alt": "A browser window with a sleeping plush where a website would be",
       "get": "Add it to Chrome"
     },
