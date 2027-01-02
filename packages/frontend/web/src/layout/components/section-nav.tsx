@@ -1,5 +1,6 @@
 import { cn } from '@dopaminita/design-system-web';
-import type { LucideIcon } from '@dopaminita/design-system-web/icons';
+import { ChevronLeft, ChevronRight, type LucideIcon } from '@dopaminita/design-system-web/icons';
+import { Link, type LinkProps } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 
 export interface SectionNavItem<TKey extends string> {
@@ -10,61 +11,82 @@ export interface SectionNavItem<TKey extends string> {
 }
 
 /**
- * A page split into panes: a sticky list of sections on the left, the open
- * pane on the right, stacked below 940px.
- *
- * Which pane is open is the caller's — both screens that use it keep it in the
- * URL, so a pane can be linked to and the back button steps between panes.
+ * Settings: a panel with its sections at the left and the open one at the
+ * right. On a phone there is room for one of the two, so it is the list until a
+ * section is opened. Which one is open lives in the address: it can be linked
+ * to, and the back button steps out of it.
  */
 export function SectionNav<TKey extends string>({
-  label,
+  title,
   items,
   active,
-  onSelect,
-  className,
+  isChosen,
+  linkTo,
+  backTo,
+  foot,
   children,
 }: {
-  /** The nav's accessible name. */
-  label: string;
+  title: string;
   items: readonly SectionNavItem<TKey>[];
   active: TKey;
-  onSelect: (key: TKey) => void;
-  className?: string;
-  /** The open pane. */
+  /** Whether the address names it, and it is not just the first one. */
+  isChosen: boolean;
+  linkTo: (key: TKey) => LinkProps;
+  /** The list itself, for a phone. */
+  backTo: LinkProps;
+  /** What is under the list and opens no section. */
+  foot?: ReactNode;
+  /** The open section. */
   children: ReactNode;
 }) {
   return (
-    <div
-      className={cn(
-        'grid items-start gap-5.5 min-[940px]:grid-cols-[216px_1fr] min-[940px]:gap-9',
-        className,
-      )}
-    >
-      <nav aria-label={label} className="sticky top-0 flex flex-col gap-0.5">
-        {items.map(({ key, icon: Icon, label: itemLabel }) => {
-          const current = key === active;
-
-          return (
-            <button
+    <main className="flex min-h-0 flex-1 md:items-center md:justify-center md:p-8">
+      <div
+        data-surface="panel"
+        className="flex h-full min-h-0 w-full overflow-hidden bg-background md:max-h-[40rem] md:max-w-[54rem] md:rounded-4xl md:bg-chrome-bg"
+      >
+        <nav
+          aria-label={title}
+          className={cn(
+            'w-full flex-none flex-col gap-1 overflow-y-auto px-4 pt-7 pb-28 md:flex md:w-64 md:border-r md:border-border-subtle md:px-4 md:pb-7',
+            isChosen ? 'hidden' : 'flex',
+          )}
+        >
+          <h1 className="mb-4 px-3 text-xl font-semibold text-ink-900">{title}</h1>
+          {items.map(({ key, icon: Icon, label }) => (
+            <Link
               key={key}
-              type="button"
-              onClick={() => onSelect(key)}
-              aria-current={current ? 'page' : undefined}
+              {...linkTo(key)}
+              aria-current={key === active ? 'page' : undefined}
               className={cn(
-                'flex w-full cursor-pointer items-center gap-2.5 rounded-md border-none px-2.75 py-2.25 text-left font-sans text-base transition-colors',
-                current
-                  ? 'bg-surface-sunken font-medium text-ink-900'
-                  : 'bg-transparent text-ink-600 hover:bg-surface-hover hover:text-ink-900',
+                'flex items-center gap-3 rounded-md px-3 py-3 text-base text-ink-900 transition-colors hover:bg-surface-hover md:py-2.5',
+                key === active && 'md:bg-secondary',
               )}
             >
-              <Icon className={cn('size-3.75', current ? 'text-ink-900' : 'text-ink-400')} />
-              {itemLabel}
-            </button>
-          );
-        })}
-      </nav>
+              <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+              <span className="flex-1">{label}</span>
+              <ChevronRight className="size-4 text-ink-400 md:hidden" aria-hidden="true" />
+            </Link>
+          ))}
+          {foot ? <div className="mt-auto pt-6">{foot}</div> : null}
+        </nav>
 
-      <div className="min-w-0">{children}</div>
-    </div>
+        <div
+          className={cn(
+            'min-w-0 flex-1 overflow-y-auto px-5 pt-7 pb-28 md:block md:px-8 md:pb-8',
+            isChosen ? 'block' : 'hidden',
+          )}
+        >
+          <Link
+            {...backTo}
+            className="mb-5 inline-flex items-center gap-1 text-base text-accent-blue md:hidden"
+          >
+            <ChevronLeft className="size-5" aria-hidden="true" />
+            {title}
+          </Link>
+          {children}
+        </div>
+      </div>
+    </main>
   );
 }

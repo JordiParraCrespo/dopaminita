@@ -1,5 +1,6 @@
 export { LoadFailed } from './components/load-failed';
-export { PageHead } from './components/page-head';
-export * from './components/section-nav';
+export { NoticePage } from './components/notice-page';
+export { Page } from './components/page';
+export { SectionNav, type SectionNavItem } from './components/section-nav';
 export * from './components/section-ui';
-export * from './dialogs/confirm-dialog';
+export { ConfirmDialog } from './dialogs/confirm-dialog';

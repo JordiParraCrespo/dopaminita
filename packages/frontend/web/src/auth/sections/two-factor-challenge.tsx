@@ -1,14 +1,9 @@
 import { useErrorMessage, useVerifyTwoFactor } from '@dopaminita/frontend-core/react';
 import { useTranslation } from 'react-i18next';
-import { AuthSubtitle, AuthTitle } from '../components/auth-primitives';
+import { AuthHead } from '../components/auth-head';
 import { TwoFactorChallengeForm } from '../forms/two-factor-challenge-form';
 
-/**
- * The code step of a password sign-in, whole: heading, form and the
- * verification it owns. Both web apps' login screens render it in place of
- * the password form while `useLogin` holds `isTwoFactorRequired`, so the
- * challenge lives here once rather than in each screen.
- */
+/** The code step of a password sign-in: it takes the form's place while a code is owed. */
 export function TwoFactorChallenge({
   onSuccess,
   onCancel,
@@ -24,8 +19,9 @@ export function TwoFactorChallenge({
 
   return (
     <>
-      <AuthTitle>{t('auth.twoFactor.title')}</AuthTitle>
-      <AuthSubtitle>{t('auth.twoFactor.description')}</AuthSubtitle>
+      <AuthHead mood="guard" title={t('auth.twoFactor.title')}>
+        {t('auth.twoFactor.description')}
+      </AuthHead>
 
       <TwoFactorChallengeForm
         isPending={verify.isPending}

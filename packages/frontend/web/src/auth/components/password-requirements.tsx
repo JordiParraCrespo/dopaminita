@@ -9,11 +9,7 @@ import { useTranslation } from 'react-i18next';
 
 export { checkPassword, meetsPasswordRequirements as meetsRequirements, type PasswordRule };
 
-/**
- * The live checklist under a password field. Rules read tertiary until they
- * pass, then fill green and take primary ink — the only place colour carries
- * meaning on these screens.
- */
+/** What a password still needs, ticked off as it is typed. */
 export function PasswordRequirements({
   results,
   rules,
@@ -26,35 +22,25 @@ export function PasswordRequirements({
   const { t } = useTranslation();
 
   return (
-    <ul className={cn('flex list-none flex-col gap-[7px] p-0', className)}>
-      {rules.map((rule) => {
-        const passed = results[rule];
-
-        return (
-          <li
-            key={rule}
+    <ul className={cn('flex list-none flex-col gap-2 p-0', className)}>
+      {rules.map((rule) => (
+        <li
+          key={rule}
+          className={cn(
+            'flex items-center gap-2 text-sm transition-colors',
+            results[rule] ? 'text-ink-900' : 'text-ink-400',
+          )}
+        >
+          <Check
+            aria-hidden="true"
             className={cn(
-              'flex items-center gap-2 text-sm transition-colors',
-              passed ? 'text-ink-900' : 'text-ink-400',
+              'size-4 shrink-0 transition-colors',
+              results[rule] ? 'text-status-active' : 'text-track-off',
             )}
-          >
-            <span
-              className={cn(
-                'flex size-4 shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors',
-                passed ? 'border-status-active bg-status-active' : 'border-border-default',
-              )}
-            >
-              <Check
-                className={cn(
-                  'size-[9px] stroke-[3] text-white transition-opacity',
-                  passed ? 'opacity-100' : 'opacity-0',
-                )}
-              />
-            </span>
-            {t(`auth.passwordRules.${rule}`)}
-          </li>
-        );
-      })}
+          />
+          {t(`auth.passwordRules.${rule}`)}
+        </li>
+      ))}
     </ul>
   );
 }

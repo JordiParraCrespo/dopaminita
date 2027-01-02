@@ -1,5 +1,4 @@
 import { Alert, AlertDescription } from '@dopaminita/design-system-web';
-import { Info } from '@dopaminita/design-system-web/icons';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -19,7 +18,7 @@ const NOTICES = {
    * API refuses to mint one from a sign-in, so this is guidance rather than a
    * failure — and it renders on `/register`, the screen that can act on it.
    */
-  signup_disabled: { tone: 'guidance', key: null },
+  signup_disabled: { tone: 'guidance', key: 'auth.oauth.noAccount' },
   /**
    * The address belongs to an account that never verified its email, so the
    * API will not attach a provider to it (`requireLocalEmailVerified`). The
@@ -34,16 +33,7 @@ type OAuthErrorCode = keyof typeof NOTICES;
  * Renders the `?error=` a social sign-in left behind, or nothing when the
  * screen was reached any other way.
  */
-export function OAuthCallbackNotice({
-  code,
-  className,
-  noAccountKey = 'auth.oauth.noAccount',
-}: {
-  code?: string;
-  className?: string;
-  /** The guidance for a provider identity with no account here; the control plane words it differently. */
-  noAccountKey?: 'auth.oauth.noAccount' | 'control.auth.noAccount';
-}) {
+export function OAuthCallbackNotice({ code, className }: { code?: string; className?: string }) {
   const { t } = useTranslation();
 
   if (!code) return null;
@@ -52,16 +42,8 @@ export function OAuthCallbackNotice({
   const guidance = notice?.tone === 'guidance';
 
   return (
-    <Alert
-      variant={guidance ? 'default' : 'destructive'}
-      // Only the guidance case overrides the icon: nobody signing up did
-      // anything wrong, so it takes `Info` rather than the alert disc.
-      icon={guidance ? Info : undefined}
-      className={className}
-    >
-      <AlertDescription>
-        {notice ? t(notice.key ?? noAccountKey) : t('auth.oauth.failed')}
-      </AlertDescription>
+    <Alert variant={guidance ? 'default' : 'destructive'} className={className}>
+      <AlertDescription>{notice ? t(notice.key) : t('auth.oauth.failed')}</AlertDescription>
     </Alert>
   );
 }
