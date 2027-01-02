@@ -24,7 +24,7 @@ const driverNames = Object.keys(emailDrivers) as [
 ];
 
 // Which driver sends mail. `console`, the default, prints every email to the
-// API log instead of delivering it.
+// API log instead of delivering it, and on a server only that there was one.
 const schema = z.object({
   provider: z.enum(driverNames).default('console'),
   // Who a delivering driver says an email is from.
