@@ -116,6 +116,12 @@ jobs:
             cut -c1-220 "$file" | head -400
             echo "TREE END"
           done
+          for file in shots/landing/iphone-pin-light-*.png; do
+            [ -e "$file" ] || continue
+            echo "WHOLE $(basename "$file")"
+            base64 -b 4000 -i "$file"
+            echo "WHOLE END"
+          done
           find shots -name '*.png' | sort | while read -r file; do
             sips -Z 1000 -s format jpeg -s formatOptions 60 "$file" --out "${file%.png}.jpg" > /dev/null
             echo "PICTURE $(echo "${file%.png}.jpg" | sed 's#^shots/##' | tr / _)"
@@ -160,5 +166,6 @@ jobs:
           walk dark RealTests || outcome=1
           xcrun simctl ui "$PHONE" appearance light
           walk light TourTests/testEveryScreen || outcome=1
+          walk light TourTests/testForTheLanding || outcome=1
           exit $outcome
       - *show
