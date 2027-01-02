@@ -7,6 +7,7 @@ import {
   provisionedUser,
   registerThroughUi,
   signInAs,
+  slowLine,
   test,
 } from '../../support/web';
 
@@ -32,6 +33,33 @@ test('somebody new signs up and lands on the home page', async ({ page }) => {
   await expect(page).toHaveURL(/\/home/);
   await expect(page.getByText('Hi Test! I am Dopaminita.')).toBeVisible();
   expect(await findUserByEmail(user.email), 'the account really exists').toBeTruthy();
+});
+
+test('on a slow line, both forms stay busy until the app is there', async ({ browser, page }) => {
+  const user = newUser('uislow');
+  await page.goto('/register');
+  await page.fill('#firstName', user.firstName);
+  await page.fill('#lastName', user.lastName);
+  await page.fill('#email', user.email);
+  await page.fill('#password', user.password);
+  const appForTheNew = await slowLine(page);
+  await page.getByRole('button', { name: 'Create account' }).click();
+  await expect(page).toHaveURL(/\/home/);
+  // A button that looks as it did before asks to be pressed again.
+  await expect(page.getByRole('button', { name: 'Creating account...' })).toBeDisabled();
+  appForTheNew();
+  await expect(page.getByText('Hi Test! I am Dopaminita.')).toBeVisible();
+
+  const other = await (await browser.newContext()).newPage();
+  await other.goto('/login');
+  await other.fill('#email', user.email);
+  await other.fill('#password', user.password);
+  const app = await slowLine(other);
+  await other.getByRole('button', { name: 'Sign in' }).click();
+  await expect(other).toHaveURL(/\/home/);
+  await expect(other.getByRole('button', { name: 'Signing in...' })).toBeDisabled();
+  app();
+  await expect(other.getByText('Hi Test! I am Dopaminita.')).toBeVisible();
 });
 
 test('an account speaks the language it was made in, and so do its emails', async ({ browser }) => {

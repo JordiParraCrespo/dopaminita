@@ -56,6 +56,22 @@ export async function phone(browser: Browser, options: { locale?: string } = {})
 }
 
 /**
+ * Keeps whatever code the page asks for next from arriving, as a slow line
+ * does for seconds. What it gives back lets it through.
+ */
+export async function slowLine(page: Page): Promise<() => void> {
+  let arrives = () => {};
+  const line = new Promise<void>((resolve) => {
+    arrives = resolve;
+  });
+  await page.route('**/assets/**', async (route) => {
+    await line;
+    await route.continue();
+  });
+  return arrives;
+}
+
+/**
  * Reloads with what the browser remembers thrown away.
  *
  * The query cache is kept in local storage and counts as fresh for a minute, so

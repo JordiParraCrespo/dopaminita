@@ -20,7 +20,9 @@ export function RegisterScreen({
   const { t } = useTranslation();
   const resolveError = useErrorMessage();
   const navigate = useNavigate();
-  const { mutate, isPending, error } = useRegister();
+  const { mutate, isPending, isSuccess, error } = useRegister();
+  // Until the app is here: on a slow line that takes a while after the account is made.
+  const isBusy = isPending || isSuccess;
 
   const onSubmit = (values: RegisterDto) => {
     // The social banner is about the round-trip that sent them here, not about
@@ -45,7 +47,7 @@ export function RegisterScreen({
       <OAuthCallbackNotice code={oauthError} className="mb-4" />
 
       <RegisterForm
-        isPending={isPending}
+        isPending={isBusy}
         error={error ? resolveError(error, t('auth.register.failed')).message : undefined}
         onSubmit={onSubmit}
       />
@@ -54,7 +56,7 @@ export function RegisterScreen({
           `sign-up`, which is what lifts the API's refusal. Without them the
           person the login screen sent here has no way to finish with the
           provider they started with. */}
-      <SocialLoginButtons disabled={isPending} intent="sign-up" />
+      <SocialLoginButtons disabled={isBusy} intent="sign-up" />
 
       <AuthFooterNote>
         {t('auth.register.hasAccount')}{' '}

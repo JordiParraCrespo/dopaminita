@@ -27,6 +27,8 @@ export function LoginScreen({
   const resolveError = useErrorMessage();
   const navigate = useNavigate();
   const login = useLogin();
+  // Until the app is here: on a slow line that takes a while after the password was right.
+  const isBusy = login.isPending || login.isSuccess;
 
   const enterApp = () => {
     // Split rather than pass the whole string as `to`: the target may
@@ -67,7 +69,7 @@ export function LoginScreen({
 
       <LoginForm
         defaultEmail={email}
-        isPending={login.isPending}
+        isPending={isBusy}
         error={
           login.error
             ? resolveError(login.error, t('auth.login.invalidCredentials')).message
@@ -84,7 +86,7 @@ export function LoginScreen({
         onSubmit={onSubmit}
       />
 
-      <SocialLoginButtons disabled={login.isPending} />
+      <SocialLoginButtons disabled={isBusy} />
 
       <AuthFooterNote>
         {t('auth.login.noAccount')}{' '}

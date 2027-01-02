@@ -24,7 +24,8 @@ export function TwoFactorChallenge({
       </AuthHead>
 
       <TwoFactorChallengeForm
-        isPending={verify.isPending}
+        // Until the next page is here: the code is used.
+        isPending={verify.isPending || verify.isSuccess}
         error={
           verify.error
             ? resolveError(verify.error, t('auth.twoFactor.invalidCode')).message

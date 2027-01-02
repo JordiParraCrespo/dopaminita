@@ -20,7 +20,7 @@ export function AskRulesDialog({ onClose }: { onClose: () => void }) {
       title={t('lock.apps.askRules')}
       description={t('lock.ask.rulesNote', { time: words.span(LOCK_LIMITS.CHANGE_MINUTES) })}
       confirmLabel={t('lock.ask.send')}
-      pending={ask.isPending}
+      pending={ask.isPending || ask.isSuccess}
       error={ask.error}
       onClose={onClose}
       onConfirm={() =>

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { askForX, ownerWith, takeTheKey } from '../../support/lock';
 import { emailWasSent } from '../../support/mail';
-import { phone, provisionedUser, test } from '../../support/web';
+import { phone, provisionedUser, slowLine, test } from '../../support/web';
 
 /** The page of somebody who installed nothing and has no account. */
 
@@ -32,14 +32,7 @@ test('whoever takes the key on a slow line is not told that their link is wrong'
   const take = page.getByRole('button', { name: 'I will hold the key' });
   await expect(take).toBeVisible();
 
-  let arrives = () => {};
-  const line = new Promise<void>((resolve) => {
-    arrives = resolve;
-  });
-  await page.route('**/assets/**', async (route) => {
-    await line;
-    await route.continue();
-  });
+  const arrives = await slowLine(page);
   await take.click();
   await expect(page).toHaveURL(/\/g\/[0-9a-f-]{36}$/);
 
