@@ -128,6 +128,9 @@ test('nothing sticks out of a small phone', async ({ page }) => {
   for (const path of ['/', '/es/', '/nowhere']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    // The header is fixed, and what leaves it does not widen the page.
+    const bar = page.getByRole('banner').locator('> div');
+    expect(await bar.evaluate((div) => div.scrollWidth - div.clientWidth), path).toBe(0);
   }
 });
 

@@ -21,7 +21,7 @@ const sections = (['how', 'guardians', 'tricks', 'questions'] as const).map((id)
     class="relative mx-auto flex h-14 max-w-5xl items-center gap-2 rounded-full bg-surface-card/75 pr-2 pl-5 shadow-menu ring-1 ring-border-subtle backdrop-blur-xl backdrop-saturate-150"
   >
     <a href={home} class="flex items-center gap-2 rounded-full text-lg font-semibold tracking-tight">
-      <Brand size={26} />
+      <Brand size={26} nameClass="max-[22rem]:sr-only" />
     </a>
     <nav aria-label={copy.nav.label} class="ml-4 hidden gap-1 lg:flex">
       {

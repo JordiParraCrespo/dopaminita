@@ -4,8 +4,12 @@ import { siteConfig } from '@/config/site';
 
 interface Props {
   size: number;
+  /** For where there may be no room for her name. */
+  nameClass?: string;
 }
+
+const { size, nameClass } = Astro.props;
 ---
 
-<BrandMark size={Astro.props.size} className="text-accent-pink" />
-{siteConfig.name}
+<BrandMark size={size} className="text-accent-pink" />
+<span class={nameClass}>{siteConfig.name}</span>
