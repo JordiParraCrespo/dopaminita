@@ -36,8 +36,10 @@ function Waiting({
 
   const own = waiting.answers.find(({ guardianId }) => guardianId === guardian.id);
   const hasPin = own?.hasPin(now) ?? false;
-  // The server keeps no PIN that can be read, so only the page that made it can show it.
-  const shown = hasPin && give.data ? give.data : null;
+  // The server keeps no PIN that can be read, so only the page that made it can show it,
+  // and only the last one counts: another page of theirs may have made one since.
+  const isLast = Boolean(own?.pinUntil && give.data && give.data.expiresAt >= own.pinUntil);
+  const shown = hasPin && isLast ? give.data : null;
   const namesWho = (answer: 'yes' | 'no') =>
     guardians
       .filter(({ id }) => id !== guardian.id)

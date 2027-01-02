@@ -129,7 +129,8 @@ export function useGivePin(
   return usePageWrite(
     guardianId,
     (requestId: string) => guardianship.approve(guardianId, requestId),
-    options,
+    // The cache lets go of the PIN with the screen that shows it.
+    { gcTime: 0, ...options },
   );
 }
 
