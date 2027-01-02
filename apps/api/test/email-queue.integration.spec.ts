@@ -1,12 +1,15 @@
+import { EmailService } from '@dopaminita/backend-email';
+import { once } from '@dopaminita/backend-queue';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { getQueueToken } from '@nestjs/bullmq';
 import type { Job, Queue } from 'bullmq';
 import { type BootedApp, bootApp } from './booted-app';
+import { tracesOf } from './traces';
 
 /**
- * What the two producers of the email queue, the one Nest injects and Better
- * Auth's, leave behind when an email fails: on the booted application and a
- * real Redis, because the options are read by the worker from the job itself.
+ * What becomes of an email of the two producers, the one Nest injects and
+ * Better Auth's: on the booted application and a real Redis, because the
+ * options are read by the worker from the job itself.
  */
 describe('The email queue (integration)', () => {
   let booted: BootedApp;
@@ -43,4 +46,34 @@ describe('The email queue (integration)', () => {
       expect(await job.getState()).toBe('delayed');
     },
   );
+
+  const receipt = { to: 'nobody@example.com', url: 'https://example.com/reset' };
+  /** The job is over and deleted, whatever came of it. */
+  const over = async ({ id }: Job) => {
+    await vi.waitFor(async () => expect(await injected.getJob(String(id))).toBeUndefined(), 5000);
+  };
+
+  it('keeps nothing of an email that was sent, nor of one given up', async () => {
+    const send = vi.spyOn(booted.app.get(EmailService), 'send').mockResolvedValue();
+    await over(await injected.add('password-reset', receipt));
+    expect(send).toHaveBeenCalledTimes(1);
+
+    send.mockRejectedValue(new Error('The mail server did not take an email: EENVELOPE 550'));
+    await over(await injected.add('password-reset', receipt, { attempts: 1 }));
+    expect(send).toHaveBeenCalledTimes(2);
+
+    expect(await tracesOf(receipt.to, booted)).toEqual([]);
+    send.mockRestore();
+  });
+
+  it('takes a second one with the same id for a copy, though nothing is left of the first', async () => {
+    const send = vi.spyOn(booted.app.get(EmailService), 'send').mockResolvedValue();
+    const id = 'row-1';
+    await over(await injected.add('password-reset', receipt, once(id)));
+    await injected.add('password-reset', receipt, once(id));
+    await over(await injected.add('password-reset', receipt, once('row-2')));
+
+    expect(send).toHaveBeenCalledTimes(2);
+    send.mockRestore();
+  });
 });

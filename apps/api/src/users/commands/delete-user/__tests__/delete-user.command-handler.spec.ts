@@ -47,9 +47,9 @@ describe('DeleteUserCommandHandler', () => {
     expect(repo.delete).toHaveBeenCalledTimes(1);
     const deleted = vi.mocked(repo.delete).mock.calls[0][0] as UserEntity;
     expect(deleted.domainEvents).toHaveLength(1);
-    expect(deleted.domainEvents[0]).toMatchObject({
-      email: 'test@example.com',
-    });
+    // It outlives the account, so it says whose it was by the id alone.
+    expect(deleted.domainEvents[0].aggregateId).toBe('user-uuid');
+    expect(JSON.stringify(deleted.domainEvents[0])).not.toContain('test@example.com');
   });
 
   it('throws NOT_FOUND when the user does not exist', async () => {

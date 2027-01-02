@@ -31,15 +31,16 @@ export class ResendEmailService extends EmailService {
       ...(await renderEmail(email)),
     });
 
-    // Neither line names the recipient or the subject, and the refusal is
-    // logged by its code: Resend's own words quote the address they refuse.
+    // Neither line names the recipient or the subject, and a refusal is told by
+    // its code, in the log and on the queue: Resend's own words quote the
+    // address they refuse.
     if (error) {
       this.logger.error({
         message: 'Resend failed to send an email',
         code: error.name,
         status: error.statusCode,
       });
-      throw new Error(`Resend failed to send email: ${error.message}`);
+      throw new Error(`Resend failed to send an email: ${error.name}`);
     }
 
     this.logger.debug({ message: 'Resend sent an email', emailId: data?.id });

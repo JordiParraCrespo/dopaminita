@@ -85,18 +85,23 @@ describe('EmailProcessor', () => {
     const { processor } = setup();
     const error = vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
     const failed = (attemptsMade: number) =>
-      processor.onFailed({
-        id: 'job-4',
-        name: 'password-reset',
-        data: { to: 'ana@example.com' },
-        attemptsMade,
-        opts: { attempts: 5 },
-      } as Job);
+      processor.onFailed(
+        {
+          id: 'job-4',
+          name: 'password-reset',
+          data: { to: 'ana@example.com' },
+          attemptsMade,
+          opts: { attempts: 5 },
+        } as Job,
+        new Error('The mail server did not take an email: EAUTH 535'),
+      );
 
     for (const attempt of [1, 2, 3, 4, 5]) failed(attempt);
 
     expect(error.mock.calls).toEqual([
-      ['Email job job-4 (password-reset) was not sent after 5 attempts'],
+      [
+        'Email job job-4 (password-reset) was not sent after 5 attempts: The mail server did not take an email: EAUTH 535',
+      ],
     ]);
     error.mockRestore();
   });

@@ -5,6 +5,7 @@ import type { GuardianPageResponseDto } from '../src/home/dtos/guardian-page.res
 import type { LockResponseDto } from '../src/home/dtos/lock.response.dto';
 import { type BootedApp, bootApp } from './booted-app';
 import { type Guardian, LockWorld, type Owner } from './lock-world';
+import { tracesOf } from './traces';
 
 /**
  * The product, from the first block to the last PIN, over the real API: what
@@ -531,6 +532,20 @@ describe('A lock whose keys friends hold (integration)', () => {
       await booted.dataSource.query(`UPDATE "request" SET "aloneAt" = now() WHERE "id" = $1`, [id]);
       expect((await owner.call('POST', `/requests/${id}/open`, {})).status).toBe(204);
     });
+
+    it('keep nothing of a guardian who gives the key back but the name in the story', async () => {
+      const { owner, x, guardians } = await world.locked('Ada', 'Mum');
+      const [ada] = guardians;
+      await ada.call('PATCH', `/guardian/${ada.id}`, { email: 'ada@example.com' });
+      await approve(ada, await ask(owner, [x]));
+      await world.settled();
+
+      expect((await ada.call('DELETE', `/guardian/${ada.id}`)).status).toBe(204);
+      await world.settled();
+
+      expect(await tracesOf('ada@example.com', booted)).toEqual([]);
+      expect(await tracesOf('Ada', booted)).toEqual(['activity']);
+    });
   });
 
   describe('the devices that do the blocking', () => {
@@ -786,6 +801,47 @@ describe('A lock whose keys friends hold (integration)', () => {
         );
         expect(left, table).toBe(0);
       }
+    });
+
+    it('leaves no trace of anybody, in any table or anywhere in Redis', async () => {
+      const { owner, x, guardians } = await world.locked('Bruna');
+      const [bruna] = guardians;
+      await bruna.call('PATCH', `/guardian/${bruna.id}`, { email: 'bruna@example.com' });
+      const id = await ask(owner, [x], { reason: 'One single recipe' });
+      await owner.call('POST', `/requests/${id}/open`, { pin: await approve(bruna, id) });
+      const { email } = (await owner.call<{ email: string }>('GET', '/profile')).body;
+      await world.settled();
+      // What could not be delivered is kept, to be looked into.
+      await booted.dataSource.query(
+        `INSERT INTO "outbox_message" ("eventName", "payload", "reason", "status")
+         VALUES ('GuardianChangedDomainEvent', $1, 'it never arrived', 'failed')`,
+        [{ ownerId: owner.id, name: 'Bruna' }],
+      );
+      const told = [email, 'Bruna', 'bruna@example.com', 'One single recipe'];
+      for (const text of told) expect(await tracesOf(text, booted), text).not.toEqual([]);
+
+      await owner.call('DELETE', '/profile', { password });
+      await world.settled();
+
+      for (const text of told) expect(await tracesOf(text, booted), text).toEqual([]);
+      // Its number stays, which is how its devices know that they may open.
+      const number = await tracesOf(owner.id, booted);
+      expect(number.filter((place) => !place.startsWith('bull:notes:de:'))).toEqual(['farewell']);
+    });
+
+    it('leaves what is owed to everybody else where it is', async () => {
+      const { owner } = await world.locked('Mum');
+      const other = await world.owner();
+      await booted.dataSource.query(
+        `INSERT INTO "outbox_message" ("eventName", "payload", "reason", "status")
+         VALUES ('GuardianChangedDomainEvent', $1, 'it never arrived', 'failed')`,
+        [{ ownerId: other.id, name: 'Nil' }],
+      );
+
+      await owner.call('DELETE', '/profile', { password });
+      await world.settled();
+
+      expect(await tracesOf(other.id, booted)).toContain('outbox_message');
     });
 
     it('tells the devices, where nobody can sign in to it any more', async () => {

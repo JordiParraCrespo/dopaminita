@@ -9,10 +9,11 @@ export type OutboxChannel = 'event' | 'queue';
 
 /**
  * `pending` rows are waiting to be delivered (possibly leased by a relay);
- * `processed` rows were delivered; `failed` rows exhausted their attempts and
- * are kept for inspection rather than silently dropped.
+ * `failed` rows exhausted their attempts and are kept for inspection rather
+ * than silently dropped. A delivered row is deleted: its payload repeats what
+ * the aggregate may delete later, and nobody would look for it here.
  */
-export type OutboxMessageStatus = 'pending' | 'processed' | 'failed';
+export type OutboxMessageStatus = 'pending' | 'failed';
 
 export const OUTBOX_TABLE = 'outbox_message';
 
@@ -51,7 +52,6 @@ export interface OutboxMessageRecord {
   lastError: string | null;
   correlationId: string | null;
   createdAt: Date;
-  processedAt: Date | null;
 }
 
 /**
@@ -79,7 +79,6 @@ export const OutboxMessageSchema = new EntitySchema<OutboxMessageRecord>({
     lastError: { type: 'text', nullable: true },
     correlationId: { type: 'varchar', nullable: true },
     createdAt: { type: 'timestamptz', createDate: true },
-    processedAt: { type: 'timestamptz', nullable: true },
   },
   indices: [
     // The relay's claim query filters on exactly this pair.

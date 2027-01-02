@@ -27,7 +27,7 @@ const DEFAULT_BATCH_SIZE = 20;
 /**
  * Drains the outbox: claims due rows (leased via `FOR UPDATE SKIP LOCKED`, so
  * concurrent replicas work disjoint sets), hands each to the publisher, and
- * marks it processed or failed.
+ * deletes it or marks it failed.
  *
  * Runs on two triggers: a background poll (the safety net that picks up rows
  * whose staking process died or whose post-commit drain failed) and explicit
@@ -41,9 +41,9 @@ const DEFAULT_BATCH_SIZE = 20;
  * Before each row of a batch the relay renews the lease on the rows still
  * waiting (`OutboxService.extendLease`, fenced on this relay's `owner`), so a
  * slow row does not let the ones behind it lapse to another replica. A row
- * whose lease was lost anyway is skipped, not published. The marks that end a
- * delivery are fenced on `owner` too, so a relay that lost a row neither marks
- * it processed nor releases the other relay's claim. One publisher slower than
+ * whose lease was lost anyway is skipped, not published. What ends a delivery
+ * is fenced on `owner` too, so a relay that lost a row neither deletes it nor
+ * releases the other relay's claim. One publisher slower than
  * `leaseMs` is not covered: that duplicate is accepted, and listeners must be
  * idempotent.
  */
@@ -135,7 +135,7 @@ export class OutboxRelay {
           } finally {
             this.delivering = false;
           }
-          await this.outbox.markProcessed([message.id], this.options.owner);
+          await this.outbox.removeDelivered([message.id], this.options.owner);
           delivered++;
         } catch (error) {
           this.options.logger?.warn(

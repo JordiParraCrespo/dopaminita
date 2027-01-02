@@ -7,9 +7,8 @@ Background job processing for the API using [BullMQ](https://docs.bullmq.io/)
 
 - `QueueModule` — registers BullMQ with Redis connection config from
   `@nestjs/config`. Queue names come from `QUEUE_NAMES` in `@dopaminita/shared`.
-- `jobId(...parts)` — builds a custom job id from several parts, joined with
-  `-`. It throws on a `:` or any all-digit id (`'007'` too), so an id BullMQ
-  would refuse at `queue.add` fails where it is built. A UUID needs no helper.
+- `once(id)` — the options of a job that must not run twice. It holds for an
+  hour, whether or not the first one is still there.
 
 ## Usage
 
@@ -17,9 +16,9 @@ Background job processing for the API using [BullMQ](https://docs.bullmq.io/)
 // module
 import { QueueModule } from "@dopaminita/backend-queue";
 
-// a producer that deduplicates on its own key
-import { jobId } from "@dopaminita/backend-queue";
-await queue.add("invitation", data, { jobId: jobId("invitation", invitationId) });
+// a producer that may add the same job twice
+import { once } from "@dopaminita/backend-queue";
+await queue.add("invitation", data, once(`invitation-${invitationId}`));
 ```
 
 ## Scripts

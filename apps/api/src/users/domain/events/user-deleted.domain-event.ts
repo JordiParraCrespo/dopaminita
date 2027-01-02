@@ -1,15 +1,4 @@
-import { DomainEvent, type DomainEventProps } from '@dopaminita/backend-ddd';
+import { DomainEvent } from '@dopaminita/backend-ddd';
 
-/**
- * Raised when a user is removed from the system. Consumers (email, analytics,
- * downstream cleanup) react to this without the deletion flow knowing about
- * them.
- */
-export class UserDeletedDomainEvent extends DomainEvent {
-  readonly email: string;
-
-  constructor(props: DomainEventProps<UserDeletedDomainEvent>) {
-    super(props);
-    this.email = props.email;
-  }
-}
+/** An account is gone. It says whose by the id alone: nothing else of it may outlive it. */
+export class UserDeletedDomainEvent extends DomainEvent {}

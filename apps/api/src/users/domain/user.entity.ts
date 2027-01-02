@@ -107,8 +107,7 @@ export class UserEntity extends AggregateRoot<UserProps> {
     this.addEvent(
       new UserDeletedDomainEvent({
         aggregateId: this.id,
-        email: this.props.email.value,
-        reason: 'User account was deleted; downstream cleanup (sessions, files, analytics) is owed',
+        reason: 'the devices of this account have to find out that they may open',
       }),
     );
   }

@@ -1,4 +1,5 @@
 import type { EmailContent } from '@dopaminita/backend-email';
+import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Transporter } from 'nodemailer';
 import { describe, expect, it, vi } from 'vitest';
@@ -39,11 +40,39 @@ describe('NodemailerEmailService', () => {
     });
   });
 
-  it('fails when the server takes nothing, so the queue tries again', async () => {
+  // A mail server repeats the address it refuses, and both the queue and the
+  // log keep what is thrown.
+  it.each([
+    [
+      'an answer by its codes',
+      {
+        message: "Can't send mail - all recipients were rejected: 550 <ana@example.com> unknown",
+        code: 'EENVELOPE',
+        command: 'RCPT TO',
+        response: '550 <ana@example.com> unknown',
+        responseCode: 550,
+      },
+      'EENVELOPE 550',
+    ],
+    [
+      'no answer by what went wrong',
+      { message: 'connect ECONNREFUSED 127.0.0.1:587', code: 'ESOCKET', command: 'CONN' },
+      'connect ECONNREFUSED 127.0.0.1:587',
+    ],
+  ])('fails when the server takes nothing, and tells %s', async (_, refusal, reason) => {
     const { service, transporter } = driver({ host: 'smtp.acme.test', port: 587 });
-    vi.spyOn(transporter, 'sendMail').mockRejectedValue(new Error('421 try later'));
+    const error = new Error(refusal.message);
+    vi.spyOn(transporter, 'sendMail').mockRejectedValue(Object.assign(error, refusal));
+    const line = vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
 
-    await expect(service.send('password-reset', 'ana@example.com', email)).rejects.toThrow('421');
+    await expect(service.send('password-reset', 'ana@example.com', email)).rejects.toThrow(
+      new Error(`The mail server did not take an email: ${reason}`),
+    );
+
+    expect(line.mock.calls).toEqual([
+      [{ message: 'The mail server did not take an email', command: refusal.command, reason }],
+    ]);
+    line.mockRestore();
   });
 
   it('logs in only with both halves of a login', () => {

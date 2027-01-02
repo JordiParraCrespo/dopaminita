@@ -1,7 +1,7 @@
 import { I18nService } from '@dopaminita/backend-i18n';
 import { QUEUE_NAMES } from '@dopaminita/shared';
-import { Processor, WorkerHost } from '@nestjs/bullmq';
-import { Inject } from '@nestjs/common';
+import { OnWorkerEvent, Processor, WorkerHost } from '@nestjs/bullmq';
+import { Inject, Logger } from '@nestjs/common';
 import type { Job } from 'bullmq';
 import type { GuardianRepositoryPort } from '../../guardians/database/guardian.repository.port';
 import type { GuardianDeviceRepositoryPort } from '../../guardians/database/guardian-device.repository.port';
@@ -24,6 +24,8 @@ import type { NoteJob } from './note-queue.adapter';
  */
 @Processor(QUEUE_NAMES.NOTES, { concurrency: 10 })
 export class NotesProcessor extends WorkerHost {
+  private readonly logger = new Logger(NotesProcessor.name);
+
   constructor(
     @Inject(PUSH_SENDER) private readonly push: PushSenderPort,
     @Inject(GUARDIAN_DEVICE_REPOSITORY) private readonly devices: GuardianDeviceRepositoryPort,
@@ -42,6 +44,15 @@ export class NotesProcessor extends WorkerHost {
     const isLastTry = job.attemptsMade + 1 >= (job.opts.attempts ?? 1);
     if (outcomes.includes('failed') && !isLastTry) throw new Error('No browser took the note');
     await this.write(reader ?? (await this.find(guardianId)), note);
+  }
+
+  /** Says once, when the retries are spent, that a guardian was not told: the job is gone by then. */
+  @OnWorkerEvent('failed')
+  onFailed(job: Job<NoteJob> | undefined, { message }: Error): void {
+    if (!job || job.attemptsMade < (job.opts.attempts ?? 1)) return;
+    this.logger.error(
+      `Note ${job.id} was not delivered after ${job.attemptsMade} attempts: ${message}`,
+    );
   }
 
   private async deliver(target: PushTarget, note: Note): Promise<PushOutcome> {

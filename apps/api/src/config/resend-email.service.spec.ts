@@ -42,14 +42,14 @@ afterEach(() => {
 describe('ResendEmailService', () => {
   // `emails.send()` resolves with the error instead of throwing it: let through,
   // the queue would count a refused email as sent.
-  it('rejects a send Resend refused, and logs it without the address it quotes', async () => {
+  it('rejects a send Resend refused, and says so without the address it quotes', async () => {
     const { service, lines } = driver({
       data: null,
       error: { name: 'validation_error', statusCode: 422, message: 'Invalid: ana@example.com' },
     });
 
     await expect(service.send('password-reset', 'ana@example.com', email)).rejects.toThrow(
-      /Resend failed/,
+      new Error('Resend failed to send an email: validation_error'),
     );
 
     expect(lines).toEqual([

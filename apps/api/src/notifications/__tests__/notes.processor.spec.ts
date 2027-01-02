@@ -1,6 +1,7 @@
 import { I18nService } from '@dopaminita/backend-i18n';
 import en from '@dopaminita/translations/en/index.json';
 import es from '@dopaminita/translations/es/index.json';
+import { Logger } from '@nestjs/common';
 import type { Job } from 'bullmq';
 import { None, Some } from 'oxide.ts';
 import { describe, expect, it, vi } from 'vitest';
@@ -41,7 +42,7 @@ function setup(outcomes: PushOutcome[], email: string | null = 'mum@example.com'
       attemptsMade,
       opts: { attempts: 5 },
     } as Job<NoteJob>);
-  return { run, send, devices, guardians, mail };
+  return { run, send, devices, guardians, mail, processor };
 }
 
 describe('NotesProcessor', () => {
@@ -98,5 +99,24 @@ describe('NotesProcessor', () => {
     left.guardians.findOne.mockResolvedValue(None);
     await left.run();
     expect(left.mail.send).not.toHaveBeenCalled();
+  });
+
+  it('logs a note it gave up on once, without what it said', () => {
+    const { processor } = setup([]);
+    const error = vi.spyOn(Logger.prototype, 'error').mockImplementation(() => undefined);
+    for (const attemptsMade of [1, 2, 3, 4, 5]) {
+      const job = {
+        id: '7',
+        data: { guardianId: 'mum', note },
+        attemptsMade,
+        opts: { attempts: 5 },
+      };
+      processor.onFailed(job as Job<NoteJob>, new Error('The database is away'));
+    }
+    processor.onFailed(undefined, new Error('Nobody knows which'));
+    expect(error.mock.calls).toEqual([
+      ['Note 7 was not delivered after 5 attempts: The database is away'],
+    ]);
+    error.mockRestore();
   });
 });

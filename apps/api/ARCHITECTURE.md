@@ -168,9 +168,7 @@ export class UserEntity extends AggregateRoot<UserProps> {
     this.validate();
   }
   delete(): void {
-    this.addEvent(
-      new UserDeletedDomainEvent({ aggregateId: this.id, email: this.email }),
-    );
+    this.addEvent(new UserDeletedDomainEvent({ aggregateId: this.id }));
   }
   public validate(): void {} // Better Auth writes this row too
 }

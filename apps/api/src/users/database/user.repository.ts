@@ -115,12 +115,14 @@ export class UserRepository implements UserRepositoryPort {
 
   /**
    * Deletes the row and answers whether this call removed it. The events are
-   * staged only then: a deletion that lost to another one owes none.
+   * staged only then: a deletion that lost to another one owes none. What this
+   * account still owed goes with it, names and reasons included.
    */
   async delete(entity: UserEntity): Promise<boolean> {
     const deleted = await this.dataSource.transaction(async (manager) => {
       const { affected } = await manager.getRepository(UserOrmEntity).delete({ id: entity.id });
       if (!affected) return false;
+      await this.outbox.discard(manager, { ownerId: entity.id });
       await this.outbox.stageEvents(manager, entity.domainEvents);
       return true;
     });

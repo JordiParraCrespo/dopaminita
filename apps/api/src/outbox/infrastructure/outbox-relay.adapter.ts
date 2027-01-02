@@ -1,5 +1,6 @@
 import { hostname } from 'node:os';
 import { type OutboxMessageRecord, OutboxRelay, OutboxService } from '@dopaminita/backend-ddd';
+import { once } from '@dopaminita/backend-queue';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { InjectQueue } from '@nestjs/bullmq';
 import {
@@ -64,12 +65,9 @@ export class OutboxRelayService implements OnApplicationBootstrap, BeforeApplica
       if (!queue) {
         throw new Error(`No BullMQ queue registered for outbox topic "${message.topic}"`);
       }
-      // The outbox row id doubles as the BullMQ job id: if the process dies
-      // between `queue.add` and `markProcessed`, the reclaimed row re-adds the
-      // same job id and BullMQ deduplicates instead of running it twice.
-      await queue.add(message.eventName, message.payload, {
-        jobId: message.id,
-      });
+      // If the process dies between this and `removeDelivered`, the reclaimed
+      // row adds the same job again.
+      await queue.add(message.eventName, message.payload, once(message.id));
       return;
     }
     // Listeners receive the deserialized event payload — a plain object with

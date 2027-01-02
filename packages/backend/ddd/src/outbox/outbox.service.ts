@@ -220,18 +220,25 @@ export class OutboxService {
   }
 
   /**
-   * Mark delivered rows, releasing their leases. Only rows `owner` still leases
-   * are marked: a row another relay claimed after this one lost the lease is
-   * that relay's to finish.
+   * Delete delivered rows. Only rows `owner` still leases go: a row another
+   * relay claimed after this one lost the lease is that relay's to finish.
    */
-  async markProcessed(ids: readonly string[], owner: string): Promise<void> {
+  async removeDelivered(ids: readonly string[], owner: string): Promise<void> {
     if (ids.length === 0) return;
     await this.dataSource.query(
-      `UPDATE "${OUTBOX_TABLE}"
-       SET "status" = 'processed', "processedAt" = now(), "lockedBy" = NULL, "lockedUntil" = NULL
-       WHERE "id" = ANY($1) AND "lockedBy" = $2`,
+      `DELETE FROM "${OUTBOX_TABLE}" WHERE "id" = ANY($1) AND "lockedBy" = $2`,
       [ids, owner],
     );
+  }
+
+  /**
+   * Delete every row whose payload says `match`, delivered or not, in the
+   * transaction that deletes what they are about.
+   */
+  async discard(manager: EntityManager, match: Record<string, string>): Promise<void> {
+    await manager.query(`DELETE FROM "${OUTBOX_TABLE}" WHERE "payload" @> $1`, [
+      JSON.stringify(match),
+    ]);
   }
 
   /**

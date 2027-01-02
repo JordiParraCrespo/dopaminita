@@ -308,12 +308,12 @@ what makes the pattern safe under horizontal scaling — and delivers them:
 - `channel: 'queue'` rows (staged with `OutboxService.stageJob`) → added to the
   BullMQ queue named by `topic`.
 
-Delivery failures retry with exponential backoff and park as `failed` after
-`maxAttempts` — kept for inspection, never dropped. Leases expire
-(`lockedUntil`), so rows owned by a dead process are reclaimed rather than
-stuck; before each row of a batch the relay renews the lease on the rows still
-waiting (`extendLease`), skips one it lost, and the marks that end a delivery
-only touch rows the relay still owns. One publisher slower than the lease is
+A delivered row is deleted. Delivery failures retry with exponential backoff
+and park as `failed` after `maxAttempts` — kept for inspection, never dropped.
+Leases expire (`lockedUntil`), so rows owned by a dead process are reclaimed
+rather than stuck; before each row of a batch the relay renews the lease on the
+rows still waiting (`extendLease`), skips one it lost, and what ends a delivery
+only touches rows the relay still owns. One publisher slower than the lease is
 still delivered twice, so listeners must be idempotent. Every row records a human-readable **reason** (pass `reason` when raising
 the event) so the table is self-explaining at 2am.
 
@@ -324,6 +324,12 @@ to the relay, which delivers the event again, to every listener of it. The plain
 `@OnEvent(X.name)` accepts the loss, which suits a listener that only logs. An
 event can arrive minutes late, so a listener checks that what it reports still
 holds before it acts, or it undoes what a person did since.
+
+**Nothing that names a person outlives their account.** A delivered row and a
+finished job are deleted at once, and deleting an account discards the rows
+about it that were not delivered (`OutboxService.discard`), so a payload that
+names somebody carries `ownerId`. `guardian-lock.integration.spec.ts` looks
+through every table and every Redis key after a deletion.
 
 This does **not** replace BullMQ: BullMQ still owns retries, delayed jobs and
 concurrency for queued work. The outbox sits in front of it and solves exactly

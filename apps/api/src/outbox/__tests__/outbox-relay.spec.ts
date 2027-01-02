@@ -2,9 +2,9 @@ import { type OutboxMessageRecord, OutboxRelay, type OutboxService } from '@dopa
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 /**
- * The relay's contract: claim → publish → mark processed, with failures marked
- * (not dropped) and drains serialized. The claim/mark SQL itself is exercised
- * by the integration suite against a real Postgres.
+ * The relay's contract: claim → publish → delete, with failures marked (not
+ * dropped) and drains serialized. The SQL itself is exercised by the
+ * integration suite against a real Postgres.
  */
 describe('OutboxRelay', () => {
   const message = (overrides: Partial<OutboxMessageRecord> = {}): OutboxMessageRecord => ({
@@ -23,13 +23,12 @@ describe('OutboxRelay', () => {
     lastError: null,
     correlationId: null,
     createdAt: new Date(),
-    processedAt: null,
     ...overrides,
   });
 
   let outbox: {
     claim: ReturnType<typeof vi.fn>;
-    markProcessed: ReturnType<typeof vi.fn>;
+    removeDelivered: ReturnType<typeof vi.fn>;
     markFailed: ReturnType<typeof vi.fn>;
     extendLease: ReturnType<typeof vi.fn>;
     registerDrainer: ReturnType<typeof vi.fn>;
@@ -38,7 +37,7 @@ describe('OutboxRelay', () => {
   beforeEach(() => {
     outbox = {
       claim: vi.fn().mockResolvedValue([]),
-      markProcessed: vi.fn().mockResolvedValue(undefined),
+      removeDelivered: vi.fn().mockResolvedValue(undefined),
       markFailed: vi.fn().mockResolvedValue(undefined),
       extendLease: vi.fn(async (_owner: string, ids: string[]) => ids),
       registerDrainer: vi.fn(),
@@ -50,7 +49,7 @@ describe('OutboxRelay', () => {
       owner: 'test:1',
     });
 
-  it('publishes each claimed row and marks it processed', async () => {
+  it('publishes each claimed row and deletes it', async () => {
     const rows = [message({ id: 'a' }), message({ id: 'b' })];
     outbox.claim.mockResolvedValueOnce(rows).mockResolvedValue([]);
     const published: string[] = [];
@@ -62,8 +61,8 @@ describe('OutboxRelay', () => {
 
     expect(delivered).toBe(2);
     expect(published).toEqual(['a', 'b']);
-    expect(outbox.markProcessed).toHaveBeenCalledWith(['a'], 'test:1');
-    expect(outbox.markProcessed).toHaveBeenCalledWith(['b'], 'test:1');
+    expect(outbox.removeDelivered).toHaveBeenCalledWith(['a'], 'test:1');
+    expect(outbox.removeDelivered).toHaveBeenCalledWith(['b'], 'test:1');
     expect(outbox.markFailed).not.toHaveBeenCalled();
   });
 
@@ -82,7 +81,7 @@ describe('OutboxRelay', () => {
       'redis is down',
       'test:1',
     );
-    expect(outbox.markProcessed).toHaveBeenCalledWith(['good'], 'test:1');
+    expect(outbox.removeDelivered).toHaveBeenCalledWith(['good'], 'test:1');
   });
 
   it('keeps claiming until a batch comes back short', async () => {
@@ -189,7 +188,7 @@ describe('OutboxRelay', () => {
     release();
     await stopping;
 
-    expect(outbox.markProcessed.mock.calls).toEqual([
+    expect(outbox.removeDelivered.mock.calls).toEqual([
       [['first-1'], 'test:1'],
       [['first-2'], 'test:1'],
     ]);
@@ -233,7 +232,7 @@ describe('OutboxRelay', () => {
       await expect(relay.drainOnce()).resolves.toBe(1);
 
       expect(published).toEqual(['b']);
-      expect(outbox.markProcessed).toHaveBeenCalledTimes(1);
+      expect(outbox.removeDelivered).toHaveBeenCalledTimes(1);
       expect(outbox.markFailed).not.toHaveBeenCalled();
       expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('lease lost'));
     });
