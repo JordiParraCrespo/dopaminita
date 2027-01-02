@@ -534,17 +534,19 @@ describe('A lock whose keys friends hold (integration)', () => {
     });
 
     it('keep nothing of a guardian who gives the key back but the name in the story', async () => {
-      const { owner, x, guardians } = await world.locked('Ada', 'Mum');
-      const [ada] = guardians;
-      await ada.call('PATCH', `/guardian/${ada.id}`, { email: 'ada@example.com' });
-      await approve(ada, await ask(owner, [x]));
+      // No short name: an id or a token that happens to spell it would be a trace.
+      const { owner, x, guardians } = await world.locked('Griselda', 'Mum');
+      const [griselda] = guardians;
+      const email = 'griselda@example.com';
+      await griselda.call('PATCH', `/guardian/${griselda.id}`, { email });
+      await approve(griselda, await ask(owner, [x]));
       await world.settled();
 
-      expect((await ada.call('DELETE', `/guardian/${ada.id}`)).status).toBe(204);
+      expect((await griselda.call('DELETE', `/guardian/${griselda.id}`)).status).toBe(204);
       await world.settled();
 
-      expect(await tracesOf('ada@example.com', booted)).toEqual([]);
-      expect(await tracesOf('Ada', booted)).toEqual(['activity']);
+      expect(await tracesOf(email, booted)).toEqual([]);
+      expect(await tracesOf('Griselda', booted)).toEqual(['activity']);
     });
   });
 
