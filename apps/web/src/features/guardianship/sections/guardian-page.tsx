@@ -25,7 +25,7 @@ export function GuardianPage({
   const { data: page, error, isFetching, refetch } = useGuardianship(guardianId, handOff);
   const now = new Date(useNow(1000) + (page?.clockLag ?? 0));
   useGuardianLanguage(page?.guardian.locale);
-  usePageManifest(guardianId, page?.guardian.character);
+  usePageManifest(page?.manifest, page?.guardian.character);
 
   if ((error as AppError | null)?.code === 'GUARDIAN_006') {
     return <UnknownBrowser guardianId={guardianId} />;

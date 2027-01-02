@@ -39,8 +39,10 @@ Three things are easy to break here:
   browser never sends a fragment to a server. Never move it to the path or the
   query, where it would reach logs and the preview a chat app draws.
 - **A guardian's copy on the home screen has none of the browser's cookies.**
-  `use-page-manifest.ts` gives it a manifest of its own, whose start address
-  carries a one-time hand-off (`?from=`).
+  The API gives the page the address of a manifest of its own, which
+  `use-page-manifest.ts` puts in the head. A signed code in it (`?from=`) lets
+  that copy in, and is good for thirty days. The manifest itself is asked for
+  with the code as well, because newer Safaris send no cookie with it.
 - **Chrome opens `/goodbye` when the extension is removed.** That page tells the
   guardians, so it works signed out.
 

@@ -6,11 +6,14 @@ import type { ActivityRepositoryPort } from '../../../activity/database/activity
 import { toActivityDto } from '../../../activity/dtos/activity.response.dto';
 import type { DeviceRepositoryPort } from '../../../devices/database/device.repository.port';
 import { DEVICE_REPOSITORY } from '../../../devices/devices.di-tokens';
+import { signHandOff } from '../../../guardians/application/hand-off-code.factory';
 import type { GuardianRepositoryPort } from '../../../guardians/database/guardian.repository.port';
+import { manifestPath } from '../../../guardians/domain/guardian-link.factory';
 import { GUARDIAN_REPOSITORY } from '../../../guardians/guardians.di-tokens';
 import type { BlockRepositoryPort } from '../../../locks/database/block.repository.port';
 import type { LockRepositoryPort } from '../../../locks/database/lock.repository.port';
-import { BLOCK_REPOSITORY, LOCK_REPOSITORY } from '../../../locks/locks.di-tokens';
+import type { KeyedHashPort } from '../../../locks/infrastructure/keyed-hash.port';
+import { BLOCK_REPOSITORY, KEYED_HASH, LOCK_REPOSITORY } from '../../../locks/locks.di-tokens';
 import type { RequestRepositoryPort } from '../../../requests/database/request.repository.port';
 import { REQUEST_REPOSITORY } from '../../../requests/requests.di-tokens';
 import type { UserRepositoryPort } from '../../../users/database/user.repository.port';
@@ -33,6 +36,7 @@ export class GetGuardianPageQueryHandler
     @Inject(DEVICE_REPOSITORY) private readonly devices: DeviceRepositoryPort,
     @Inject(ACTIVITY_REPOSITORY) private readonly activity: ActivityRepositoryPort,
     @Inject(USER_REPOSITORY) private readonly users: UserRepositoryPort,
+    @Inject(KEYED_HASH) private readonly hashes: KeyedHashPort,
     private readonly config: ConfigService,
   ) {}
 
@@ -61,6 +65,7 @@ export class GetGuardianPageQueryHandler
       devices: devices.map(toDevice),
       activity: activity.map(toActivityDto),
       pushKey: this.config.get<string>('push.publicKey') ?? null,
+      manifest: manifestPath(guardian.id, signHandOff(this.hashes, guardian.id, now)),
     };
   }
 }

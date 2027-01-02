@@ -3,6 +3,7 @@ import { Inject } from '@nestjs/common';
 import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import type { KeyedHashPort } from '../../../locks/infrastructure/keyed-hash.port';
 import { KEYED_HASH } from '../../../locks/locks.di-tokens';
+import { isHandOffFor } from '../../application/hand-off-code.factory';
 import type { GuardianRepositoryPort } from '../../database/guardian.repository.port';
 import type { GuardianDeviceRepositoryPort } from '../../database/guardian-device.repository.port';
 import { GuardianErrors } from '../../domain/guardian.errors';
@@ -22,8 +23,8 @@ export class HandOffSessionCommandHandler implements ICommandHandler<HandOffSess
   ) {}
 
   async execute({ guardianId, code, seat }: HandOffSessionCommand): Promise<void> {
-    const signedFor = this.hashes.verify('guardian-hand-off', code, new Date());
-    if (signedFor !== guardianId || (await this.guardians.findOne(guardianId)).isNone()) {
+    const isGood = isHandOffFor(this.hashes, { guardianId, code, now: new Date() });
+    if (!isGood || (await this.guardians.findOne(guardianId)).isNone()) {
       throw new AppError(GuardianErrors.SIGNED_OUT);
     }
     await this.devices.seat(guardianId, seat);

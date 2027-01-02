@@ -5,14 +5,16 @@ import { useEffect } from 'react';
  * Makes this page one that can be put on a Home Screen. Each guardian has a
  * manifest and an icon of their own, so neither can be a line of `index.html`.
  */
-export function usePageManifest(guardianId: string, character: GuardianCharacter | undefined) {
-  // The document's head, which React does not draw: a manifest is read from there, with this page's cookie.
+export function usePageManifest(
+  address: string | undefined,
+  character: GuardianCharacter | undefined,
+) {
+  // The document's head, which React does not draw: a browser reads a manifest from there.
   useEffect(() => {
-    if (!character) return;
+    if (!address || !character) return;
     const manifest = document.createElement('link');
     manifest.rel = 'manifest';
-    manifest.crossOrigin = 'use-credentials';
-    manifest.href = `/api/v1/guardian/${guardianId}/manifest.webmanifest`;
+    manifest.href = address;
     document.head.append(manifest);
 
     // An iPhone takes the icon from here and not from the manifest. It is
@@ -25,5 +27,5 @@ export function usePageManifest(guardianId: string, character: GuardianCharacter
       manifest.remove();
       if (icon && before) icon.href = before;
     };
-  }, [guardianId, character]);
+  }, [address, character]);
 }

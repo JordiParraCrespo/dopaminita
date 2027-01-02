@@ -1,5 +1,5 @@
 import { expect, type Page } from '@playwright/test';
-import { askForX, ownerWith, takeTheKey } from '../../support/lock';
+import { askForX, ownerWith, readPin, takeTheKey } from '../../support/lock';
 import { emailWasSent } from '../../support/mail';
 import { phone, provisionedUser, slowLine, test } from '../../support/web';
 
@@ -170,6 +170,24 @@ test('who comes back to the page sees what was asked, whatever hangs since befor
   await askForX(page);
   await comesBack(mum);
   await expect(mum.getByRole('button', { name: 'Give a PIN' })).toBeVisible();
+});
+
+test('the copy on the Home Screen comes up with the key', async ({ browser, request }) => {
+  const { page, guardians } = await ownerWith(browser);
+  const [mum] = guardians;
+  const address = await mum.locator('link[rel="manifest"]').getAttribute('href');
+
+  // Newer Safaris ask for it without the page's cookie, and `request` has none.
+  const manifest = await request.get(address ?? '');
+  expect(manifest.status()).toBe(200);
+  const { start_url: start } = await manifest.json();
+
+  // An iPhone gives the copy a storage of its own, with nothing in it.
+  const copy = await phone(browser);
+  await copy.goto(start);
+  await expect(copy.getByRole('heading', { name: /^You hold/ })).toBeVisible();
+  await askForX(page);
+  expect(await readPin(copy)).toMatch(/^\d{4}$/);
 });
 
 test('a yes without a network says so, and counts once it is back', async ({ browser }) => {

@@ -56,4 +56,7 @@ export class GuardianPageResponseDto {
     description: 'The key a browser subscribes to notifications with; null when they are off',
   })
   pushKey!: string | null;
+
+  @ApiProperty({ description: 'The address of the manifest that puts this page on a Home Screen' })
+  manifest!: string;
 }

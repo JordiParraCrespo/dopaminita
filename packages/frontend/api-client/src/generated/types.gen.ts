@@ -719,6 +719,10 @@ export type GuardianPageResponseDto = {
      * The key a browser subscribes to notifications with; null when they are off
      */
     pushKey: string | null;
+    /**
+     * The address of the manifest that puts this page on a Home Screen
+     */
+    manifest: string;
 };
 
 export type DeleteAccountRequest = {
@@ -2000,15 +2004,17 @@ export type EmailNewLinkResponses = {
 export type GetManifestData = {
     body?: never;
     path: {
-        guardianId: unknown;
+        guardianId: string;
     };
-    query?: never;
+    query: {
+        from: string;
+    };
     url: '/api/v1/guardian/{guardianId}/manifest.webmanifest';
 };
 
 export type GetManifestErrors = {
     /**
-     * GUARDIAN_006 — Not set up here
+     * GUARDIAN_006 — Not a good code
      */
     401: ProblemDetailsDto;
 };

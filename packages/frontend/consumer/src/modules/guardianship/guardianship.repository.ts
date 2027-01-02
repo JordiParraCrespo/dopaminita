@@ -26,6 +26,7 @@ function toGuardianship(data: GuardianPageResponseDto): GuardianshipEntity {
     data.devices.map(toDevice),
     data.activity.map(toActivity),
     data.pushKey,
+    data.manifest,
     toClockLag(data.now, Date.now()),
   );
 }

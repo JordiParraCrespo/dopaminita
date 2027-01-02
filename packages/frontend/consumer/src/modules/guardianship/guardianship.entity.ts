@@ -32,6 +32,8 @@ export class GuardianshipEntity {
     public readonly activity: readonly ActivityEntity[],
     /** What a browser needs to sign up for notifications; null when the server sends none. */
     public readonly pushKey: string | null,
+    /** The address of the manifest that puts this page on a Home Screen. */
+    public readonly manifest: string,
     /** Milliseconds to add to this device's clock to read the server's. */
     public readonly clockLag: number,
   ) {}

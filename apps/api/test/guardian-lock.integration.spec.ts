@@ -776,14 +776,16 @@ describe('A lock whose keys friends hold (integration)', () => {
     it('hands the page over to the app on the Home Screen', async () => {
       const { guardians } = await world.locked('Mum');
       const [mum] = guardians;
-      const manifest = await mum.call<{ start_url: string; name: string }>(
-        'GET',
-        `/guardian/${mum.id}/manifest.webmanifest`,
-      );
+      const page = await mum.call<{ manifest: string }>('GET', `/guardian/${mum.id}`);
+      const address = page.body.manifest.replace('/api/v1', '');
+      // A newer Safari asks for it without the page's cookie, as anyone would.
+      const anyone = world.call();
+      const manifest = await anyone<{ start_url: string; name: string }>('GET', address);
+      expect(manifest.status).toBe(200);
       expect(manifest.headers.get('content-type')).toContain('application/manifest+json');
+      expect(manifest.headers.get('cache-control')).toBe('private, no-store');
       expect(manifest.body.name).toBe('Some’s key');
       const code = new URL(manifest.body.start_url, 'http://localhost').searchParams.get('from');
-      const anyone = world.call();
       const handed = await anyone('POST', `/guardian/${mum.id}/hand-off`, { code });
       expect(handed.status).toBe(204);
       const app = world.call({ cookie: (handed.headers.get('set-cookie') ?? '').split(';')[0] });
@@ -794,6 +796,31 @@ describe('A lock whose keys friends hold (integration)', () => {
       expect(stolen.status).toBe(401);
       const forged = await anyone('POST', `/guardian/${mum.id}/hand-off`, { code: `${code}x` });
       expect(forged.status).toBe(401);
+    });
+
+    it('gives the manifest to whoever brings its code, and to nobody else', async () => {
+      const { owner, guardians } = await world.locked('Mum', 'Nil');
+      const [mum, nil] = guardians;
+      const addressOf = async ({ call, id }: typeof mum) =>
+        (await call<{ manifest: string }>('GET', `/guardian/${id}`)).body.manifest;
+      const address = (await addressOf(mum)).replace('/api/v1', '');
+      // The page asks every few seconds, and is not given a new one each time.
+      expect(await addressOf(mum)).toBe(`/api/v1${address}`);
+
+      const statusOf = async (path: string) => (await world.call()('GET', path)).status;
+      const [path] = address.split('?');
+      expect(await statusOf(address.replace(mum.id, nil.id))).toBe(401);
+      expect(await statusOf(`${address}x`)).toBe(401);
+      expect(await statusOf(path)).toBe(400);
+      // The cookie alone says who asks, and not that a page handed this out.
+      expect((await mum.call('GET', path)).status).toBe(400);
+
+      // A guardian who gave the key back has no page to put anywhere.
+      expect((await nil.call('DELETE', `/guardian/${nil.id}`)).status).toBe(204);
+      expect(await statusOf(address)).toBe(200);
+      expect((await mum.call('DELETE', `/guardian/${mum.id}`)).status).toBe(204);
+      expect(await statusOf(address)).toBe(401);
+      expect((await lockOf(owner)).guardians).toEqual([]);
     });
 
     it('mails a new link to the address the guardian left, and says nothing of any other', async () => {
