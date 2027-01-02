@@ -1,0 +1,50 @@
+name: Temporary
+
+on:
+  push:
+    branches: [claude/a-page-for-the-home-screen]
+
+permissions:
+  contents: read
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  manifest:
+    name: The manifest with Playwright ${{ matrix.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.64.1", "1.66.1"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@${{ matrix.version }} && npx playwright install --with-deps webkit > /tmp/install.log 2>&1 || (tail -30 /tmp/install.log; exit 1)
+      - run: node e2e/temporary/manifest.mjs
+        env:
+          PW_FROM: /tmp/pw/package.json
+
+  product:
+    name: The product in the newer engine
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: claude/newer-packages
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: git fetch --depth=1 origin ${{ github.sha }} && git show ${{ github.sha }}:e2e/temporary/refused.spec.ts > e2e/tests/web/refused.spec.ts
+      - run: cp .env.example .env
+      - run: pnpm docker:dev
+      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web...
+      - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps webkit
+      - run: pnpm --filter @dopaminita/e2e exec playwright test --project=web --retries=0 --trace off --reporter=list tests/web/refused.spec.ts --repeat-each=2
+        env:
+          E2E_BROWSER: webkit
