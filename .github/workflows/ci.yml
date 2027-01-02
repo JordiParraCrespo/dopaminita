@@ -125,6 +125,28 @@ jobs:
             e2e/test-results
             /tmp/api.log
 
+  # TEMPORARY: a notification that goes through Google, as a guardian's does.
+  push:
+    name: A notification through Google
+    runs-on: ubuntu-latest
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - name: Settings with keys of its own
+        run: |
+          npx --yes web-push@3 generate-vapid-keys --json > /tmp/keys.json
+          sed -e "s|^VAPID_PUBLIC_KEY=.*|VAPID_PUBLIC_KEY=$(jq -r .publicKey /tmp/keys.json)|" \
+            -e "s|^VAPID_PRIVATE_KEY=.*|VAPID_PRIVATE_KEY=$(jq -r .privateKey /tmp/keys.json)|" \
+            -e 's|^VAPID_SUBJECT=.*|VAPID_SUBJECT=mailto:push@example.com|' .env.example > .env
+      - run: pnpm docker:dev
+      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
+      - run: google-chrome --version
+      - run: REAL_PUSH=1 xvfb-run -a pnpm --filter @dopaminita/e2e exec playwright test --project=web push
+      - if: always()
+        run: grep -i -E "push|note|GUARDIAN" /tmp/api.log | tail -40 | cut -c1-400
+
   # What `docs/deploy.md` puts on a server: the same images, on an empty database.
   production:
     name: The production stack
