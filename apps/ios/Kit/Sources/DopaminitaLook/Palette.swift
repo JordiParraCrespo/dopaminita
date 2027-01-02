@@ -23,12 +23,22 @@
     public static let card = Color(light: 0xF3F3F5, dark: 0x232325)
     /// What the owner says, and the one thing to press.
     public static let own = Color(hex: 0x2F6FE4)
+    /// The same blue for words and symbols, where a dark page would swallow it.
+    public static let ownInk = Color(light: 0x2F6FE4, dark: 0x4A95FA)
     /// The plush.
     public static let plush = Color(hex: 0xF27BA5)
     /// The key.
     public static let key = Color(hex: 0xF2A922)
     /// Behind a plush, in both themes.
     public static let stage = Color.black
+  }
+
+  extension View {
+    /// The one thing to press: what it says is white, so its colour is the same
+    /// in both themes.
+    public func prominent(_ color: Color = .own) -> some View {
+      buttonStyle(.glassProminent).tint(color)
+    }
   }
 
   extension Mood {

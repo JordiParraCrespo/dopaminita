@@ -63,7 +63,7 @@ struct GuardiansScreen: View {
       Text(copy("lock.guardians.emptyBody"))
     } actions: {
       Button(copy("lock.guardians.invite")) { app.sheet = .invite }
-        .buttonStyle(.glassProminent)
+        .prominent()
         .disabled(!canInvite)
     }
   }
@@ -144,7 +144,7 @@ private struct GuardianCard: View {
   @ViewBuilder private var reach: some View {
     switch guardian.reach {
     case .push: note(copy("lock.guardians.reachPush"), "bell.fill", .green)
-    case .email: note(copy("lock.guardians.reachEmail"), "envelope.fill", .own)
+    case .email: note(copy("lock.guardians.reachEmail"), "envelope.fill", .ownInk)
     case nil: note(copy("lock.guardians.reachNone"), "bell.slash.fill", .key)
     }
   }

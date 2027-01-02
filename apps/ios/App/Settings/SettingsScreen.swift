@@ -20,7 +20,7 @@ struct SettingsScreen: View {
         Papers()
       }
       .scrollContentBackground(.hidden)
-      .scrollEdgeEffectStyle(.soft, for: .top)
+      .scrollEdgeEffectStyle(.soft, for: .vertical)
       .background { Room(store.state.mood) }
       .navigationTitle(copy("settings.title"))
     }
@@ -286,14 +286,15 @@ private struct DeleteAccountSheet: View {
       }
       ProblemRow(attempt.problem)
     } submit: {
-      SubmitButton(copy("settings.account.deleteConfirm"), isRunning: attempt.isRunning) {
+      SubmitButton(
+        copy("settings.account.deleteConfirm"), color: .red, isRunning: attempt.isRunning
+      ) {
         Task {
           await attempt.run(copy) {
             try await store.deleteAccount(password: hasPassword ? typed : nil)
           }
         }
       }
-      .tint(.red)
       .disabled(hasPassword ? typed.isEmpty : typed != word)
     }
   }

@@ -80,8 +80,11 @@ final class FlowTests: Walk {
 
     phone.open(tab: 3)
     phone.tap("sign-out")
+    // Both say the same, and which of them comes first is up to iOS.
     phone.tap(
-      phone.app.buttons.matching(NSPredicate(format: "label == 'Sign out'")).element(boundBy: 1))
+      phone.app.buttons
+        .matching(NSPredicate(format: "label == 'Sign out' AND identifier != 'sign-out'"))
+        .firstMatch)
     XCTAssertTrue(phone["welcome-start"].waitForExistence(timeout: 10))
   }
 

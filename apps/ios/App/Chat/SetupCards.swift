@@ -54,13 +54,13 @@ struct ScreenTimeCard: View {
           .font(.headline)
       } icon: {
         Image(systemName: isLost ? "exclamationmark.shield.fill" : "hourglass")
-          .foregroundStyle(isLost ? Color.red : .own)
+          .foregroundStyle(isLost ? Color.red : .ownInk)
       }
       Text(isLost ? copy("iphone.screenTime.offBody") : copy("iphone.screenTime.body"))
         .font(.subheadline)
         .foregroundStyle(.secondary)
       Button(copy("iphone.screenTime.allow"), action: ask)
-        .buttonStyle(.glassProminent)
+        .prominent()
         .disabled(isAsking)
         .accessibilityIdentifier("allow-screen-time")
       ProblemNote(problem)
@@ -181,7 +181,7 @@ private struct HandOverCard: View {
         Label(copy("lock.setup.handOverButton"), systemImage: "key.fill")
           .frame(maxWidth: .infinity)
       }
-      .buttonStyle(.glassProminent)
+      .prominent()
       .controlSize(.extraLarge)
       .font(.headline)
       .disabled(!lock.canHandOver || attempt.isRunning)
@@ -212,6 +212,6 @@ private struct Prominent: ViewModifier {
   let isOn: Bool
 
   func body(content: Content) -> some View {
-    if isOn { content.buttonStyle(.glassProminent) } else { content.buttonStyle(.glass) }
+    if isOn { content.prominent() } else { content.buttonStyle(.glass) }
   }
 }

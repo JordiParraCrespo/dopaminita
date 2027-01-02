@@ -186,7 +186,7 @@ struct LinkSheet: View {
             }
             .frame(maxWidth: .infinity)
           }
-          .buttonStyle(.glassProminent)
+          .prominent()
           HStack(spacing: 10) {
             ShareLink(item: message) {
               Label(copy("lock.guardians.link.share"), systemImage: "square.and.arrow.up")

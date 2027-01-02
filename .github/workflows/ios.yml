@@ -62,7 +62,7 @@ jobs:
             | xcbeautify --renderer github-actions
 
   simulator:
-    name: ${{ matrix.tests }} in a ${{ matrix.look }} simulator
+    name: ${{ matrix.tests }} on a ${{ matrix.look }} iPhone
     runs-on: xcode-27
     timeout-minutes: 40
     strategy:
@@ -72,14 +72,20 @@ jobs:
           - { tests: FlowTests, look: light }
           - { tests: TourTests, look: light }
           - { tests: TourTests, look: dark }
+          # The least room there can be: the smallest screen, and large text on it.
+          - { tests: TourTests/testEveryScreen, look: small }
     steps:
       - *checkout
       - *project
       # It takes minutes to wake up, which it does while the app is built.
       - name: Start an iPhone
         run: |
-          phone=$(xcrun simctl list devices available --json \
-            | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
+          if [ ${{ matrix.look }} = small ]; then
+            phone=$(xcrun simctl create Small 'iPhone SE (3rd generation)')
+          else
+            phone=$(xcrun simctl list devices available --json \
+              | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
+          fi
           echo "PHONE=$phone" >> "$GITHUB_ENV"
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           xcrun simctl boot "$phone"
@@ -92,7 +98,10 @@ jobs:
       - name: Wait for the iPhone
         run: |
           xcrun simctl bootstatus "$PHONE" -b
-          xcrun simctl ui "$PHONE" appearance ${{ matrix.look }}
+          case ${{ matrix.look }} in
+            small) xcrun simctl ui "$PHONE" content_size accessibility-medium ;;
+            *) xcrun simctl ui "$PHONE" appearance ${{ matrix.look }} ;;
+          esac
           xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState discharging \
             --batteryLevel 100 --cellularBars 4 --wifiBars 3
           # The keyboard of a new iPhone is covered by a lesson on how to swipe.
@@ -110,7 +119,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: ${{ matrix.tests }}-${{ matrix.look }}
+          name: pictures-${{ strategy.job-index }}-${{ matrix.look }}
           path: |
             apps/ios/shots
             apps/ios/test.log

@@ -57,7 +57,7 @@ struct WelcomeScreen: View {
           Text(isKeeping ? copy("auth.login.submit") : copy("iphone.welcome.start"))
             .frame(maxWidth: .infinity)
         }
-        .buttonStyle(.glassProminent)
+        .prominent()
         .matchedTransitionSource(id: isKeeping ? Way.signIn : .signUp, in: space)
         .accessibilityIdentifier("welcome-start")
 

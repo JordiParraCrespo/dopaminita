@@ -16,7 +16,7 @@ struct DopaminitaApp: App {
         .environment(\.copy, app.copy)
         .environment(\.isStill, app.isStill)
         .environment(\.locale, app.copy.locale)
-        .tint(.own)
+        .tint(.ownInk)
         .onReceive(NotificationCenter.default.publisher(for: AskIntent.isWanted)) { _ in
           app.cameBack()
         }

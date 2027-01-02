@@ -19,7 +19,7 @@ struct LockLiveActivity: Widget {
       return DynamicIsland {
         DynamicIslandExpandedRegion(.leading) { DopaminitaStill(now.mood, size: 56) }
         DynamicIslandExpandedRegion(.trailing) {
-          Clock(now: now).font(.system(.title, design: .rounded, weight: .bold))
+          Clock(now: now, width: 92).font(.system(.title, design: .rounded, weight: .bold))
         }
         DynamicIslandExpandedRegion(.center) {
           Text(now.title)
@@ -31,7 +31,7 @@ struct LockLiveActivity: Widget {
       } compactLeading: {
         DopaminitaStill(now.mood, size: 24)
       } compactTrailing: {
-        Clock(now: now).font(.caption.weight(.semibold)).frame(maxWidth: 46)
+        Clock(now: now, width: 46).font(.caption.weight(.semibold))
       } minimal: {
         DopaminitaStill(now.mood, size: 22)
       }
@@ -52,7 +52,7 @@ private struct Now {
     switch context.state {
     case .open(let names, let from, let until):
       if context.isStale || until <= Date() {
-        (title, mood, tint, span) = (widgetCopy("iphone.live.over"), .asleep, .own, nil)
+        (title, mood, tint, span) = (widgetCopy("iphone.live.over"), .asleep, .plush, nil)
       } else {
         title = widgetCopy("iphone.bar.open", ["things": names])
         (mood, tint, span) = (.open, .key, min(from, until)...until)
@@ -67,14 +67,14 @@ private struct OnLockScreen: View {
   let now: Now
 
   var body: some View {
-    HStack(spacing: 14) {
-      DopaminitaStill(now.mood, size: 62)
-      VStack(alignment: .leading, spacing: 8) {
+    VStack(spacing: 10) {
+      HStack(spacing: 14) {
+        DopaminitaStill(now.mood, size: 62)
         Text(now.title).font(.headline).lineLimit(2)
-        Left(now: now)
+        Spacer(minLength: 0)
+        Clock(now: now, width: 110).font(.system(.title, design: .rounded, weight: .bold))
       }
-      Spacer(minLength: 0)
-      Clock(now: now).font(.system(.title, design: .rounded, weight: .bold))
+      Left(now: now)
     }
     .foregroundStyle(.white)
     .padding(16)
@@ -84,12 +84,17 @@ private struct OnLockScreen: View {
 /// How long it stays open, or the sign that somebody is thinking about it.
 private struct Clock: View {
   let now: Now
+  /// A timer takes all the room there is, for the hours it may come to.
+  let width: CGFloat
 
   var body: some View {
     if let span = now.span {
       Text(timerInterval: span, countsDown: true)
         .monospacedDigit()
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
         .multilineTextAlignment(.trailing)
+        .frame(maxWidth: width, alignment: .trailing)
         .foregroundStyle(now.tint)
     } else {
       Image(systemName: now.mood == .asleep ? "lock.fill" : "key.fill").foregroundStyle(now.tint)

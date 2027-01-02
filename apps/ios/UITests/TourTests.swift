@@ -16,9 +16,10 @@ final class TourTests: Walk {
 
   func testEveryScreen() {
     Phone("welcome", language: language).picture("\(look)/welcome", with: "welcome-start")
-    for scene in ["setup", "ready", "waiting", "pin", "open", "refused", "alone"] {
+    for scene in ["setup", "ready", "waiting", "open", "refused", "alone"] {
       Phone(scene, language: language).picture("\(look)/\(scene)", with: "lock-bar")
     }
+    Phone("pin", language: language).picture("\(look)/pin", with: "pin")
 
     let guarding = Phone("guarding", language: language)
     guarding.picture("\(look)/guarding", with: "lock-bar")

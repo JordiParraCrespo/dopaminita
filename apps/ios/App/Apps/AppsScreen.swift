@@ -58,7 +58,7 @@ struct AppsScreen: View {
         PlushClip(.ask, size: 140)
       }
     } actions: {
-      Button(copy("lock.apps.add")) { app.sheet = .addApp }.buttonStyle(.glassProminent)
+      Button(copy("lock.apps.add")) { app.sheet = .addApp }.prominent()
     }
   }
 }
@@ -171,7 +171,7 @@ private struct BlockCard: View {
     } else {
       Label(copy("iphone.choose.button"), systemImage: "hand.tap.fill")
         .font(.caption.weight(.medium))
-        .foregroundStyle(Color.own)
+        .foregroundStyle(Color.ownInk)
     }
   }
 }

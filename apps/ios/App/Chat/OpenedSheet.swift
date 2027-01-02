@@ -32,7 +32,7 @@ struct OpenedSheet: View {
             } label: {
               Text(copy("extension.asleep.goIn", ["site": block.name])).frame(maxWidth: .infinity)
             }
-            .buttonStyle(.glassProminent)
+            .prominent()
           }
           Button {
             dismiss()

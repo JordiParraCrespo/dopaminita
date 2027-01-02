@@ -57,7 +57,7 @@ struct RequestCard: View {
       Button(copy("lock.request.aloneButton")) {
         Task { await alone.run(copy) { try await store.open(pin: nil) } }
       }
-      .buttonStyle(.glassProminent)
+      .prominent()
       .disabled(alone.isRunning)
     }
   }

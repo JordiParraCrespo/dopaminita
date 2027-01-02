@@ -12,6 +12,7 @@ struct FormSheet<Content: View, Submit: View>: View {
     NavigationStack {
       Form { content }
         .safeAreaBar(edge: .bottom) { submit }
+        .scrollEdgeEffectStyle(.soft, for: .bottom)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .cancellationAction) { CloseButton() } }
@@ -47,11 +48,15 @@ struct ProblemRow: View {
 /// The one thing a form is for: under it, and over the keyboard while there is one.
 struct SubmitButton: View {
   private let title: String
+  private let color: Color
   private let isRunning: Bool
   private let action: () -> Void
 
-  init(_ title: String, isRunning: Bool, action: @escaping () -> Void) {
+  init(
+    _ title: String, color: Color = .own, isRunning: Bool, action: @escaping () -> Void
+  ) {
     self.title = title
+    self.color = color
     self.isRunning = isRunning
     self.action = action
   }
@@ -65,7 +70,7 @@ struct SubmitButton: View {
       .font(.headline)
       .frame(maxWidth: .infinity)
     }
-    .buttonStyle(.glassProminent)
+    .prominent(color)
     .controlSize(.extraLarge)
     .allowsHitTesting(!isRunning)
     .padding(.horizontal, 20)

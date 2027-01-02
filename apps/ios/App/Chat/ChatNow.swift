@@ -64,7 +64,7 @@ private struct ChooseAgainCard: View {
       }
       Text(copy("iphone.choose.againBody")).font(.subheadline).foregroundStyle(.secondary)
       Button(copy("iphone.choose.button")) { app.choosing = blocks }
-        .buttonStyle(.glassProminent)
+        .prominent()
         .accessibilityIdentifier("choose-again")
     }
   }
@@ -99,7 +99,7 @@ private struct OpenCard: View {
         Button(copy("lock.open.closeNow")) {
           Task { await attempt.run(copy) { try await store.close(spell) } }
         }
-        .buttonStyle(.glassProminent)
+        .prominent()
         .disabled(attempt.isRunning)
         .accessibilityIdentifier("close-now")
       }
@@ -128,7 +128,7 @@ private struct RulesCard: View {
         Button(copy("lock.open.rulesDone")) {
           Task { await attempt.run(copy) { try await store.handOver() } }
         }
-        .buttonStyle(.glassProminent)
+        .prominent()
         .disabled(attempt.isRunning)
       }
       ProblemNote(attempt.problem)

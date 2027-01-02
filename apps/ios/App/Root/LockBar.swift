@@ -28,6 +28,7 @@ struct LockBar: View {
               .monospacedDigit()
               .fontWeight(.semibold)
               .contentTransition(.numericText(countsDown: true))
+              .animation(.smooth, value: context.date)
           }
         }
       }
