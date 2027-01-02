@@ -69,8 +69,8 @@ list() {}
 ```
 
 Use `@AllowAnyScope()` only for routes that expose nothing but the caller's own
-identity, its own work, or data already served to anonymous callers (in the
-starter, the `GET /health/capabilities` probe). Each one carries its reason in
+identity, its own work, or data already served to anonymous callers (the
+`GET /health/capabilities` probe). Each one carries its reason in
 `ANY_SCOPE` in `apps/api/src/__tests__/route-scope-coverage.spec.ts`, which is
 the current list.
 
@@ -90,9 +90,8 @@ the people in my directory", not "sign in as any of them".
 
 - **A route that hands over control or binds an identity needs a scope of
   its own**, never the area's `:write`. Impersonating a user, issuing a
-  credential or a delegated session, setting someone else's password,
-  transferring an organization's ownership: each is its own catalog entry
-  (or the `admin` group, above), named for the power it gives, and absent
+  credential or a delegated session, setting someone else's password: each is
+  its own catalog entry (or the `admin` group, above), named for the power it gives, and absent
   from every level that did not already grant it.
 - **A check that decides whether something dangerous may run fails
   closed.** A grant that cannot be read, an input that cannot be parsed, a
@@ -108,7 +107,7 @@ the people in my directory", not "sign in as any of them".
 
 ## Credential handling
 
-The starter accepts sessions only. A scoped credential is a module that binds
+Dopaminita accepts sessions only. A scoped credential is a module that binds
 `SCOPED_CREDENTIAL` (`ScopedCredentialPort` in `apps/api/src/auth`): the
 resolver asks it whether it recognises a bearer secret, and for the scope
 context the secret grants. Whatever implements the port holds to these:
@@ -128,8 +127,7 @@ context the secret grants. Whatever implements the port holds to these:
 
 ## Delegated sessions
 
-Façade modules (organizations, members, invitations, workspaces, admin) call
-`auth.api.*`, which resolves the caller from a Better Auth session. Scoped
+A façade module such as `profile` calls `auth.api.*`, which resolves the caller from a Better Auth session. Scoped
 credentials have none, so `ApiAuthGuard` mints a short-lived session for the
 owner and rewrites `Authorization` to it (accepted thanks to the `bearer`
 plugin). It is cached per credential for ten minutes.

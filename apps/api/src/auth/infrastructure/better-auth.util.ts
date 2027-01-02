@@ -96,8 +96,8 @@ function readApiError(err: APIError): BetterAuthFailure {
  * the catalog's.
  *
  * ```ts
- * const invokeOrganizationApi = betterAuthInvoker(mapOrganizationError);
- * const org = await invokeOrganizationApi(() => auth.api.createOrganization({ … }));
+ * const invokeProfileApi = betterAuthInvoker(mapProfileError);
+ * await invokeProfileApi(() => auth.api.changePassword({ … }));
  * ```
  */
 export function betterAuthInvoker(mapper: BetterAuthErrorMapper) {

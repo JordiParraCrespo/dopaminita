@@ -1,9 +1,9 @@
 # @dopaminita/api
 
-The NestJS REST API: authentication through Better Auth, organizations and
-invitations, users and roles, and profiles. Every response error is an RFC 7807 problem
-document; every endpoint carries Swagger decorators and a scope, from which
-`@dopaminita/api-client` is generated.
+The NestJS REST API: the lock, what it blocks, the guardians and their PINs, the
+devices that obey it, and the accounts behind them, through Better Auth. Every
+error is an RFC 7807 problem document; every endpoint carries Swagger decorators,
+from which `@dopaminita/api-client` is generated.
 
 ## Running it
 

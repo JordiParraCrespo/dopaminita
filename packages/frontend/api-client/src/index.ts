@@ -1,5 +1,5 @@
-export type { ApiClientConfig, AuthHeaders } from './configure';
-export { applyApiClientConfig, getAuthHeaders, rememberHeaders } from './configure';
+export type { ApiClientConfig } from './configure';
+export { applyApiClientConfig } from './configure';
 export * as heyApiQuery from './generated/@tanstack/react-query.gen';
 export { client as heyApiClient } from './generated/client.gen';
 export * as heyApiSdk from './generated/sdk.gen';

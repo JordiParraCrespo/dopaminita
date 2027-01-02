@@ -154,16 +154,15 @@ may add methods beyond the three interface ones for these cross-boundary shapes.
 
 ## Pluggable service pattern (backend packages)
 
-Pluggable backend packages (`@dopaminita/backend-email`, `-storage`, `-cache`,
-`-queue`) put an abstract class in front of what they do, and a service that
-can run on more than one driver (`email`, `storage`) follows this pattern:
+Pluggable backend packages (`@dopaminita/backend-email`, `-cache`, `-queue`)
+put an abstract class in front of what they do, and a service that can run on
+more than one driver (`email`) follows this pattern:
 
-1. **Abstract class** is the port (`EmailService`, `StorageService`)
-2. **One driver ships in the package** (`ConsoleEmailService`,
-   `LocalStorageService`); any other driver is a file of the app's
+1. **Abstract class** is the port (`EmailService`)
+2. **One driver ships in the package** (`ConsoleEmailService`); any other driver
+   is a file of the app's
 3. **`register(drivers)`** — the `@Global` DynamicModule takes the app's
-   driver map (`emailDrivers`, `storageDrivers` in `apps/api/src/config/`),
-   binds the port to the driver `<name>.provider` names and throws on a name
+   driver map (`emailDrivers` in `apps/api/src/config/`), binds the port to the driver `<name>.provider` names and throws on a name
    no driver answers to. The config schema accepts exactly the map's keys
 
 When adding a new pluggable service, follow this same pattern. Never hardcode a
@@ -238,22 +237,21 @@ design).
 
 ### Wrapping a third-party service
 
-When a module delegates to something with its own error vocabulary — as the
-organization and admin façades do with Better Auth — **do not pass the upstream
-error through**. Fold its code onto a catalog entry with a mapper, and keep the
+When a module delegates to something with its own error vocabulary — as
+`profile` does with Better Auth — **do not pass the upstream error through**. Fold its code onto a catalog entry with a mapper, and keep the
 original as an `upstreamCode` extension member. The vendor's sentence never
 goes in `detail`: that field is our own words, or absent. It goes in
 `AppError`'s `upstreamMessage`, which the filter logs, 4xx included, and never
 sends:
 
 ```typescript
-// organizations/infrastructure/organization-error.util.ts
-export const invokeOrganizationApi = betterAuthInvoker(mapOrganizationError);
+// profile/profile-error.mapper.ts
+export const invokeProfileApi = betterAuthInvoker(mapProfileError);
 ```
 
 Group upstream codes by **what a client would do about them**, not one-to-one:
-Better Auth has ~60 organization codes distinguished by the wording of an
-English sentence. A mapper must be **total** — match the codes worth branching
+Better Auth tells many of its codes apart only by the wording of an English
+sentence. A mapper must be **total** — match the codes worth branching
 on, then fall back on the HTTP status — so a code added by a future release
 still produces a documented problem instead of an unhandled 500.
 
@@ -276,15 +274,13 @@ success status the route does not answer, on a route with an id that documents
 no refusal, and on an error its own controller or handler raises and nobody
 documented. One raised deeper (a policy, a repository) is yours to add.
 
-### A new code needs four things
+### A new code needs three things
 
 A catalog entry alone is not enough. Adding one means:
 
 1. the entry in `apps/api/src/<module>/domain/<module>.errors.ts`;
 2. an `@ApiProblemResponse` on the endpoint that can raise it;
-3. a row in `apps/docs/docs/errors.md` — the problem `type` URI is an anchor on
-   that page, so an undocumented code points at a dead link;
-4. a message under `errors.byCode.<CODE>` in **every** locale in
+3. a message under `errors.byCode.<CODE>` in **every** locale in
    `packages/translations`, or the apps fall back to a generic sentence
    (`error-code-translations.spec.ts` fails without it).
 

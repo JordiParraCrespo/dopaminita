@@ -20,7 +20,6 @@ src/
 ├── metrics/        # Prometheus: the registry module, metric providers, HTTP request metrics
 ├── middleware/     # Nest middleware (RequestContextMiddleware)
 ├── pipes/          # validation & transform pipes
-├── requests/       # request-scoped helpers
 ├── services/       # shared base services
 ├── upstream/       # calling systems we do not run: rate-limit signals, the shared pause, the concurrency cap
 ├── interfaces/     # shared interfaces
@@ -38,8 +37,8 @@ src/
   message is the stable problem `title` — per-request specifics belong in
   `AppError`'s `detail`/`extensions`, never interpolated into the message. What
   a vendor said goes in `upstreamMessage`: logged, never sent. When
-  adding an error code, add a row to `apps/docs/docs/errors.md`: problem `type`
-  URIs are anchors on that page.
+  adding an error code, add its message under `errors.byCode` in every locale of
+  `packages/translations`.
 - **Metric labels are closed sets.** A label value comes from a list the code
   owns (a route group, a queue name, an outcome), never from a request: an id,
   a path or a user turns one series into millions. `HttpMetricsModule` takes

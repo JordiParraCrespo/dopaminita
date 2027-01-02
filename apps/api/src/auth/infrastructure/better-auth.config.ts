@@ -50,7 +50,6 @@ const adminUserIds = superadminIdsFromEnv();
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL ?? 'http://localhost:3001',
   basePath: '/api/auth',
-  disabledPaths: [],
   secret: process.env.BETTER_AUTH_SECRET,
   database: pool,
   trustedOrigins: [frontendUrl, ...extensionOrigins],
@@ -210,16 +209,6 @@ export const auth = betterAuth({
           } catch {
             // Roles table not migrated yet, or transient error — ignore.
           }
-          // Sign-up deliberately stops here: a new account holds nothing and
-          // belongs nowhere until it creates a workspace or an invitation puts
-          // it in one. This used to provision a personal organization with an
-          // `owner` membership, which read as generosity and was the opposite —
-          // the default `user` role grants none of the CRM, so the account
-          // owned an organization it had no permission to open, and the
-          // dashboard the app redirects to answered 403 on the first screen
-          // after registering. Creating an organization is now what grants
-          // access to it (see `CreateOrganizationCommandHandler`), so the two are
-          // one act instead of two mechanisms that disagreed.
         },
       },
     },
@@ -255,10 +244,9 @@ export const auth = betterAuth({
       // The account name an authenticator app files the code under.
       issuer: process.env.TWO_FACTOR_ISSUER || 'Dopaminita',
     }),
-    // Accepts `Authorization: Bearer <session token>`. Used by the API's own
-    // auth guard, which mints a short-lived delegated session for a scoped
-    // credential so the organization/admin façades — which resolve the caller
-    // through Better Auth — keep working for API tokens.
+    // Accepts `Authorization: Bearer <session token>`: the iPhone app keeps its
+    // session in the Keychain, where its extensions can read it too, and no
+    // cookie jar is shared between them.
     bearer(),
   ],
 });

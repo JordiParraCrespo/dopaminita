@@ -6,9 +6,8 @@ import { SessionRestoreError } from '@/features/auth/components/session-restore-
 /**
  * Holds the app until a persisted session is known.
  *
- * Rehydrates a persisted session (tokens in localStorage) before the router's
- * route guards run, so a returning/refreshing authenticated user isn't bounced
- * to /login. Mirrors the mobile root AuthGate, which gates on the same query.
+ * Restores the session before the router's route guards run, so someone who is
+ * signed in and comes back or reloads isn't bounced to /login.
  * `isPending`, not `isLoading`: under `PersistQueryClientProvider` a query
  * sits idle while the persisted cache is restored, and `isLoading` (pending
  * *and* fetching) is false for that window. Gating on it mounted the router

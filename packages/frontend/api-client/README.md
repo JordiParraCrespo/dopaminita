@@ -15,8 +15,8 @@ pnpm generate:api-client   # from the repo root
 This runs `@hey-api/openapi-ts` against `apps/api/openapi.json` (config in
 `openapi-ts.config.ts`). Output lands in `src/generated/` (SDK, types, TanStack
 Query `queryOptions` / `queryKeys`). Screens still go through
-`@dopaminita/frontend-core`, `-consumer` and `-admin` wrappers so persist policy
-and entity mapping stay in one place.
+`@dopaminita/frontend-core` and `-consumer` wrappers so persist policy and
+entity mapping stay in one place.
 
 Regenerate after any change to an API endpoint or its Swagger decorators. It
 needs no database, Redis or `.env`: the API boots its module graph without
@@ -27,8 +27,7 @@ legacy class client under `src/data-access/` remains until call sites finish
 moving to the SDK; nothing regenerates its services, and they import their
 DTOs from `src/generated/types.gen.ts`. The post-processing step
 (`scripts/openapi-postprocess.mjs`) writes `src/index.ts`, which exports every
-DTO the API describes by name, so a plugin that adds an endpoint reaches
-consumers through its `regenerate` step without anyone editing this package.
+DTO the API describes by name.
 
 ## What's inside
 
@@ -46,5 +45,5 @@ axios) here. This is deliberate; see the `"//"` note in `package.json`.
 
 ## Consumed by
 
-`@dopaminita/frontend-core`, `@dopaminita/frontend-consumer` and `@dopaminita/frontend-admin`
-(each wires the client into its own data-access layer).
+`@dopaminita/frontend-core` and `@dopaminita/frontend-consumer` (each wires the
+client into its own data-access layer), and the extension's service worker.

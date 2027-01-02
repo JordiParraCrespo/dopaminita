@@ -15,14 +15,6 @@
  * The edges are dependency-cruiser's, read with the same parser and tsconfig
  * as `pnpm --filter @dopaminita/api arch`, so the two checks never disagree on what
  * imports what. Run with `pnpm check:api-structure`.
- *
- * Optional modules. The starter's own (`organizations`) are entries and edges
- * like any other, and its `features.json` entry removes them on a prune with
- * `json` edits, so a pruned project's graph is exact. A plugin's module is
- * held once the graph names it — the plugin carries its entry and edges as
- * `json` edits of its own. Until it does, a module that `features.json` gives
- * to a plugin and the graph does not name is left out, in both directions,
- * and named in the output, so installing an older plugin does not fail here.
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -120,31 +112,12 @@ function moduleCycles(graph) {
 }
 
 /**
- * The API modules `features.json` gives to an installed plugin, read from the
- * entry's `paths` (`apps/api/src/<module>`). Empty when there is no manifest.
- */
-function pluginModules(featuresFile) {
-  if (!featuresFile || !existsSync(featuresFile)) return new Set();
-  const { features = {} } = JSON.parse(readFileSync(featuresFile, 'utf8'));
-  const owned = new Set();
-  for (const feature of Object.values(features)) {
-    if (!feature?.plugin) continue;
-    for (const path of feature.paths ?? []) {
-      const match = /^apps\/api\/src\/([^/]+)\/?$/.exec(path);
-      if (match) owned.add(match[1]);
-    }
-  }
-  return owned;
-}
-
-/**
  * Check `apiDir`'s `src` against its `module-graph.json`. Returns the
- * failures, each `{ kind, message }`, and the plugin modules left out.
+ * failures, each `{ kind, message }`.
  *
  * @param {string} apiDir
- * @param {{ featuresFile?: string }} [options]
  */
-export async function checkModuleGraph(apiDir, { featuresFile } = {}) {
+export async function checkModuleGraph(apiDir) {
   const errors = [];
   const fail = (kind, message) => errors.push({ kind, message });
   const modules = readdirSync(join(apiDir, 'src'), { withFileTypes: true })
@@ -159,26 +132,17 @@ export async function checkModuleGraph(apiDir, { featuresFile } = {}) {
     );
     listed[from] = [];
   }
-  const named = new Set(Object.keys(listed));
-  const unheld = new Set(
-    [...pluginModules(featuresFile)].filter((name) => modules.includes(name) && !named.has(name)),
-  );
   const actual = await moduleImports(apiDir, modules);
   for (const [from, targets] of actual) {
-    if (unheld.has(from)) continue;
     for (const [to, file] of targets) {
-      if (unheld.has(to) || listed[from]?.includes(to)) continue;
+      if (listed[from]?.includes(to)) continue;
       fail(
         'module-dependency-unlisted',
         `src/${from} imports from ${to} (${file}), which module-graph.json does not list: add "${to}" under "${from}" in apps/api/module-graph.json if the coupling is meant, or import through a port instead`,
       );
     }
   }
-  const held = [...actual].filter(([name]) => !unheld.has(name));
-  const heldGraph = new Map(
-    held.map(([name, targets]) => [name, new Map([...targets].filter(([to]) => !unheld.has(to)))]),
-  );
-  for (const steps of moduleCycles(heldGraph)) {
+  for (const steps of moduleCycles(actual)) {
     const path = [steps[0].from, ...steps.map(({ to }) => to)].join(' → ');
     const files = steps.map(({ from, to }) => `${actual.get(from).get(to)} imports from ${to}`);
     fail(
@@ -195,13 +159,11 @@ export async function checkModuleGraph(apiDir, { featuresFile } = {}) {
       );
     }
   }
-  return { errors, unheld: [...unheld].sort() };
+  return errors;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { errors, unheld } = await checkModuleGraph(join(root, 'apps/api'), {
-    featuresFile: join(root, 'scripts/starter/features.json'),
-  });
+  const errors = await checkModuleGraph(join(root, 'apps/api'));
   if (errors.length > 0) {
     for (const { kind, message } of errors) console.error(`✗ [${kind}] ${message}`);
     process.exit(1);
@@ -212,9 +174,4 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   console.log(
     `API module graph: ${edges.flat().length} listed dependencies, all in use, none unlisted, no cycles.`,
   );
-  if (unheld.length > 0) {
-    console.log(
-      `  Not held: ${unheld.join(', ')} — a plugin's module the graph does not name yet; its plugin's json edits add the entry.`,
-    );
-  }
 }

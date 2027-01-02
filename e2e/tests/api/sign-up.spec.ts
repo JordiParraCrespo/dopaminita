@@ -1,11 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { newContext, newUser, signedUpContext, signUp, VALID_PASSWORD } from '../../support/auth';
-import {
-  findOrganizationsForUser,
-  findRoleNames,
-  findTeamsForUser,
-  findUserByEmail,
-} from '../../support/db';
+import { findRoleNames, findUserByEmail } from '../../support/db';
 import { waitForEmailUrl } from '../../support/mail';
 
 test.describe('sign-up', () => {
@@ -46,32 +41,6 @@ test.describe('sign-up', () => {
     const { userId } = await signedUpContext('role');
     // Best-effort in a database hook, so give it a moment to land.
     await expect.poll(async () => findRoleNames(userId), { timeout: 10_000 }).toContain('user');
-  });
-
-  /**
-   * The inverse of what this file used to assert.
-   *
-   * Sign-up provisioned a personal organization and a "General" workspace until
-   * the account got them by creating one instead — the hook handed out an
-   * organization the default `user` role could not open, so registering landed
-   * on a dashboard that answered 403 (see the note in
-   * `apps/api/src/auth/infrastructure/better-auth.config.ts`). These two specs kept asserting the old
-   * behaviour and had been failing ever since; nothing ran them. Re-pointed at
-   * the contract that replaced it, so re-introducing the hook fails here.
-   *
-   * The other half — onboarding turning a bare account into a workspace — is
-   * `e2e/tests/web/onboarding.spec.ts`.
-   */
-  test('provisions nothing: an account belongs nowhere until onboarding', async () => {
-    const { userId } = await signedUpContext('org');
-
-    // The provisioning under test ran in an after-create database hook, a beat
-    // behind the response. Wait that beat out before reading, or this would
-    // pass just as happily with the hook back in place.
-    await new Promise((resolve) => setTimeout(resolve, 1_000));
-
-    expect(await findOrganizationsForUser(userId)).toEqual([]);
-    expect(await findTeamsForUser(userId)).toEqual([]);
   });
 
   test('sends verification and welcome email on sign-up', async () => {

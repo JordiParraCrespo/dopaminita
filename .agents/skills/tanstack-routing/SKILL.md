@@ -1,12 +1,11 @@
 ---
 name: tanstack-routing
-description: Routing in the web app (apps/web), which uses TanStack Router with file-based routing. Use this whenever you add, move, rename, split or delete a route file, touch routeTree.gen.ts or tsr.config.json, or debug a route that renders the wrong layout or a URL that changed when it should not have. Not for apps/mobile, which routes with expo-router.
+description: Routing in the web app (apps/web), which uses TanStack Router with file-based routing. Use this whenever you add, move, rename, split or delete a route file, touch routeTree.gen.ts or tsr.config.json, or debug a route that renders the wrong layout or a URL that changed when it should not have.
 ---
 
 # Routing in the web app
 
-`apps/web` (and `apps/admin-web`, with that plugin) is a TanStack Router SPA
-with file-based routing: the files under `src/routes/` are the route tree, and
+`apps/web` is a TanStack Router SPA with file-based routing: the files under `src/routes/` are the route tree, and
 `src/routeTree.gen.ts` is generated from them. A file's name decides two
 things at once, its **URL** and the **layout chain** that renders it, so a
 rename is a URL change. URLs live in bookmarks, e2e specs, the API's email
@@ -60,5 +59,4 @@ under the wrong layout. For every URL you did change, grep `e2e/tests/web/`,
 API's email links (`apps/api`).
 
 Then the usual checks: `pnpm turbo run build --filter=@dopaminita/web` (routes,
-`tsc -b`, Vite), `pnpm arch`, `pnpm check:structure`, `pnpm check:bundle`, and
-`pnpm starter:check` when the route belongs to an optional feature.
+`tsc -b`, Vite), `pnpm arch`, `pnpm check:structure` and `pnpm check:bundle`.

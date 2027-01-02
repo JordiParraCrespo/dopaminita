@@ -21,9 +21,8 @@ import { apiBaseUrl, webAppUrl } from '@/runtime/env';
  */
 export const authClient = createAuthClient({
   baseURL: `${apiBaseUrl}/api/auth`,
-  // The shared plugin set (additional user fields, admin, two-factor,
-  // organizations) comes from @dopaminita/auth so the client types stay in
-  // lockstep with the server.
+  // The shared plugin set (additional user fields, admin, two-factor) comes
+  // from @dopaminita/auth so the client types stay in lockstep with the server.
   plugins: [...sharedClientPlugins()],
 });
 
@@ -107,10 +106,5 @@ export const extensionAuthClient: IAuthClient = {
 
   async getSession() {
     return toAuthSession(await authClient.getSession());
-  },
-
-  // The browser sends the session cookie on every request to the API's host.
-  async getAuthHeaders() {
-    return {};
   },
 };

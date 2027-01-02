@@ -276,21 +276,16 @@ test("a vendor's announced date is a fact about the world, not a decision date",
   );
 });
 
-test("the starter's markers and the tools' directives are never flagged", () => {
+test("the tools' directives are never flagged", () => {
   assert.deepEqual(
     hits(
       [
-        '// dopaminita:begin web|mobile',
-        'export const a = 1;',
-        '// dopaminita:end web|mobile',
-        '// dopaminita:plugins ci-checks',
         '// biome-ignore lint/suspicious/noExplicitAny: the SDK types it as any',
         '// @ts-expect-error -- the vendor types lag the runtime',
         'export const b: any = 1;',
         'export const C = () => (',
         '  <div>',
-        '    {/* dopaminita:begin organizations */}',
-        '    {/* dopaminita:end organizations */}',
+        '    {/* biome-ignore lint/a11y/noAutofocus: the page is this field */}',
         '  </div>',
         ');',
       ].join('\n'),

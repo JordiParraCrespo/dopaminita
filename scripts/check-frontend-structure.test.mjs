@@ -135,10 +135,9 @@ test('a fixed limit is reported in every client of the API, wherever its source 
     { 'src/features/things/hooks/use-names.ts': CAPPED },
     {
       'packages/frontend/consumer/src/modules/things/things.repository.ts': CAPPED,
-      // An Expo app has no src/: its screens are at the app's root.
       'apps/phone/package.json': JSON.stringify({ dependencies: { '@dopaminita/shared': '*' } }),
-      'apps/phone/features/things/screens/things.tsx': CAPPED,
-      'apps/phone/ios/build.ts': CAPPED,
+      'apps/phone/src/features/things/screens/things.tsx': CAPPED,
+      'apps/phone/src/generated/client.ts': CAPPED,
       // The server of the lists, and an app that calls no API.
       'apps/api/package.json': JSON.stringify({ dependencies: { '@dopaminita/shared': '*' } }),
       'apps/api/src/app.module.ts': CAPPED,
@@ -148,8 +147,11 @@ test('a fixed limit is reported in every client of the API, wherever its source 
   );
   assert.match(report, /apps\/web\/src\/features\/things\/hooks\/use-names\.ts:1: a fixed `limit`/);
   assert.match(report, /things\.repository\.ts:1: a fixed `limit`/);
-  assert.match(report, /apps\/phone\/features\/things\/screens\/things\.tsx:1: a fixed `limit`/);
-  assert.doesNotMatch(report, /app\.module\.ts|example\.tsx|ios\/build\.ts/);
+  assert.match(
+    report,
+    /apps\/phone\/src\/features\/things\/screens\/things\.tsx:1: a fixed `limit`/,
+  );
+  assert.doesNotMatch(report, /app\.module\.ts|example\.tsx|generated\/client\.ts/);
 });
 
 test('a fixed limit with its bound named passes', () => {

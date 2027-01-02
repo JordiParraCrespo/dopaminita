@@ -7,8 +7,6 @@
  * APIs, so the directories that hold each context are import boundaries.
  */
 const base = require('@dopaminita/tsconfig/depcruise/frontend-app.cjs')({
-  product: 'consumer',
-  platform: 'web',
   routes: 'src/entrypoints',
   features: 'src/features',
 });

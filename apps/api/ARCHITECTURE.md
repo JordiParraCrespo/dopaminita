@@ -80,12 +80,11 @@ they are the ones that decay first:
    are `domain/*.policy.ts` or `*.factory.ts`. Something that calls out of the
    process is a port plus an adapter. Something a route reaches is a use case.
    Work that needs ports but is not a use case — building an ability, asserting
-   a grant is permitted, resolving which organization a request acts in — is
-   `application/`. The same goes for `entities/`, `utils/`, `common/`,
+   a grant is permitted — is `application/`. The same goes for `entities/`, `utils/`, `common/`,
    `types/`, `interfaces/` and every other bucket named after nothing.
 2. **A use case is a directory, and every file in it carries its name.**
    `commands/update-user/` holds `update-user.command.ts` and
-   `update-user.service.ts`, not `command.ts` and `handler.ts`. A message and
+   `update-user.command-handler.ts`, not `command.ts` and `handler.ts`. A message and
    its handler come as a pair. A slice with only a controller is one that
    dispatches another slice's message — legitimate, and the only way to have a
    controller without a handler beside it.
@@ -193,7 +192,7 @@ outbox by the repository inside the same transaction as the write**, then
 cleared after commit. The outbox relay delivers the row to `EventEmitter2`
 (keyed by class name) after commit — immediately via a post-commit wake, with a
 background poll reclaiming rows whose process died first. See
-`.claude/rules/nestjs-architecture.md` ("Event-driven async processing").
+`.agents/rules/nestjs-architecture.md` ("Event-driven async processing").
 
 ### Repository port + adapter (`database/`)
 
@@ -325,7 +324,7 @@ the domain. Manual checklist:
 5. `*.module.ts` — import `CqrsModule` + `TypeOrmModule.forFeature([OrmEntity])`,
    register handlers, bind `{ provide: X_REPOSITORY, useClass: XRepository }`.
 6. Reuse Zod schemas from `@dopaminita/shared` for request DTOs.
-7. After endpoint changes: `pnpm generate:api-client`. Add a changeset.
+7. After endpoint changes: `pnpm generate:api-client`.
 8. `pnpm check:api-structure` and `pnpm --filter @dopaminita/api arch` must pass.
 
 A module whose records live in an external system skips steps 1 and 2: there is
@@ -370,7 +369,7 @@ to be named for the layer it is in: Better Auth's configured instance is
 `throttling/infrastructure/redis-throttler.adapter.ts`.
 
 The same applies to a module that wraps an external system it does not own.
-Better Auth owns the organization and admin tables, so there is no aggregate to
+Better Auth owns the accounts and their sessions, so there is no aggregate to
 write — but there is a **port** describing what the application needs from it,
 a **gateway** in `infrastructure/` that speaks to it, and a use-case slice per
 operation. "We don't own the data" is a reason to have a port, not a reason to
@@ -395,10 +394,8 @@ graph can still be unnavigable.
   against fails, so a new coupling between features is a reviewed edit to
   that file; a listed edge nothing uses any more fails until it is deleted, so
   the graph only shrinks on its own. Modules that import each other in a cycle
-  fail, listed or not and for a type alone; the kernel is outside that too. An optional feature's entry and edges are
-  `json` edits of its `features.json` entry, so a prune takes them out and a
-  plugin install puts its own in; a plugin's module the graph does not name
-  yet is left out and named in the output. Run `pnpm check:api-structure`.
+  fail, listed or not and for a type alone; the kernel is outside that too. Run
+  `pnpm check:api-structure`.
 - **`.dependency-cruiser.cjs`** encodes the boundaries (domain purity, no
   outward domain imports, handlers use ports not adapters, controllers go
   through the bus, TypeORM and Better Auth stay behind adapters, no cross-slice

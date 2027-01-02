@@ -1,13 +1,11 @@
 import type { Role } from '@dopaminita/shared';
 
 /**
- * Platform-agnostic authentication client contract.
+ * The authentication client contract.
  *
- * Each platform (web / mobile) builds a Better Auth client with the plugins it
- * needs (the Expo plugin + SecureStore on mobile, browser cookies on web) and
- * adapts it to this interface, which is then injected into the DI container.
- * Keeping the boundary here means the rest of the frontend package never
- * imports `better-auth` directly.
+ * Each app builds a Better Auth client and adapts it to this interface, which
+ * is then injected into the DI container. Keeping the boundary here means the
+ * rest of the frontend packages never import `better-auth` directly.
  */
 export interface AuthSessionUser {
   id: string;
@@ -95,8 +93,7 @@ export interface IAuthClient {
   signUp(params: SignUpParams): Promise<void>;
   /**
    * Start the OAuth flow for a social provider, by the id Better Auth knows it
-   * by. On web this redirects the
-   * browser; on mobile it opens an auth session and deep-links back.
+   * by: it redirects the browser.
    *
    * `intent` defaults to `'sign-in'`, which the API refuses for an identity
    * that has no account here. Only the register screens pass `'sign-up'`.
@@ -112,10 +109,4 @@ export interface IAuthClient {
   changePassword(currentPassword: string, newPassword: string): Promise<void>;
   /** Return the current session, or `null` if not authenticated. */
   getSession(): Promise<AuthSession | null>;
-  /**
-   * Extra headers used to authenticate non-auth REST calls (the generated
-   * `@dopaminita/api-client`). On native this carries the Better Auth session
-   * cookie from SecureStore; on web it is empty and the browser sends cookies.
-   */
-  getAuthHeaders(): Promise<Record<string, string>>;
 }

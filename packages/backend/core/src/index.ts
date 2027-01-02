@@ -43,7 +43,7 @@ export {
 } from './logging/pino-http-options';
 export { QuietBootLogger } from './logging/quiet-boot.logger';
 export { UserContextInterceptor } from './logging/user-context.interceptor';
-export { HTTP_LATENCY_BUCKETS_SECONDS, MILLISECOND_LATENCY_BUCKETS } from './metrics/buckets';
+export { HTTP_LATENCY_BUCKETS_SECONDS } from './metrics/buckets';
 export {
   HTTP_METRICS_MAX_GROUPS,
   HTTP_METRICS_MAX_RULES,
@@ -70,10 +70,6 @@ export { MetricsModule, type MetricsModuleOptions } from './metrics/metrics.modu
 export { RequestContextMiddleware } from './middleware/request-context.middleware';
 export { SanitizePipe } from './pipes/sanitize.pipe';
 export { ZodValidationPipe } from './pipes/zod-validation.pipe';
-export {
-  PaginatedRequest,
-  paginationSchema,
-} from './requests/paginated.request';
 export {
   CapabilitiesService,
   type CapabilityMap,

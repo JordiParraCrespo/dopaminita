@@ -119,7 +119,7 @@ export class PublishArticleHttpController {
 
 ### An endpoint a client gates a destination on declares its rules once
 
-Some endpoints are the thing a client hides a link behind — members, roles.
+Some endpoints are the thing a client hides a link behind, such as the roles.
 Their `@CheckPolicies` is declared once, in
 `ENDPOINT_POLICIES` (`packages/shared/src/permissions/endpoint-policies.ts`),
 and asserted by `apps/api/src/auth/__tests__/endpoint-policies.spec.ts`: it
@@ -132,9 +132,8 @@ build would notice. `GET /users/me/permissions` serves the caller's effective
 rules so the client can apply the same catalog.
 
 The catalog is keyed by **endpoint**, and holds no client's route paths: a URL
-belongs to the app that mounts it, and the web, control-plane and mobile apps
-reach these handlers under different names. A nav row that gates on one of
-these reads `ENDPOINT_POLICIES[<endpoint>]` where the row is declared.
+belongs to the app that mounts it. A nav row that gates on one of these reads
+`ENDPOINT_POLICIES[<endpoint>]` where the row is declared.
 
 If an endpoint's data moves to a different handler, move its entry in
 `HANDLERS` there too. The test is only as honest as the handler it is pointed
@@ -220,37 +219,22 @@ from the legacy `user.role` column.
   **replaces** a person's assignments locks their `user` row first
   (`lockAssignmentsOf`): two replacements that each delete what they see and
   insert their own leave both sets.
-- After changing role/assignment endpoints, run `pnpm generate:api-client` and
-  add a changeset.
+- After changing role/assignment endpoints, run `pnpm generate:api-client`.
 
-## Organizations, workspaces & super-admin (Better Auth plugins)
+## The super-admin (Better Auth's `admin` plugin)
 
-> Optional: the `organizations` feature in `scripts/starter/features.json`.
-> Without it every role assignment is global; the super-admin half below
-> still applies.
+Configured in `apps/api/src/auth/infrastructure/better-auth.config.ts`; its
+routes live under `/api/auth/admin/*`, not in NestJS controllers.
 
-Multi-tenancy and super-admin are provided by Better Auth's **`admin`** and
-**`organization`** plugins, configured in `apps/api/src/auth/infrastructure/better-auth.config.ts`. Their
-endpoints live under `/api/auth/*` (not NestJS controllers). The organization
-plugin's writes (roster, invitations, workspaces, organization
-create/update/delete) are closed to HTTP clients (`disabledPaths`, listed in
-`auth/infrastructure/closed-auth-paths.util.ts`): they change the roster
-without the application role, so clients go through the `/v1` façade, whose
-gateways call `auth.api.*`, which `disabledPaths` does not touch. A new write
-route Better Auth ships is added to that list (`closed-auth-paths.spec.ts`
-fails until it is). The admin plugin's routes and the organization reads stay
-open to the `adminClient()` / `organizationClient()` client plugins.
-
-- **Super-admin** — the `admin` plugin (`adminRoles: ['superadmin','admin']`)
-  gates `/api/auth/admin/*` (list/ban/impersonate/set-role) by the user's `role`
-  column. `set-role` (and a `role` on create or update) is the `superadmin`'s
-  alone: an `admin` holding it could make itself one (`admin-roles.util.ts`).
-  A `superadmin` system role is seeded; `BETTER_AUTH_ADMIN_USER_IDS`
-  bootstraps break-glass super admins by id. This is **separate** from CASL: CASL
-  still governs the app's own REST routes.
-- **An `admin` never touches a superadmin** — a superadmin is an account whose
-  `user.role` names `superadmin`, or one `BETTER_AUTH_ADMIN_USER_IDS` names.
-  Permissions say what a caller may do, never to whom, so each door asks
+- **It is gated by the `role` column of the user** (`adminRoles:
+  ['superadmin', 'admin']`): list, ban, impersonate, set a role. `set-role` (and
+  a `role` on create or update) is the `superadmin`'s alone: an `admin` holding
+  it could make itself one (`admin-roles.util.ts`). `BETTER_AUTH_ADMIN_USER_IDS`
+  names break-glass super-admins by id. This is **separate** from CASL, which
+  governs the app's own REST routes.
+- **An `admin` never touches a superadmin**: an account whose `user.role` names
+  `superadmin`, or one `BETTER_AUTH_ADMIN_USER_IDS` names. Permissions say what a
+  caller may do, never to whom, so each door asks
   (`auth/domain/superadmin-protection.policy.ts` is the rule):
   - `/api/auth/admin/*` and `auth.api.*`: `protectSuperadmins` wraps the admin
     plugin and refuses with `SUPERADMIN_PROTECTED`. It finds the account by
@@ -263,60 +247,17 @@ open to the `adminClient()` / `organizationClient()` client plugins.
     `UsersModule`) before it writes: `USER_005`.
   - The global `superadmin` role is edited by a superadmin only
     (`RoleGrantPolicy.assertCanModify`, `ROLE_009`).
-- **Two role stores, kept in sync** — the admin plugin's `set-role` writes the
-  single `user.role` column; the app's dynamic RBAC lives in the `user_role`
-  join. `AbilityFactory` builds the CASL ability from the **union** of both (the
-  join roles _and_ the `user.role` column's role), so an admin-plugin promotion
-  flows into CASL and vice-versa. A superadmin is the exception: their ability
-  comes from the global `superadmin` role alone, because a deny beats every allow
-  and an `admin` may edit the roles everybody holds. Fine-grained per-role permissions still come
-  from `user_role` (assign via `PUT /v1/users/:userId/roles`); `user.role` is a
-  single system-role name for admin-plugin gating.
-- **Organizations / members / invitations** — the `organization` plugin owns the
-  `organization`, `member`, `invitation` tables. **Sign-up provisions nothing**:
-  a new account belongs to no organization until it creates one or an
-  invitation puts it in one, and the session's `activeOrganizationId` /
-  `activeTeamId` stay null until then (the web app sends such an account to
-  onboarding, where it creates its first workspace). The default `user` role
-  can *read* the organizations it belongs to and *create* one. Both paths that
-  create a membership write the org-scoped application role — the tenant
-  `owner` system role for a Better Auth owner/admin, `user` for a member
-  in the same breath — `AcceptInvitationCommandHandler` for a workspace someone
-  joins, `CreateOrganizationCommandHandler` for one the caller makes (which also
-  provisions the "General" workspace) — so "you are a member" and "you may work
-  here" are never set separately. `owner` grants organization resources only
-  (Organization/Member/Invitation/Workspace/Role, conditioned on
-  `${activeOrganizationId}`) and never `manage all` or `User`: assigned
-  org-scoped, a `manage all` role is unioned into the ability whenever that
-  organization is active, and every non-tenant route that checks only
-  action + subject (`DELETE /users/:id`) would open to
-  whoever created a workspace. `RoleGrantPolicy.assertCanModify` is the
-  row-level half for roles — a global role never matches the owner's
-  conditioned `manage Role`, so tenants cannot edit the platform's roles. Provisioning behind the account's back is
-  what made a self-service sign-up the owner of an organization it had no
-  permission to read. Invitation emails go through the BullMQ email queue
-  (`EmailService.sendInvitation`).
-- **First-class REST façade** — `apps/api/src/organizations/` exposes the
-  plugin's operations as typed, Swagger-documented, CASL-guarded endpoints
-  (`/v1/organizations`, `/v1/organizations/:id/members`,
-  `/v1/organizations/:id/invitations` + `/v1/invitations`, `/v1/workspaces`) so
-  they land in the generated `@dopaminita/api-client`. It is a **delegating
-  façade**: it calls `auth.api.*` (via `auth/infrastructure/better-auth.util.ts`
-  — `betterAuthHeaders` + `invokeBetterAuth`) rather than writing the tables,
-  so Better Auth stays the single source of truth. There is no app-owned
-  aggregate, but the module contract still applies: a port per plugin part
-  plus a gateway in `infrastructure/` (`organization-auth`, `invitation-auth`,
-  `workspace-auth`), one use-case slice per operation, and
-  `application/membership-access.policy.ts` for the one rule the app adds —
-  the org-scoped application role that goes with a membership.
-- **Workspaces = teams** — modelled on the org plugin's teams feature
-  (`team` / `teamMember`).
-- **Org-scoped CASL** — `PoliciesGuard` builds the ability for the route's
-  organization or else `session.activeOrganizationId`, through
-  `AbilityPort.forRequest`. Scope tenant
-  resources with a condition placeholder:
-  `{ action: 'read', subject: 'Article', conditions: { organizationId: '${activeOrganizationId}' } }`,
-  then enforce per-row in the handler via `request.ability.can('read', subject('Article', row))`.
-- **Lockout protection** — a system role that grants `manage all` cannot have
-  that rule removed (`RoleErrors.ADMIN_LOCKOUT`, enforced in the update-role
-  command handlers via `RoleEntity.grantsFullAccess`).
+- **Two role stores, kept in step.** `set-role` writes the single `user.role`
+  column; the app's roles live in the `user_role` join. `AbilityFactory` builds
+  the ability from the **union** of both. A superadmin is the exception: their
+  ability comes from the global `superadmin` role alone, because a deny beats
+  every allow and an `admin` may edit the roles everybody holds.
+- **Lockout protection.** A system role that grants `manage all` cannot have that
+  rule removed (`RoleErrors.ADMIN_LOCKOUT`, through `RoleEntity.grantsFullAccess`).
+
+## Organizations: the columns are there, and nothing sets them
+
+`user_role.organizationId`, the session's `activeOrganizationId` and the
+`${activeOrganizationId}` placeholder let a role hold inside one organization
+only. Dopaminita has none: every assignment is global, and a lock belongs to one
+person. Do not build on them without deciding to have organizations first.

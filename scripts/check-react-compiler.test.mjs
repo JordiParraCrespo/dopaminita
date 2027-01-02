@@ -30,7 +30,7 @@ for (const [name, source] of Object.entries(FIXTURES))
 after(() => rmSync(root, { recursive: true, force: true }));
 
 for (const target of TARGETS) {
-  describe(`${target.app} (${target.compiler})`, () => {
+  describe(target.app, () => {
     it('reports the function it leaves uncompiled, and only that one', async (t) => {
       const compile = await loadCompiler(target);
       if (!compile) return t.skip(`${target.app}'s compiler is not installed`);

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * The frontend layout contract, checked. Everything here is a rule that broke
- * in a project built from this starter once it was left to prose:
+ * The frontend layout contract, checked. Everything here is a rule that breaks
+ * once it is left to prose:
  *
  *  - a feature is named after a module of the kernel or of the app's product
  *    package (or is on the app's short allowlist), never after a screen
  *  - a feature holds only the kind directories, and a kind directory holds
  *    files, never a sub-directory
  *  - a route file composes; past 120 lines it contains
- *  - an app never re-creates a file the platform kit already ships
+ *  - an app never re-creates a file the kit already ships
  *  - a client asks the API for a page of a list, never a fixed slice of it
  *  - every workspace package carries a README.md and an AGENTS.md, every
  *    frontend app and package an ARCHITECTURE.md, and every AGENTS.md points
@@ -74,7 +74,7 @@ const APPS = [
     kit: 'web',
   },
 ];
-/** The platform kits, documented like the apps they serve. */
+/** The kit, documented like the apps it serves. */
 const KITS = ['packages/frontend/web'];
 
 function* walk(dir) {
@@ -421,7 +421,7 @@ for (const { app, routes, features, product, allow, kit } of APPS) {
       const base = file.split('/').pop();
       if (!APP_CONFIG_FILES.includes(base)) {
         fail(
-          `${relative(root, file)}: an app's lib/ holds only ${APP_CONFIG_FILES.join(', ')}. A helper two screens use belongs in the platform kit; one screen's belongs in its feature's lib/`,
+          `${relative(root, file)}: an app's lib/ holds only ${APP_CONFIG_FILES.join(', ')}. A helper two screens use belongs in the kit; one screen's belongs in its feature's lib/`,
         );
       }
     }
@@ -446,7 +446,7 @@ for (const { app, routes, features, product, allow, kit } of APPS) {
   for (const legacy of ['src/components', 'components']) {
     if (existsSync(join(appDir, legacy)))
       fail(
-        `${app}/${legacy}: components live in ${features}/<module>/<kind>/ or in the platform kit, not at the app root`,
+        `${app}/${legacy}: components live in ${features}/<module>/<kind>/ or in the kit, not at the app root`,
       );
   }
 }
@@ -454,9 +454,9 @@ for (const { app, routes, features, product, allow, kit } of APPS) {
 // A list that grows is paged by the API: `list-reads.mjs` fails a fixed `limit`
 // and a pager drawn in the browser, in every client of the API. A client is a
 // frontend package, or an app other than the API itself that depends on
-// `@dopaminita/shared`, the wire contract; read off the tree, so an app a plugin
-// brings is covered as it lands. A gallery of a design system calls no API.
-const NOT_SOURCE = /^(node_modules|dist|build|coverage|ios|android|generated|__tests__|\..*)$/;
+// `@dopaminita/shared`, the wire contract; read off the tree, so a new app is
+// covered as it lands.
+const NOT_SOURCE = /^(node_modules|dist|build|coverage|generated|__tests__|\..*)$/;
 function* walkSource(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (NOT_SOURCE.test(entry.name)) continue;
@@ -473,10 +473,9 @@ const isApiClient = (app) => {
 const childrenOf = (base) => (existsSync(join(root, base)) ? readdirSync(join(root, base)) : []);
 const listReaders = [
   ...childrenOf('packages/frontend').map((pkg) => `packages/frontend/${pkg}/src`),
-  // An Expo app keeps its code at its root, not under src/.
   ...childrenOf('apps')
     .filter(isApiClient)
-    .map((app) => (existsSync(join(root, 'apps', app, 'src')) ? `apps/${app}/src` : `apps/${app}`)),
+    .map((app) => `apps/${app}/src`),
 ].filter((base) => existsSync(join(root, base)));
 
 const owedReads = [...LIST_READ_DEBT];

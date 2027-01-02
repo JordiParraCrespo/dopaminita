@@ -161,10 +161,6 @@ package documents how to rebuild it in its own AGENTS.md.
   errors naming the package).
 - The package's export check.
 - `apps/web` builds, and `pnpm check:bundle` still passes.
-- `pnpm starter:check`: anything in this skill or the export that names an
-  optional app is listed under that app's feature in
-  `scripts/starter/features.json`; if the repo tracks the export as a
-  design record, the manifest check skips it.
 
 ## 8. Docs, in the same PR
 

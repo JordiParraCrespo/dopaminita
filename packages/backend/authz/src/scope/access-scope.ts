@@ -26,17 +26,6 @@ export interface AccessScope {
   bypass: boolean;
 }
 
-/** A scope that can reach nothing. The safe value to fall back to. */
-export function emptyScope(userId: string, organizationId: string | null = null): AccessScope {
-  return {
-    userId,
-    organizationId,
-    teamIds: [],
-    grants: new Map(),
-    bypass: false,
-  };
-}
-
 /**
  * Project an {@link AccessScope} into the plain shape `@dopaminita/shared` uses to
  * interpolate `${scope.*}` placeholders.

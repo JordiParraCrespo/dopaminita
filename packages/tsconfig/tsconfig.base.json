@@ -20,5 +20,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "exclude": ["node_modules", "dist", "build", ".next", ".expo"]
+  "exclude": ["node_modules", "dist", "build"]
 }

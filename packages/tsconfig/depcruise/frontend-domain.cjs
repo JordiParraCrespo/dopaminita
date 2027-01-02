@@ -1,17 +1,19 @@
 /**
- * Dependency-cruiser rules for a domain package (`packages/frontend/core`,
- * `/consumer`, `/admin`). The domain is platform-free and product-scoped:
- * `modules/` never knows React, and a product package never knows the other
- * product.
+ * Dependency-cruiser rules for a domain package: the kernel
+ * (`packages/frontend/core`) and the product (`packages/frontend/consumer`),
+ * which builds on it. Both are platform-free, and `modules/` never knows React.
  *
  * @param {object} options
- * @param {'core' | 'consumer' | 'admin'} options.role
+ * @param {'core' | 'consumer'} options.role
  */
 module.exports = function frontendDomain({ role }) {
-  const forbiddenPackages =
-    role === 'core'
-      ? ['packages/frontend/(consumer|admin)/']
-      : [`packages/frontend/${role === 'consumer' ? 'admin' : 'consumer'}/`];
+  const knowsNoProduct = {
+    name: 'kernel-knows-no-product',
+    comment: 'The product builds on the kernel, so the kernel never imports it.',
+    severity: 'error',
+    from: {},
+    to: { path: 'packages/frontend/consumer/' },
+  };
   return {
     forbidden: [
       {
@@ -28,24 +30,15 @@ module.exports = function frontendDomain({ role }) {
         from: { path: '^src/modules/' },
         to: { path: ['^src/react/', 'node_modules/react/', 'node_modules/@tanstack/react-query/'] },
       },
-      {
-        name: role === 'core' ? 'kernel-knows-no-product' : 'products-never-meet',
-        comment:
-          role === 'core'
-            ? 'The kernel is shared by both products and imports neither. What two products share is a kernel contract (a query key, a persist option), not an import.'
-            : 'A product package never imports the other product. Where they meet, the meeting point is a kernel contract.',
-        severity: 'error',
-        from: {},
-        to: { path: forbiddenPackages },
-      },
+      ...(role === 'core' ? [knowsNoProduct] : []),
       {
         name: 'domain-knows-no-platform',
-        comment: 'Nothing here is web or mobile: no DOM, no React Native, no router.',
+        comment: 'The pages and the extension both build on this: no DOM, no router, no kit.',
         severity: 'error',
         from: {},
         to: {
           path: [
-            'packages/frontend/(web|mobile)/',
+            'packages/frontend/(web|design-system)/',
             'node_modules/(react-dom|@tanstack/react-router)/',
           ],
         },

@@ -16,8 +16,7 @@ pnpm --filter @dopaminita/api arch     # what it is then allowed to import
 
 `users/` is the reference module — read it when a shape is unclear. A module
 over a system it does not own (Better Auth's tables, a SaaS) follows
-`profile/` or `organizations/`: a port and gateway in `infrastructure/`, and a
-slice per operation.
+`profile/`: a port and gateway in `infrastructure/`, and a slice per operation.
 
 ## Before generating
 
@@ -160,11 +159,11 @@ fails on an import the graph does not list, and on a listed one nothing uses.
 
 1. Fill in real domain logic and invariants (`validate()`).
 2. Every route needs `@ApiOperation`/`@ApiResponse`/`@ApiTags`, `@Version('1')`,
-   a `@CheckPolicies` (or `@NoPolicy('reason')`) and `@RequireScopes`.
-3. A new error code needs its catalog entry, an `@ApiProblemResponse`, a row in
-   `apps/docs/docs/errors.md` and a message in every locale.
+   a `@CheckPolicies` (or `@NoPolicy('reason')`), and either `@RequireScopes` or a
+   `"session-only"` row in `apps/api/src/__tests__/route-scopes.inventory.json`.
+3. A new error code needs its catalog entry, an `@ApiProblemResponse` and a
+   message in every locale.
 4. If endpoints changed: `pnpm generate:api-client`.
-5. Add a changeset: `pnpm changeset`.
-6. Verify: `pnpm check:api-structure`, `pnpm --filter @dopaminita/api arch`,
+5. Verify: `pnpm check:api-structure`, `pnpm --filter @dopaminita/api arch`,
    `pnpm --filter @dopaminita/api lint`, `pnpm --filter @dopaminita/api typecheck`,
    `pnpm --filter @dopaminita/api test`.

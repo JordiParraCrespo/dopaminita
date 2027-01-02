@@ -36,11 +36,9 @@ level. Edit implies Read.
 | Members             | `members:read` `members:write`         | Organization membership and member roles                 |
 | Invitations         | `invitations:read` `invitations:write` | Pending invitations                                      |
 | Workspaces          | `workspaces:read` `workspaces:write`   | Workspaces (teams) and their members                     |
-| Feature flags       | `flags:read` `flags:write`             | Flag targeting, kill switches and segments               |
 
 The catalog is defined once, in `packages/shared/src/scopes/catalog.ts`, and is
-consumed by the API guard. The groups above are the starter's own. A plugin that adds a resource owns its row in the catalog
-and every surface that renders it — its copy, its client, its routes.
+consumed by the API guard.
 
 ## Resource scoping
 
@@ -81,7 +79,7 @@ list() {}
 
 ## Credentials
 
-The starter ships the machinery and no scoped credential of its own: until one
+The machinery is here and no scoped credential is: until one
 is bound to `SCOPED_CREDENTIAL` (`apps/api/src/auth`), a bearer credential is a
 session token or nothing.
 

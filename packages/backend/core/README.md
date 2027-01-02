@@ -1,8 +1,8 @@
 # @dopaminita/backend-core
 
 Cross-cutting NestJS primitives for the API: error model, exception filter,
-validation/sanitization pipes, request-context plumbing, and pagination request
-helpers. Depends on `@dopaminita/backend-ddd`.
+validation and sanitization pipes, and request-context plumbing. Depends on
+`@dopaminita/backend-ddd`.
 
 See `.agents/rules/nestjs-architecture.md` and `api-config.md` for how these are
 wired into the API.
@@ -22,12 +22,11 @@ wired into the API.
 | `LoggingModule`, `buildPinoHttpOptions`                   | Hardened request logging (`nestjs-pino`): no headers/query/bodies; with `file`, also JSON lines to that file for a log shipper |
 | `UserContextInterceptor`                                  | Attaches `userId` + credential scopes to the request log context        |
 | `createAuthRouteLoggingMiddleware`                        | Request logging for Better Auth routes (its `middleware` option)        |
-| `PaginatedRequest`, `paginationSchema`                    | Standard pagination query request                                       |
 | `likeContains`                                            | An `ILIKE` contains-pattern with the term's `%`, `_` and `\` escaped     |
 | `MetricsModule.forRoot`, `METRICS_REGISTRY`               | The application's own Prometheus registry (global), with process metrics |
 | `createMetricsProvider`, `InjectMetric`, `ModuleMetrics`  | Declare a module's counters, gauges and histograms; inject them by name |
 | `HttpMetricsModule.register`, `httpMetricRoute`           | `http_requests_total` / `http_request_duration_seconds` by route group  |
-| `MILLISECOND_LATENCY_BUCKETS`, `HTTP_LATENCY_BUCKETS_SECONDS` | Histogram bounds that do not clip a backoff or a slow response      |
+| `HTTP_LATENCY_BUCKETS_SECONDS`                            | Histogram bounds that do not clip a slow response                       |
 | `Mapper`                                                  | Domain ↔ persistence/response mapper interface                          |
 
 ## Usage
@@ -37,7 +36,6 @@ import {
   AllExceptionsFilter,
   AppError,
   ZodValidationPipe,
-  PaginatedRequest,
 } from "@dopaminita/backend-core";
 
 // The catalog message titles the problem type; `detail` describes this request.
@@ -69,7 +67,7 @@ everything unmatched is `other`. Every group and status class is created at
 zero, a guard's refusal is counted, a connection the client dropped is
 `aborted` and not timed, and each response is recorded once.
 
-Responses look like this (see the [error reference](https://dopaminita.example/errors)):
+Responses look like this:
 
 ```json
 {

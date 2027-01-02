@@ -10,7 +10,7 @@
  */
 export const BASELINE = {
   'apps/web': ['packages/frontend/core/src/react/analytics.queries.ts'],
-  // The kit and design-system files apps/web lists, for the same reasons; the
-  // extension's own source compiles whole.
+  // The kernel's file, which apps/web lists too; the extension's own source
+  // compiles whole.
   'apps/extension': ['packages/frontend/core/src/react/analytics.queries.ts'],
 };
