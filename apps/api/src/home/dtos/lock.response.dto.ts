@@ -37,7 +37,10 @@ export class GuardianDto extends GuardianFaceDto {
 
 /** Everything the owner's screens show, on the web, in Chrome and on the iPhone. */
 export class LockResponseDto {
-  @ApiProperty({ format: 'uuid', description: 'Whose lock it is: a device keeps to the one it took' })
+  @ApiProperty({
+    format: 'uuid',
+    description: 'Whose lock it is: a device keeps to the one it took',
+  })
   ownerId!: string;
 
   @ApiProperty({ description: 'The server’s clock, for countdowns that do not trust the device’s' })

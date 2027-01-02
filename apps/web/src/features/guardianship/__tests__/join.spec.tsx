@@ -10,7 +10,7 @@ beforeAll(() => i18nReady);
 afterEach(cleanup);
 
 const invite = {
-  ownerName: 'Jordi',
+  ownerName: 'Alex',
   name: 'Mum',
   character: 'bruna',
   expiresAt: new Date('2027-01-09T10:00:00Z'),
@@ -41,7 +41,7 @@ const title = (name: string) => screen.findByRole('heading', { name });
 
 it('says who asks, and takes one press to hold the key', async () => {
   const { acceptInvite, onJoined } = show();
-  expect(await title('Jordi trusts you with the key')).toBeTruthy();
+  expect(await title('Alex trusts you with the key')).toBeTruthy();
   expect(screen.getByText('You are “Mum”')).toBeTruthy();
 
   fireEvent.click(screen.getByRole('button', { name: 'I will hold the key' }));
@@ -79,5 +79,5 @@ it('can be tried again when it was the connection that failed', async () => {
     .mockResolvedValueOnce(invite);
   show({ previewInvite });
   fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
-  expect(await title('Jordi trusts you with the key')).toBeTruthy();
+  expect(await title('Alex trusts you with the key')).toBeTruthy();
 });

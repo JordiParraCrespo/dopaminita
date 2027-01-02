@@ -2,7 +2,16 @@ import { buttonVariants } from '@dopaminita/design-system-web';
 import { Trash2 } from '@dopaminita/design-system-web/icons';
 import type { DeviceEntity } from '@dopaminita/frontend-consumer';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { DeviceMark, DeviceRow, LoadFailed, RowControl, RowMeta, SectionCard, SectionRow, useLockNow } from '@dopaminita/frontend-web';
+import {
+  DeviceMark,
+  DeviceRow,
+  LoadFailed,
+  RowControl,
+  RowMeta,
+  SectionCard,
+  SectionRow,
+  useLockNow,
+} from '@dopaminita/frontend-web';
 import { DEVICE_KINDS } from '@dopaminita/shared/constants/lock';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

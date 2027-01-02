@@ -6,6 +6,7 @@ import {
 } from '@dopaminita/auth/client';
 import type { IAuthClient } from '@dopaminita/frontend-core';
 import { TwoFactorRequiredError } from '@dopaminita/frontend-core/react';
+import { i18n } from '@dopaminita/frontend-web';
 import { createAuthClient } from 'better-auth/react';
 
 /**
@@ -29,6 +30,11 @@ const authBaseUrl = new URL(`${apiBaseUrl}/api/auth`, window.location.origin).to
 
 export const authClient = createAuthClient({
   baseURL: authBaseUrl,
+  fetchOptions: {
+    // The language on the page, which may not be the browser's: an account
+    // starts in it, and so do the emails.
+    onRequest: ({ headers }) => headers.set('Accept-Language', i18n.language),
+  },
   // The shared plugin set (additional user fields, admin) comes
   // from @dopaminita/auth so the client types stay in lockstep with the server.
   plugins: [...sharedClientPlugins()],

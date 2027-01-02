@@ -21,7 +21,7 @@ it.each(cases)('tells a guardian in %s about %s %s, without a hole in it', (loca
   const data = { kind, blocks: ['X', 'Instagram'], minutes: 30, guardian: 'Mum', device: 'Chrome' };
   const text = tellHistory(
     new ActivityEntity('1', type, data, new Date()),
-    'Jordi',
+    'Alex',
     t,
     lockWords(t, locale),
   );

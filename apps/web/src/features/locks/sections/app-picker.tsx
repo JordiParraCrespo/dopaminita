@@ -1,6 +1,6 @@
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { SERVICE_KEYS } from '@dopaminita/shared/constants/lock';
 import { useLockNow } from '@dopaminita/frontend-web';
+import { SERVICE_KEYS } from '@dopaminita/shared/constants/lock';
 import { AppTile } from '@/features/locks/sections/app-tile';
 
 /** The apps people usually want out of reach. */

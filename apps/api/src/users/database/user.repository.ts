@@ -59,11 +59,6 @@ export class UserRepository implements UserRepositoryPort {
     return record ? Some(this.mapper.toDomain(record)) : None;
   }
 
-  async findOneByEmail(email: string): Promise<Option<UserEntity>> {
-    const record = await this.repository.findOneBy({ email });
-    return record ? Some(this.mapper.toDomain(record)) : None;
-  }
-
   async findAll(): Promise<UserEntity[]> {
     const records = await this.repository.find();
     return records.map((record) => this.mapper.toDomain(record));

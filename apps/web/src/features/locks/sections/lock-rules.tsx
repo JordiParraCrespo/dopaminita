@@ -1,6 +1,15 @@
 import { Button, buttonVariants } from '@dopaminita/design-system-web';
 import { useLock } from '@dopaminita/frontend-consumer/react';
-import { LoadFailed, RowControl, RowMeta, SectionCard, SectionHead, SectionRow, useLockNow, useLockWords } from '@dopaminita/frontend-web';
+import {
+  LoadFailed,
+  RowControl,
+  RowMeta,
+  SectionCard,
+  SectionHead,
+  SectionRow,
+  useLockNow,
+  useLockWords,
+} from '@dopaminita/frontend-web';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';

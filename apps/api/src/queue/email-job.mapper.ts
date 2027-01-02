@@ -8,8 +8,10 @@ import type { LocalizedFormatter } from '@dopaminita/backend-i18n';
 
 export interface EmailLocaleTarget {
   to: string;
-  /** The recipient's user id, when the producer knows it — resolves their saved locale. */
+  /** Nobody's, for a guardian: they have no account. */
   userId: string | null;
+  /** What was spoken where the email was asked for. */
+  locale: string | null;
 }
 
 /**
@@ -23,7 +25,11 @@ export interface EmailLocaleTarget {
 export class EmailJobMapper {
   toLocaleTarget(input: unknown): EmailLocaleTarget {
     const data = this.record(input);
-    return { to: this.required(data, 'to'), userId: this.optional(data, 'userId') };
+    return {
+      to: this.required(data, 'to'),
+      userId: this.optional(data, 'userId'),
+      locale: this.optional(data, 'locale'),
+    };
   }
 
   toPasswordReset(input: unknown, t: LocalizedFormatter): PasswordResetEmailParams {
@@ -87,11 +93,6 @@ export class EmailJobMapper {
       fallbackLabel: t.t('emails.common.pasteLink'),
       closingText: t.t('emails.guardianNote.closing'),
     };
-  }
-
-  /** The language a job asks for itself, when its recipient has no account to ask. */
-  toLocale(input: unknown): string | null {
-    return this.optional(this.record(input), 'locale');
   }
 
   private frame(t: LocalizedFormatter, template: 'welcome', vars: Record<string, string> = {}) {

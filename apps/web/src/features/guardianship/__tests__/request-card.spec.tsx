@@ -21,7 +21,7 @@ const no = (id: string) => new AnswerEntity(id, 'no', 'walk', now, null);
 const pageWith = (answers: AnswerEntity[], isWaiting = true) =>
   new GuardianshipEntity(
     { ...mum, locale: 'en', email: null, hasPush: false },
-    'Jordi',
+    'Alex',
     true,
     now,
     null,

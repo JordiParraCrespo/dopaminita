@@ -25,6 +25,5 @@ export interface UserRepositoryPort extends Omit<RepositoryPort<UserEntity>, 'sa
    * throws, nothing is written. `None` when there is no such account.
    */
   edit(id: string, change: (user: UserEntity) => void): Promise<Option<UserEntity>>;
-  findOneByEmail(email: string): Promise<Option<UserEntity>>;
   findUsers(params: FindUsersParams): Promise<Paginated<UserEntity>>;
 }

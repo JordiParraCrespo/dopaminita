@@ -13,6 +13,7 @@ import { authIpAddressOptions } from './auth-client-ip.util';
 import { refuseBlankName } from './blank-name-gate.util';
 import { emailQueue, enqueueEmailBestEffort } from './email-queue.util';
 import { accountLinking, socialProviders } from './oauth-providers.config';
+import { spokenLocale } from './spoken-locale.util';
 import { protectSuperadmins } from './superadmin-guard.util';
 
 const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:3000';
@@ -144,10 +145,11 @@ export const auth = betterAuth({
     // the new password (the web flow already lands on /login on success).
     // `changePassword` offers the same thing through `revokeOtherSessions`.
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: async ({ user, url }) => {
+    sendResetPassword: async ({ user, url }, request) => {
       await emailQueue.add('password-reset', {
         to: user.email,
         userId: user.id,
+        locale: spokenLocale(request?.headers.get('accept-language')),
         url,
       });
     },
@@ -155,10 +157,11 @@ export const auth = betterAuth({
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
-    sendVerificationEmail: async ({ user, url }) => {
+    sendVerificationEmail: async ({ user, url }, request) => {
       await emailQueue.add('email-verification', {
         to: user.email,
         userId: user.id,
+        locale: spokenLocale(request?.headers.get('accept-language')),
         url,
       });
     },
@@ -178,7 +181,16 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        after: async (user) => {
+        after: async (user, context) => {
+          // Before the next email leaves: the worker writes in the language it finds here.
+          const locale = spokenLocale(context?.headers?.get('accept-language'));
+          if (locale) {
+            await pool.query(
+              `INSERT INTO "user_settings" ("userId", "locale") VALUES ($1, $2)
+                 ON CONFLICT DO NOTHING`,
+              [user.id, locale],
+            );
+          }
           await enqueueEmailBestEffort('welcome', {
             to: user.email,
             userId: user.id,

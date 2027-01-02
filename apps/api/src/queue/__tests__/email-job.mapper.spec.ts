@@ -69,7 +69,7 @@ describe('EmailJobMapper', () => {
       {
         to: 'mum@example.com',
         locale: 'es',
-        title: 'Jordi quiere abrir X',
+        title: 'Alex quiere abrir X',
         body: 'Durante 30 minutos.',
         action: 'Responder',
         url: 'https://example.com/g/1',
@@ -77,8 +77,8 @@ describe('EmailJobMapper', () => {
       i18n.for('es'),
     );
 
-    expect(email.subject).toBe('Jordi quiere abrir X');
-    expect(email.heading).toBe('Jordi quiere abrir X');
+    expect(email.subject).toBe('Alex quiere abrir X');
+    expect(email.heading).toBe('Alex quiere abrir X');
     expect(email.body).toBe('Durante 30 minutos.');
     expect(email.actionLabel).toBe('Responder');
     expect(email.footer).toBe('Recibes esto porque guardas una llave en Dopaminita.');

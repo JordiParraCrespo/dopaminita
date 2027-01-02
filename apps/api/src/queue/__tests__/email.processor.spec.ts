@@ -5,7 +5,6 @@ import es from '@dopaminita/translations/es/index.json';
 import { Logger } from '@nestjs/common';
 import type { Job } from 'bullmq';
 import { describe, expect, it, vi } from 'vitest';
-import type { LocaleResolver } from '../../profile/application/locale.resolver';
 import { EmailJobMapper } from '../email-job.mapper';
 import { EmailProcessor } from '../infrastructure/email.processor';
 
@@ -17,8 +16,9 @@ function setup() {
     sendGuardianNote: vi.fn(),
   };
   const locales = {
-    resolveForRecipient: vi.fn().mockResolvedValue({ locale: 'es', timeZone: 'UTC' }),
-    resolveForEmailRecipient: vi.fn().mockResolvedValue({ locale: 'en', timeZone: 'UTC' }),
+    resolve: vi.fn(async (userId: string | null, spoken: string | null) =>
+      userId === 'user-1' ? 'es' : (spoken ?? 'en'),
+    ),
   };
   const i18n = new I18nService({
     bundles: { en, es },
@@ -29,7 +29,7 @@ function setup() {
   const processor = new EmailProcessor(
     email as unknown as EmailService,
     i18n,
-    locales as unknown as LocaleResolver,
+    locales,
     new EmailJobMapper(),
   );
   return { email, locales, processor };
@@ -45,7 +45,7 @@ describe('EmailProcessor', () => {
       data: { to: 'ana@example.com', userId: 'user-1', url: 'https://example.com/reset' },
     } as Job);
 
-    expect(locales.resolveForRecipient).toHaveBeenCalledWith('user-1');
+    expect(locales.resolve).toHaveBeenCalledWith('user-1', null);
     expect(email.sendPasswordReset).toHaveBeenCalledWith(
       'ana@example.com',
       expect.objectContaining({ locale: 'es', subject: 'Restablece tu contraseña' }),
@@ -53,7 +53,7 @@ describe('EmailProcessor', () => {
   });
 
   it('writes to a guardian in the language of the job, since they have no account', async () => {
-    const { email, locales, processor } = setup();
+    const { email, processor } = setup();
 
     await processor.process({
       id: 'job-2',
@@ -61,18 +61,16 @@ describe('EmailProcessor', () => {
       data: {
         to: 'mum@example.com',
         locale: 'es',
-        title: 'Jordi quiere abrir X',
+        title: 'Alex quiere abrir X',
         body: 'Durante 30 minutos.',
         action: 'Responder',
         url: 'https://example.com/g/1',
       },
     } as Job);
 
-    expect(locales.resolveForEmailRecipient).not.toHaveBeenCalled();
-    expect(locales.resolveForRecipient).not.toHaveBeenCalled();
     expect(email.sendGuardianNote).toHaveBeenCalledWith(
       'mum@example.com',
-      expect.objectContaining({ locale: 'es', subject: 'Jordi quiere abrir X' }),
+      expect.objectContaining({ locale: 'es', subject: 'Alex quiere abrir X' }),
     );
   });
 

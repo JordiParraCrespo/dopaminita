@@ -79,7 +79,7 @@ describe('what guardians are told', () => {
   it.each(stories)('has words in every language for: %s', (_, story) => {
     if (!story) throw new Error('Nothing to tell');
     for (const locale of ['en', 'es']) {
-      const { title, body } = tell(story, 'Jordi', i18n.for(locale));
+      const { title, body } = tell(story, 'Alex', i18n.for(locale));
       for (const text of [title, body]) {
         expect(text).not.toBe('');
         expect(text).not.toMatch(/\{\{|guardian\.notes|undefined/);
@@ -112,12 +112,12 @@ describe('what guardians are told', () => {
     const story = requestStory(
       request('created', { blocks: ['X', 'Instagram', 'TikTok'], minutes: 60 }),
     ) as Story;
-    expect(tell(story, 'Jordi', i18n.for('en'))).toEqual({
-      title: 'Jordi wants to open X, Instagram, and TikTok',
+    expect(tell(story, 'Alex', i18n.for('en'))).toEqual({
+      title: 'Alex wants to open X, Instagram, and TikTok',
       body: 'For 1 hour. Will you give a PIN?',
     });
-    expect(tell(story, 'Jordi', i18n.for('es'))).toEqual({
-      title: 'Jordi quiere abrir X, Instagram y TikTok',
+    expect(tell(story, 'Alex', i18n.for('es'))).toEqual({
+      title: 'Alex quiere abrir X, Instagram y TikTok',
       body: 'Durante 1 hora. ¿Le das un PIN?',
     });
     expect([15, 30, 60, 120].map((minutes) => duration(minutes, 'en'))).toEqual([
