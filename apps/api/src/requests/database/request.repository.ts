@@ -50,8 +50,18 @@ export class RequestRepository implements RequestRepositoryPort {
         .findOne({ where, lock: { mode: 'pessimistic_write' } });
       if (!row) return null;
       const [request] = await this.withAnswers(manager, [row]);
+      const now = new Date();
+      const before = request.openUntil(now);
       change(request);
       await this.write(manager, request);
+      const changesUntil = request.openUntil(now);
+      // Only what this edit opened or ended: the rules may have been locked
+      // again since, and an old request has no say in that.
+      if (request.kind === 'change' && changesUntil !== before) {
+        await manager
+          .getRepository(LockOrmEntity)
+          .update({ ownerId: request.ownerId }, { changesUntil });
+      }
       return request;
     });
     if (!edited) return None;
@@ -84,11 +94,6 @@ export class RequestRepository implements RequestRepositoryPort {
       await manager
         .getRepository(RequestAnswerOrmEntity)
         .upsert(answers, ['requestId', 'guardianId']);
-    }
-    if (row.kind === 'change' && row.status === 'opened') {
-      await manager
-        .getRepository(LockOrmEntity)
-        .update({ ownerId: row.ownerId }, { changesUntil: row.closedAt ? null : row.endsAt });
     }
     await this.outbox.stageEvents(manager, request.domainEvents);
   }

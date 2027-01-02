@@ -457,7 +457,7 @@ describe('A lock whose keys friends hold (integration)', () => {
     it('can be loosened for a quarter of an hour with a PIN', async () => {
       const { owner, x, guardians } = await world.locked('Mum', 'Nil');
       const [mum, nil] = guardians;
-      await allowChanges(owner, mum);
+      const allowed = await allowChanges(owner, mum);
       const { lock, now } = await lockOf(owner);
       const left = Date.parse(String(lock.changesUntil)) - Date.parse(String(now));
       expect(Math.round(left / 60_000)).toBe(15);
@@ -474,6 +474,14 @@ describe('A lock whose keys friends hold (integration)', () => {
       // Done early: handing the keys over again ends the window.
       await owner.call('POST', '/blocks', { name: 'X', service: 'x' });
       expect((await owner.call('POST', '/lock/hand-over')).status).toBe(204);
+      expect((await lockOf(owner)).lock.changesUntil).toBeNull();
+      expect((await owner.call('DELETE', '/lock')).status).toBe(423);
+
+      // For good: the request that opened it cannot open it a second time.
+      expect(await owner.call('POST', `/requests/${allowed}/open`, { pin: '0000' })).toMatchObject({
+        status: 409,
+        body: { code: 'REQUEST_003' },
+      });
       expect((await lockOf(owner)).lock.changesUntil).toBeNull();
       expect((await owner.call('DELETE', '/lock')).status).toBe(423);
     });
