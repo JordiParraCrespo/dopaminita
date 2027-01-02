@@ -266,6 +266,16 @@ struct PinPadTests {
     #expect(pad.problem == nil)
   }
 
+  @Test("a new PIN starts without what was wrong with the last one")
+  func start() async {
+    await pad.type("1234") { _ in
+      throw Failure.refused(.init(code: "REQUEST_004", attemptsLeft: 0))
+    }
+    #expect(pad.problem == "Too many tries. Ask for a new PIN.")
+    pad.start()
+    #expect(pad.problem == nil)
+  }
+
   @Test("nothing can be typed while it is tried")
   func trying() async {
     await pad.type("1234") { _ in

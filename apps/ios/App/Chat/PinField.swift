@@ -4,13 +4,13 @@ import SwiftUI
 
 /// Where a guardian's PIN goes: it is tried as soon as it is whole.
 struct PinField: View {
+  let pad: PinPad
   @Environment(LockStore.self) private var store
   @Environment(\.copy) private var copy
-  @State private var pad: PinPad?
   @FocusState private var isFocused: Bool
 
   var body: some View {
-    let digits = Array(pad?.digits ?? "")
+    let digits = Array(pad.digits)
     VStack(alignment: .leading, spacing: 10) {
       HStack(spacing: 10) {
         ForEach(0..<Limits.pinLength, id: \.self) { place in
@@ -24,19 +24,19 @@ struct PinField: View {
               in: .rect(cornerRadius: 20))
         }
       }
-      .opacity(pad?.isTrying == true ? 0.5 : 1)
+      .opacity(pad.isTrying ? 0.5 : 1)
       .animation(.snappy(duration: 0.2), value: digits)
-      .keyframeAnimator(initialValue: 0.0, trigger: pad?.misses ?? 0) { view, shift in
+      .keyframeAnimator(initialValue: 0.0, trigger: pad.misses) { view, shift in
         view.offset(x: shift)
       } keyframes: { _ in
         for shift in [-12.0, 10, -8, 5, 0] { CubicKeyframe(shift, duration: 0.07) }
       }
       .overlay { field }
-      ProblemNote(pad?.problem)
+      ProblemNote(pad.problem)
     }
-    .sensoryFeedback(.error, trigger: pad?.misses ?? 0) { $1 > $0 }
+    .sensoryFeedback(.error, trigger: pad.misses) { $1 > $0 }
     .onAppear {
-      pad = pad ?? PinPad(copy: copy)
+      pad.start()
       isFocused = true
     }
   }
@@ -60,9 +60,9 @@ struct PinField: View {
 
   private var typed: Binding<String> {
     Binding {
-      pad?.digits ?? ""
+      pad.digits
     } set: { text in
-      Task { await pad?.type(text) { try await store.open(pin: $0) } }
+      Task { await pad.type(text) { try await store.open(pin: $0) } }
     }
   }
 }

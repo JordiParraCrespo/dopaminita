@@ -122,6 +122,11 @@ struct ServerTests {
     await #expect(throws: Failure.refused(.init(code: "REQUEST_005"))) {
       try await phone.server.open(id(30), pin: "1234")
     }
+    let burned = try await phone.server.lock()
+    #expect(burned.state(at: phone.clock.now) == .waiting(["Mum", "Nil"]))
+
+    await phone.fake.approve(mum.id, pin: "5678")
+    try await phone.server.open(id(30), pin: "5678")
   }
 
   @Test("the story comes in pages")

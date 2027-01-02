@@ -15,6 +15,9 @@ public final class PinPad {
 
   public init(copy: Copy) { self.copy = copy }
 
+  /// Somebody gave a new PIN: what was wrong with the last one is over.
+  public func start() { problem = nil }
+
   /// Takes what is in the field now. What is not a number is left out, so a
   /// PIN pasted with its sentence works too.
   public func type(_ text: String, try open: (String) async throws -> Void) async {

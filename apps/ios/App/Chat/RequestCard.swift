@@ -10,6 +10,8 @@ struct RequestCard: View {
   let now: Date
   @Environment(LockStore.self) private var store
   @Environment(\.copy) private var copy
+  /// Outlives the boxes: the last wrong try takes them away, and has to say so.
+  @State private var pad: PinPad?
   @State private var nudge = Attempt()
   @State private var cancel = Attempt()
   @State private var alone = Attempt()
@@ -18,7 +20,7 @@ struct RequestCard: View {
     let state = lock.state(at: now)
     GlassCard {
       header(state)
-      if case .pin = state { PinField() }
+      if case .pin = state, let pad { PinField(pad: pad) } else { ProblemNote(pad?.problem) }
       if request.canOpenAlone(at: now) { openAlone }
       VStack(spacing: 12) {
         ForEach(lock.holders) { guardian in
@@ -30,6 +32,7 @@ struct RequestCard: View {
       footer
       ProblemNote(nudge.problem ?? cancel.problem ?? alone.problem)
     }
+    .onAppear { pad = pad ?? PinPad(copy: copy) }
   }
 
   private func header(_ state: LockState) -> some View {

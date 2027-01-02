@@ -15,7 +15,7 @@ export function PinEntry({
   /** Who has one to give. */
   names: readonly string[];
   until: Date;
-  /** What was wrong with the last one. Already translated. */
+  /** What was wrong with the last one tried here. Already translated. */
   problem: string | null;
   isPending: boolean;
   /** Rejects when it was not the PIN. */
@@ -53,7 +53,7 @@ export function PinEntry({
         aria-describedby={`${id}-hint`}
       />
       <p id={`${id}-hint`} className="text-sm leading-normal text-ink-600">
-        {problem ? (
+        {problem && misses > 0 ? (
           <span role="alert" className="text-status-ended">
             {problem}
           </span>

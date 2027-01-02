@@ -57,9 +57,14 @@ export function WaitingCard({
       .map(({ name }) => name);
   const refusals = namesOf(answers.filter(({ answer }) => answer === 'no'));
   const undecided = holders.map(({ name }) => name).filter((name) => !refusals.includes(name));
-  // A PIN that was wrong says so under its boxes; anything else says it here.
+  // A PIN that was wrong says so under its boxes, which the last try takes away.
   const wrongPin = pinProblem(opening.error, t);
-  const failure = [opening.error, nudging.error, cancelling.error].find(Boolean);
+  const said = (error: Error | null) => error && resolveError(error, t('common.error')).message;
+  const problems = new Set([
+    wrongPin && pins.length > 0 ? null : (wrongPin ?? said(opening.error)),
+    said(nudging.error),
+    said(cancelling.error),
+  ]);
 
   return (
     <>
@@ -91,11 +96,13 @@ export function WaitingCard({
         messageFor={({ id }) => requestMessage(request, guardianUrl(id), t, words)}
       />
 
-      {failure && !(wrongPin && failure === opening.error) ? (
-        <Alert variant="destructive">
-          <AlertDescription>{resolveError(failure, t('common.error')).message}</AlertDescription>
-        </Alert>
-      ) : null}
+      {[...problems].map((problem) =>
+        problem ? (
+          <Alert key={problem} variant="destructive">
+            <AlertDescription>{problem}</AlertDescription>
+          </Alert>
+        ) : null,
+      )}
 
       <div className="flex flex-wrap items-center gap-2.5">
         {pins.length > 0 ? null : (

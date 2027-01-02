@@ -408,6 +408,13 @@ public actor FakeServer: Transport {
     return .yes(["id": request.id], 201)
   }
 
+  private func burnPins() {
+    pins = [:]
+    guesses = 0
+    guard let answers = lock.request?.answers else { return }
+    for index in answers.indices { lock.request?.answers[index].pinUntil = nil }
+  }
+
   private func open(_ pin: String?) -> Answer {
     guard let request = lock.request, request.isWaiting else { return .no(409, "REQUEST_003") }
     let now = clock()
@@ -417,8 +424,9 @@ public actor FakeServer: Transport {
       guard !valid.isEmpty else { return .no(409, "REQUEST_005") }
       guard let right = valid.first(where: { pins[$0.guardianId] == pin }) else {
         guesses += 1
-        if guesses >= 5 { pins = [:] }
-        return .no(403, "REQUEST_004", attemptsLeft: 5 - guesses)
+        let left = 5 - guesses
+        if left == 0 { burnPins() }
+        return .no(403, "REQUEST_004", attemptsLeft: left)
       }
       guardian = lock.guardian(right.guardianId)
     } else {

@@ -3,7 +3,7 @@ import { AppError, type DopaminitaApp } from '@dopaminita/frontend-core';
 import { DopaminitaProvider } from '@dopaminita/frontend-core/react';
 import { i18nReady } from '@dopaminita/frontend-web';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import { WaitingRequest } from '@/features/locks/sections/waiting-request';
 import { at, guardianDto, lock, NOW, requestDto } from './lock.fixtures';
@@ -27,7 +27,9 @@ const yes = (guardianId: string, minutes = 10) => ({
 });
 const no = (guardianId: string) => ({ ...yes(guardianId), answer: 'no' as const, pinUntil: null });
 
+let client: QueryClient;
 function show(entity: LockEntity, service: Record<string, unknown> = {}) {
+  client = new QueryClient();
   const locks = {
     get: vi.fn(async () => entity),
     openWithPin: vi.fn(async () => {}),
@@ -36,7 +38,7 @@ function show(entity: LockEntity, service: Record<string, unknown> = {}) {
   };
   const app = { container: { get: () => locks } } as unknown as DopaminitaApp;
   render(
-    <QueryClientProvider client={new QueryClient()}>
+    <QueryClientProvider client={client}>
       <DopaminitaProvider app={app}>
         <WaitingRequest />
       </DopaminitaProvider>
@@ -44,6 +46,10 @@ function show(entity: LockEntity, service: Record<string, unknown> = {}) {
   );
   return locks;
 }
+const wrong = (attemptsLeft: number) =>
+  Object.assign(new AppError({ code: 'REQUEST_004', message: 'Wrong PIN' }), {
+    problem: { attemptsLeft },
+  });
 const button = (name: string | RegExp) => screen.findByRole<HTMLButtonElement>('button', { name });
 
 it('names whoever can still say yes, and when they may be reminded', async () => {
@@ -64,10 +70,8 @@ it('asks for the PIN as soon as somebody has one, and only for that', async () =
 });
 
 it('tries the PIN against its request and counts down the tries', async () => {
-  const wrong = new AppError({ code: 'REQUEST_004', message: 'Wrong PIN' });
-  Object.assign(wrong, { problem: { attemptsLeft: 4 } });
   const locks = show(lock({ guardians, request: requestDto({ answers: [yes('mum')] }) }), {
-    openWithPin: vi.fn(async () => Promise.reject(wrong)),
+    openWithPin: vi.fn(async () => Promise.reject(wrong(4))),
   });
   const field = await screen.findByLabelText<HTMLInputElement>('Ask Mum for the PIN');
   fireEvent.change(field, { target: { value: '1111' } });
@@ -76,6 +80,29 @@ it('tries the PIN against its request and counts down the tries', async () => {
     expect(screen.getByRole('alert').textContent).toBe('That is not it. 4 tries left.'),
   );
   expect(locks.openWithPin).toHaveBeenCalledExactlyOnceWith('request', '1111');
+});
+
+it('says that the last try took the PIN away, until somebody gives a new one', async () => {
+  const withPin = lock({ guardians, request: requestDto({ answers: [yes('mum')] }) });
+  const get = vi.fn(async () => withPin);
+  show(withPin, {
+    get,
+    openWithPin: vi.fn(async () => {
+      get.mockResolvedValue(lock({ guardians, request: requestDto() }));
+      throw wrong(0);
+    }),
+  });
+  fireEvent.change(await screen.findByLabelText('Ask Mum for the PIN'), {
+    target: { value: '1111' },
+  });
+
+  expect(await screen.findByRole('heading', { name: 'Waiting for Mum or Nil' })).toBeTruthy();
+  expect(screen.getByRole('alert').textContent).toBe('Too many tries. Ask for a new PIN.');
+
+  get.mockResolvedValue(withPin);
+  await act(() => client.invalidateQueries());
+  expect(await screen.findByLabelText('Ask Mum for the PIN')).toBeTruthy();
+  expect(screen.queryByRole('alert')).toBeNull();
 });
 
 it('forgets a PIN that ran out', async () => {
