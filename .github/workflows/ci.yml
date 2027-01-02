@@ -126,27 +126,87 @@ jobs:
             e2e/test-results
             /tmp/api.log
 
-  # TEMPORARY: a notification that goes through Google, as a guardian's does.
-  push:
-    name: A notification through Google
-    runs-on: ubuntu-latest
+  # TEMPORARY: a guardian on an iPhone, in its own Safari and then from its Home Screen.
+  safari:
+    name: A guardian on an iPhone
+    runs-on: xcode-27
+    timeout-minutes: 45
     steps:
       - *checkout
       - *pnpm
       - *node
       - *install
-      - name: Settings with keys of its own
+      - name: Start an iPhone
         run: |
+          phone=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
+          echo "PHONE=$phone" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$phone"
+          xcrun simctl list devices booted
+      - name: Postgres, Redis and the settings
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          brew install postgresql@18 redis xcodegen
+          postgres=$(brew --prefix postgresql@18)/bin
+          "$postgres/initdb" -D /tmp/postgres -U dopaminita --auth=trust -E UTF8 --locale=C > /dev/null
+          "$postgres/pg_ctl" -D /tmp/postgres -w -l /tmp/postgres.log start
+          "$postgres/createdb" -h localhost -U dopaminita dopaminita
+          redis-server --daemonize yes > /dev/null
           npx --yes web-push@3 generate-vapid-keys --json > /tmp/keys.json
           sed -e "s|^VAPID_PUBLIC_KEY=.*|VAPID_PUBLIC_KEY=$(jq -r .publicKey /tmp/keys.json)|" \
             -e "s|^VAPID_PRIVATE_KEY=.*|VAPID_PRIVATE_KEY=$(jq -r .privateKey /tmp/keys.json)|" \
             -e 's|^VAPID_SUBJECT=.*|VAPID_SUBJECT=mailto:push@example.com|' .env.example > .env
-      - run: pnpm docker:dev
       - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
-      - run: google-chrome --version
-      - run: REAL_PUSH=1 xvfb-run -a pnpm --filter @dopaminita/e2e exec playwright test --project=web push
-      - if: always()
-        run: grep -i -E "push|note|GUARDIAN" /tmp/api.log | tail -40 | cut -c1-400
+      - name: Start it all
+        run: |
+          mkdir -p shots
+          (cd apps/api && nohup node dist/main > /tmp/api.log 2>&1 &)
+          (cd apps/web && nohup pnpm exec vite preview --strictPort --port 3000 > /tmp/web.log 2>&1 &)
+          (cd apps/landing && nohup pnpm exec astro preview --ignore-lock --port 3004 > /tmp/landing.log 2>&1 &)
+          curl -sS --retry 60 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3001/api/v1/health
+          curl -sS --retry 60 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3000/
+          curl -sS --retry 60 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3004/
+      - name: Build the tests
+        working-directory: apps/ios
+        run: |
+          set -o pipefail
+          node scripts/project.mjs
+          xcodebuild build-for-testing -project Dopaminita.xcodeproj -scheme Dopaminita \
+            -destination "id=$PHONE" -derivedDataPath build \
+            | xcbeautify --renderer github-actions
+      - name: Walk through it
+        run: |
+          set -o pipefail
+          (nohup node e2e/iphone-safari/owner.mjs "$PWD/shots" > /tmp/owner.log 2>&1 &)
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl ui "$PHONE" appearance dark
+          xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
+            DidShowContinuousPathIntroduction -bool true
+          cd apps/ios
+          TEST_RUNNER_SHOTS="$GITHUB_WORKSPACE/shots" xcodebuild test-without-building \
+            -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
+            -destination "id=$PHONE" -collect-test-diagnostics never \
+            -only-testing:UITests/SafariTests \
+            | tee test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
+      - name: Show it in the log
+        if: always()
+        run: |
+          cat /tmp/owner.log || true
+          grep -i -E "push|note|warn|error" /tmp/api.log | tail -40 | cut -c1-500 || true
+          for file in shots/*.txt; do
+            echo "TREE $(basename "$file")"
+            cut -c1-220 "$file" | head -400
+            echo "TREE END"
+          done
+          for file in shots/*.png; do
+            sips -Z 1000 -s format jpeg -s formatOptions 60 "$file" --out "${file%.png}.jpg" > /dev/null
+            echo "PICTURE $(basename "${file%.png}.jpg")"
+            base64 -b 4000 -i "${file%.png}.jpg"
+            echo "PICTURE END"
+          done
 
   # What `docs/deploy.md` puts on a server: the same images, on an empty database.
   production:
