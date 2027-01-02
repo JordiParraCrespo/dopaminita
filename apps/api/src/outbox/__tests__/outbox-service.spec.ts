@@ -147,6 +147,33 @@ describe('OutboxService', () => {
       expect(drainer).toHaveBeenCalledTimes(1);
     });
 
+    it('waits for the drain, so that what it writes can be read next', async () => {
+      const service = new OutboxService({} as DataSource);
+      const steps: string[] = [];
+      service.registerDrainer(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        steps.push('told');
+      });
+
+      await service.wake();
+      expect(steps).toEqual(['told']);
+    });
+
+    it('does not hold a write for a delivery that ends only when Redis is back', async () => {
+      vi.useFakeTimers();
+      try {
+        const service = new OutboxService({} as DataSource);
+        service.registerDrainer(() => new Promise(() => {}));
+        const answered = vi.fn();
+        void service.wake().then(answered);
+
+        await vi.advanceTimersByTimeAsync(2_000);
+        expect(answered).toHaveBeenCalledTimes(1);
+      } finally {
+        vi.useRealTimers();
+      }
+    });
+
     it('is a no-op with no drainer registered', async () => {
       const service = new OutboxService({} as DataSource);
       await expect(service.wake()).resolves.toBeUndefined();

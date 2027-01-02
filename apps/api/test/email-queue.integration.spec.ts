@@ -3,7 +3,7 @@ import { once } from '@dopaminita/backend-queue';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { getQueueToken } from '@nestjs/bullmq';
 import type { Job, Queue } from 'bullmq';
-import { type BootedApp, bootApp } from './booted-app';
+import { type BootedApp, bootApp, signUp } from './booted-app';
 import { tracesOf } from './traces';
 
 /**
@@ -63,6 +63,27 @@ describe('The email queue (integration)', () => {
     expect(send).toHaveBeenCalledTimes(2);
 
     expect(await tracesOf(receipt.to, booted)).toEqual([]);
+    send.mockRestore();
+  });
+
+  it('keeps nobody waiting who signs up or forgot a password while Redis does not answer', async () => {
+    const send = vi.spyOn(booted.app.get(EmailService), 'send').mockResolvedValue();
+    const thaw = await booted.freezeRedis();
+    let email = '';
+    try {
+      ({ email } = await signUp(booted.baseUrl, 'patient'));
+      const asked = await fetch(`${booted.baseUrl}/api/auth/request-password-reset`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      expect(asked.status).toBe(200);
+      expect(send).not.toHaveBeenCalled();
+    } finally {
+      await thaw();
+    }
+    await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(2), 10_000);
+    expect(send.mock.calls.map(([, to]) => to)).toEqual([email, email]);
     send.mockRestore();
   });
 

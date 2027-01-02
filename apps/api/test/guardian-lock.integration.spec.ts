@@ -876,6 +876,36 @@ describe('A lock whose keys friends hold (integration)', () => {
     });
   });
 
+  describe('while Redis, which carries what guardians are told, does not answer', () => {
+    it('answers the owner all the same, and tells the guardians once it does', async () => {
+      const asking = await world.locked('Mum');
+      const leaving = await world.locked('Nil');
+      const [mum] = asking.guardians;
+      const [nil] = leaving.guardians;
+
+      const thaw = await booted.freezeRedis();
+      try {
+        const id = await ask(asking.owner, [asking.x]);
+        expect((await pageOf(mum)).request?.id).toBe(id);
+        const pin = await approve(mum, id);
+        const opened = await asking.owner.call('POST', `/requests/${id}/open`, { pin });
+        expect(opened.status).toBe(204);
+
+        const left = await leaving.owner.call('DELETE', '/profile', {
+          password: 'Integration-test-password-1',
+        });
+        expect(left.status).toBe(204);
+        expect([...mum.notes, ...nil.notes]).toEqual([]);
+      } finally {
+        await thaw();
+      }
+
+      await world.settled();
+      expect(mum.notes.map(({ title }) => title)).toEqual(['Some wants to open X']);
+      expect(nil.notes.map(({ title }) => title)).toEqual(['Some deleted their account']);
+    });
+  });
+
   describe('the activity list', () => {
     it('tells the story in order, a page at a time', async () => {
       const { owner, x, guardians } = await world.locked('Mum');

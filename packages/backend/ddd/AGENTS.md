@@ -24,6 +24,7 @@ src/
 │   ├── outbox.service.ts       # transactional staging + SKIP LOCKED leasing
 │   └── outbox-relay.ts         # drain loop (wake + poll), publisher contract
 ├── request-context.service.ts  # request-scoped context
+├── briefly.ts                  # waits for a service that may be away, for a moment
 ├── exceptions.ts               # domain exceptions
 ├── guard.ts                    # invariant guards
 └── utils.ts

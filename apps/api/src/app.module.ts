@@ -133,6 +133,9 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
           host: configService.get('redis.host'),
           port: configService.get('redis.port'),
           password: configService.get('redis.password'),
+          // What is added while Redis is away waits for it, however long that is:
+          // BullMQ's own limit of twenty tries gives up after four minutes.
+          maxRetriesPerRequest: null,
         },
       }),
     }),

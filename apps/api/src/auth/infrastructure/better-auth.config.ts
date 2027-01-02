@@ -11,7 +11,7 @@ import { orUndefined } from '../../config/env';
 import { adminPluginRoles } from './admin-roles.util';
 import { authIpAddressOptions } from './auth-client-ip.util';
 import { refuseBlankName } from './blank-name-gate.util';
-import { emailQueue } from './email-queue.util';
+import { emailQueue, queueEmail } from './email-queue.util';
 import { accountLinking, socialProviders } from './oauth-providers.config';
 import { spokenLocale } from './spoken-locale.util';
 import { protectSuperadmins } from './superadmin-guard.util';
@@ -154,7 +154,7 @@ export const auth = betterAuth({
     revokeSessionsOnPasswordReset: true,
     resetPasswordTokenExpiresIn: RESET_LINK_SECONDS,
     sendResetPassword: async ({ user, url }, request) => {
-      await emailQueue.add('password-reset', {
+      queueEmail('password-reset', {
         to: user.email,
         userId: user.id,
         locale: spokenLocale(request?.headers.get('accept-language')),
@@ -171,7 +171,7 @@ export const auth = betterAuth({
       // extension have no page to come back to, and `/` alone is the API's.
       const link = new URL(url);
       link.searchParams.set('callbackURL', frontendUrl);
-      await emailQueue.add('email-verification', {
+      queueEmail('email-verification', {
         to: user.email,
         userId: user.id,
         name: firstNameOf(user),

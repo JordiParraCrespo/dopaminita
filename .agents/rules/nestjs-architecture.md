@@ -308,6 +308,12 @@ what makes the pattern safe under horizontal scaling — and delivers them:
 - `channel: 'queue'` rows (staged with `OutboxService.stageJob`) → added to the
   BullMQ queue named by `topic`.
 
+**No answer waits for Redis.** A write waits for its events for a moment, so that
+what the listeners write is there when it is read next, and then answers
+without them (`OutboxService.wake`). BullMQ's `add` ends only when Redis is
+back, so outside the relay it goes through `briefly`, or nobody waits for it
+(`queueEmail`). What was added meanwhile is there when Redis returns.
+
 A delivered row is deleted. Delivery failures retry with exponential backoff
 and park as `failed` after `maxAttempts` — kept for inspection, never dropped.
 Leases expire (`lockedUntil`), so rows owned by a dead process are reclaimed

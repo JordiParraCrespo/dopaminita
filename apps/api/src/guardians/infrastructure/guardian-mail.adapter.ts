@@ -1,3 +1,4 @@
+import { briefly } from '@dopaminita/backend-ddd';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { InjectQueue } from '@nestjs/bullmq';
 import { Injectable } from '@nestjs/common';
@@ -10,6 +11,6 @@ export class GuardianMailAdapter implements GuardianMailPort {
   constructor(@InjectQueue(QUEUE_NAMES.EMAIL) private readonly queue: Queue) {}
 
   async send(note: GuardianNote): Promise<void> {
-    await this.queue.add('guardian-note', note);
+    await briefly(this.queue.add('guardian-note', note));
   }
 }

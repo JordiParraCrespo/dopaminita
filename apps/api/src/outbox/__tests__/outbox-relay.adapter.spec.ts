@@ -42,7 +42,7 @@ describe('OutboxRelayService on a stop', () => {
       providers: [
         {
           provide: OutboxRelayService,
-          useValue: new OutboxRelayService(outbox, new EventEmitter2(), queue, queue),
+          useValue: new OutboxRelayService(outbox, new EventEmitter2(), queue, queue, queue),
         },
         {
           provide: 'QUEUES',

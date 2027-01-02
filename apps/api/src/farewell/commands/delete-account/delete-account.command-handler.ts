@@ -32,9 +32,8 @@ export class DeleteAccountCommandHandler implements ICommandHandler<DeleteAccoun
       await this.profileAuth.confirmPassword(headers, password);
     }
 
-    const tellGuardians = await this.farewell.prepare(userId);
+    const owed = await this.farewell.prepare(userId);
     user.delete();
-    await this.users.delete(user);
-    await tellGuardians();
+    await this.users.delete(user, owed);
   }
 }

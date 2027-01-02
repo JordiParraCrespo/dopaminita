@@ -35,10 +35,12 @@ export class OutboxRelayService implements OnApplicationBootstrap, BeforeApplica
     private readonly eventEmitter: EventEmitter2,
     @InjectQueue(QUEUE_NAMES.EMAIL) emailQueue: Queue,
     @InjectQueue(QUEUE_NAMES.DEVICES) devicesQueue: Queue,
+    @InjectQueue(QUEUE_NAMES.NOTES) notesQueue: Queue,
   ) {
     this.queues = new Map<string, Queue>([
       [QUEUE_NAMES.EMAIL, emailQueue],
       [QUEUE_NAMES.DEVICES, devicesQueue],
+      [QUEUE_NAMES.NOTES, notesQueue],
     ]);
     this.relay = new OutboxRelay(outbox, (message) => this.publish(message), {
       owner: `${hostname()}:${process.pid}`,

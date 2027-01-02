@@ -1,4 +1,5 @@
 export { AggregateRoot } from './aggregate-root.base';
+export { briefly } from './briefly';
 export {
   CommandBase,
   type CommandMetadata,

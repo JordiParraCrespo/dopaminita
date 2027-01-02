@@ -1,4 +1,5 @@
 import type { DataSource, EntityManager } from 'typeorm';
+import { briefly } from '../briefly';
 import { describeError } from '../describe-error';
 import type { DomainEvent } from '../domain-event.base';
 import {
@@ -280,12 +281,15 @@ export class OutboxService {
    * Drain staged rows now, if a relay is registered. Call after the staging
    * transaction commits. Failures are swallowed: the rows are durable and the
    * relay's next poll retries them, so a delivery hiccup must not fail the
-   * request whose state change already committed.
+   * request whose state change already committed. Nor may one hold it: with
+   * Redis away a delivery ends when Redis is back. The caller waits a moment,
+   * so that what the listeners write is there when it reads next, and the
+   * drain goes on by itself.
    */
   async wake(): Promise<void> {
     if (!this.drainer) return;
     try {
-      await this.drainer();
+      await briefly(this.drainer());
     } catch (error) {
       this.logger?.warn(
         `Outbox drain failed; rows stay pending for the next poll: ${describeError(error)}`,

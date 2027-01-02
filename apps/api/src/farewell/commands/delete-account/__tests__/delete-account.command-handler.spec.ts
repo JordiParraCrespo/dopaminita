@@ -23,11 +23,11 @@ function setup(account: { hasPassword?: boolean } | null = {}) {
     delete: step('deleted'),
   };
   const profileAuth = { confirmPassword: step('confirmed') };
-  const tell = step('guardians told');
+  const owed = [{ queue: 'notes', jobName: 'note', payload: {}, reason: 'Farewell' }];
   const farewell = {
     prepare: vi.fn(async () => {
       order.push('guardians read');
-      return tell;
+      return owed;
     }),
   };
   const handler = new DeleteAccountCommandHandler(
@@ -37,18 +37,18 @@ function setup(account: { hasPassword?: boolean } | null = {}) {
   );
   const run = (password?: string) =>
     handler.execute(new DeleteAccountCommand({ headers, userId: 'me', password }));
-  return { run, order, user, users, profileAuth, farewell };
+  return { run, order, user, users, profileAuth, farewell, owed };
 }
 
 describe('DeleteAccountCommandHandler', () => {
-  it('reads the guardians before they go with the account, and tells them after', async () => {
-    const { run, order, user, users, profileAuth, farewell } = setup();
+  it('reads the guardians before they go, and owes them the news with the deletion', async () => {
+    const { run, order, user, users, profileAuth, farewell, owed } = setup();
     await run('secret');
-    expect(order).toEqual(['confirmed', 'guardians read', 'deleted', 'guardians told']);
+    expect(order).toEqual(['confirmed', 'guardians read', 'deleted']);
     expect(profileAuth.confirmPassword).toHaveBeenCalledWith(headers, 'secret');
     expect(farewell.prepare).toHaveBeenCalledWith('me');
     expect(user?.delete).toHaveBeenCalledTimes(1);
-    expect(users.delete).toHaveBeenCalledWith(user);
+    expect(users.delete).toHaveBeenCalledWith(user, owed);
   });
 
   it('deletes nothing and tells nobody without the right password', async () => {
@@ -69,13 +69,6 @@ describe('DeleteAccountCommandHandler', () => {
     await run();
     expect(profileAuth.confirmPassword).not.toHaveBeenCalled();
     expect(order).toContain('deleted');
-  });
-
-  it('tells nobody when the account could not be deleted', async () => {
-    const { run, order, users } = setup();
-    users.delete.mockRejectedValue(new Error('The database is down'));
-    await expect(run('secret')).rejects.toThrow('The database is down');
-    expect(order).toEqual(['confirmed', 'guardians read']);
   });
 
   it('answers that there is no such profile when it is already gone', async () => {

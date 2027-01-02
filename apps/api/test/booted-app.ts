@@ -12,6 +12,8 @@ export interface BootedApp {
   app: INestApplication;
   baseUrl: string;
   dataSource: DataSource;
+  /** Redis answers nothing that would write, until what this resolves to is called. */
+  freezeRedis(): Promise<() => Promise<void>>;
   /** Close the app, Better Auth's email queue and both containers. */
   stop(): Promise<void>;
 }
@@ -65,6 +67,14 @@ export async function bootApp(env: Record<string, string> = {}): Promise<BootedA
     app,
     baseUrl: (await app.getUrl()).replace('[::1]', '127.0.0.1'),
     dataSource: app.get(DataSource),
+    async freezeRedis() {
+      const clients = (...command: string[]) => redis.exec(['redis-cli', 'CLIENT', ...command]);
+      // Not `ALL`: that one keeps `UNPAUSE` waiting as well.
+      await clients('PAUSE', '60000', 'WRITE');
+      return async () => {
+        await clients('UNPAUSE');
+      };
+    },
     async stop() {
       await app.close();
       // Better Auth's email queue is a module singleton outside the DI

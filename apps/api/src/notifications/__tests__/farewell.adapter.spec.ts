@@ -13,52 +13,37 @@ const nil = { id: 'nil', isActive: true, locale: 'en', email: null };
 const invited = { id: 'later', isActive: false, locale: 'en', email: null };
 
 function setup(guardians: object[]) {
-  const add = vi.fn();
   const findPushTargets = vi.fn(async (id: string) => [
     { deviceId: `${id}-phone`, endpoint: 'https://push.example.com', p256dh: 'p', auth: 'a' },
   ]);
-  const adapter = new FarewellAdapter(
-    { add },
+  return new FarewellAdapter(
     { findByOwner: async () => guardians } as unknown as GuardianRepositoryPort,
     { findPushTargets } as unknown as GuardianDeviceRepositoryPort,
     { findOneById: async () => Some({ firstName: 'Ana' }) } as unknown as UserRepositoryPort,
     new I18nService({ bundles: { en, es }, defaultLocale: 'en' }),
   );
-  return { adapter, add, findPushTargets };
 }
 
 describe('FarewellAdapter', () => {
-  it('says nothing until it is told that the account is gone', async () => {
-    const { adapter, add } = setup([mum]);
-    const tell = await adapter.prepare('ana');
-    expect(add).not.toHaveBeenCalled();
-    await tell();
-    expect(add).toHaveBeenCalledTimes(1);
-  });
+  it('owes each a note in their language, with where to reach them since nobody will know', async () => {
+    const owed = await setup([mum, nil, invited]).prepare('ana');
 
-  it('tells each in their language, with where to reach them since nobody will know', async () => {
-    const { adapter, add, findPushTargets } = setup([mum, nil, invited]);
-    const tell = await adapter.prepare('ana');
-    findPushTargets.mockRejectedValue(new Error('They are gone'));
-    await tell();
-
-    expect(add.mock.calls.map(([, id, note]) => [id, note.title])).toEqual([
-      ['mum', 'Ana ha eliminado su cuenta'],
-      ['nil', 'Ana deleted their account'],
+    expect(owed.map(({ queue }) => queue)).toEqual(['notes', 'notes']);
+    expect(owed.map(({ payload }) => payload)).toMatchObject([
+      { guardianId: 'mum', note: { title: 'Ana ha eliminado su cuenta', tag: 'farewell-ana' } },
+      { guardianId: 'nil', note: { title: 'Ana deleted their account', tag: 'farewell-ana' } },
     ]);
-    const [key, , note, reader] = add.mock.calls[0];
-    expect(key).toBe('farewell-ana');
-    expect(note).not.toHaveProperty('url');
-    expect(reader).toMatchObject({
+    const [{ payload }] = owed;
+    expect(payload.note).not.toHaveProperty('url');
+    expect(payload.reader).toMatchObject({
       locale: 'es',
       email: 'mum@example.com',
       targets: [{ deviceId: 'mum-phone' }],
     });
   });
 
-  it('has nobody to tell when nobody holds a key', async () => {
-    const { adapter, add } = setup([invited]);
-    await (await adapter.prepare('ana'))();
-    expect(add).not.toHaveBeenCalled();
+  it('owes nothing when nobody holds a key', async () => {
+    await expect(setup([invited]).prepare('ana')).resolves.toEqual([]);
+    await expect(setup([]).prepare('ana')).resolves.toEqual([]);
   });
 });
