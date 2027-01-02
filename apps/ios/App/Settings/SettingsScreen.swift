@@ -20,6 +20,7 @@ struct SettingsScreen: View {
         Papers()
       }
       .scrollContentBackground(.hidden)
+      .scrollEdgeEffectStyle(.soft, for: .top)
       .background { Room(store.state.mood) }
       .navigationTitle(copy("settings.title"))
     }
@@ -104,11 +105,11 @@ private struct ThisPhone: View {
     } header: {
       Text(copy("iphone.settings.thisPhone"))
     } footer: {
-      Text(
-        isRefused
-          ? copy("iphone.settings.keepsAppsLocked") : copy("iphone.settings.keepsAppsHint")
-      )
-      .foregroundStyle(isRefused ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary))
+      if isRefused {
+        Text(copy("iphone.settings.keepsAppsLocked")).foregroundStyle(.red)
+      } else {
+        Text(copy("iphone.settings.keepsAppsHint"))
+      }
     }
     .task(id: phase) { hasNotifications = await app.access.hasNotifications() }
   }
@@ -236,7 +237,7 @@ private struct TheAccount: View {
       }
       Link(destination: Build.web.appending(path: "settings")) {
         LabeledContent(copy("iphone.settings.password")) {
-          Text(copy("iphone.settings.onTheWeb"))
+          Text(copy("iphone.settings.onTheWeb")).foregroundStyle(.secondary)
         }
       }
       .foregroundStyle(.primary)
@@ -284,17 +285,16 @@ private struct DeleteAccountSheet: View {
         Text(copy("settings.account.deleteBody"))
       }
       ProblemRow(attempt.problem)
-      Section {
-        SubmitButton(copy("settings.account.deleteConfirm"), isRunning: attempt.isRunning) {
-          Task {
-            await attempt.run(copy) {
-              try await store.deleteAccount(password: hasPassword ? typed : nil)
-            }
+    } submit: {
+      SubmitButton(copy("settings.account.deleteConfirm"), isRunning: attempt.isRunning) {
+        Task {
+          await attempt.run(copy) {
+            try await store.deleteAccount(password: hasPassword ? typed : nil)
           }
         }
-        .tint(.red)
-        .disabled(hasPassword ? typed.isEmpty : typed != word)
       }
+      .tint(.red)
+      .disabled(hasPassword ? typed.isEmpty : typed != word)
     }
   }
 }

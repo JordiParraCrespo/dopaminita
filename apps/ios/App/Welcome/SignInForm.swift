@@ -41,11 +41,10 @@ private struct PasswordForm: View {
         .font(.footnote)
       }
       ProblemRow(attempt.problem)
-      Section {
-        SubmitButton(copy("auth.login.submit"), isRunning: attempt.isRunning, action: signIn)
-          .disabled(email.isEmpty || password.isEmpty)
-          .accessibilityIdentifier("sign-in")
-      }
+    } submit: {
+      SubmitButton(copy("auth.login.submit"), isRunning: attempt.isRunning, action: signIn)
+        .disabled(email.isEmpty || password.isEmpty)
+        .accessibilityIdentifier("sign-in")
     }
   }
 
@@ -90,18 +89,17 @@ private struct CodeForm: View {
         .font(.footnote)
       }
       ProblemRow(attempt.problem)
-      Section {
-        SubmitButton(copy("auth.twoFactor.verify"), isRunning: attempt.isRunning) {
-          Task {
-            await attempt.run(copy) {
-              try await store.server.signIn(
-                code: code.trimmingCharacters(in: .whitespaces), isSpare: isSpare, for: challenge)
-              await store.signedIn()
-            }
+    } submit: {
+      SubmitButton(copy("auth.twoFactor.verify"), isRunning: attempt.isRunning) {
+        Task {
+          await attempt.run(copy) {
+            try await store.server.signIn(
+              code: code.trimmingCharacters(in: .whitespaces), isSpare: isSpare, for: challenge)
+            await store.signedIn()
           }
         }
-        .disabled(code.isEmpty)
       }
+      .disabled(code.isEmpty)
     }
   }
 }

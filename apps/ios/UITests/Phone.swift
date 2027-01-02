@@ -18,6 +18,8 @@ struct Phone {
   static let pin = "4271"
 
   let app = XCUIApplication()
+  /// Everything around it: the Home Screen, the Dynamic Island, the alerts of iOS.
+  let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
   init(_ scene: String?, language: String = "en", answers: Double? = nil) {
     if let scene { app.launchEnvironment = ["DEMO": scene, "DEMO_STILL": "1"] }
@@ -45,8 +47,15 @@ struct Phone {
   func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
     XCTAssertTrue(
       element.waitForExistence(timeout: 20), "There is no \(element)", file: file, line: line)
-    // What is still moving in is there before it can be tapped.
+    // What is still moving in is there before it can be tapped, and then the
+    // tap lands on what was under it.
     _ = element.wait(for: \.isHittable, toEqual: true, timeout: 5)
+    var place = element.frame
+    for _ in 0..<15 {
+      Thread.sleep(forTimeInterval: 0.2)
+      if element.frame == place { break }
+      place = element.frame
+    }
     element.tap()
   }
 
@@ -68,11 +77,33 @@ struct Phone {
       found.waitForExistence(timeout: 20), "Nothing says \(text)", file: file, line: line)
   }
 
+  /// iOS offers to keep a password that was typed, over whatever comes next.
+  func keepsNoPassword() {
+    for owner in [home, app] {
+      let no = owner.buttons["Not Now"].firstMatch
+      if no.waitForExistence(timeout: 5) { return no.tap() }
+    }
+  }
+
   /// The tabs, from the left.
   func open(tab: Int) { app.tabBars.buttons.element(boundBy: tab).tap() }
 
-  /// A picture of the whole screen, in the folder `SHOTS`, once it is still.
-  func picture(_ name: String) { Self.picture(name) }
+  /// A place on the screen, whatever is there: from 0 to 1, from the top left.
+  func at(_ x: Double, _ y: Double) -> XCUICoordinate {
+    home.coordinate(withNormalizedOffset: CGVector(dx: x, dy: y))
+  }
+
+  /// A picture of the whole screen, in the folder `SHOTS`, once what has to be
+  /// in it is there and nothing moves.
+  func picture(
+    _ name: String, with wanted: String? = nil, file: StaticString = #filePath, line: UInt = #line
+  ) {
+    if let wanted {
+      XCTAssertTrue(
+        self[wanted].waitForExistence(timeout: 20), "There is no \(wanted)", file: file, line: line)
+    }
+    Self.picture(name)
+  }
 
   static func picture(_ name: String) {
     guard let folder = ProcessInfo.processInfo.environment["SHOTS"] else { return }

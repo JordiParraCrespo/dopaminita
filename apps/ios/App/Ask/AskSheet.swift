@@ -37,12 +37,10 @@ struct AskSheet: View {
       .scrollDismissesKeyboard(.interactively)
       .navigationTitle(copy("lock.ask.button"))
       .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        ToolbarItem(placement: .cancellationAction) { Button(role: .close) { dismiss() } }
-      }
+      .toolbar { ToolbarItem(placement: .cancellationAction) { CloseButton() } }
       .safeAreaBar(edge: .bottom) { send }
     }
-    .presentationDetents([.fraction(0.72), .large])
+    .presentationDetents([.fraction(0.86), .large])
   }
 
   private var locked: [Block] { store.lock?.lockedBlocks(at: store.serverTime()) ?? [] }
@@ -105,7 +103,7 @@ struct AskSheet: View {
   }
 
   private var send: some View {
-    Button {
+    SubmitButton(copy("lock.ask.send"), isRunning: attempt.isRunning) {
       Task {
         let why = reason.trimmingCharacters(in: .whitespacesAndNewlines)
         // In the order they are in the list, whatever the order they were tapped in.
@@ -116,20 +114,8 @@ struct AskSheet: View {
         }
         if isSent { dismiss() }
       }
-    } label: {
-      ZStack {
-        Text(copy("lock.ask.send")).opacity(attempt.isRunning ? 0 : 1)
-        if attempt.isRunning { ProgressView() }
-      }
-      .font(.headline)
-      .frame(maxWidth: .infinity)
     }
-    .buttonStyle(.glassProminent)
-    .controlSize(.extraLarge)
     .disabled(picked.isEmpty && !isChange)
-    .allowsHitTesting(!attempt.isRunning)
-    .padding(.horizontal, 20)
-    .padding(.bottom, 8)
     .accessibilityIdentifier("send-request")
   }
 }
@@ -154,20 +140,21 @@ private struct Choice<Icon: View>: View {
       .padding(.bottom, 4)
       .padding(.horizontal, 6)
       .frame(maxWidth: .infinity)
+      // Within the glass: what lies over it is drawn behind it.
+      .overlay(alignment: .topTrailing) {
+        if isOn {
+          Image(systemName: "checkmark.circle.fill")
+            .foregroundStyle(.white, Color.own)
+            .padding(8)
+            .transition(.scale.combined(with: .opacity))
+        }
+      }
       .contentShape(.rect)
     }
     .buttonStyle(.plain)
     .glassEffect(
       .regular.tint(isOn ? .own.opacity(0.45) : nil).interactive(), in: .rect(cornerRadius: 22)
     )
-    .overlay(alignment: .topTrailing) {
-      if isOn {
-        Image(systemName: "checkmark.circle.fill")
-          .foregroundStyle(.white, Color.own)
-          .padding(8)
-          .transition(.scale.combined(with: .opacity))
-      }
-    }
     .animation(.snappy, value: isOn)
     .accessibilityAddTraits(isOn ? .isSelected : [])
   }

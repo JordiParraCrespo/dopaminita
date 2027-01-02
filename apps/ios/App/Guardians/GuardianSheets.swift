@@ -39,21 +39,25 @@ struct InviteSheet: View {
         }
       }
       ProblemRow(attempt.problem)
-      Section {
-        SubmitButton(copy("lock.guardians.form.submit"), isRunning: attempt.isRunning) {
-          Task {
-            var link: InviteLink?
-            let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-            await attempt.run(copy) {
-              link = try await store.invite(name: name, character: plush, locale: language)
-            }
-            guard let link else { return }
-            app.sheet = store.lock?.guardian(link.id).map { .link($0, link) }
-          }
-        }
-        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-        .accessibilityIdentifier("make-link")
+    } submit: {
+      SubmitButton(
+        copy("lock.guardians.form.submit"), isRunning: attempt.isRunning, action: invite
+      )
+      .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+      .accessibilityIdentifier("make-link")
+    }
+  }
+
+  private func invite() {
+    Task {
+      var link: InviteLink?
+      await attempt.run(copy) {
+        link = try await store.invite(
+          name: name.trimmingCharacters(in: .whitespacesAndNewlines), character: plush ?? free,
+          locale: language ?? copy.language)
       }
+      guard let link else { return }
+      app.sheet = store.lock?.guardian(link.id).map { .link($0, link) }
     }
   }
 
@@ -83,19 +87,18 @@ struct EditGuardianSheet: View {
       GuardianFields(
         name: $name, plush: $plush, footer: copy("lock.guardians.form.editDescription"))
       ProblemRow(attempt.problem)
-      Section {
-        SubmitButton(copy("lock.guardians.form.save"), isRunning: attempt.isRunning) {
-          Task {
-            let isSaved = await attempt.run(copy) {
-              try await store.edit(
-                guardian, name: name.trimmingCharacters(in: .whitespacesAndNewlines),
-                character: plush)
-            }
-            if isSaved { dismiss() }
+    } submit: {
+      SubmitButton(copy("lock.guardians.form.save"), isRunning: attempt.isRunning) {
+        Task {
+          let isSaved = await attempt.run(copy) {
+            try await store.edit(
+              guardian, name: name.trimmingCharacters(in: .whitespacesAndNewlines),
+              character: plush)
           }
+          if isSaved { dismiss() }
         }
-        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
       }
+      .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
     }
   }
 }

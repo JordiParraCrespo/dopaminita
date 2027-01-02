@@ -23,7 +23,7 @@ struct LockBar: View {
           .foregroundStyle(state == .guarding ? .secondary : .primary)
         Spacer(minLength: 8)
         if let until = state.until {
-          TimelineView(.periodic(from: .now, by: 1)) { context in
+          TimelineView(.seconds) { context in
             Text(countdown(until.timeIntervalSince(store.serverTime(context.date))))
               .monospacedDigit()
               .fontWeight(.semibold)

@@ -2,26 +2,28 @@ import DopaminitaKit
 import DopaminitaLook
 import SwiftUI
 
-/// A sheet with a form in it and a way out.
-struct FormSheet<Content: View>: View {
+/// A sheet with a form in it, a way out, and the one thing the form is for.
+struct FormSheet<Content: View, Submit: View>: View {
   let title: String
   @ViewBuilder let content: Content
-  @Environment(\.dismiss) private var dismiss
-  @Environment(\.copy) private var copy
+  @ViewBuilder let submit: Submit
 
   var body: some View {
     NavigationStack {
       Form { content }
+        .safeAreaBar(edge: .bottom) { submit }
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-          ToolbarItem(placement: .cancellationAction) {
-            Button(role: .close) { dismiss() }
-          }
-        }
+        .toolbar { ToolbarItem(placement: .cancellationAction) { CloseButton() } }
     }
     .presentationDetents([.large])
   }
+}
+
+struct CloseButton: View {
+  @Environment(\.dismiss) private var dismiss
+
+  var body: some View { Button(role: .close) { dismiss() }.tint(.primary) }
 }
 
 /// What went wrong, in a form. Nothing when nothing did.
@@ -42,7 +44,7 @@ struct ProblemRow: View {
   }
 }
 
-/// The one thing a form is for.
+/// The one thing a form is for: under it, and over the keyboard while there is one.
 struct SubmitButton: View {
   private let title: String
   private let isRunning: Bool
@@ -65,9 +67,9 @@ struct SubmitButton: View {
     }
     .buttonStyle(.glassProminent)
     .controlSize(.extraLarge)
-    .listRowInsets(EdgeInsets())
-    .listRowBackground(Color.clear)
     .allowsHitTesting(!isRunning)
+    .padding(.horizontal, 20)
+    .padding(.bottom, 8)
   }
 }
 

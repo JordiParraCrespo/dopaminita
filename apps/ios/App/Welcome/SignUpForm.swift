@@ -32,21 +32,20 @@ struct SignUpForm: View {
         Text(copy("auth.passwordRules.length"))
       }
       ProblemRow(attempt.problem)
-      Section {
-        SubmitButton(copy("auth.register.submit"), isRunning: attempt.isRunning) {
-          Task {
-            await attempt.run(copy) {
-              try await store.server.signUp(
-                NewAccount(
-                  firstName: firstName.trimmingCharacters(in: .whitespaces),
-                  lastName: lastName.trimmingCharacters(in: .whitespaces),
-                  email: email.trimmingCharacters(in: .whitespaces), password: password))
-              await store.signedIn()
-            }
+    } submit: {
+      SubmitButton(copy("auth.register.submit"), isRunning: attempt.isRunning) {
+        Task {
+          await attempt.run(copy) {
+            try await store.server.signUp(
+              NewAccount(
+                firstName: firstName.trimmingCharacters(in: .whitespaces),
+                lastName: lastName.trimmingCharacters(in: .whitespaces),
+                email: email.trimmingCharacters(in: .whitespaces), password: password))
+            await store.signedIn()
           }
         }
-        .disabled(!isWhole)
       }
+      .disabled(!isWhole)
     }
   }
 }

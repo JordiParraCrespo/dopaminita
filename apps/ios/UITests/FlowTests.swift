@@ -76,6 +76,7 @@ final class FlowTests: Walk {
     phone.type("correct-horse", in: "password")
     phone.tap("sign-in")
     phone.sees("Ada")
+    phone.keepsNoPassword()
 
     phone.open(tab: 3)
     phone.tap("sign-out")

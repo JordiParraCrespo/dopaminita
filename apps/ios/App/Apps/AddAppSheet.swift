@@ -67,6 +67,14 @@ struct AddAppSheet: View {
       }
       .padding(.vertical, 14)
       .frame(maxWidth: .infinity)
+      .overlay(alignment: .topTrailing) {
+        if isThere {
+          Image(systemName: "checkmark.circle.fill")
+            .foregroundStyle(.white, .green)
+            .padding(8)
+            .transition(.scale.combined(with: .opacity))
+        }
+      }
       .contentShape(.rect)
     }
     .buttonStyle(.plain)
@@ -74,12 +82,9 @@ struct AddAppSheet: View {
       .regular.tint(isThere ? .green.opacity(0.25) : nil).interactive(!isThere),
       in: .rect(cornerRadius: 24)
     )
-    .overlay(alignment: .topTrailing) {
-      if isThere {
-        Image(systemName: "checkmark.circle.fill").foregroundStyle(.green).padding(8)
-      }
-    }
-    .disabled(isThere || attempt.isRunning)
+    .animation(.snappy, value: isThere)
+    .allowsHitTesting(!isThere && !attempt.isRunning)
+    .accessibilityAddTraits(isThere ? .isSelected : [])
     .accessibilityIdentifier("add-\(service.rawValue)")
   }
 
@@ -138,9 +143,7 @@ struct EditAppSheet: View {
       }
       .navigationTitle(copy("lock.apps.editTitle", ["name": block.name]))
       .navigationBarTitleDisplayMode(.inline)
-      .toolbar {
-        ToolbarItem(placement: .cancellationAction) { Button(role: .close) { dismiss() } }
-      }
+      .toolbar { ToolbarItem(placement: .cancellationAction) { CloseButton() } }
     }
     .presentationDetents([.medium, .large])
   }
@@ -175,14 +178,15 @@ private struct AppForm: View {
         Text(copy("lock.apps.sitesHint"))
       }
       ProblemRow(wrong ?? attempt.problem)
-      Section {
-        SubmitButton(submit, isRunning: attempt.isRunning) {
-          let found = domainNames(sites)
-          wrong = found.wrong.first.map { copy("lock.apps.sitesInvalid", ["site": $0]) }
-          if wrong == nil { Task { await onSubmit(found.domains) } }
-        }
-        .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+    }
+    .safeAreaBar(edge: .bottom) {
+      SubmitButton(submit, isRunning: attempt.isRunning) {
+        let found = domainNames(sites)
+        wrong = found.wrong.first.map { copy("lock.apps.sitesInvalid", ["site": $0]) }
+        if wrong == nil { Task { await onSubmit(found.domains) } }
       }
+      .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
+      .accessibilityIdentifier("save-app")
     }
   }
 }

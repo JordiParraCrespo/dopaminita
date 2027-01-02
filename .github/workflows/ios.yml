@@ -62,13 +62,16 @@ jobs:
             | xcbeautify --renderer github-actions
 
   simulator:
-    name: ${{ matrix.tests }} in the simulator
+    name: ${{ matrix.tests }} in a ${{ matrix.look }} simulator
     runs-on: xcode-27
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        tests: [FlowTests, TourTests]
+        include:
+          - { tests: FlowTests, look: light }
+          - { tests: TourTests, look: light }
+          - { tests: TourTests, look: dark }
     steps:
       - *checkout
       - *project
@@ -89,6 +92,7 @@ jobs:
       - name: Wait for the iPhone
         run: |
           xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl ui "$PHONE" appearance ${{ matrix.look }}
           xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState discharging \
             --batteryLevel 100 --cellularBars 4 --wifiBars 3
           # The keyboard of a new iPhone is covered by a lesson on how to swipe.
@@ -97,7 +101,8 @@ jobs:
       - name: Walk through it
         run: |
           set -o pipefail
-          TEST_RUNNER_SHOTS="$PWD/shots" xcodebuild test-without-building \
+          TEST_RUNNER_SHOTS="$PWD/shots" TEST_RUNNER_LOOK=${{ matrix.look }} \
+            xcodebuild test-without-building \
             -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
             -destination "id=$PHONE" -only-testing:UITests/${{ matrix.tests }} \
             -collect-test-diagnostics never \
@@ -105,7 +110,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: ${{ matrix.tests }}
+          name: ${{ matrix.tests }}-${{ matrix.look }}
           path: |
             apps/ios/shots
             apps/ios/test.log

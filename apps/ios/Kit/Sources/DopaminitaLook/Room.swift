@@ -4,30 +4,54 @@
 
   /// The page with the light of a mood on it, which is what the glass bends.
   public struct Room: View {
+    private static let fade: CGFloat = 44
+
     private let mood: Mood
+    private let end: CGFloat?
     @Environment(\.colorScheme) private var scheme
 
-    public init(_ mood: Mood) { self.mood = mood }
+    public init(_ mood: Mood) { (self.mood, end) = (mood, nil) }
+
+    /// Only its top, to lie over what scrolls: that fades into the page before
+    /// it reaches a header which has no bar of its own. `end` is from the top of
+    /// the screen.
+    public init(_ mood: Mood, downTo end: CGFloat) { (self.mood, self.end) = (mood, end) }
 
     public var body: some View {
-      let strength = scheme == .dark ? 0.5 : 0.26
       GeometryReader { space in
-        let size = max(space.size.width, space.size.height)
-        ZStack {
-          Color.page
-          glow(mood.light[0], size: size * 0.9)
-            .position(x: space.size.width * 0.18, y: size * 0.04)
-          glow(mood.light[1], size: size * 0.8)
-            .position(x: space.size.width * 0.9, y: size * 0.16)
-          glow(mood.light[0], size: size * 0.7)
-            .position(x: space.size.width * 0.8, y: size * 1.02)
+        if let end {
+          page(space.size).mask(alignment: .top) {
+            VStack(spacing: 0) {
+              Color.black.frame(height: max(end - Self.fade, 0))
+              LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                .frame(height: Self.fade)
+              Spacer(minLength: 0)
+            }
+          }
+        } else {
+          page(space.size)
         }
-        .compositingGroup()
-        .animation(.smooth(duration: 1.2), value: mood)
       }
-      .overlay { Color.page.opacity(1 - strength) }
       .ignoresSafeArea()
+      .allowsHitTesting(false)
       .accessibilityHidden(true)
+    }
+
+    private func page(_ space: CGSize) -> some View {
+      let strength = scheme == .dark ? 0.5 : 0.26
+      let size = max(space.width, space.height)
+      return ZStack {
+        Color.page
+        glow(mood.light[0], size: size * 0.9)
+          .position(x: space.width * 0.18, y: size * 0.04)
+        glow(mood.light[1], size: size * 0.8)
+          .position(x: space.width * 0.9, y: size * 0.16)
+        glow(mood.light[0], size: size * 0.7)
+          .position(x: space.width * 0.8, y: size * 1.02)
+      }
+      .compositingGroup()
+      .animation(.smooth(duration: 1.2), value: mood)
+      .overlay { Color.page.opacity(1 - strength) }
     }
 
     private func glow(_ color: Color, size: CGFloat) -> some View {

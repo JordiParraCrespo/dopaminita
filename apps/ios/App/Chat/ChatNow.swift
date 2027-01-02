@@ -9,8 +9,7 @@ struct ChatNow: View {
 
   var body: some View {
     if let lock = store.lock {
-      // Every second, for what counts down.
-      TimelineView(.periodic(from: .now, by: 1)) { context in
+      TimelineView(.seconds) { context in
         let now = store.serverTime(context.date)
         GlassEffectContainer(spacing: 14) {
           VStack(spacing: 14) {
@@ -27,7 +26,7 @@ struct ChatNow: View {
                 RulesCard(until: until, now: now)
               }
               if let request = lock.request, request.isWaiting {
-                RequestCard(lock: lock, request: request, now: now)
+                RequestCard(lock: lock, request: request, now: now).id(ChatScreen.Spot.request)
               }
             }
           }

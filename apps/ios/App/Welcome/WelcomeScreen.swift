@@ -68,6 +68,7 @@ struct WelcomeScreen: View {
             Text(copy("iphone.welcome.signIn")).frame(maxWidth: .infinity)
           }
           .buttonStyle(.glass)
+          .tint(.white)
           .matchedTransitionSource(id: Way.signIn, in: space)
           .accessibilityIdentifier("welcome-sign-in")
         }
