@@ -282,7 +282,7 @@
         },
         "you": {
           "title": "What it keeps about you",
-          "body": "Your name, your email, and your password as a code that cannot be turned back into it. If you sign in with another service, that service gives your name, email and picture, and nothing else.\n\nAbout your lock: the apps and websites you block, the names and plushes of your guardians, every time you asked for something with the reason you gave and what they said, and the name of each device that blocks with when it was last heard of."
+          "body": "Your name, your email, and your password as a code that cannot be turned back into it. For each place you sign in from, what kind of browser or phone it is, its internet address and when it was last used. If you sign in with another service, that service gives your name, email and picture, and nothing else.\n\nAbout your lock: the apps and websites you block, the names and plushes of your guardians, every time you asked for something with the reason you gave and what they said, and the name of each device that blocks with when it was last heard of."
         },
         "iphone": {
           "title": "What stays on your iPhone",

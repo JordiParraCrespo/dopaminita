@@ -17,7 +17,7 @@
       },
       "you": {
         "title": "Qué guarda sobre ti",
-        "body": "Tu nombre, tu correo y tu contraseña, convertida en un código del que no se puede sacar. Si entras con otro servicio, ese servicio da tu nombre, tu correo y tu foto, y nada más.\n\nSobre tu candado: las apps y webs que bloqueas, los nombres y peluches de tus guardianes, cada vez que has pedido algo con el motivo que diste y lo que contestaron, y el nombre de cada dispositivo que bloquea con la última vez que se supo de él."
+        "body": "Tu nombre, tu correo y tu contraseña, convertida en un código del que no se puede sacar. De cada sitio desde el que entras, el tipo de navegador o de teléfono, su dirección de internet y cuándo se usó por última vez. Si entras con otro servicio, ese servicio da tu nombre, tu correo y tu foto, y nada más.\n\nSobre tu candado: las apps y webs que bloqueas, los nombres y peluches de tus guardianes, cada vez que has pedido algo con el motivo que diste y lo que contestaron, y el nombre de cada dispositivo que bloquea con la última vez que se supo de él."
       },
       "iphone": {
         "title": "Qué se queda en tu iPhone",
