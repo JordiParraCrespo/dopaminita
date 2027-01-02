@@ -9,8 +9,7 @@
     "./dopaminita": "./src/dopaminita.ts",
     "./guardians": "./src/guardians.ts",
     "./faces": "./src/faces.ts",
-    "./assets/*": "./assets/*",
-    "./large/*": "./large/*"
+    "./assets/*": "./assets/*"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"

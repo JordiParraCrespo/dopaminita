@@ -1,0 +1,31 @@
+---
+import friend from '@/assets/drawings/friend-face.svg';
+import gran from '@/assets/drawings/gran-face.svg';
+import mum from '@/assets/drawings/mum-pleased-face.svg';
+import partner from '@/assets/drawings/partner-face.svg';
+import Drawing from '@/components/image/Drawing.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+---
+
+<section class="relative isolate overflow-x-clip px-5 pt-16 pb-24 text-center sm:pt-24 sm:pb-36">
+  <div class="reveal relative flex justify-center -space-x-5 sm:-space-x-7">
+    <span aria-hidden="true" class="glow absolute -inset-x-[4%] -inset-y-[70%] -z-10 opacity-70"></span>
+    {
+      [gran, mum, friend, partner].map((face) => (
+        <Drawing
+          src={face}
+          class="size-[max(5.5rem,min(25vw,10rem))] rounded-full border-4 border-surface-canvas"
+        />
+      ))
+    }
+  </div>
+  <h2 class="reveal mx-auto mt-10 max-w-4xl text-loud font-bold tracking-[-0.045em] text-balance">
+    {copy.closing.title}
+  </h2>
+  <p class="reveal mt-6 text-xl text-ink-600 sm:text-2xl">{copy.closing.body}</p>
+  <ButtonLink href={links.start} size="lg" class="mt-9">{copy.nav.start}</ButtonLink>
+</section>

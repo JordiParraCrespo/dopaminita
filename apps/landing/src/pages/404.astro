@@ -1,5 +1,11 @@
 ---
-import NotFound from '@/sections/NotFound.astro';
+import NotFoundHero from '@/components/not-found/NotFoundHero.astro';
+import { wordsOf } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const { copy } = wordsOf(Astro.currentLocale);
 ---
 
-<NotFound />
+<BaseLayout title={`${copy.notFound.title} | Dopaminita`} noindex>
+  <NotFoundHero />
+</BaseLayout>

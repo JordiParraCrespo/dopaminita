@@ -1,0 +1,81 @@
+---
+import friend from '@/assets/drawings/friend-face.svg';
+import mum from '@/assets/drawings/mum-face.svg';
+import partner from '@/assets/drawings/partner-face.svg';
+import sunset from '@/assets/drawings/sunset.svg';
+import Drawing from '@/components/image/Drawing.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import Said from '@/components/ui/Said.astro';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+const { hero, people } = copy;
+const { chat } = hero;
+
+/* Where each one floats. Where there is no room at the sides, two of them stay, over the sun. */
+const said = [
+  { line: chat.me, place: 'right-0 top-0 lg:top-[8%]' },
+  {
+    line: chat.mum,
+    face: mum,
+    who: people.items.mum.who,
+    place: 'left-0 top-13 lg:top-[14%]',
+  },
+  {
+    line: chat.friend,
+    face: friend,
+    who: people.items.friend.who,
+    place: 'max-lg:hidden right-0 top-[44%]',
+  },
+  {
+    line: chat.partner,
+    face: partner,
+    who: people.items.partner.who,
+    place: 'max-lg:hidden left-0 top-[46%]',
+  },
+];
+---
+
+<section class="relative isolate overflow-x-clip px-5 pt-24 pb-16 sm:pt-25 sm:pb-24">
+  <div class="mx-auto flex max-w-6xl flex-col items-center text-center">
+    <div class="relative flex w-full max-w-6xl justify-center max-lg:pt-22">
+      <div class="relative w-[min(112vw,34rem)] shrink-0 sm:w-[min(70svh,44rem)] sm:min-w-[34rem] lg:max-xl:w-[34rem]">
+        <span aria-hidden="true" class="glow absolute -inset-x-[22%] -inset-y-[16%] -z-10 opacity-60 dark:opacity-90"></span>
+        <Drawing src={sunset} alt={hero.alt} isFirst class="h-auto w-full" />
+      </div>
+      <ul aria-label={chat.label}>
+        {
+          said.map(({ line, face, who, place }, index) => (
+            <li
+              class:list={['absolute motion-safe:animate-arrive', place]}
+              style={`animation-delay:${0.35 + index * 0.55}s`}
+            >
+              <div
+                class="flex flex-col motion-safe:animate-float"
+                style={`animation-delay:${index * -1.9}s`}
+              >
+                <Said
+                  face={face}
+                  who={who}
+                  class="max-w-72 text-left text-sm shadow-menu sm:max-w-64 sm:text-md"
+                >
+                  {line}
+                </Said>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <h1 class="mt-10 max-w-5xl sm:mt-8 text-loud font-bold tracking-[-0.045em] text-balance">{hero.title}</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-normal text-balance text-ink-600 sm:text-xl sm:leading-snug">
+      {hero.body}
+    </p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <ButtonLink href={links.start} size="lg">{copy.nav.start}</ButtonLink>
+      <ButtonLink href="#try" size="lg" variant="secondary">{hero.try}</ButtonLink>
+    </div>
+  </div>
+</section>

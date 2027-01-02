@@ -1,0 +1,23 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { siteConfig } from '@/config/site';
+import { wordsOf } from '@/i18n';
+
+const { copy, language } = wordsOf(Astro.currentLocale);
+---
+
+<nav aria-label={copy.nav.language} class="flex gap-4">
+  {
+    siteConfig.locales.map((locale) => (
+      <a
+        href={getRelativeLocaleUrl(locale)}
+        lang={locale}
+        hreflang={locale}
+        aria-current={locale === language ? 'page' : undefined}
+        class="rounded-sm text-ink-600 transition-colors hover:text-ink-900 aria-[current]:text-ink-900"
+      >
+        {siteConfig.languageName[locale]}
+      </a>
+    ))
+  }
+</nav>

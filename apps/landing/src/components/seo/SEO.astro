@@ -1,0 +1,51 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { siteConfig } from '@/config/site';
+import { wordsOf } from '@/i18n';
+import { absoluteUrl } from '@/lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Not one of the pages a search should find. */
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const { language } = wordsOf(Astro.currentLocale);
+const { locales, defaultLocale, ogLocale, ogImage } = siteConfig;
+const at = (locale: string) => absoluteUrl(getRelativeLocaleUrl(locale));
+const picture = absoluteUrl(ogImage[language]);
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{
+  noindex ? (
+    <meta name="robots" content="noindex" />
+  ) : (
+    <>
+      <link rel="canonical" href={at(language)} />
+      {locales.map((locale) => (
+        <link rel="alternate" hreflang={locale} href={at(locale)} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={at(defaultLocale)} />
+    </>
+  )
+}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:locale" content={ogLocale[language]} />
+{
+  locales
+    .filter((locale) => locale !== language)
+    .map((locale) => <meta property="og:locale:alternate" content={ogLocale[locale]} />)
+}
+<meta property="og:url" content={at(language)} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={picture} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta name="twitter:card" content="summary_large_image" />

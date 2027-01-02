@@ -1,0 +1,13 @@
+---
+import NotFoundHero from '@/components/not-found/NotFoundHero.astro';
+import { otherLocalePaths, wordsOf } from '@/i18n';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = otherLocalePaths;
+
+const { copy } = wordsOf(Astro.currentLocale);
+---
+
+<BaseLayout title={`${copy.notFound.title} | Dopaminita`} noindex>
+  <NotFoundHero />
+</BaseLayout>

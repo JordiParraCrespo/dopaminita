@@ -1,0 +1,35 @@
+---
+import { BellRing, Hand, MessageCircleQuestionMark } from '@dopaminita/design-system-web/icons';
+import Heading from '@/components/ui/Heading.astro';
+import Phone from '@/components/ui/Phone.astro';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+const facts = [
+  { Icon: BellRing, said: copy.page.facts.told },
+  { Icon: MessageCircleQuestionMark, said: copy.page.facts.why },
+  { Icon: Hand, said: copy.page.facts.no },
+];
+---
+
+<section class="isolate mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+  <div>
+    <Heading title={copy.page.title} body={copy.page.body} class="reveal max-w-xl" />
+    <ul class="mt-10 flex max-w-lg flex-col gap-6">
+      {
+        facts.map(({ Icon, said }) => (
+          <li class="reveal flex items-center gap-4 text-lg leading-snug">
+            <span class="grid size-12 shrink-0 place-items-center rounded-full bg-surface-card">
+              <Icon className="size-5" />
+            </span>
+            {said}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <div class="reveal relative flex justify-center">
+    <span aria-hidden="true" class="glow absolute inset-[4%] -z-10 opacity-60"></span>
+    <Phone picture="guardian" alt={copy.page.alt} island class="w-[min(20rem,78vw)]" />
+  </div>
+</section>

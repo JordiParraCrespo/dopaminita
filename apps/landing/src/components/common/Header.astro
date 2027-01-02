@@ -1,0 +1,44 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+import Brand from './Brand.astro';
+import SectionsMenu from './SectionsMenu.astro';
+
+const { copy, language } = wordsOf(Astro.currentLocale);
+const home = getRelativeLocaleUrl(language);
+// On the page that says there is no such page, the sections are somewhere else.
+const isHome = Astro.url.pathname.replace(/\/?$/, '/') === home;
+const sections = (['how', 'guardians', 'tricks', 'questions'] as const).map((id) => ({
+  href: `${isHome ? '' : home}#${id}`,
+  name: copy.nav[id],
+}));
+---
+
+<header class="fixed inset-x-0 top-3 z-30 px-3 sm:top-4">
+  <div
+    class="relative mx-auto flex h-14 max-w-5xl items-center gap-2 rounded-full bg-surface-card/75 pr-2 pl-5 shadow-menu ring-1 ring-border-subtle backdrop-blur-xl backdrop-saturate-150"
+  >
+    <a href={home} class="flex items-center gap-2 rounded-full text-lg font-semibold tracking-tight">
+      <Brand size={26} nameClass="max-[22rem]:sr-only" />
+    </a>
+    <nav aria-label={copy.nav.label} class="ml-4 hidden gap-1 lg:flex">
+      {
+        sections.map(({ href, name }) => (
+          <a
+            href={href}
+            class="rounded-full px-3.5 py-2 text-base text-ink-600 transition-colors hover:bg-surface-hover hover:text-ink-900"
+          >
+            {name}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="ml-auto flex items-center gap-1">
+      <ButtonLink href={links.signIn} variant="ghost" class="max-sm:hidden">{copy.nav.signIn}</ButtonLink>
+      <ButtonLink href={links.start}>{copy.nav.start}</ButtonLink>
+      <SectionsMenu sections={sections} class="lg:hidden" />
+    </div>
+  </div>
+</header>

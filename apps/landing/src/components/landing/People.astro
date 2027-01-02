@@ -1,0 +1,47 @@
+---
+import { bubbleVariants } from '@dopaminita/design-system-web/bubble';
+import { cn } from '@dopaminita/design-system-web/utils';
+import friend from '@/assets/drawings/friend.svg';
+import gran from '@/assets/drawings/gran.svg';
+import mum from '@/assets/drawings/mum-unsure.svg';
+import partner from '@/assets/drawings/partner.svg';
+import Drawing from '@/components/image/Drawing.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Said from '@/components/ui/Said.astro';
+import { wordsOf } from '@/i18n';
+
+const { people } = wordsOf(Astro.currentLocale).copy;
+const { items } = people;
+const chats = [
+  { ...items.mum, face: mum, ground: 'from-[#ffe08a] to-[#ffb648]' },
+  { ...items.friend, face: friend, ground: 'from-[#ffb08f] to-[#ff7a5c]' },
+  { ...items.partner, face: partner, ground: 'from-[#b9e3ff] to-[#6db9ff]' },
+  { ...items.gran, face: gran, ground: 'from-[#ffc6de] to-[#ff8fbd]' },
+];
+---
+
+<section id="guardians" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+  <Heading title={people.title} body={people.body} class="reveal mx-auto max-w-3xl text-center" />
+  <ul class="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2">
+    {
+      chats.map(({ who, me, them, face, ground }) => (
+        <li class="reveal flex flex-col overflow-hidden rounded-4xl bg-surface-card/60 p-6 sm:p-8">
+          <div class="relative mx-auto w-60 sm:w-72">
+            <span aria-hidden="true" class:list={['absolute inset-x-0 bottom-0 aspect-square rounded-full bg-linear-to-b', ground]} />
+            <div class="stand relative aspect-[1/1.14] [--round:44%]">
+              <Drawing src={face} class="absolute bottom-0 left-1/2 h-auto w-[88%] max-w-none -translate-x-1/2" />
+            </div>
+          </div>
+          <h3 class="mt-7 text-base font-medium text-ink-600">{who}</h3>
+          <div class="mt-3 flex flex-1 flex-col gap-2.5">
+            <Said class="text-lg">{me}</Said>
+            <p class={cn(bubbleVariants({ side: 'them' }), 'bg-surface-sunken text-lg')}>
+              {them}
+            </p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="reveal mx-auto mt-8 max-w-2xl text-center text-lg text-pretty text-ink-600">{people.note}</p>
+</section>

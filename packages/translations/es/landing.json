@@ -1,34 +1,64 @@
 {
   "meta": {
-    "title": "Dopaminita: tus amigos tienen la llave",
-    "description": "Dopaminita duerme las apps que se comen tu día, en tu iPhone y en Chrome. Solo las despierta un PIN de alguien en quien confías."
+    "title": "Dopaminita: deja de perder el tiempo en redes",
+    "description": "Dopaminita bloquea las apps que te hacen perder el tiempo, en tu iPhone y en Chrome. La llave la tienen tus amigos y tu familia, que te ayudan a mantenerte lejos."
   },
   "nav": {
     "label": "Secciones de esta página",
+    "menu": "Menú",
     "skip": "Ir al contenido",
     "how": "Cómo funciona",
-    "guardians": "Guardianes",
+    "guardians": "Los tuyos",
     "tricks": "Cómo saltárselo",
     "questions": "Preguntas",
     "signIn": "Iniciar sesión",
-    "start": "Empezar",
+    "start": "Crear cuenta",
     "language": "Idioma",
     "theme": "Tema oscuro"
   },
   "hero": {
-    "title": "Tus amigos tienen la llave",
-    "body": "Duermo las apps que se comen tu día, en tu iPhone y en Chrome. Solo las despierta un PIN de alguien en quien confías.",
+    "title": "Deja de perder el tiempo en redes",
+    "body": "Bloquea las apps que se comen tu día, en tu iPhone y en Chrome. La llave la tienen los tuyos, así que para volver a entrar hay que pasar por ellos.",
     "try": "Pruébalo aquí",
-    "status": {
-      "guard": "está de guardia",
-      "x": "ha dormido X",
-      "instagram": "ha dormido Instagram",
-      "tiktok": "ha dormido TikTok"
+    "alt": "Cinco personas sentadas y abrazadas, mirando la puesta de sol",
+    "chat": {
+      "label": "Cómo suena pedirlo",
+      "me": "¿Puedo abrir Instagram 15 minutos?",
+      "mum": "Primero llama a tu abuela.",
+      "friend": "No. ¿Fútbol a las siete?",
+      "partner": "Estoy aquí al lado. Háblame."
+    }
+  },
+  "people": {
+    "title": "Los tuyos tienen planes mejores",
+    "body": "Tú pides otro ratito de scroll. Alguien que te quiere te contesta con sus palabras.",
+    "note": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede usarla.",
+    "items": {
+      "mum": {
+        "who": "Mamá",
+        "me": "¿Instagram, 15 minutos?",
+        "them": "Mejor llámame. Tengo noticias."
+      },
+      "friend": {
+        "who": "Tu mejor amigo",
+        "me": "¿TikTok? Me aburro.",
+        "them": "Perfecto. Fútbol a las siete, y trae agua."
+      },
+      "partner": {
+        "who": "Tu novia",
+        "me": "YouTube, solo media hora.",
+        "them": "Estoy aquí al lado. La cena está lista."
+      },
+      "gran": {
+        "who": "La abuela",
+        "me": "¿Reddit, 15 minutos?",
+        "them": "¿Qué es un Reddit? Ven a comer."
+      }
     }
   },
   "demo": {
-    "title": "Venga, pídelo",
-    "body": "Así es abrir una app a partir de ahora. X está dormida, y la llave la tiene tu madre.",
+    "title": "Intenta perder 15 minutos",
+    "body": "X está dormida, y la llave la tiene tu madre. Suerte.",
     "asleep": {
       "title": "X está dormida",
       "body": "Solo la despierta el PIN de tu madre."
@@ -43,26 +73,26 @@
     "second": "Venga, va. Es 4271. Y luego llamas a tu abuela.",
     "pin": "El PIN de mamá",
     "wrong": "No es ese. Escucha a tu madre.",
-    "open": "X está despierta. La vuelvo a dormir en",
+    "open": "X está despierta. Se vuelve a dormir en",
     "call": "Y llama a tu abuela.",
     "again": "Otra vez",
     "status": {
-      "asleep": "está de guardia",
-      "waiting": "espera a mamá",
-      "pin": "quiere oír un PIN",
-      "open": "ha dejado X abierta"
+      "asleep": "tiene la llave",
+      "waiting": "se lo está pensando",
+      "pin": "está al teléfono",
+      "open": "te ha dejado entrar"
     }
   },
   "how": {
-    "title": "Deja de estar en tus manos",
+    "title": "Tres pasos para recuperar tu tiempo",
     "steps": {
       "choose": {
-        "title": "Elige qué se come tu día",
+        "title": "Elige qué te hace perder el tiempo",
         "body": "X, Instagram, TikTok, YouTube o lo que sea. Las apps en tu iPhone, las webs en Chrome."
       },
       "give": {
         "title": "Da la llave",
-        "body": "A un amigo, a tu pareja, a tu madre. Les mandas un enlace, y desde entonces es suya."
+        "body": "A un amigo, a tu pareja, a tu madre. Les mandas un enlace, y desde entonces mantenerte lejos es cosa de todos."
       },
       "ask": {
         "title": "Pídela cuando la necesites",
@@ -70,10 +100,6 @@
       }
     },
     "link": "Tu enlace a mi llave"
-  },
-  "guardians": {
-    "title": "¿Quién te quiere tanto como para decirte que no?",
-    "body": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede usarla."
   },
   "page": {
     "title": "Tus guardianes no instalan nada",
@@ -86,7 +112,7 @@
     "alt": "La página de un guardián en un móvil, con una petición para abrir X y los botones para decir que sí o que no"
   },
   "places": {
-    "title": "En todas las puertas",
+    "title": "Fuera de tu alcance, en el móvil y en el ordenador",
     "iphone": {
       "title": "En tu iPhone",
       "body": "Se duermen las apps de verdad. Tocas una, y te encuentras conmigo.",
@@ -165,8 +191,8 @@
     }
   },
   "closing": {
-    "title": "¿A quién le darías la llave?",
-    "body": "Ya has pensado en alguien."
+    "title": "¿Qué harías con todo ese tiempo?",
+    "body": "Los tuyos ya tienen ideas."
   },
   "footer": {
     "label": "Más sobre Dopaminita",

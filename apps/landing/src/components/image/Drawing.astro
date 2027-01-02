@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Pick<HTMLAttributes<'img'>, 'class'> {
+  /** One of `assets/drawings`, which `studio/draw.mjs` makes. */
+  src: { src: string; width: number; height: number };
+  /** Empty for what only decorates. */
+  alt?: string;
+  /** The one the page opens on. Any other waits its turn. */
+  isFirst?: boolean;
+}
+
+const { src, alt = '', isFirst = false, class: className } = Astro.props;
+---
+
+<img
+  src={src.src}
+  width={src.width}
+  height={src.height}
+  alt={alt}
+  loading={isFirst ? 'eager' : 'lazy'}
+  fetchpriority={isFirst ? 'high' : undefined}
+  decoding="async"
+  draggable="false"
+  class={className}
+/>
