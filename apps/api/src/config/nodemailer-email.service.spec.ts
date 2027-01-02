@@ -27,7 +27,7 @@ function driver(smtp: Record<string, unknown>) {
 describe('NodemailerEmailService', () => {
   it('says who it is from, and carries the same words as text', async () => {
     const { service, transporter } = driver({ host: 'smtp.acme.test', port: 587 });
-    const sent = vi.spyOn(transporter, 'sendMail').mockResolvedValue({});
+    const sent = vi.spyOn(transporter, 'sendMail').mockImplementation(async () => ({}));
 
     await service.send('password-reset', 'ana@example.com', email);
 
