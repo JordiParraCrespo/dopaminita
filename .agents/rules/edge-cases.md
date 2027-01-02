@@ -107,6 +107,15 @@ and one more than its cap.
   something targets it by its own id; picking "the most recent" row for the
   user can pick up another request's work.
 
+## An answer can get lost
+
+- **What works once is used up by what comes after it, not by its answer.** A
+  server that burns a link, a code or a token as it answers leaves nothing to
+  try again with when the answer does not arrive. The next request that carries
+  what was given is the proof that it did (`ArriveGuardianCommand`).
+- **A write can be sent twice by somebody who did it once.** The second is
+  answered as done, or the screen reads again and shows what is true.
+
 ## Heuristics fail safe, and are tested where they break
 
 A proxy signal used to reject or classify input (a size, a length, a MIME
