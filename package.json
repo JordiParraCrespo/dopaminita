@@ -6,6 +6,7 @@
     "node": ">=22.22.2"
   },
   "scripts": {
+    "postinstall": "node -e \"fs.rmSync('node_modules/.vitest-cache', { recursive: true, force: true })\"",
     "build": "turbo run build",
     "dev": "turbo run dev --concurrency 50",
     "lint": "turbo run lint",
