@@ -28,8 +28,7 @@ interface Envelope<K extends MessageType = MessageType> {
 }
 
 type Reply<K extends MessageType> =
-  | { ok: true; value: ResponseOf<K> }
-  | { ok: false; error: { message: string; code?: string } };
+  { ok: true; value: ResponseOf<K> } | { ok: false; error: { message: string; code?: string } };
 
 /** A handler's rejection, re-thrown on the sending side. */
 export class MessageError extends Error {

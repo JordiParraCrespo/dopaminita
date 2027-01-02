@@ -13,12 +13,7 @@
  * error rather than a `{}` that shows up in the dashboard weeks later.
  */
 export type AnalyticsValue =
-  | string
-  | number
-  | boolean
-  | null
-  | AnalyticsValue[]
-  | { [key: string]: AnalyticsValue };
+  string | number | boolean | null | AnalyticsValue[] | { [key: string]: AnalyticsValue };
 
 export type AnalyticsProperties = Record<string, AnalyticsValue>;
 

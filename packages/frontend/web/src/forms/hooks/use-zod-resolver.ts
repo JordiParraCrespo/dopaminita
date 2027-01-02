@@ -15,5 +15,8 @@ export function useZodResolver<TSchema extends ZodType<unknown, FieldValues>>(
 ): Resolver<input<TSchema>, unknown, output<TSchema>> {
   const { t } = useTranslation();
 
-  return useMemo(() => zodResolver(schema, { error: createZodErrorMap(t) }), [schema, t]);
+  return useMemo(() => {
+    const error = createZodErrorMap((key, params = {}) => t(key, params));
+    return zodResolver(schema, { error });
+  }, [schema, t]);
 }
