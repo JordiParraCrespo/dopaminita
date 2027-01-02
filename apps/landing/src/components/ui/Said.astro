@@ -1,0 +1,36 @@
+---
+import { bubbleVariants } from '@dopaminita/design-system-web/bubble';
+import { cn } from '@dopaminita/design-system-web/utils';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** The small face of whoever says it. Without one, it is you. */
+  face?: ImageMetadata;
+  who?: string;
+  class?: string;
+}
+
+const { face, who = '', class: className } = Astro.props;
+---
+
+{
+  face ? (
+    <div class="flex max-w-full items-end gap-2.5 self-start">
+      <img
+        src={face.src}
+        alt={who}
+        width="36"
+        height="36"
+        loading="lazy"
+        class="size-9 shrink-0 rounded-full bg-surface-stage"
+      />
+      <p class={cn(bubbleVariants({ side: 'them' }), className)}>
+        <slot />
+      </p>
+    </div>
+  ) : (
+    <p class={cn(bubbleVariants({ side: 'me' }), className)}>
+      <slot />
+    </p>
+  )
+}

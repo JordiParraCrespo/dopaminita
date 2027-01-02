@@ -25,6 +25,7 @@ served), `FRONTEND_URL` (where its buttons lead), and `VITE_IPHONE_APP_URL` and
 | `src/pages/*.ts` | `robots.txt`, `llms.txt` and the manifest |
 | `src/lib/demo.ts` | The chat where you ask for a PIN and type it |
 | `src/assets/shots` | Pictures of the apps, by theme and language |
+| `src/assets/things` | The jar, the key and what to do instead, made in 3D by `packages/mascots/studio` |
 | `public/og-*.jpg` | What a chat shows when somebody shares the link |
 
 The words are in `packages/translations/{en,es}/landing.json`, and the plushes

@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Dopaminita: tus amigos tienen la llave",
-    "description": "Dopaminita duerme las apps que se comen tu día, en tu iPhone y en Chrome. Solo las despierta un PIN de alguien en quien confías."
+    "title": "Dopaminita: lejos de las redes, cerca de los tuyos",
+    "description": "Dopaminita guarda bajo llave las apps que se comen tu día, en tu iPhone y en Chrome. La llave la tienen tus amigos y tu familia, que te ayudan a mantenerte lejos."
   },
   "nav": {
     "label": "Secciones de esta página",
     "menu": "Menú",
     "skip": "Ir al contenido",
     "how": "Cómo funciona",
-    "guardians": "Guardianes",
+    "guardians": "Los tuyos",
     "tricks": "Cómo saltárselo",
     "questions": "Preguntas",
     "signIn": "Iniciar sesión",
@@ -17,14 +17,43 @@
     "theme": "Tema oscuro"
   },
   "hero": {
-    "title": "Tus amigos tienen la llave",
-    "body": "Duermo las apps que se comen tu día, en tu iPhone y en Chrome. Solo las despierta un PIN de alguien en quien confías.",
+    "title": "Lejos de las redes, cerca de los tuyos",
+    "body": "Guarda bajo llave las apps que se comen tu día, en tu iPhone y en Chrome. La llave la tienen los tuyos, así que para volver a entrar hay que pasar por ellos.",
     "try": "Pruébalo aquí",
-    "status": {
-      "guard": "está de guardia",
-      "x": "ha dormido X",
-      "instagram": "ha dormido Instagram",
-      "tiktok": "ha dormido TikTok"
+    "alt": "Un tarro de cristal lleno de apps de redes sociales, cerrado con un candado dorado",
+    "chat": {
+      "label": "Cómo suena pedirlo",
+      "me": "¿Puedo abrir Instagram 15 minutos?",
+      "mum": "Primero llama a tu abuela.",
+      "friend": "No. ¿Fútbol a las siete?",
+      "partner": "Estoy aquí al lado. Háblame."
+    }
+  },
+  "people": {
+    "title": "Un no que viene con un plan mejor",
+    "body": "No hace falta que aguantes sin ayuda. Lo pides, y alguien que te quiere te contesta con sus palabras.",
+    "note": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede usarla.",
+    "items": {
+      "mum": {
+        "who": "Mamá",
+        "me": "¿Instagram, 15 minutos?",
+        "them": "Mejor llámame. Tengo noticias."
+      },
+      "friend": {
+        "who": "Tu mejor amigo",
+        "me": "¿TikTok? Me aburro.",
+        "them": "Perfecto. Fútbol a las siete, y trae agua."
+      },
+      "partner": {
+        "who": "Tu pareja",
+        "me": "YouTube, solo media hora.",
+        "them": "La cena está lista. Ven y siéntate conmigo."
+      },
+      "brother": {
+        "who": "Tu hermano",
+        "me": "Reddit. Es para trabajar.",
+        "them": "No lo es. ¿Un café a las cinco?"
+      }
     }
   },
   "demo": {
@@ -63,7 +92,7 @@
       },
       "give": {
         "title": "Da la llave",
-        "body": "A un amigo, a tu pareja, a tu madre. Les mandas un enlace, y desde entonces es suya."
+        "body": "A un amigo, a tu pareja, a tu madre. Les mandas un enlace, y desde entonces mantenerte lejos es cosa de todos."
       },
       "ask": {
         "title": "Pídela cuando la necesites",
@@ -71,10 +100,6 @@
       }
     },
     "link": "Tu enlace a mi llave"
-  },
-  "guardians": {
-    "title": "¿Quién te quiere tanto como para decirte que no?",
-    "body": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede usarla."
   },
   "page": {
     "title": "Tus guardianes no instalan nada",

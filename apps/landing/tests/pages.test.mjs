@@ -88,7 +88,6 @@ test('a picture, a font or an icon that a page names is in the build', () => {
     const html = read(page);
     const files = [
       ...all(html, /<(?:img|source|script)[^>]* src="(\/[^"]+)"/g),
-      ...all(html, /data-hero-clip="(\/[^"]+)"/g),
       ...all(html, /<link[^>]* href="(\/[^"]+\.\w+)"/g),
       ...all(html, /srcset="([^"]+)"/g).flatMap((set) =>
         set.split(',').map((part) => part.trim().split(' ')[0]),
@@ -173,7 +172,7 @@ test('the page waits for nothing heavy: what moves comes later', () => {
   for (const page of HOMES) {
     const html = read(page);
     const eager = all(html, /(<img[^>]*>)/g).filter((tag) => !tag.includes('loading="lazy"'));
-    assert.equal(eager.length, 1, 'only the plush at the top is asked for at once');
+    assert.equal(eager.length, 1, 'only the jar at the top is asked for at once');
     assert.match(eager[0], /fetchpriority="high"/);
   }
 });

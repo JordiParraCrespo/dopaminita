@@ -1,0 +1,52 @@
+---
+import mum from '@dopaminita/mascots/assets/bruna/face.webp';
+import partner from '@dopaminita/mascots/assets/lua/face.webp';
+import friend from '@dopaminita/mascots/assets/nil/face.webp';
+import brother from '@dopaminita/mascots/assets/teo/face.webp';
+import ball from '@/assets/things/ball.webp';
+import mug from '@/assets/things/mug.webp';
+import pot from '@/assets/things/pot.webp';
+import telephone from '@/assets/things/telephone.webp';
+import Image from '@/components/image/Image.astro';
+import Heading from '@/components/ui/Heading.astro';
+import Said from '@/components/ui/Said.astro';
+import { wordsOf } from '@/i18n';
+
+const { people } = wordsOf(Astro.currentLocale).copy;
+const { items } = people;
+const chats = [
+  { ...items.mum, face: mum, thing: telephone },
+  { ...items.friend, face: friend, thing: ball },
+  { ...items.partner, face: partner, thing: pot },
+  { ...items.brother, face: brother, thing: mug },
+];
+---
+
+<section id="guardians" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+  <Heading title={people.title} body={people.body} class="reveal mx-auto max-w-3xl text-center" />
+  <ul class="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2">
+    {
+      chats.map(({ who, me, them, face, thing }) => (
+        <li class="reveal flex flex-col overflow-hidden rounded-4xl bg-surface-card/60 p-6 sm:p-8">
+          <div class="flex h-48 items-center justify-center sm:h-60">
+            <Image
+              src={thing}
+              alt=""
+              widths={[240, 420, 640]}
+              sizes="(min-width: 40rem) 16rem, 12rem"
+              class="h-full w-auto object-contain"
+            />
+          </div>
+          <h3 class="mt-7 text-base font-medium text-ink-600">{who}</h3>
+          <div class="mt-3 flex flex-1 flex-col gap-2.5">
+            <Said class="text-lg">{me}</Said>
+            <Said face={face} class="bg-surface-sunken text-lg">
+              {them}
+            </Said>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="reveal mx-auto mt-8 max-w-2xl text-center text-lg text-pretty text-ink-600">{people.note}</p>
+</section>

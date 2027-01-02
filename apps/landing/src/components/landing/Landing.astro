@@ -4,9 +4,9 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { landingSchemas } from '@/lib/jsonld';
 import Closing from './Closing.astro';
 import GuardianPage from './GuardianPage.astro';
-import Guardians from './Guardians.astro';
 import Hero from './Hero.astro';
 import How from './How.astro';
+import People from './People.astro';
 import Places from './Places.astro';
 import Privacy from './Privacy.astro';
 import Questions from './Questions.astro';
@@ -18,9 +18,9 @@ const { language } = wordsOf(Astro.currentLocale);
 
 <BaseLayout schemas={landingSchemas(language)}>
   <Hero />
+  <People />
   <Try />
   <How />
-  <Guardians />
   <GuardianPage />
   <Places />
   <Tricks />

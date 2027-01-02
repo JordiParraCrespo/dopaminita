@@ -3,9 +3,7 @@
     python encode.py                      # everything that has been rendered
     python encode.py dopaminita-guard     # one clip
 
-It reads `.frames/<size>/<who>-<mood>/NNNN.png` and writes to `../assets`. What
-was rendered larger than 512 goes to `../large` under the same names: that is for
-the landing, and no app carries it.
+It reads `.frames/512/<who>-<mood>/NNNN.png` and writes to `../assets`.
 """
 
 import sys
@@ -17,7 +15,6 @@ STUDIO = Path(__file__).parent
 FRAMES = STUDIO / ".frames"
 APPS = "512"
 ASSETS = STUDIO.parent / "assets"
-LARGE = STUDIO.parent / "large"
 FPS = 12
 STAGE = (0, 0, 0, 255)
 
@@ -64,17 +61,9 @@ def icon(picture, size):
 
 def encode(folder):
     who, mood = folder.name.split("-")
-    is_large = folder.parent.name != APPS
-    out = (LARGE if is_large else ASSETS) / who
+    out = ASSETS / who
     out.mkdir(parents=True, exist_ok=True)
     frames = pictures(folder)
-    if is_large:
-        if len(frames) > 1:
-            animate(frames, frames[0].width, 50, out / f"{mood}.webp")
-        else:
-            size = 1000 if who == "dopaminita" else 640
-            shrink(frames[0], size).save(out / f"{mood}-still.webp", quality=86, method=6)
-        return
     large, quality = (400, 55) if who == "dopaminita" else (320, 55)
     animate(frames, large, quality, out / f"{mood}.webp")
     shrink(frames[0], large).save(out / f"{mood}-still.webp", quality=84, method=6)
@@ -87,7 +76,7 @@ def encode(folder):
 
 
 def main():
-    for folder in sorted(FRAMES.glob("*/*-*")):
+    for folder in sorted((FRAMES / APPS).glob("*-*")):
         if any(folder.glob("[0-9]*.png")) and (not sys.argv[1:] or folder.name in sys.argv[1:]):
             encode(folder)
             print(folder.relative_to(FRAMES))

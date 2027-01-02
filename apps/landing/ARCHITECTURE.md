@@ -18,8 +18,7 @@ src/pages ──▶ components/landing ──▶ components/{ui,image} ──▶
   its 404 in `nginx.conf`.
 - **Nothing is hydrated.** React draws the design system's marks while the site
   is built and stays there. What moves is CSS. The scripts are for the theme, the
-  plush at the top, which starts to move once the rest is there, the menu on a
-  phone, which opens without one, and the chat (`lib/demo.ts`).
+  menu on a phone, which opens without one, and the chat (`lib/demo.ts`).
 - **Without a script it is still a page.** The chat is written out in full in
   the HTML, and only a page that runs scripts (`.js` on `<html>`) hides what has
   not been said yet.
@@ -29,7 +28,7 @@ src/pages ──▶ components/landing ──▶ components/{ui,image} ──▶
   people in them, never mock-ups.
 - **The look is the app's.** Colours, type, buttons and bubbles come from the
   design system. What only a landing needs (the very large letters, the light
-  behind a plush) is in `styles/global.css`.
+  behind a picture) is in `styles/global.css`.
 
 ## What is not taken from Astro Ignite
 

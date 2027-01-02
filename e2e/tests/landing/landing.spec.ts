@@ -69,23 +69,6 @@ test('every link of the page leads somewhere', async ({ page }) => {
   }
 });
 
-test('the plush at the top starts to move, unless somebody asked for less of that', async ({
-  page,
-}) => {
-  const plush = page.locator('[data-hero-clip]');
-  const shown = () =>
-    plush.evaluate((image: HTMLImageElement) => new URL(image.currentSrc).pathname);
-
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
-  const clip = await plush.getAttribute('data-hero-clip');
-  await expect.poll(shown).toBe(clip);
-
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.reload({ waitUntil: 'networkidle' });
-  expect(await shown()).not.toBe(clip);
-});
-
 test('a part comes up as it enters the window, and is whole halfway', async ({ page }) => {
   await page.goto('/');
   const part = page.getByRole('listitem').filter({ hasText: 'Give away the key' });
