@@ -56,33 +56,3 @@ export const updateRolePermissionsSchema = z.object({
 export const assignUserRolesSchema = z.object({
   roleIds: z.array(z.string().uuid()),
 });
-
-export const memberRoleFormSchema = z.object({
-  roleId: z.string().uuid().nullable(),
-});
-
-export const roleEditorSchema = z.object({
-  name: createRoleSchema.shape.name,
-  description: createRoleSchema.shape.description,
-  permissions: z.array(permissionSchema),
-});
-
-export const roleResponseSchema = z.object({
-  id: z.string().uuid(),
-  name: z.string(),
-  description: z.string().nullable(),
-  isSystem: z.boolean(),
-  organizationId: z.string().uuid().nullable(),
-  permissions: z.array(permissionSchema),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
-
-export type PermissionDto = z.infer<typeof permissionSchema>;
-export type CreateRoleDto = z.infer<typeof createRoleSchema>;
-export type UpdateRoleDto = z.infer<typeof updateRoleSchema>;
-export type UpdateRolePermissionsDto = z.infer<typeof updateRolePermissionsSchema>;
-export type AssignUserRolesDto = z.infer<typeof assignUserRolesSchema>;
-export type MemberRoleFormDto = z.infer<typeof memberRoleFormSchema>;
-export type RoleEditorDto = z.infer<typeof roleEditorSchema>;
-export type RoleResponse = z.infer<typeof roleResponseSchema>;

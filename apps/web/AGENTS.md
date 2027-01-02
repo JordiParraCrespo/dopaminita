@@ -1,40 +1,31 @@
 # @dopaminita/web — Agent Instructions
 
-> Read the root [`CLAUDE.md`](../../CLAUDE.md) first for repo-wide conventions,
-> and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for this app's layers.
-
-## Stack
-
-- Vite SPA + TanStack Router (file routes in `src/routes/`; `src/routeTree.gen.ts`
-  is generated — never edit it) + TanStack Query persisted to `localStorage`
-- Tailwind v4 + `@dopaminita/design-system-web`; shared web glue from `@dopaminita/frontend-web`
-- react-i18next; import locale metadata from `@dopaminita/translations/locales` and
-  catalogs from `@dopaminita/translations/lazy`, never the package root
-- React Hook Form + `useZodResolver` over schemas from `@dopaminita/shared/schemas/*`
-- Config from the **root `.env`** via `import.meta.env` (`envDir` in
-  `vite.config.ts` points at the repo root; a `.env` here is not read)
+> Read the root [`CLAUDE.md`](../../CLAUDE.md) first, and
+> [`ARCHITECTURE.md`](./ARCHITECTURE.md) for this app's layers.
 
 ## Where code goes
 
-- A screen → `src/features/<module>/screens/`, mounted by a route under 120 lines.
-- A form → `src/features/<module>/forms/` (props in, `onSubmit` out; never fetches).
-- A dialog → `src/features/<module>/dialogs/`, one per file, owning its mutation.
-- A helper or component a second screen wants → `@dopaminita/frontend-web`, not a
-  second copy and not `src/lib/` (that holds only `dopaminita.ts`, `auth-client.ts`, `nav.ts`).
-- Logic — entities, repositories, query hooks → `@dopaminita/frontend-consumer` or
-  `@dopaminita/frontend-core`. Never `@dopaminita/frontend-admin`.
+- A screen: `src/features/<module>/screens/`, mounted by a route under 120 lines.
+- A form: `forms/` (props in, `onSubmit` out; never fetches). A dialog: `dialogs/`,
+  one per file, owning its mutation.
+- What the extension needs too: `@dopaminita/frontend-web`. Logic: `consumer` or `core`.
+- `src/lib/` holds `dopaminita.ts`, `auth-client.ts` and `nav.ts`, and nothing else.
+- `src/routeTree.gen.ts` is generated; commit it with the route that changed it.
 
-## Telling the user something worked, or didn't
+## The guardian's page is somebody else's phone
 
-- **A failure stays on screen**: `<Alert variant="destructive">` next to what
-  failed. Never a toast — a faded submission error cannot be re-read.
-- **A success is transient**: `toast.success()` imported from
-  `@dopaminita/design-system-web` (not from `sonner`), copy under `toasts.*`.
-- Field validation is neither: `Field` + `FieldError`.
-- `<Toaster />` is mounted once in `src/app.tsx` and handed the app's own
-  `theme`, because the design system's `Toaster` reads `next-themes` and this
-  app does not run it — left alone it follows `prefers-color-scheme` and
-  disagrees with the theme toggle.
+- It has no account and no session: the secret of the link is the credential, kept
+  in an HttpOnly cookie for that guardian's page alone. Never put it in a URL the
+  server sees, in a log or in the query cache.
+- A PIN is shown once, to the guardian who said yes. It is never stored.
+- It is opened from WhatsApp on any phone, so it is the page that has to be light,
+  clear and right in both languages.
+
+## Telling somebody that it worked, or did not
+
+- A failure stays on screen, next to what failed: `Alert` or `FieldError`. Never a
+  toast, because a faded error cannot be read again.
+- A success is a `toast.success()`, or what Dopaminita says in the chat.
 
 ## Before pushing
 
@@ -43,21 +34,9 @@ pnpm --filter @dopaminita/web lint
 pnpm --filter @dopaminita/web test
 pnpm --filter @dopaminita/web arch
 pnpm check:structure
-pnpm check:bundle                 # after pnpm --filter @dopaminita/web build
-pnpm --filter @dopaminita/e2e e2e:web  # a screen wired to the API gets a spec in e2e/tests/web/
+pnpm --filter @dopaminita/web build && pnpm check:bundle
+pnpm --filter @dopaminita/e2e e2e:web   # a screen wired to the API has a spec here
 ```
-
-## Patterns agents get wrong
-
-- Naming a feature after the page (`settings`, `team`) instead of the module it
-  renders. `/settings` composes `organizations` and `profile`.
-- Putting `useWatch` or a query in the page and threading the value down.
-  Subscribe at the leaf — `src/features/auth/components/password-checklist.tsx`
-  for a form value, `src/features/profile/sections/session-list.tsx` for a query: the screen composes,
-  each section asks for what it renders. `pnpm check:structure` fails a query a
-  screen holds for one sibling, and a prop that is only forwarded.
-- Hand-rolling a table or an error callout while `DataTable` and `Alert` sit
-  exported. Read `packages/frontend/design-system/web/src/index.ts` before styling a `div`.
 
 Placement is [`.agents/rules/frontend-architecture.md`](../../.agents/rules/frontend-architecture.md);
 what the markup looks like is [`.agents/rules/frontend-ui.md`](../../.agents/rules/frontend-ui.md).

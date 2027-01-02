@@ -1,12 +1,4 @@
-import { personInitials } from '@dopaminita/frontend-core';
-
-/**
- * The signed-in user's own account, as the profile screen needs it.
- *
- * Distinct from `UserEntity` (the directory) because it carries contact details
- * only the account's owner is shown, and because the screens differ: one is
- * "me", the other is "someone".
- */
+/** The signed-in user's own account. */
 export class ProfileEntity {
   constructor(
     public readonly id: string,
@@ -28,9 +20,12 @@ export class ProfileEntity {
     return `${this.firstName} ${this.lastName}`.trim();
   }
 
-  /** Fallback for the avatar: the initials shown when there is no picture. */
+  /** What the avatar shows when there is no picture. */
   get initials(): string {
-    return personInitials(this.firstName, this.lastName);
+    return [this.firstName, this.lastName]
+      .map((name) => name.trim().charAt(0))
+      .join('')
+      .toUpperCase();
   }
 }
 

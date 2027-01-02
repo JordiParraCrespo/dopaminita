@@ -2,23 +2,15 @@
 
 > Read the root [`CLAUDE.md`](../../../CLAUDE.md) first.
 
-The generic React hooks, once. It sits below both design systems, which is
-why it is its own package and not part of `@dopaminita/frontend-core`: the design
-systems do not depend on the kernel.
+It sits below the design system, which is why it is its own package and not part
+of `@dopaminita/frontend-core`: the design system does not depend on the kernel.
 
-## What goes here
-
-- A hook with nothing in it but React: a timer, a controlled/uncontrolled
-  pair, a latest-ref, a debounce. Before writing one of those anywhere else,
-  check `src/hooks/`.
-- Not a hook that touches the DOM (`useIsMobile` stays in
-  `@dopaminita/design-system-web`), React Native (`useHardwareBack` stays in
-  `@dopaminita/design-system-mobile`), a query, or the product. `pnpm arch` fails
-  on any import but `react`.
-
-One file per hook in `src/hooks/`, exported by name from `src/index.ts`, with a spec
-in `src/__tests__/`. Import it from `@dopaminita/react-hooks` directly; the design
-systems do not re-export it.
+- A hook with nothing in it but React goes here: a timer, a debounce, a
+  controlled/uncontrolled pair. Look in `src/hooks/` before writing one elsewhere.
+- Not a hook that touches the DOM (that one goes to the kit's `platform`), a query
+  or the product. `pnpm arch` fails on any import but `react`.
+- One file per hook in `src/hooks/`, exported by name from `src/index.ts`, with a
+  spec in `src/__tests__/`. Nothing re-exports it.
 
 ## Before pushing
 

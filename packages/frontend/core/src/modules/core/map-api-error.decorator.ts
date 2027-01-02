@@ -9,9 +9,9 @@ import { type ErrorDefinition, toAppError } from './errors';
  *
  * ```ts
  * @injectable()
- * export class UsersRepository {
+ * export class ProfileRepository {
  *   @MapApiError(UsersErrors.FETCH_FAILED)
- *   async me(): Promise<UserEntity> {
+ *   async me(): Promise<ProfileEntity> {
  *     const data = await UsersApi.me();
  *     if (!data) throw new AppError(UsersErrors.FETCH_FAILED);
  *     return toEntity(data);

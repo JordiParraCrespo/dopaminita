@@ -1,7 +1,6 @@
 ---
 paths:
   - "apps/web/**/*"
-  - "apps/mobile/**/*"
   - "apps/extension/**/*"
   - "packages/frontend/core/src/validation/**/*"
   - "packages/shared/src/schemas/**/*"
@@ -9,17 +8,16 @@ paths:
 
 # Forms Rules
 
-Every form in `apps/web` and `apps/mobile` uses **React Hook Form** validated by
+Every form in `apps/web` and `apps/extension` uses **React Hook Form** validated by
 a **Zod schema from `@dopaminita/shared`**. Do not hand-roll form state: no
 `useState` per field, no `new FormData(event.currentTarget)`, no `safeParse` in
 a submit handler, and no relying on the browser's native `required` /
 `type="email"` for validation.
 
-The resolver always comes from the platform kit's `useZodResolver` hook
-(`@dopaminita/frontend-web` or `@dopaminita/frontend-mobile`), never from
-`zodResolver` directly — that hook is what keeps failure messages translated.
+The resolver always comes from the kit's `useZodResolver`, never from
+`zodResolver` directly: that hook is what keeps failure messages translated.
 
-## Web (`apps/web`)
+## A form
 
 Plain inputs take `register()` in a form that is never reset; one that is
 takes a `Controller` per field (see "Edit forms" below). The design system's `Field` / `FieldError`
@@ -66,9 +64,8 @@ const {
   layer on gives two competing sets of messages.
 - `data-invalid` on the `Field` drives the destructive styling; `aria-invalid`
   on the control is what assistive tech reads. Set both.
-- Anything that is not a plain input — `Select`, `Checkbox` groups, the
-  `PermissionPicker` — needs a `Controller`, because there is no ref to
-  register.
+- Anything that is not a plain input (`Select`, `Checkbox`, `PinInput`) needs a
+  `Controller`, because there is no ref to register.
 
 ### Edit forms: a record that changes while it is edited
 
@@ -88,37 +85,6 @@ Three things keep both sides' work, and `details-form.tsx` in
   the old text, and what is typed next never reaches the form.
 
 `KEEP_TYPED`, `DROP_TYPED` and `changedFields` are `@dopaminita/frontend-web`'s.
-
-## Mobile (`apps/mobile`)
-
-React Native has no DOM refs, so `register()` does not work. Every field goes
-through `Controller`, wired to the mobile kit's `FormField` (label + control +
-error, mirroring the web `Field`).
-
-```tsx
-<Controller
-  control={control}
-  name="email"
-  render={({ field, fieldState }) => (
-    <FormField
-      label={t("auth.email")}
-      nativeID="email"
-      error={fieldState.error?.message}
-    >
-      <Input
-        aria-labelledby="email"
-        value={field.value}
-        onChangeText={field.onChange}
-        onBlur={field.onBlur}
-      />
-    </FormField>
-  )}
-/>
-```
-
-Pass `field.onBlur` through, not just `onChange` — without it `touched` never
-updates and blur-mode validation silently does nothing. Report failures inline;
-do not put them in an `Alert`.
 
 ## Schemas must not carry their own messages
 
@@ -174,10 +140,6 @@ the note in the repo-root `AGENTS.md`. For forms this means:
 
 - Auth forms import from `@dopaminita/shared/schemas/auth`, which pulls in nothing
   but Zod.
-- A schema whose transitive imports do not belong in a browser bundle — one
-  that reads the scope catalog, say — stays out of the form: the form declares
-  its value type locally and validates with React Hook Form's built-in rules
-  instead.
 - A new narrow subpath needs an `exports` entry in `packages/shared/package.json`,
   with a `dopaminita-source` condition naming its `src/*.ts` as the others do (the
   web build reads the source, so one tree-shaken Zod ships),

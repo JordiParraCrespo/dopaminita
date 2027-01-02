@@ -47,7 +47,6 @@ export default defineConfig({
     // pre-bundle this CommonJS entrypoint into ESM.
     include: [
       '@dopaminita/shared/constants/lock',
-      '@dopaminita/shared/permissions',
       '@dopaminita/shared/schemas/auth',
       '@dopaminita/shared/schemas/domain-name',
       '@dopaminita/shared/schemas/guardian',

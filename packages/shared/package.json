@@ -33,13 +33,6 @@
       "require": "./dist/schemas/profile.schema.js",
       "default": "./dist/schemas/profile.schema.js"
     },
-    "./schemas/organization": {
-      "types": "./dist/schemas/organization.schema.d.ts",
-      "dopaminita-source": "./src/schemas/organization.schema.ts",
-      "import": "./dist/schemas/organization.schema.js",
-      "require": "./dist/schemas/organization.schema.js",
-      "default": "./dist/schemas/organization.schema.js"
-    },
     "./schemas/role": {
       "types": "./dist/schemas/role.schema.d.ts",
       "dopaminita-source": "./src/schemas/role.schema.ts",

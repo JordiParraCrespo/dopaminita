@@ -1,110 +1,24 @@
 # @dopaminita/frontend-core
 
-The kernel every frontend app loads. It holds the logic both products share —
-session, users, user settings, deployment capabilities, analytics — as plain
-entities, repositories and services over `@dopaminita/api-client`, plus the React
-bindings that expose them as TanStack Query hooks. Nothing here is web or
-mobile: no DOM, no React Native, no router, so `apps/web` and `apps/mobile`
-(and the control-plane plugins) all run the same code. It also owns the
-InversifyJS container (`DopaminitaApp`, `TOKENS`) the product packages extend, the
-query-cache persistence policy, and the contracts the two products meet on.
+The kernel both apps load: what any product needs before it is about anything.
+Plain entities, repositories and services over `@dopaminita/api-client`, and the
+TanStack Query hooks over them. No DOM and no router, so the extension's
+background script runs the same code as a page.
 
-`react` and `@tanstack/react-query` are optional peer dependencies: import
-`@dopaminita/frontend-core/react` only from a React app.
+| Import | What is in it |
+| --- | --- |
+| `@dopaminita/frontend-core` | `DopaminitaApp` and its `TOKENS` (InversifyJS), and the modules: `auth`, `user-settings`, `capabilities`, `analytics`, `core` (errors, storage) |
+| `…/react` | the hooks (`useLogin`, `useSessionRestore`, `useUserSettings`, `useErrorMessage`, `useLocale`…), the cache policy, and what the product's hooks are built with: `useEntityQuery`, `withCacheOnSuccess` |
+| `…/di` | the container without the rest |
+| `…/state` | the signed-in state, as a store |
+| `…/validation` | `createZodErrorMap`: a Zod issue as a translated sentence |
+| `…/format` | `formatRelativeTime`: "2 hours ago", in the reader's language |
 
-## What it exports
-
-`@dopaminita/frontend-core` (`src/index.ts`) — `config`, `di` and `modules`:
-
-- **di** — `DopaminitaApp`, `DopaminitaAppConfig`, `SocialSignInProvider`, `TOKENS`.
-- **modules/analytics** — `AnalyticsService`, `AnalyticsModule`,
-  `NoopAnalyticsClient`, `ANALYTICS_EVENTS`, `sanitizeUrlProperties`, the
-  `IAnalyticsClient` port.
-- **modules/auth** — `AuthService`, `AuthRepository`, `AuthModule`,
-  `AuthErrors`, `createAuthStore` (also at `./state`), the `IAuthClient` port.
-- **modules/capabilities** — `CapabilitiesService`, `CapabilitiesRepository`,
-  `CapabilitiesModule`, `CapabilitiesErrors`.
-- **modules/core** — `createCoreModule`, `AppError`, `toAppError`,
-  `MapApiError`, `createErrorMessageResolver`, the `IStorageService` port.
-- **modules/user-settings** / **modules/users** — `UserSettingsEntity`,
-  `UserEntity` (with `fullName` and `initials`) and their service, repository,
-  module and errors; `personInitials`, the one avatar-fallback rule every
-  person entity uses.
-- **config** (`./config`) — `ConfigManager`, `deepMerge`, `getAttribute`.
-- **validation** (`./validation`) — `createZodErrorMap`,
-  `ValidationMessageKey`.
-- **format** (`./format`) — the date helpers both platforms format with:
-  `dateFormatter` (cached `Intl.DateTimeFormat`), `formatShortDate`,
-  `formatMediumDate`, `formatDateTime`, `formatMonthYear`,
-  `formatRelativeTime`, `formatMessageTime`, `compactAge`. Each takes the
-  locale from `useLocale()`; the web kit re-exports them.
-- **di** also at `./di`, for code that needs the container without the rest.
-
-`@dopaminita/frontend-core/react` (`src/react/index.ts`):
-
-- `DopaminitaProvider`, `useDopaminitaApp`, `useAuthState`.
-- Session: `useLogin`, `useLogout`, `useSessionRestore`, `useSocialLogin`,
-  `useSocialProviders`, `useForgotPassword`, `useResetPassword`,
-  `useChangePassword`, `authKeys`.
-- Permissions: `useAbilityState` / `useAbility`, the caller's CASL ability
-  rebuilt from `useMyPermissions`.
-- Locale and errors: `useLocale` (the resolved language to format in),
-  `useErrorMessage` (a failure as a translated sentence).
-- Users: `useProfile`, `useUser`, `useUsers`, `useUpdateUser`, `useDeleteUser`,
-  `useMyPermissions`, `usersKeys`.
-- Settings: `useUserSettings`, `useUpdateUserSettings`, `userSettingsKeys`.
-- Analytics: `useAnalytics`, `useCaptureEvent`, `usePageView`,
-  `useCapturePageView`, `useCaptureOnMount`, `analyticsKeys`.
-- Capabilities: `useDeploymentCapabilities`, `capabilitiesKeys`.
-- Cache policy: `defaultQueryClientOptions`, `createQueryPersistOptions`,
-  `shouldDehydrateQuery`, `KERNEL_NON_PERSISTED_FEATURES`, `cacheOwnerKey`,
-  `reconcileCacheOwner`, `QUERY_PERSIST_*`.
-- Contracts both products use: `MEMBER_LISTS_KEY`, `withFeaturePrefix`.
-- Query helpers: `useEntityQuery` (options `EntityQueryOptions<T>`), the
-  `useQuery` every query hook that returns entities calls. It fixes
-  `structuralSharing` to `shareEntities`, so a refetch that changed nothing
-  hands every reader the same objects (the entities are classes, which
-  TanStack Query's default sharing does not look into).
-- Mutation helpers: `withCacheOnSuccess`, which runs a hook's cache update
-  before the caller's `onSuccess`, and `HookMutationOptions`, the type every
-  mutation hook's `options` takes (everything but `mutationFn`, which is the
-  hook's own).
-
-## How to use it
-
-`apps/web/src/lib/dopaminita.ts` builds the container; the app's product package
-supplies `modules`:
-
-```ts
-import { consumerModules } from '@dopaminita/frontend-consumer';
-import { DopaminitaApp } from '@dopaminita/frontend-core';
-import { LocalStorageService } from '@dopaminita/frontend-web';
-import { webAuthClient } from './auth-client';
-
-export const app = DopaminitaApp.create({
-  apiBaseUrl: import.meta.env.VITE_API_URL ?? '',
-  storage: new LocalStorageService(),
-  authClient: webAuthClient,
-  modules: consumerModules,
-});
-```
-
-`DopaminitaProvider` puts it in context (`apps/web/src/providers/dopaminita-provider.tsx`)
-and a screen reads a hook: `const login = useLogin()` in
-`apps/web/src/features/auth/screens/login.tsx`.
-
-## How to run it
+`src/index.ts` and `src/react/index.ts` are the lists. `react` and
+`@tanstack/react-query` are optional peers: import `/react` only from React.
 
 ```bash
-pnpm --filter @dopaminita/frontend-core lint    # biome check src/
-pnpm --filter @dopaminita/frontend-core test    # vitest run
-pnpm --filter @dopaminita/frontend-core arch    # dependency-cruiser
-pnpm --filter @dopaminita/frontend-core build   # tsc -> dist, what the apps consume
+pnpm --filter @dopaminita/frontend-core test
+pnpm --filter @dopaminita/frontend-core arch
+pnpm --filter @dopaminita/frontend-core build   # the apps import dist/
 ```
-
-## Depends on / used by
-
-Depends on `@dopaminita/api-client`, `@dopaminita/shared`, `inversify`, `zustand`,
-`better-auth` and `@tanstack/query-core`. Used by
-`@dopaminita/frontend-consumer`, `@dopaminita/frontend-admin`, `@dopaminita/frontend-web`,
-`@dopaminita/frontend-mobile` and all four frontend apps.

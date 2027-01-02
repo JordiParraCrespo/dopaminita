@@ -1,23 +1,18 @@
-import { adminClient, inferAdditionalFields, twoFactorClient } from 'better-auth/client/plugins';
+import { inferAdditionalFields, twoFactorClient } from 'better-auth/client/plugins';
 import { userAdditionalFields } from './user-fields';
 
 /**
- * The client plugins every Dopaminita Better Auth client shares, mirroring the
- * server's plugin set in `apps/api/src/auth/infrastructure/better-auth.config.ts`. Platform-specific
- * plugins (the Expo client on mobile) are prepended by each app.
+ * The client plugins both browser apps share, mirroring the server's
+ * (`apps/api/src/auth/infrastructure/better-auth.config.ts`).
  *
- * A factory rather than a shared array so each platform gets fresh plugin
- * instances. The return type is deliberately inferred — and this entry ships
- * as TypeScript source (see the package README) — so Better Auth's type
- * inference flows through to each app's `createAuthClient` call.
+ * A factory rather than an array, so that each app gets fresh instances. The
+ * return type is inferred on purpose, and this entry ships as TypeScript (see
+ * the package's README), so Better Auth's types reach each `createAuthClient`.
  */
 export function sharedClientPlugins() {
   return [
     // Mirror the server's `user.additionalFields` so session/user types match.
     inferAdditionalFields({ user: userAdditionalFields }),
-    // Super-admin operations (list/ban/impersonate/set-role) under
-    // `authClient.admin.*`.
-    adminClient(),
     // Two-factor sign-in and enrolment under `authClient.twoFactor.*`. No
     // redirect option: a sign-in that owes a code answers
     // `{ twoFactorRedirect: true }`, and each app's `signIn` turns that into a

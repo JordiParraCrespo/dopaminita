@@ -4,7 +4,6 @@ import {
   type EntityQueryOptions,
   type HookMutationOptions,
   useEntityQuery,
-  usersKeys,
   withCacheOnSuccess,
 } from '@dopaminita/frontend-core/react';
 import type {
@@ -45,10 +44,6 @@ export function useMyProfile(options?: EntityQueryOptions<ProfileEntity>) {
  * under `/profile` answers with the whole document, so the screen can show the
  * saved state without a second round trip, and the value it shows is the
  * server's, not an optimistic guess.
- *
- * `usersKeys.me()` is invalidated alongside it because the shell reads the
- * user's name from the directory's "me" query — leaving it alone would rename
- * the profile card and not the sidebar.
  */
 function useProfileWrite<TVariables>(
   mutationFn: (variables: TVariables) => Promise<ProfileEntity>,
@@ -62,7 +57,6 @@ function useProfileWrite<TVariables>(
       // A read that left before the write would land on top of its answer.
       await queryClient.cancelQueries({ queryKey: profileKeys.me() });
       queryClient.setQueryData(profileKeys.me(), profile);
-      queryClient.invalidateQueries({ queryKey: usersKeys.me() });
     }),
   });
 }

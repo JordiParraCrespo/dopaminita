@@ -9,7 +9,7 @@ import './styles/globals.css';
 // Before anything can import lazily: a tab older than the deploy reloads onto it.
 reloadOnStaleBuild();
 
-const root = ReactDOM.createRoot(document.getElementById('root')!);
+const root = ReactDOM.createRoot(document.getElementById('root') as HTMLElement);
 
 const tree = (
   <StrictMode>

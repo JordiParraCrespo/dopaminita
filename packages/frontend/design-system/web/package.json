@@ -33,6 +33,7 @@
     "./toggle-group": "./src/components/toggle-group.tsx",
     "./tooltip": "./src/components/tooltip.tsx",
     "./styles": "./src/styles/globals.css",
+    "./fonts/inter-latin.woff2": "./src/styles/fonts/inter-latin-wght-normal.woff2",
     "./utils": "./src/lib/utils.ts"
   },
   "scripts": {

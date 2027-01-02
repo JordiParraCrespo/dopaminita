@@ -1,4 +1,4 @@
-import { DopaminitaProvider, usersKeys } from '@dopaminita/frontend-core/react';
+import { DopaminitaProvider } from '@dopaminita/frontend-core/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
@@ -71,12 +71,6 @@ describe('profileKeys', () => {
 
   it('keeps the panes in separate cache entries', () => {
     expect(profileKeys.me()).not.toEqual(profileKeys.sessions());
-  });
-
-  it('does not collide with the user directory', () => {
-    // `usersKeys.me()` is the directory's view of the caller; this is the
-    // account they edit. Same person, different documents.
-    expect(profileKeys.me()).not.toEqual(usersKeys.me());
   });
 });
 
@@ -177,18 +171,6 @@ describe('profile writes', () => {
     await act(async () => answer({ id: 'user-1', firstName: 'Old' }));
 
     expect(queryClient.getQueryData(profileKeys.me())).toEqual(SAVED_PROFILE);
-  });
-
-  it('refreshes the directory too, so the shell renames with the card', async () => {
-    // The sidebar reads the caller's name from `usersKeys.me()`. Leaving it
-    // alone renames the profile card and nothing else on screen.
-    const { wrapper, invalidate } = setup();
-    const { result } = renderHook(() => useUpdateMyProfile(), { wrapper });
-
-    act(() => result.current.mutate({ firstName: 'Adri' }));
-
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(invalidated(invalidate, usersKeys.me())).toBe(true);
   });
 
   it('still calls a caller-supplied onSuccess', async () => {

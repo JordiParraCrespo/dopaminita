@@ -59,58 +59,10 @@ export const updateUserSettingsSchema = z.object({
   locale: z.enum(LOCALES),
 });
 
-/** Alias kept for callers that think of the whole record as "the settings". */
-export const userSettingsSchema = updateUserSettingsSchema;
-
-export const profileResponseSchema = z.object({
-  id: z.string().uuid(),
-  email: z.string().email(),
-  firstName: z.string(),
-  lastName: z.string(),
-  phone: z.string().nullable(),
-  jobTitle: z.string().nullable(),
-  avatarUrl: z.string().nullable(),
-  role: z.string(),
-  emailVerified: z.boolean(),
-  /**
-   * True once the user has confirmed an authenticator app (Better Auth's
-   * `twoFactor` plugin). Signing in with a password then also asks for a code.
-   */
-  twoFactorEnabled: z.boolean(),
-  /**
-   * Whether the user can sign in with a password. Two-factor guards password
-   * sign-in only, so an account without one has nothing for it to protect.
-   */
-  hasPassword: z.boolean(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
-
-export const userSessionResponseSchema = z.object({
-  id: z.string().uuid(),
-  ipAddress: z.string().nullable(),
-  userAgent: z.string().nullable(),
-  /** True for the session the request was made with — it cannot be revoked. */
-  current: z.boolean(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  expiresAt: z.string().datetime(),
-});
-
-export const userSettingsResponseSchema = updateUserSettingsSchema.extend({
-  userId: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
-
 export type UpdateProfileDto = z.infer<typeof updateProfileSchema>;
 export type UpdateUserSettingsDto = z.infer<typeof updateUserSettingsSchema>;
-export type UserSettingsDto = UpdateUserSettingsDto;
-export type UserSettingsResponse = z.infer<typeof userSettingsResponseSchema>;
 export type ChangeOwnPasswordDto = z.infer<typeof changeOwnPasswordSchema>;
 export type DeleteAccountDto = z.infer<typeof deleteAccountSchema>;
-export type ProfileResponse = z.infer<typeof profileResponseSchema>;
-export type UserSessionResponse = z.infer<typeof userSessionResponseSchema>;
 
 /**
  * The preferences a user has before they ever open the settings pane. The API

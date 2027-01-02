@@ -2,9 +2,6 @@ import { type Query, QueryClient, type QueryKey, type QueryState } from '@tansta
 import { describe, expect, it } from 'vitest';
 import { authKeys } from '../auth.queries';
 
-/** A product query key: any feature the kernel does not know about persists by default. */
-const organizationsList = ['organizations', 'list'] as const;
-
 import {
   cacheOwnerKey,
   createQueryPersistOptions,
@@ -13,7 +10,9 @@ import {
   reconcileCacheOwner,
   shouldDehydrateQuery,
 } from '../persistence';
-import { usersKeys } from '../users.queries';
+
+/** A product's keys: any feature the kernel does not know about persists by default. */
+const lockKeys = { home: () => ['lock', 'home'], activity: () => ['lock', 'activity'] };
 
 /** A real `Query` in the given state — dehydration reads `state` and `queryKey`. */
 function query(queryKey: QueryKey, status: QueryState['status'] = 'success'): Query {
@@ -28,9 +27,8 @@ function query(queryKey: QueryKey, status: QueryState['status'] = 'success'): Qu
 
 describe('shouldDehydrateQuery', () => {
   it('persists ordinary feature queries', () => {
-    expect(shouldDehydrateQuery(query(usersKeys.list()))).toBe(true);
-    expect(shouldDehydrateQuery(query(usersKeys.me()))).toBe(true);
-    expect(shouldDehydrateQuery(query(organizationsList))).toBe(true);
+    expect(shouldDehydrateQuery(query(lockKeys.activity()))).toBe(true);
+    expect(shouldDehydrateQuery(query(lockKeys.home()))).toBe(true);
   });
 
   it('never persists the auth session or credential data', () => {
@@ -46,12 +44,12 @@ describe('shouldDehydrateQuery', () => {
   });
 
   it('only persists successful queries', () => {
-    expect(shouldDehydrateQuery(query(usersKeys.list(), 'error'))).toBe(false);
-    expect(shouldDehydrateQuery(query(usersKeys.list(), 'pending'))).toBe(false);
+    expect(shouldDehydrateQuery(query(lockKeys.activity(), 'error'))).toBe(false);
+    expect(shouldDehydrateQuery(query(lockKeys.activity(), 'pending'))).toBe(false);
   });
 
   it('ignores keys that do not start with a feature string', () => {
-    expect(shouldDehydrateQuery(query([{ scope: 'users' }]))).toBe(false);
+    expect(shouldDehydrateQuery(query([{ scope: 'lock' }]))).toBe(false);
   });
 });
 
@@ -66,7 +64,7 @@ describe('createQueryPersistOptions', () => {
     // persists, and a feature the app names is kept out too.
     const { shouldDehydrateQuery: dehydrate } = options.dehydrateOptions;
     expect(dehydrate(query(authKeys.session()))).toBe(false);
-    expect(dehydrate(query(organizationsList))).toBe(true);
+    expect(dehydrate(query(lockKeys.activity()))).toBe(true);
     const named = createQueryPersistOptions('1.2.3', { nonPersistedFeatures: ['profile'] });
     expect(named.dehydrateOptions.shouldDehydrateQuery(query(['profile', 'me']))).toBe(false);
   });
@@ -81,8 +79,8 @@ describe('reconcileCacheOwner', () => {
   /** A restored cache: one user-scoped entry, one auth entry, plus an owner. */
   function restoredCache(ownerId: string | null) {
     const client = new QueryClient();
-    client.setQueryData(usersKeys.me(), { id: ownerId, name: 'Previous' });
-    client.setQueryData(organizationsList, [{ id: 'org-1' }]);
+    client.setQueryData(lockKeys.home(), { id: ownerId, name: 'Previous' });
+    client.setQueryData(lockKeys.activity(), [{ id: 'story-1' }]);
     client.setQueryData(authKeys.session(), ownerId);
     if (ownerId) client.setQueryData(cacheOwnerKey, ownerId);
     return client;
@@ -93,11 +91,11 @@ describe('reconcileCacheOwner', () => {
 
     reconcileCacheOwner(client, 'user-1');
 
-    expect(client.getQueryData(usersKeys.me())).toEqual({
+    expect(client.getQueryData(lockKeys.home())).toEqual({
       id: 'user-1',
       name: 'Previous',
     });
-    expect(client.getQueryData(organizationsList)).toEqual([{ id: 'org-1' }]);
+    expect(client.getQueryData(lockKeys.activity())).toEqual([{ id: 'story-1' }]);
   });
 
   it('drops a cache belonging to a different user', () => {
@@ -105,8 +103,8 @@ describe('reconcileCacheOwner', () => {
 
     reconcileCacheOwner(client, 'user-2');
 
-    expect(client.getQueryData(usersKeys.me())).toBeUndefined();
-    expect(client.getQueryData(organizationsList)).toBeUndefined();
+    expect(client.getQueryData(lockKeys.home())).toBeUndefined();
+    expect(client.getQueryData(lockKeys.activity())).toBeUndefined();
     expect(client.getQueryData(cacheOwnerKey)).toBe('user-2');
   });
 
@@ -115,18 +113,18 @@ describe('reconcileCacheOwner', () => {
 
     reconcileCacheOwner(client, null);
 
-    expect(client.getQueryData(usersKeys.me())).toBeUndefined();
-    expect(client.getQueryData(organizationsList)).toBeUndefined();
+    expect(client.getQueryData(lockKeys.home())).toBeUndefined();
+    expect(client.getQueryData(lockKeys.activity())).toBeUndefined();
     expect(client.getQueryData(cacheOwnerKey)).toBeUndefined();
   });
 
   it('drops a cache with no recorded owner — it may predate the marker', () => {
     const client = restoredCache(null);
-    client.setQueryData(usersKeys.me(), { id: 'user-1' });
+    client.setQueryData(lockKeys.home(), { id: 'user-1' });
 
     reconcileCacheOwner(client, 'user-2');
 
-    expect(client.getQueryData(usersKeys.me())).toBeUndefined();
+    expect(client.getQueryData(lockKeys.home())).toBeUndefined();
     expect(client.getQueryData(cacheOwnerKey)).toBe('user-2');
   });
 

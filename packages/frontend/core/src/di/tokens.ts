@@ -15,8 +15,6 @@ export const TOKENS = {
   AuthService: Symbol.for('AuthService'),
   CapabilitiesRepository: Symbol.for('CapabilitiesRepository'),
   CapabilitiesService: Symbol.for('CapabilitiesService'),
-  UserRepository: Symbol.for('UserRepository'),
-  UsersService: Symbol.for('UsersService'),
   UserSettingsRepository: Symbol.for('UserSettingsRepository'),
   UserSettingsService: Symbol.for('UserSettingsService'),
 } as const;

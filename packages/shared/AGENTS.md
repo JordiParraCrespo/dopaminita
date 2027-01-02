@@ -1,95 +1,20 @@
 # @dopaminita/shared — Agent Instructions
 
-Cross-cutting contracts shared between backend and frontend: Zod schemas,
-types, constants, and CASL permission helpers.
+> Read the root [`CLAUDE.md`](../../CLAUDE.md) first.
 
-> Read the root [`CLAUDE.md`](../../CLAUDE.md). The RBAC rules in
-> [`.agents/rules/rbac-roles.md`](../../.agents/rules/rbac-roles.md) also scope
-> this package.
-
-## Layout
-
-```
-src/
-├── schemas/       # Zod schemas — single source of truth for DTOs
-├── types/         # shared TS types
-├── constants/     # shared constants
-├── permissions/   # CASL ability helpers + the endpoint policy catalog
-├── scopes/        # the credential scope catalog
-└── index.ts
-```
-
-## What lives here
-
-- **Zod schemas** are the single source of truth for DTOs. Define once here;
-  the API validates against them and the frontend reuses them. Do not duplicate
-  DTO shapes in apps. They state the **constraint only, never a message** — see
-  below.
-- **CASL helpers**: `defineAbilitiesFromPermissions` (DB-driven, the source of
-  truth) and the legacy `defineAbilitiesFor` fallback.
-- **`ENDPOINT_POLICIES`** (`permissions/endpoint-policies.ts`): what each
-  guarded endpoint demands, keyed by the path Nest mounts it at. One
-  declaration of a rule the API enforces and a client gates a destination on;
-  `apps/api/src/auth/__tests__/endpoint-policies.spec.ts` pins the controllers
-  to it.
-- **Types**: `Role` (free-form role-name `string`), `PermissionDefinition`,
-  `PaginationParams`, `PaginatedResponse<T>`, `ProblemDetails`,
-  `ClientCapabilities`.
-- **Constants**: `PAGINATION`, `ROLES`, `SYSTEM_ROLES`, `ORGANIZATION_ROLES`,
-  `SYSTEM_ROLE_PERMISSIONS`, `QUEUE_NAMES`.
-
-## What does not live here
-
-A client's own vocabulary, even when it is derived from a contract that does.
-Route paths are the clearest case: a URL belongs to the app that mounts it, and
-`apps/web`, `apps/admin-web` and `apps/mobile` reach the same endpoints under
-different names. A nav row that gates on a permission names its endpoint where
-the row is declared and reads `ENDPOINT_POLICIES[<endpoint>]`; there is no
-shared route list, and the API takes no dependency on a frontend package to
-check itself against the catalog.
-
-The test is whether both tiers would need the thing if the other were replaced
-wholesale. A DTO shape, a role name, an endpoint's rules: yes. A screen, a
-sidebar row, a URL: no.
-
-## Schemas carry no message strings
-
-```ts
-// Right
-email: z.string().email(),
-password: z.string().min(8),
-
-// Wrong — untranslatable
-email: z.string().email('Invalid email address'),
-```
-
-Zod ignores the error map it is handed whenever a check states its own message,
-so a hardcoded string silently pins every consumer to English. The apps' forms
-translate from the issue code instead (`createZodErrorMap` in
-`@dopaminita/frontend/validation`), and that only works if the schema stays quiet.
-
-A `refine` whose meaning cannot be recovered from the issue code — an IP-or-CIDR
-check, say — is the exception, and falls through untranslated by design.
-
-Full context in [`.agents/rules/forms.md`](../../.agents/rules/forms.md).
-
-## When modifying
-
-- Changing a schema/type may ripple into `apps/api`, `@dopaminita/frontend`, and
-  `@dopaminita/api-client`. Check consumers before altering the public surface.
-- `apps/web` cannot import runtime values from the package root (CASL and the
-  scope catalog would land in the browser bundle). A schema the web app needs
-  wants a narrow `exports` subpath — `./schemas/auth` is the worked example.
-  Every subpath also carries a `dopaminita-source` condition naming its `src/*.ts`:
-  `apps/web` resolves that, because this package's CommonJS `require('zod')`
-  would bundle a second, untree-shaken Zod beside the frontend's.
-  `src/__tests__/exports.spec.ts` fails a subpath that leaves it out.
-- After schema changes that affect API DTOs, regenerate the client
-  (`pnpm generate:api-client`).
-
-## Commands
-
-```bash
-pnpm --filter @dopaminita/shared build
-pnpm --filter @dopaminita/shared dev
-```
+- The test for what goes here: would both sides still need it if the other were
+  rewritten? The shape of a request and a limit, yes. A screen or a URL, no.
+- **The limits of a lock are in `src/constants/lock.ts` and nowhere else.** After
+  changing one, run `node apps/ios/scripts/resources.mjs`, or the iPhone keeps the
+  old one.
+- **Schemas state the limit and never a message.** Zod ignores the error map when a
+  check brings its own words, so a sentence here speaks English to everybody. The
+  forms translate from the issue: [`.agents/rules/forms.md`](../../.agents/rules/forms.md).
+- A new path a browser imports needs its entry in `package.json` `exports`, with a
+  `dopaminita-source` condition as the others have
+  (`src/__tests__/exports.spec.ts` checks it), and one in `optimizeDeps.include` of
+  each app's `vite.config.ts`.
+- A schema that changes a route: `pnpm generate:api-client`.
+- `permissions/` and `scopes/` are explained in
+  [`.agents/rules/rbac-roles.md`](../../.agents/rules/rbac-roles.md) and
+  [`.agents/rules/scopes-and-credentials.md`](../../.agents/rules/scopes-and-credentials.md).

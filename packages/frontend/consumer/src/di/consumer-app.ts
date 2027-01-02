@@ -8,10 +8,7 @@ import { ProfileModule } from '../modules/profile';
 import { TOKENS } from './tokens';
 
 /**
- * What a consumer app loads into `DopaminitaApp.create({ modules })`. Loading these
- * is what makes an app the consumer product; the admin product loads
- * `adminModules` instead, and no app loads both.
- */
+ * What an app loads into `DopaminitaApp.create({ modules })`. */
 export const consumerModules = [GuardianshipModule, LocksModule, ProfileModule];
 
 /**
@@ -37,10 +34,6 @@ export class ConsumerApp {
 
   get auth() {
     return this.kernel.auth;
-  }
-
-  get users() {
-    return this.kernel.users;
   }
 
   get guardianship(): GuardianshipService {

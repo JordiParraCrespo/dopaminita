@@ -2,9 +2,6 @@
 paths:
   - "apps/api/**/*"
   - "apps/web/**/*"
-  - "apps/admin-web/**/*"
-  - "apps/mobile/**/*"
-  - "apps/admin-mobile/**/*"
   - "apps/extension/**/*"
   - "packages/shared/**/*"
   - "packages/backend/**/*"
@@ -85,10 +82,8 @@ and one more than its cap.
   total out (`api-config.md`). A bare array answers only a list something
   keeps small, and says what (`pnpm check:api-structure`).
 - **A library's read may stop at a cap nobody here wrote.** Better Auth's
-  database adapter answers 100 rows when a read names no limit, so its lists
-  of organizations, workspaces and invitations end there and say nothing. Look
-  the default up, then page past it, as `OrganizationAuthGateway.listMembers`
-  does.
+  database adapter answers 100 rows when a read names no limit, and says nothing.
+  Look the default up, then page past it.
 - **A client asks for a page, never a fixed slice.** No `limit: 100` standing
   in for the whole list, no pager drawn over a list the API cut
   (`pnpm check:structure`, `scripts/list-reads.mjs`).
@@ -103,12 +98,11 @@ and one more than its cap.
 ## Identity is an id
 
 - **Match on an id, never on a name, a slug, an email, a label or the
-  content.** An organization can be renamed, a slug reused after a delete,
-  two people can share a display name, an email can change. Store the id at
+  content.** Two guardians can share a name, an email can change. Store the id at
   the moment the person chose, and compare ids.
-- **Name the id you mean.** When an event carries several ids (the user, the
-  organization, the membership, the invitation that created it), the log
-  line, the job and the reply name the one the reader acts on.
+- **Name the id you mean.** When an event carries several ids (the owner, the
+  guardian, the request), the log line, the job and the reply name the one the
+  reader acts on.
 - **"The latest" is not an id.** Code that resumes, retries or follows up on
   something targets it by its own id; picking "the most recent" row for the
   user can pick up another request's work.
@@ -142,8 +136,8 @@ recoverable, accepting an executable as an image is not.
 
 - **Before removing or renaming anything, search every consumer**, not only
   the package that owns it: the e2e specs, the skills' evals under
-  `.agents/skills/`, the seed, the translations, the docs, and every app of
-  both platforms. A spec that finds a field by its old placeholder, or a
+  `.agents/skills/`, the translations, the docs, every app, and the iPhone's
+  Swift. A spec that finds a field by its old placeholder, or a
   fixture that imports a deleted component, breaks far from the change.
 - **Rows already stored keep working.** Removing a catalog entry (a scope, a
   permission, a role name) that saved records point at drops what they
@@ -160,8 +154,7 @@ recoverable, accepting an executable as an image is not.
 
 ## Copy promises only what the code does
 
-An empty state, an onboarding step, an email, a help page or a model's
-system prompt describes only actions the routes can perform today: no
-"Restore" for something that cannot be restored, no "Invite your team" where
-the reader may not invite. A template refuses to send with an unfilled slot
+An empty state, an onboarding step, an email or the landing page describes only
+what the product does today: no "Restore" for something that cannot be restored.
+What a block can and cannot stop is said as it is. A template refuses to send with an unfilled slot
 instead of falling back to the placeholder.
