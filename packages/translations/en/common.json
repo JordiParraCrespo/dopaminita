@@ -2,10 +2,8 @@
   "appName": "Dopaminita",
   "loading": "Loading...",
   "error": "Something went wrong",
-  "save": "Save",
   "cancel": "Cancel",
   "confirm": "Confirm",
   "retry": "Try again",
-  "or": "or",
-  "back": "Back"
+  "or": "or"
 }

@@ -19,10 +19,7 @@
     "minutes_one": "{{count}} minuto",
     "minutes_other": "{{count}} minutos",
     "hours_one": "{{count}} hora",
-    "hours_other": "{{count}} horas",
-    "days_one": "{{count}} día",
-    "days_other": "{{count}} días",
-    "left": "quedan {{time}}"
+    "hours_other": "{{count}} horas"
   },
   "chat": {
     "title": "Chat con Dopaminita",
@@ -89,13 +86,11 @@
     "handOverBody_one": "{{names}} tendrá la llave. Para abrir una app, o cambiar las reglas, necesitarás un PIN suyo.",
     "handOverBody_other": "{{names}} tendrán las llaves. Para abrir una app, o cambiar las reglas, necesitarás el PIN de alguno.",
     "handOverAlone": "Si nadie contesta en un día, se abre solo. Nunca te quedas fuera para siempre.",
-    "handOverConfirm": "Entregarlas",
-    "done": "Hecho"
+    "handOverConfirm": "Entregarlas"
   },
   "ask": {
     "button": "Pedir abrir algo",
     "what": "¿Qué quieres abrir?",
-    "pick": "Elige una app",
     "rules": "Cambiar las reglas",
     "minutes": "¿Cuánto rato?",
     "minutesShort": "{{count}} min",
@@ -109,7 +104,6 @@
     "waitingTitle": "Esperando a {{names}}",
     "asked": "Avisado",
     "saidYes": "Tiene un PIN para ti",
-    "saidNo": "Ha dicho que no",
     "unreachable": "No recibe notificaciones",
     "pinTitle": "Pídele el PIN a {{names}}",
     "pinHint": "Cuatro números. Valen hasta las {{time}}.",
@@ -152,7 +146,6 @@
     "notOnPhone": "Elige su app en tu iPhone",
     "add": "Añadir",
     "addTitle": "Añade algo que bloquear",
-    "added": "Añadida",
     "custom": "Otra cosa",
     "customTitle": "Bloquear otra cosa",
     "editTitle": "Cambiar {{name}}",

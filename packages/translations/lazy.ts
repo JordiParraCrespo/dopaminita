@@ -12,9 +12,9 @@ export type Catalog = Record<string, unknown>;
  * One dynamic import per locale, so a bundler emits one chunk per catalog and
  * the app fetches only the one its reader is using.
  *
- * Written out rather than built from a template string: both Vite and Metro
- * need a statically analysable specifier to know which files to split out, and
- * a computed `import(\`./${locale}/index.json\`)` would either bundle every
+ * Written out rather than built from a template string: Vite needs a
+ * statically analysable specifier to know which files to split out, and a
+ * computed `import(\`./${locale}/index.json\`)` would either bundle every
  * match or resolve nothing at all.
  *
  * The default locale is listed too, even though the web apps bundle it eagerly

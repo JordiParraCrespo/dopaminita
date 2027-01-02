@@ -1,7 +1,6 @@
 {
   "fallback": "Algo ha ido mal. Inténtalo de nuevo.",
   "unreachable": "No se ha podido contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
-  "correlationId": "Referencia: {{id}}",
   "byCode": {
     "VALIDATION_FAILED": "Algunos de los datos introducidos no son válidos.",
     "AUTH_001": "Inicia sesión para continuar.",

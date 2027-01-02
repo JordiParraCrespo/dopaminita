@@ -1,7 +1,6 @@
 {
   "fallback": "Something went wrong. Please try again.",
   "unreachable": "Could not reach the server. Check your connection and try again.",
-  "correlationId": "Reference: {{id}}",
   "byCode": {
     "VALIDATION_FAILED": "Some of the details you entered are not valid.",
     "AUTH_001": "Please sign in to continue.",

@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Dopaminita: your friends hold the key",
+    "description": "Dopaminita puts the apps that eat your day to sleep, on your iPhone and in Chrome. Only a PIN from someone you trust wakes them up."
+  },
+  "nav": {
+    "label": "Sections of this page",
+    "skip": "Skip to the content",
+    "how": "How it works",
+    "guardians": "Guardians",
+    "tricks": "Ways around it",
+    "questions": "Questions",
+    "signIn": "Sign in",
+    "start": "Get started",
+    "language": "Language",
+    "theme": "Dark theme"
+  },
+  "hero": {
+    "title": "Your friends hold the key",
+    "body": "I put the apps that eat your day to sleep, on your iPhone and in Chrome. Only a PIN from someone you trust wakes them up.",
+    "try": "Try it here",
+    "status": {
+      "guard": "is on guard",
+      "x": "put X to sleep",
+      "instagram": "put Instagram to sleep",
+      "tiktok": "put TikTok to sleep"
+    }
+  },
+  "demo": {
+    "title": "Go on, ask for it",
+    "body": "This is what opening an app feels like from now on. X is asleep, and your mum holds the key.",
+    "asleep": {
+      "title": "X is asleep",
+      "body": "Only your mum’s PIN wakes it up."
+    },
+    "ask": "Ask to open X",
+    "request": "Can I open X for 15 minutes?",
+    "reason": "Somebody sent me a meme",
+    "guardian": "Mum",
+    "typing": "Mum is thinking about it",
+    "first": "A meme. Really?",
+    "phone": "Mum, on the phone",
+    "second": "All right. It is 4271. And then you call your gran.",
+    "pin": "Mum’s PIN",
+    "wrong": "That is not it. Listen to your mum.",
+    "open": "X is awake. I put it back to sleep in",
+    "call": "And call your gran.",
+    "again": "Do it again",
+    "status": {
+      "asleep": "is on guard",
+      "waiting": "is waiting for Mum",
+      "pin": "wants to hear a PIN",
+      "open": "left X open"
+    }
+  },
+  "how": {
+    "title": "Out of your own hands",
+    "steps": {
+      "choose": {
+        "title": "Choose what eats your day",
+        "body": "X, Instagram, TikTok, YouTube, or anything else. Apps on your iPhone, websites in Chrome."
+      },
+      "give": {
+        "title": "Give away the key",
+        "body": "A friend, your partner, your mum. Send them a link, and from then on it is theirs."
+      },
+      "ask": {
+        "title": "Ask when you need it",
+        "body": "Say what you want to open, for how long and why. They say yes or no, and read you the PIN."
+      }
+    },
+    "link": "Your link to my key"
+  },
+  "guardians": {
+    "title": "Who likes you enough to say no?",
+    "body": "Up to eight people can hold your key, and any one of them can use it."
+  },
+  "page": {
+    "title": "They install nothing",
+    "body": "A link is all they need. It opens in any browser, on any phone.",
+    "facts": {
+      "told": "They hear about it the moment you ask.",
+      "why": "They see what you want, for how long and why.",
+      "no": "They can say no with one tap: take a walk, go to bed, call me."
+    },
+    "alt": "A guardian’s page on a phone, with a request to open X and the buttons to say yes or no"
+  },
+  "places": {
+    "title": "In every doorway",
+    "iphone": {
+      "title": "On your iPhone",
+      "body": "The apps themselves fall asleep. Tap one, and you meet me instead.",
+      "alt": "The iPhone app: a chat with Dopaminita, where a guardian said yes and the PIN is being typed",
+      "get": "Get it for your iPhone"
+    },
+    "chrome": {
+      "title": "In Chrome",
+      "body": "The same list and the same key. In private windows too.",
+      "alt": "A browser window with a sleeping plush where a website would be",
+      "get": "Add it to Chrome"
+    },
+    "ask": {
+      "title": "For as long as you asked",
+      "body": "15, 30 or 60 minutes. Then it goes back to sleep by itself, wherever you are.",
+      "alt": "The iPhone app, asking to open an app for 15, 30 or 60 minutes"
+    }
+  },
+  "tricks": {
+    "title": "Go on, try to get around me",
+    "items": {
+      "signOut": {
+        "me": "What if I sign out?",
+        "her": "Everything stays asleep."
+      },
+      "delete": {
+        "me": "Then I delete the app.",
+        "her": "You can tell me not to let you. And if I go missing, your guardians hear about it."
+      },
+      "rules": {
+        "me": "Then I change the rules.",
+        "her": "Adding is free. Taking something away needs a PIN too."
+      },
+      "self": {
+        "me": "Then I invite myself as a guardian.",
+        "her": "Inviting somebody needs a PIN as well. Nice try."
+      },
+      "nobody": {
+        "me": "And if nobody answers?",
+        "her": "After 24 hours you can open it yourself. I am strict, not cruel."
+      }
+    }
+  },
+  "privacy": {
+    "title": "What I never find out",
+    "body": "Which apps you pick on your iPhone: only that iPhone can read it. What you do in them. Which pages you visit. I know what you blocked, who holds the key and what you asked for. I show no ads, and I sell nothing to anybody.",
+    "link": "Read all of it"
+  },
+  "questions": {
+    "title": "Questions",
+    "items": {
+      "iphone": {
+        "question": "Do my guardians need an iPhone?",
+        "answer": "No. They get a link that opens in any browser, on a phone or a computer. They can turn on notifications there, or leave an email."
+      },
+      "see": {
+        "question": "What do my guardians see about me?",
+        "answer": "Your first name, what you block, what you ask for and why, and whether I am working on your devices. Not what you do in any app."
+      },
+      "urgent": {
+        "question": "What if I need something urgently?",
+        "answer": "Only what you put to sleep is asleep. Calls, messages, maps and everything else work as always."
+      },
+      "which": {
+        "question": "Which iPhones does it work on?",
+        "answer": "Any with iOS 26 or later."
+      },
+      "android": {
+        "question": "And Android?",
+        "answer": "Not yet. Your guardians can have whatever phone they like, and Chrome works on any computer."
+      },
+      "leave": {
+        "question": "Can I stop using it?",
+        "answer": "Yes, with a PIN. Ask to change the rules, turn the lock off, and everything opens. Deleting your account opens everything too, and your guardians are told."
+      }
+    }
+  },
+  "closing": {
+    "title": "Who would you give the key to?",
+    "body": "You already thought of somebody."
+  },
+  "footer": {
+    "label": "More about Dopaminita",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "notFound": {
+    "title": "There is nothing behind this door",
+    "body": "I looked twice.",
+    "home": "Back to the start"
+  }
+}

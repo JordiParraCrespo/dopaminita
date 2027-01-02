@@ -1,57 +1,19 @@
 # @dopaminita/translations — Agent Instructions
 
-Shared i18n resources used by `apps/web` (react-i18next) and `apps/mobile`
-(i18next).
+[`README.md`](README.md) says what is in here and how to add words.
 
 > Read the root [`CLAUDE.md`](../../CLAUDE.md) first.
 
-## Layout
-
-```
-en/{area}.json        # English, one file per product area (source of truth)
-es/{area}.json        # Spanish, same keys
-en/index.json         # assembled merge (`pnpm --filter @dopaminita/translations assemble`)
-locales.ts            # locale list, default, namespace, Messages type — no catalogs
-lazy.ts               # one dynamic import per catalog, for the browsers
-index.ts              # the eager barrel: every catalog, for the API and Expo
-```
-
-**Three entrypoints, and which one you want matters.** `index.ts` imports every
-catalog, which is right for the API (it renders email in the recipient's locale)
-and for the Expo apps (bundled ahead of time, no network). It is wrong for the
-web apps: pulling `locales` or `Messages` from the root used to put the Spanish
-catalog in the entry chunk an English reader downloads before anything renders.
-So:
-
-- metadata (`locales`, `defaultLocale`, `defaultNS`, `Locale`, `Messages`) →
-  `@dopaminita/translations/locales`
-- a catalog, on demand, in a browser → `@dopaminita/translations/lazy`
-- every catalog at once → `@dopaminita/translations`
-
-Adding a locale means a directory, an entry in `locales.ts`, and a line in
-`lazy.ts`'s loader map — written out longhand, because a bundler cannot split a
-template-string import.
-
-## Conventions
-
-- **New translations go in `packages/translations/{locale}/{area}.json`** — not
-  inline in app code. Run `pnpm --filter @dopaminita/translations assemble` so
-  `{locale}/index.json` matches. Call sites keep `t('auth.login')`.
-- Keep the key structure identical across every locale; add a key to _all_
-  locales when introducing new copy so nothing falls back silently.
-- Both web and mobile consume the same bundles, so keys must stay
-  platform-neutral.
-- The `validation.*` keys back form validation: `createZodErrorMap` in
-  `@dopaminita/frontend/validation` resolves a Zod issue code to one of them. Adding
-  a case there means adding the key here, in every locale — the apps type `t()`
-  against this catalog, so a missing entry fails the build rather than shipping
-  a raw key. See [`.agents/rules/forms.md`](../../.agents/rules/forms.md).
-- Interpolate validation bounds with named params (`{{min}}`, `{{max}}`), not
-  `count` — i18next reads `count` as a pluralisation trigger and looks for
-  `_one` / `_other` variants.
-
-## Commands
-
-```bash
-pnpm --filter @dopaminita/translations lint
-```
+- Copy goes here and never inline in an app. Call sites keep `t('auth.login')`.
+- A browser imports `/locales` and `/lazy`, never the root: the root puts every
+  language in the first file a reader downloads.
+- The same words are read in Chrome, in the extension and on the iPhone, so a
+  key says what is meant and not where it is shown.
+- `validation.*` are the messages of a form: `createZodErrorMap` in
+  `@dopaminita/frontend/validation` turns a Zod issue into one of them. See
+  [`.agents/rules/forms.md`](../../.agents/rules/forms.md).
+- `errors.byCode.*` has one message for each code the API can answer with.
+- Use `{{min}}` and `{{max}}` for a limit, not `{{count}}`: i18next reads
+  `count` as a plural and looks for `_one` and `_other`.
+- Write to the reader, in short sentences. Dopaminita speaks in the first
+  person, and never knows if the owner is a he or a she.

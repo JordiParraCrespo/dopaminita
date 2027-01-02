@@ -3,15 +3,12 @@
     "appName": "Dopaminita",
     "loading": "Cargando...",
     "error": "Algo salió mal",
-    "save": "Guardar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
     "retry": "Reintentar",
-    "or": "o",
-    "back": "Volver"
+    "or": "o"
   },
   "validation": {
-    "title": "Error de validación",
     "required": "Este campo es obligatorio",
     "email": "Introduce una dirección de correo válida",
     "minLength": "Debe tener al menos {{min}} caracteres",
@@ -31,7 +28,6 @@
   "errors": {
     "fallback": "Algo ha ido mal. Inténtalo de nuevo.",
     "unreachable": "No se ha podido contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
-    "correlationId": "Referencia: {{id}}",
     "byCode": {
       "VALIDATION_FAILED": "Algunos de los datos introducidos no son válidos.",
       "AUTH_001": "Inicia sesión para continuar.",
@@ -289,7 +285,6 @@
   },
   "public": {
     "footer": {
-      "legalNavigation": "Información legal",
       "contact": "¿Dudas? Escribe a {{email}}"
     },
     "navigation": {
@@ -665,10 +660,7 @@
       "minutes_one": "{{count}} minuto",
       "minutes_other": "{{count}} minutos",
       "hours_one": "{{count}} hora",
-      "hours_other": "{{count}} horas",
-      "days_one": "{{count}} día",
-      "days_other": "{{count}} días",
-      "left": "quedan {{time}}"
+      "hours_other": "{{count}} horas"
     },
     "chat": {
       "title": "Chat con Dopaminita",
@@ -735,13 +727,11 @@
       "handOverBody_one": "{{names}} tendrá la llave. Para abrir una app, o cambiar las reglas, necesitarás un PIN suyo.",
       "handOverBody_other": "{{names}} tendrán las llaves. Para abrir una app, o cambiar las reglas, necesitarás el PIN de alguno.",
       "handOverAlone": "Si nadie contesta en un día, se abre solo. Nunca te quedas fuera para siempre.",
-      "handOverConfirm": "Entregarlas",
-      "done": "Hecho"
+      "handOverConfirm": "Entregarlas"
     },
     "ask": {
       "button": "Pedir abrir algo",
       "what": "¿Qué quieres abrir?",
-      "pick": "Elige una app",
       "rules": "Cambiar las reglas",
       "minutes": "¿Cuánto rato?",
       "minutesShort": "{{count}} min",
@@ -755,7 +745,6 @@
       "waitingTitle": "Esperando a {{names}}",
       "asked": "Avisado",
       "saidYes": "Tiene un PIN para ti",
-      "saidNo": "Ha dicho que no",
       "unreachable": "No recibe notificaciones",
       "pinTitle": "Pídele el PIN a {{names}}",
       "pinHint": "Cuatro números. Valen hasta las {{time}}.",
@@ -798,7 +787,6 @@
       "notOnPhone": "Elige su app en tu iPhone",
       "add": "Añadir",
       "addTitle": "Añade algo que bloquear",
-      "added": "Añadida",
       "custom": "Otra cosa",
       "customTitle": "Bloquear otra cosa",
       "editTitle": "Cambiar {{name}}",
@@ -919,7 +907,7 @@
       "intro": "{{owner}} quiere pasar menos tiempo en algunas apps y te ha elegido para guardarlas.",
       "how": {
         "ask": "Cuando {{owner}} quiera abrir una, te llega un mensaje con el motivo.",
-        "decide": "Tú dices sí o no. Si dices que sí, ves un PIN para dárselo.",
+        "decide": "Tú dices sí o no. Si dices que sí, ves un PIN para {{owner}}.",
         "nothing": "No instalas nada ni necesitas cuenta."
       },
       "youAre": "Eres «{{name}}»",

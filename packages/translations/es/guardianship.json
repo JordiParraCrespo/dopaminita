@@ -4,7 +4,7 @@
     "intro": "{{owner}} quiere pasar menos tiempo en algunas apps y te ha elegido para guardarlas.",
     "how": {
       "ask": "Cuando {{owner}} quiera abrir una, te llega un mensaje con el motivo.",
-      "decide": "Tú dices sí o no. Si dices que sí, ves un PIN para dárselo.",
+      "decide": "Tú dices sí o no. Si dices que sí, ves un PIN para {{owner}}.",
       "nothing": "No instalas nada ni necesitas cuenta."
     },
     "youAre": "Eres «{{name}}»",

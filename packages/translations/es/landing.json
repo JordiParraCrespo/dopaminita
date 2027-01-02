@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "title": "Dopaminita: tus amigos tienen la llave",
+    "description": "Dopaminita duerme las apps que se comen tu día, en tu iPhone y en Chrome. Solo las despierta un PIN de alguien en quien confías."
+  },
+  "nav": {
+    "label": "Secciones de esta página",
+    "skip": "Ir al contenido",
+    "how": "Cómo funciona",
+    "guardians": "Guardianes",
+    "tricks": "Cómo saltárselo",
+    "questions": "Preguntas",
+    "signIn": "Iniciar sesión",
+    "start": "Empezar",
+    "language": "Idioma",
+    "theme": "Tema oscuro"
+  },
+  "hero": {
+    "title": "Tus amigos tienen la llave",
+    "body": "Duermo las apps que se comen tu día, en tu iPhone y en Chrome. Solo las despierta un PIN de alguien en quien confías.",
+    "try": "Pruébalo aquí",
+    "status": {
+      "guard": "está de guardia",
+      "x": "ha dormido X",
+      "instagram": "ha dormido Instagram",
+      "tiktok": "ha dormido TikTok"
+    }
+  },
+  "demo": {
+    "title": "Venga, pídelo",
+    "body": "Así es abrir una app a partir de ahora. X está dormida, y la llave la tiene tu madre.",
+    "asleep": {
+      "title": "X está dormida",
+      "body": "Solo la despierta el PIN de tu madre."
+    },
+    "ask": "Pedir que se abra X",
+    "request": "¿Puedo abrir X 15 minutos?",
+    "reason": "Me han pasado un meme",
+    "guardian": "Mamá",
+    "typing": "Mamá se lo está pensando",
+    "first": "Un meme. ¿En serio?",
+    "phone": "Mamá, por teléfono",
+    "second": "Venga, va. Es 4271. Y luego llamas a tu abuela.",
+    "pin": "El PIN de mamá",
+    "wrong": "No es ese. Escucha a tu madre.",
+    "open": "X está despierta. La vuelvo a dormir en",
+    "call": "Y llama a tu abuela.",
+    "again": "Otra vez",
+    "status": {
+      "asleep": "está de guardia",
+      "waiting": "espera a mamá",
+      "pin": "quiere oír un PIN",
+      "open": "ha dejado X abierta"
+    }
+  },
+  "how": {
+    "title": "Deja de estar en tus manos",
+    "steps": {
+      "choose": {
+        "title": "Elige qué se come tu día",
+        "body": "X, Instagram, TikTok, YouTube o lo que sea. Las apps en tu iPhone, las webs en Chrome."
+      },
+      "give": {
+        "title": "Da la llave",
+        "body": "A un amigo, a tu pareja, a tu madre. Les mandas un enlace, y desde entonces es suya."
+      },
+      "ask": {
+        "title": "Pídela cuando la necesites",
+        "body": "Di qué quieres abrir, cuánto rato y por qué. Dicen que sí o que no, y te leen el PIN."
+      }
+    },
+    "link": "Tu enlace a mi llave"
+  },
+  "guardians": {
+    "title": "¿Quién te quiere tanto como para decirte que no?",
+    "body": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede usarla."
+  },
+  "page": {
+    "title": "Tus guardianes no instalan nada",
+    "body": "Les basta un enlace. Se abre en cualquier navegador, en cualquier móvil.",
+    "facts": {
+      "told": "Se enteran en cuanto lo pides.",
+      "why": "Ven qué quieres, cuánto rato y por qué.",
+      "no": "Pueden decir que no con un toque: sal a pasear, vete a dormir, llámame."
+    },
+    "alt": "La página de un guardián en un móvil, con una petición para abrir X y los botones para decir que sí o que no"
+  },
+  "places": {
+    "title": "En todas las puertas",
+    "iphone": {
+      "title": "En tu iPhone",
+      "body": "Se duermen las apps de verdad. Tocas una, y te encuentras conmigo.",
+      "alt": "La app del iPhone: un chat con Dopaminita, donde un guardián ha dicho que sí y se está escribiendo el PIN",
+      "get": "Instálala en tu iPhone"
+    },
+    "chrome": {
+      "title": "En Chrome",
+      "body": "La misma lista y la misma llave. También en las ventanas de incógnito.",
+      "alt": "Una ventana del navegador con un peluche dormido donde habría una web",
+      "get": "Añádela a Chrome"
+    },
+    "ask": {
+      "title": "El rato que pediste",
+      "body": "15, 30 o 60 minutos. Después se vuelve a dormir sola, estés donde estés.",
+      "alt": "La app del iPhone, pidiendo abrir una app 15, 30 o 60 minutos"
+    }
+  },
+  "tricks": {
+    "title": "Venga, intenta saltártelo",
+    "items": {
+      "signOut": {
+        "me": "¿Y si cierro sesión?",
+        "her": "Todo sigue dormido."
+      },
+      "delete": {
+        "me": "Pues borro la app.",
+        "her": "Puedes pedirme que no te deje. Y si desaparezco, tus guardianes se enteran."
+      },
+      "rules": {
+        "me": "Pues cambio las reglas.",
+        "her": "Añadir es gratis. Para quitar algo también hace falta un PIN."
+      },
+      "self": {
+        "me": "Pues me invito a mí como guardián.",
+        "her": "Invitar a alguien también pide un PIN. Buen intento."
+      },
+      "nobody": {
+        "me": "¿Y si no contesta nadie?",
+        "her": "A las 24 horas lo puedes abrir tú. Soy estricta, no cruel."
+      }
+    }
+  },
+  "privacy": {
+    "title": "Lo que nunca llego a saber",
+    "body": "Qué apps eliges en tu iPhone: eso solo lo puede leer ese iPhone. Qué haces en ellas. Qué páginas visitas. Sé qué has bloqueado, quién tiene la llave y qué has pedido. No enseño anuncios ni vendo nada a nadie.",
+    "link": "Léelo todo"
+  },
+  "questions": {
+    "title": "Preguntas",
+    "items": {
+      "iphone": {
+        "question": "¿Mis guardianes necesitan un iPhone?",
+        "answer": "No. Reciben un enlace que se abre en cualquier navegador, en un móvil o en un ordenador. Ahí pueden activar las notificaciones o dejar un correo."
+      },
+      "see": {
+        "question": "¿Qué ven de mí mis guardianes?",
+        "answer": "Tu nombre, qué bloqueas, qué pides y por qué, y si estoy funcionando en tus dispositivos. No lo que haces en ninguna app."
+      },
+      "urgent": {
+        "question": "¿Y si necesito algo urgente?",
+        "answer": "Solo está dormido lo que tú has dormido. Las llamadas, los mensajes, los mapas y todo lo demás van como siempre."
+      },
+      "which": {
+        "question": "¿En qué iPhone funciona?",
+        "answer": "En cualquiera con iOS 26 o posterior."
+      },
+      "android": {
+        "question": "¿Y en Android?",
+        "answer": "Todavía no. Tus guardianes pueden tener el móvil que quieran, y Chrome funciona en cualquier ordenador."
+      },
+      "leave": {
+        "question": "¿Puedo dejar de usarla?",
+        "answer": "Sí, con un PIN. Pide cambiar las reglas, apaga el candado, y todo se abre. Si borras tu cuenta también se abre todo, y tus guardianes se enteran."
+      }
+    }
+  },
+  "closing": {
+    "title": "¿A quién le darías la llave?",
+    "body": "Ya has pensado en alguien."
+  },
+  "footer": {
+    "label": "Más sobre Dopaminita",
+    "privacy": "Privacidad",
+    "terms": "Condiciones"
+  },
+  "notFound": {
+    "title": "Detrás de esta puerta no hay nada",
+    "body": "He mirado dos veces.",
+    "home": "Volver al principio"
+  }
+}
