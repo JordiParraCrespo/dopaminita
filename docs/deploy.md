@@ -75,6 +75,9 @@ Open `https://app.example.com`, make your account and invite a guardian.
 After any change to `.env`, run the same command again: some settings are
 written into the pages when they are built.
 
+Whoever gets into this server can open the lock, since the database is there. If
+the lock is for you, its password is one more key to give to a guardian.
+
 ## Update it
 
 ```bash
