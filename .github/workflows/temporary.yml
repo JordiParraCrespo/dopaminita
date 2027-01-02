@@ -1,3 +1,4 @@
+# TEMPORARY: the newest Safari engine, and a guardian on a simulated iPhone.
 name: Temporary
 
 on:
@@ -9,42 +10,141 @@ permissions:
 
 env:
   TURBO_TELEMETRY_DISABLED: "1"
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
 
 jobs:
-  manifest:
-    name: The manifest with Playwright ${{ matrix.version }}
+  engine:
+    name: The ${{ matrix.code }} code in the newest engine
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        version: ["1.64.1", "1.66.1"]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: mkdir /tmp/pw && cd /tmp/pw && npm init -y > /dev/null && npm install --no-audit --no-fund playwright@${{ matrix.version }} && npx playwright install --with-deps webkit > /tmp/install.log 2>&1 || (tail -30 /tmp/install.log; exit 1)
-      - run: node e2e/temporary/manifest.mjs
-        env:
-          PW_FROM: /tmp/pw/package.json
-
-  product:
-    name: The product in the newer engine
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+        include:
+          - { code: new, args: --project=web --project=landing }
+          - { code: old, args: --project=web tests/web/console.spec.ts tests/web/guardian.spec.ts }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: claude/newer-packages
+          fetch-depth: 0
+      - name: The newer packages
+        run: git checkout origin/claude/newer-packages -- $(git diff --name-only $(git merge-base origin/claude/newer-packages origin/main) origin/claude/newer-packages)
+      - if: matrix.code == 'old'
+        run: git checkout origin/main -- apps/api/src apps/web/src packages/frontend/consumer/src packages/frontend/api-client/src
       - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: git fetch --depth=1 origin ${{ github.sha }} && git show ${{ github.sha }}:e2e/temporary/refused.spec.ts > e2e/tests/web/refused.spec.ts
       - run: cp .env.example .env
       - run: pnpm docker:dev
-      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web...
+      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
       - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps webkit
-      - run: pnpm --filter @dopaminita/e2e exec playwright test --project=web --retries=0 --trace off --reporter=list tests/web/refused.spec.ts --repeat-each=2
+      - run: pnpm --filter @dopaminita/e2e exec playwright test --retries=0 --trace off --reporter=list ${{ matrix.args }}
         env:
           E2E_BROWSER: webkit
+
+  safari:
+    name: A guardian on an iPhone
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Postgres, Redis and the settings
+        run: |
+          for try in 1 2 3; do brew install postgresql@18 redis xcodegen && break; done
+          postgres=$(brew --prefix postgresql@18)/bin
+          "$postgres/initdb" -D /tmp/postgres -U dopaminita --auth=trust -E UTF8 --locale=C > /dev/null
+          "$postgres/pg_ctl" -D /tmp/postgres -w -l /tmp/postgres.log start
+          "$postgres/createdb" -h localhost -U dopaminita dopaminita
+          redis-server --daemonize yes > /dev/null
+          npx --yes web-push@3 generate-vapid-keys --json > /tmp/keys.json
+          sed -e "s|^VAPID_PUBLIC_KEY=.*|VAPID_PUBLIC_KEY=$(jq -r .publicKey /tmp/keys.json)|" \
+            -e "s|^VAPID_PRIVATE_KEY=.*|VAPID_PRIVATE_KEY=$(jq -r .privateKey /tmp/keys.json)|" \
+            -e 's|^VAPID_SUBJECT=.*|VAPID_SUBJECT=mailto:push@example.com|' .env.example > .env
+      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web...
+      - name: Start it all
+        run: |
+          mkdir -p shots
+          export NODE_OPTIONS=--network-family-autoselection-attempt-timeout=10000
+          (cd apps/api && nohup node dist/main > /tmp/api.log 2>&1 &)
+          (cd apps/web && nohup pnpm exec vite preview --strictPort --port 3010 > /tmp/web.log 2>&1 &)
+          (nohup node e2e/iphone-safari/spy.mjs 3000 3010 > /tmp/spy.log 2>&1 &)
+          curl -sS --retry 150 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3001/api/v1/health 2> /dev/null || (tail -40 /tmp/api.log; exit 1)
+          curl -sS --retry 60 --retry-delay 1 --retry-all-errors --fail -o /dev/null http://localhost:3000/
+      - name: Start an iPhone
+        run: |
+          phone=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
+          echo "PHONE=$phone" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$phone"
+      - name: Build the walk
+        working-directory: e2e/iphone-safari
+        run: |
+          set -o pipefail
+          xcodegen generate
+          xcodebuild build-for-testing -project Guardian.xcodeproj -scheme Guardian \
+            -destination "id=$PHONE" -derivedDataPath build \
+            | xcbeautify --renderer github-actions
+      - name: Wait for the iPhone
+        run: |
+          xcrun simctl bootstatus "$PHONE" -b
+          xcrun simctl ui "$PHONE" appearance dark
+          xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
+            DidShowContinuousPathIntroduction -bool true
+      - name: Walk through it
+        working-directory: e2e/iphone-safari
+        run: |
+          set -o pipefail
+          (nohup node owner.mjs "$GITHUB_WORKSPACE/shots" > /tmp/owner.log 2>&1 &)
+          (while sleep 10; do
+            date +%T; xcrun simctl spawn "$PHONE" launchctl list | grep UIKitApplication
+          done > /tmp/running.log 2>&1 &)
+          walk() {
+            TEST_RUNNER_SHOTS="$GITHUB_WORKSPACE/shots" xcodebuild test-without-building \
+              -project Guardian.xcodeproj -scheme Guardian -derivedDataPath build \
+              -destination "id=$PHONE" -collect-test-diagnostics never "$@" \
+              | tee -a /tmp/test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
+          }
+          walk -only-testing:UITests/SafariTests/test1AGuardian
+      - name: Show it in the log
+        if: always()
+        run: |
+          cat /tmp/owner.log /tmp/phone.log || true
+          echo "SPY"
+          cut -c1-210 /tmp/spy.log || true
+          echo "SPY END"
+          echo "PUSH"
+          perl -e 'alarm 90; exec @ARGV' xcrun simctl spawn "$PHONE" log show --last 8m --info --debug --style compact \
+            --predicate 'process == "webpushd" OR eventMessage CONTAINS[c] "push permission"' > /tmp/push.log 2>&1 || true
+          head -150 /tmp/push.log | cut -c1-330 || true
+          echo "PUSH END"
+          grep -i -E "push|note|warn|error" /tmp/api.log | tail -40 | cut -c1-500 || true
+          tail -60 /tmp/running.log || true
+          for file in shots/*.txt; do
+            echo "TREE $(basename "$file")"
+            cut -c1-220 "$file" | head -400
+            echo "TREE END"
+          done
+          for file in shots/landing/iphone-pin-light-*.png; do
+            [ -e "$file" ] || continue
+            echo "WHOLE $(basename "$file")"
+            base64 -b 4000 -i "$file"
+            echo "WHOLE END"
+          done
+          find shots -name '*.png' | sort | while read -r file; do
+            sips -Z 1000 -s format jpeg -s formatOptions 60 "$file" --out "${file%.png}.jpg" > /dev/null
+            echo "PICTURE $(echo "${file%.png}.jpg" | sed 's#^shots/##' | tr / _)"
+            base64 -b 4000 -i "${file%.png}.jpg"
+            echo "PICTURE END"
+          done
+
