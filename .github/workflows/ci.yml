@@ -104,6 +104,17 @@ jobs:
       - run: pnpm docker:dev
       - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
       - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps ${{ matrix.engine }}
+      # TEMPORARY: what needed a second try in Safari, and why.
+      - name: What needed a second try
+        if: matrix.engine == 'webkit'
+        continue-on-error: true
+        timeout-minutes: 7
+        env:
+          E2E_BROWSER: webkit
+        run: |
+          pnpm --filter @dopaminita/e2e exec playwright test --project=web --retries=0 \
+            --repeat-each=4 --reporter=line --output=test-results-again \
+            lock.spec.ts:10 lock.spec.ts:62 guardian.spec.ts:84
       - run: pnpm test:e2e ${{ matrix.only }}
         timeout-minutes: 8
         env:
@@ -112,8 +123,8 @@ jobs:
       - name: Show the pictures in the log
         if: always() && matrix.engine == 'webkit'
         run: |
-          for file in e2e/looks/*.jpg; do
-            echo "PICTURE $(basename "$file")"
+          find e2e/test-results-again e2e/test-results -name '*.png' | while read -r file; do
+            echo "PICTURE $(echo "$file" | tr '/ ' '__')"
             base64 -w 4000 "$file"
             echo "PICTURE END"
           done
