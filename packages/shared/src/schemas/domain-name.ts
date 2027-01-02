@@ -1,4 +1,4 @@
-const LABEL = /^(?!-)[a-z0-9-]{1,63}(?<!-)$/;
+const LABEL = /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/;
 
 /**
  * The site in what someone typed or pasted: `https://www.Example.com/a?b` is
