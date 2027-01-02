@@ -79,7 +79,9 @@ test('a part comes up as it enters the window, and is whole halfway', async ({ p
     }, share);
 
   await bringTo(0.98);
-  await expect(part).not.toHaveCSS('opacity', '1');
+  // Firefox ties nothing to the scroll yet: there, every part is whole at once.
+  const comesUp = await page.evaluate(() => CSS.supports('animation-timeline', 'view()'));
+  await expect(part).toHaveCSS('opacity', comesUp ? /^0/ : '1');
   await bringTo(0.4);
   await expect(part).toHaveCSS('opacity', '1');
 });

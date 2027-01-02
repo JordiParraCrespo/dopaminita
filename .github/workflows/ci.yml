@@ -96,6 +96,7 @@ jobs:
           - { browser: Chrome, engine: chromium }
           # A guardian opens the link on whatever phone they have.
           - { browser: Safari, engine: webkit, only: --project=web --project=landing }
+          - { browser: Firefox, engine: firefox, only: --project=web --project=landing }
     steps:
       - *checkout
       - *pnpm
