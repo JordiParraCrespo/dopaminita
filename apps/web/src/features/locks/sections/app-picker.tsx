@@ -9,15 +9,18 @@ export function AppPicker() {
   const now = useLockNow(lock);
 
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      {SERVICE_KEYS.map((service) => (
-        <AppTile
-          key={service}
-          service={service}
-          block={lock?.blocks.find((block) => block.service === service)}
-          canRemove={lock?.isLoose(now) ?? false}
-        />
-      ))}
+    // By its own width: a dialog has room for two names side by side on any screen.
+    <div className="@container">
+      <div className="grid grid-cols-2 gap-2 @md:grid-cols-3">
+        {SERVICE_KEYS.map((service) => (
+          <AppTile
+            key={service}
+            service={service}
+            block={lock?.blocks.find((block) => block.service === service)}
+            canRemove={lock?.isLoose(now) ?? false}
+          />
+        ))}
+      </div>
     </div>
   );
 }

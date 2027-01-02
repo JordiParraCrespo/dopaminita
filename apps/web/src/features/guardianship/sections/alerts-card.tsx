@@ -19,6 +19,8 @@ export function AlertsCard({
   const alerts = useAlerts(guardian.id, pushKey);
   const update = useUpdateGuardianship(guardian.id);
   const isOn = guardian.hasPush && alerts.readiness === 'ready';
+  const onlyEmail = alerts.readiness === 'unsupported';
+  const said = onlyEmail ? 'unsupported' : 'body';
 
   return (
     <Card size="lg">
@@ -27,7 +29,7 @@ export function AlertsCard({
           {t('guardianship.alerts.title', { owner })}
         </h2>
         <p className="text-base leading-normal text-ink-600">
-          {t(isOn ? 'guardianship.alerts.on' : 'guardianship.alerts.body', { owner })}
+          {t(`guardianship.alerts.${isOn ? 'on' : said}`, { owner })}
         </p>
       </div>
 
@@ -96,7 +98,7 @@ export function AlertsCard({
           <>
             <div className="flex flex-col gap-1">
               <h3 className="text-base font-medium text-ink-900">
-                {t('guardianship.alerts.emailTitle')}
+                {t(`guardianship.alerts.${onlyEmail ? 'emailInstead' : 'emailTitle'}`)}
               </h3>
               <p className="text-sm leading-normal text-ink-600">
                 {t('guardianship.alerts.emailBody', { owner })}
