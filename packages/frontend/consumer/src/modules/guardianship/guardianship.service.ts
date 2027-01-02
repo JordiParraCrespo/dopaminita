@@ -5,7 +5,12 @@ import type {
 } from '@dopaminita/shared/schemas/guardian';
 import { inject, injectable } from 'inversify';
 import { TOKENS } from '../../di/tokens';
-import type { GivenPin, GuardianshipEntity, InvitePreview } from './guardianship.entity';
+import type {
+  GivenPin,
+  GuardianshipEntity,
+  HomeScreenManifest,
+  InvitePreview,
+} from './guardianship.entity';
 import type { GuardianshipRepository } from './guardianship.repository';
 
 /** What a guardian does, none of which needs an account: their cookie says who they are. */
@@ -34,6 +39,10 @@ export class GuardianshipService {
 
   get(guardianId: string): Promise<GuardianshipEntity> {
     return this.pages.get(guardianId);
+  }
+
+  manifest(guardianId: string): Promise<HomeScreenManifest> {
+    return this.pages.manifest(guardianId);
   }
 
   approve(guardianId: string, requestId: string): Promise<GivenPin> {

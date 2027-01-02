@@ -32,8 +32,6 @@ export class GuardianshipEntity {
     public readonly activity: readonly ActivityEntity[],
     /** What a browser needs to sign up for notifications; null when the server sends none. */
     public readonly pushKey: string | null,
-    /** The address of the manifest that puts this page on a Home Screen. */
-    public readonly manifest: string,
     /** Milliseconds to add to this device's clock to read the server's. */
     public readonly clockLag: number,
   ) {}
@@ -62,4 +60,15 @@ export interface InvitePreview {
 export interface GivenPin {
   readonly pin: string;
   readonly expiresAt: Date;
+}
+
+/**
+ * What puts a guardian's page on a Home Screen (https://www.w3.org/TR/appmanifest/),
+ * as far as anybody here looks into it. Whoever reads `start_url` is let in.
+ */
+export interface HomeScreenManifest {
+  readonly id: string;
+  readonly start_url: string;
+  readonly scope: string;
+  readonly icons: readonly { readonly src: string }[];
 }

@@ -2382,18 +2382,7 @@
             "required": true,
             "in": "path",
             "schema": {
-              "format": "uuid",
-              "type": "string"
-            }
-          },
-          {
-            "name": "from",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "minLength": 20,
-              "maxLength": 400,
-              "type": "string"
+              "format": "uuid"
             }
           }
         ],
@@ -2409,7 +2398,7 @@
             }
           },
           "401": {
-            "description": "GUARDIAN_006 — Not a good code",
+            "description": "GUARDIAN_006 — Not set up here",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5303,10 +5292,6 @@
             "type": "string",
             "nullable": true,
             "description": "The key a browser subscribes to notifications with; null when they are off"
-          },
-          "manifest": {
-            "type": "string",
-            "description": "The address of the manifest that puts this page on a Home Screen"
           }
         },
         "required": [
@@ -5319,8 +5304,7 @@
           "guardians",
           "devices",
           "activity",
-          "pushKey",
-          "manifest"
+          "pushKey"
         ]
       },
       "DeleteAccountRequest": {

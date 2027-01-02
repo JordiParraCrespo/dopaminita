@@ -6,7 +6,6 @@ import { KEYED_HASH } from '../../../locks/locks.di-tokens';
 import type { GuardianRepositoryPort } from '../../database/guardian.repository.port';
 import type { GuardianDeviceRepositoryPort } from '../../database/guardian-device.repository.port';
 import { GuardianErrors } from '../../domain/guardian.errors';
-import { HAND_OFF } from '../../domain/hand-off.factory';
 import { GUARDIAN_DEVICE_REPOSITORY, GUARDIAN_REPOSITORY } from '../../guardians.di-tokens';
 import { HandOffSessionCommand } from './hand-off-session.command';
 
@@ -23,7 +22,7 @@ export class HandOffSessionCommandHandler implements ICommandHandler<HandOffSess
   ) {}
 
   async execute({ guardianId, code, seat }: HandOffSessionCommand): Promise<void> {
-    const signedFor = this.hashes.verify(HAND_OFF, code, new Date());
+    const signedFor = this.hashes.verify('guardian-hand-off', code, new Date());
     if (signedFor !== guardianId || (await this.guardians.findOne(guardianId)).isNone()) {
       throw new AppError(GuardianErrors.SIGNED_OUT);
     }
