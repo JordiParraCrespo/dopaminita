@@ -104,7 +104,7 @@
     "anotherSent": "Enviado. Ábrelo en el otro dispositivo.",
     "resign": "Devolver la llave",
     "resignTitle": "¿Devolver la llave?",
-    "resignBody": "Ya no podrás ayudar a {{owner}}. Se lo diremos, también a los demás guardianes.",
+    "resignBody": "Ya no podrás ayudar a {{owner}}. Se lo diré, también a los demás guardianes.",
     "resignConfirm": "Devolverla"
   },
   "gone": {

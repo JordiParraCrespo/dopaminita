@@ -41,22 +41,6 @@
       "ROLE_002": "Ya existe un rol con ese nombre.",
       "ROLE_003": "Los roles del sistema no se pueden eliminar ni renombrar.",
       "ROLE_004": "Este rol debe conservar el acceso completo.",
-      "ORG_001": "No se ha encontrado esa organización.",
-      "ORG_002": "Esa dirección de organización ya está en uso.",
-      "ORG_003": "No eres miembro de esta organización.",
-      "ORG_004": "Tu rol en esta organización no permite eso.",
-      "ORG_005": "No se ha encontrado ese miembro.",
-      "ORG_006": "Esa persona ya es miembro de esta organización.",
-      "ORG_007": "Una organización siempre debe tener un propietario.",
-      "ORG_008": "No se ha encontrado esa invitación.",
-      "ORG_009": "Esa invitación se envió a otra cuenta.",
-      "ORG_010": "Esa persona ya ha sido invitada.",
-      "ORG_011": "Verifica primero tu dirección de correo electrónico.",
-      "ORG_012": "No se ha encontrado ese espacio de trabajo.",
-      "ORG_013": "Ya existe un espacio de trabajo con ese nombre.",
-      "ORG_014": "Esta organización ha alcanzado uno de sus límites.",
-      "ORG_015": "No se ha podido completar esa solicitud.",
-      "ORG_016": "Las organizaciones no están disponibles temporalmente. Inténtalo de nuevo.",
       "INVALID_EMAIL_OR_PASSWORD": "Correo electrónico o contraseña incorrectos.",
       "INVALID_EMAIL": "Esa dirección de correo electrónico no es válida.",
       "INVALID_PASSWORD": "Esa contraseña no es correcta.",
@@ -76,18 +60,13 @@
       "ROLE_008": "Cambia a una organización para crear un rol en ella.",
       "AUTHZ_001": "No eres miembro de esa organización.",
       "AUTHZ_002": "Hay un problema de configuración en el servidor. Inténtalo más tarde.",
-      "GRANT_001": "No se ha encontrado esa concesión de acceso.",
-      "GRANT_002": "No puedes conceder más acceso del que tienes tú.",
-      "GRANT_003": "Esa persona o equipo no forma parte de esta organización.",
-      "GRANT_004": "Elige una organización antes de gestionar las concesiones de acceso.",
       "RATE_001": "Estás enviando solicitudes demasiado rápido. Espera un momento y vuelve a intentarlo.",
-      "PROFILE_001": "No hemos encontrado tu perfil.",
+      "PROFILE_001": "No se ha encontrado tu perfil.",
       "PROFILE_002": "Esa no es tu contraseña.",
-      "PROFILE_003": "No hemos encontrado esa sesión.",
+      "PROFILE_003": "No se ha encontrado esa sesión.",
       "PROFILE_006": "Esa nueva contraseña no es lo bastante segura.",
       "PROFILE_007": "No puedes cerrar la sesión del dispositivo que estás usando ahora.",
-      "PROFILE_008": "No hemos podido contactar con el servicio de cuentas. Inténtalo de nuevo.",
-      "OAUTH_CONSENT_NO_REDIRECT": "El servidor no ha indicado a dónde continuar.",
+      "PROFILE_008": "El servicio de cuentas no ha respondido. Inténtalo de nuevo.",
       "AUTH_CLIENT_004": "Esta cuenta tiene activada la verificación en dos pasos. Inicia sesión desde la página de acceso con tu aplicación de autenticación.",
       "INVALID_CODE": "Ese código no es correcto. Revisa tu aplicación de autenticación e inténtalo de nuevo.",
       "INVALID_BACKUP_CODE": "Ese código de respaldo no es correcto o ya se ha usado.",
@@ -154,14 +133,14 @@
     },
     "forgotPassword": {
       "title": "Olvidé mi contraseña",
-      "description": "Introduce tu correo y te enviaremos un enlace para restablecerla",
+      "description": "Introduce tu correo y te enviaré un enlace",
       "submit": "Enviar enlace",
       "submitting": "Enviando...",
       "successTitle": "Revisa tu correo",
       "backToSignIn": "Volver a iniciar sesión",
       "error": "Algo salió mal",
       "notReceived": "¿No te ha llegado? Revisa tu carpeta de spam o <retry>prueba con otro correo</retry>.",
-      "sentMessage": "Hemos enviado un enlace para restablecer tu contraseña a <address>{{email}}</address>. Caduca en 30 minutos."
+      "sentMessage": "Si <address>{{email}}</address> tiene una cuenta, le llegará un enlace. Funciona una sola vez, durante la próxima hora."
     },
     "resetPassword": {
       "title": "Restablecer contraseña",
@@ -180,9 +159,10 @@
       "confirmPasswordPlaceholder": "Repite la contraseña",
       "continue": "Ir a iniciar sesión"
     },
+    "linkGone": "Ese enlace ya no funciona, y no te hace falta. Inicia sesión como siempre.",
     "session": {
       "errorTitle": "Problema de conexión",
-      "errorMessage": "No pudimos restaurar tu sesión. Comprueba tu conexión e inténtalo de nuevo.",
+      "errorMessage": "No se ha podido abrir tu sesión. Comprueba tu conexión e inténtalo de nuevo.",
       "retry": "Reintentar",
       "retrying": "Reintentando..."
     },
@@ -352,7 +332,7 @@
       "sections": {
         "what": {
           "title": "Qué hace",
-          "body": "Mantiene cerradas las apps y webs que eliges. Para abrir una durante un rato, o para aflojar las reglas, necesitas un PIN de alguien que has escogido tú. Si nadie contesta en 24 horas, se abre sola."
+          "body": "Mantiene cerradas las apps y webs que eliges. Para abrir una durante un rato, o para aflojar las reglas, necesitas un PIN de alguien que has escogido tú. Si nadie contesta en 24 horas, puedes abrirla tú."
         },
         "choice": {
           "title": "Te quedas fuera a propósito",
@@ -486,7 +466,7 @@
       "delete": "Eliminar tu cuenta",
       "deleteDescription": "Con ella se van tu candado, tus guardianes y todo lo que ha pasado.",
       "deleteTitle": "¿Eliminar tu cuenta?",
-      "deleteBody": "Se abre todo en todos los dispositivos, y no se puede deshacer. Se lo diremos a tus guardianes.",
+      "deleteBody": "Se abre todo en todos los dispositivos, y no se puede deshacer. Se lo diré a tus guardianes.",
       "deletePassword": "Tu contraseña",
       "deleteTyped": "Escribe {{word}} para confirmar",
       "deleteWord": "ELIMINAR",
@@ -502,43 +482,31 @@
   "emails": {
     "common": {
       "brandName": "Dopaminita",
-      "footer": "Recibes este correo porque tienes una cuenta en Dopaminita.",
-      "pasteLink": "O pega este enlace en tu navegador:"
+      "footer": "Recibes esto porque tienes una cuenta en Dopaminita.",
+      "pasteLink": "Si el botón no hace nada, abre esta dirección:"
     },
     "passwordReset": {
-      "subject": "Restablece tu contraseña",
-      "preview": "Restablece tu contraseña de Dopaminita; el enlace funciona una vez y caduca pronto.",
-      "heading": "Restablece tu contraseña",
-      "body": "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta. Elige una nueva y podrás volver a tu espacio de trabajo.",
-      "action": "Restablecer contraseña",
-      "helper": "Este enlace solo puede usarse una vez y caduca pronto. Si ya ha caducado, solicita otro desde la pantalla de inicio de sesión.",
-      "closing": "¿No lo has solicitado? Ignora este correo; tu contraseña seguirá siendo la misma.",
-      "footerNote": "Este es un correo de seguridad, por eso siempre lo recibirás."
+      "subject": "Elige una contraseña nueva",
+      "preview": "El enlace funciona una sola vez, durante la próxima hora.",
+      "heading": "Elige una contraseña nueva",
+      "body": "Me has pedido una contraseña nueva. Cuando la elijas, habrá que volver a entrar en cada navegador y en cada móvil.",
+      "action": "Elegir una contraseña nueva",
+      "helper": "El enlace funciona una sola vez, durante la próxima hora. Después, pide otro donde inicias sesión.",
+      "closing": "Si no has sido tú, no hagas nada. Tu contraseña sigue siendo la misma."
     },
     "emailVerification": {
-      "subject": "Verifica tu correo",
-      "preview": "Verifica tu dirección de correo de Dopaminita para terminar de configurar tu cuenta.",
-      "heading": "Verifica tu correo",
-      "body": "Confirma esta dirección para terminar de configurar tu cuenta y mantenerla segura.",
-      "action": "Verificar correo",
-      "helper": "Este enlace de verificación caduca pronto y solo sirve para esta cuenta.",
-      "closing": "¿No has creado una cuenta? Puedes ignorar este correo.",
-      "footerNote": "Este es un correo de seguridad, por eso siempre lo recibirás."
-    },
-    "welcome": {
-      "subject": "Te damos la bienvenida a Dopaminita",
-      "preview": "Tu cuenta de Dopaminita está lista.",
-      "eyebrow": "Cuenta lista",
-      "heading": "Te damos la bienvenida a Dopaminita",
-      "greeting": "Hola, {{name}}:",
-      "body": "Tu cuenta se ha creado correctamente. Nos alegra tenerte a bordo.",
-      "support": "Si tienes alguna pregunta, responde a este correo y nuestro equipo te ayudará.",
-      "signoff": "— El equipo de Dopaminita"
+      "subject": "Confirma tu correo",
+      "preview": "Con él podrás volver a entrar si olvidas tu contraseña.",
+      "heading": "¡Hola, {{name}}! ¿Es este tu correo?",
+      "body": "Soy Dopaminita. Guardo lejos de ti las apps que se comen tu día, y tus amigos tienen la llave. Dime que esta dirección es tuya: con ella podrás volver a entrar si olvidas tu contraseña.",
+      "action": "Sí, es el mío",
+      "helper": "El enlace funciona durante un día.",
+      "closing": "Si no has creado una cuenta, no hagas nada."
     },
     "guardianNote": {
       "footer": "Recibes esto porque guardas una llave en Dopaminita.",
-      "helper": "Ábrelo donde aceptaste guardar la llave.",
-      "closing": "Puedes dejar de guardarla cuando quieras, en los ajustes de esa página."
+      "lastFooter": "Recibes esto porque guardabas una llave en Dopaminita. Es el último.",
+      "closing": "Puedes devolver la llave cuando quieras, en los ajustes de esa página."
     }
   },
   "guardian": {
@@ -548,6 +516,7 @@
     },
     "notes": {
       "action": "Abrir mi página",
+      "helper": "Ábrelo donde aceptaste la llave.",
       "asked": {
         "title": "{{owner}} quiere abrir {{things}}",
         "body": "Durante {{time}}: «{{reason}}»"
@@ -590,7 +559,7 @@
       },
       "lockOn": {
         "title": "Ya tienes la llave de {{owner}}",
-        "body": "Cuando {{owner}} quiera abrir algo, te avisaremos aquí."
+        "body": "Cuando {{owner}} quiera abrir algo, te avisaré aquí."
       },
       "lockOff": {
         "title": "{{owner}} ha quitado el candado",
@@ -726,7 +695,7 @@
       "handOverTitle": "¿Entregar las llaves?",
       "handOverBody_one": "{{names}} tendrá la llave. Para abrir una app, o cambiar las reglas, necesitarás un PIN suyo.",
       "handOverBody_other": "{{names}} tendrán las llaves. Para abrir una app, o cambiar las reglas, necesitarás el PIN de alguno.",
-      "handOverAlone": "Si nadie contesta en un día, se abre solo. Nunca te quedas fuera para siempre.",
+      "handOverAlone": "Si nadie contesta en un día, puedes abrirlo tú. Nunca te quedas fuera para siempre.",
       "handOverConfirm": "Entregarlas"
     },
     "ask": {
@@ -758,7 +727,7 @@
       "nudge": "Recordárselo",
       "nudgeWait": "Recordárselo en {{time}}",
       "cancel": "Déjalo",
-      "alone": "Si nadie contesta, se abre solo en {{time}}.",
+      "alone": "Si nadie contesta, podrás abrirlo tú en {{time}}.",
       "aloneReady": "Ha pasado un día y nadie ha contestado. Puedes abrirlo tú.",
       "aloneButton": "Abrirlo sin PIN",
       "waitingAny_one": "Puede abrirlo con un PIN.",
@@ -801,7 +770,7 @@
       "edit": "Cambiar las webs",
       "remove": "Dejar de bloquear",
       "removeTitle": "¿Dejar de bloquear {{name}}?",
-      "removeBody": "A partir de ahora se abrirá sin PIN. Se lo diremos a tus guardianes.",
+      "removeBody": "A partir de ahora se abrirá sin PIN. Se lo diré a tus guardianes.",
       "removeBodySetup": "Puedes volver a añadirla cuando quieras.",
       "lockedNote": "Añadir es libre. Para quitar algo hace falta el PIN de un guardián.",
       "askRules": "Pedir cambiar las reglas",
@@ -826,7 +795,7 @@
       "edit": "Cambiar nombre o peluche",
       "remove": "Quitarle la llave",
       "removeTitle": "¿Quitarle la llave a {{name}}?",
-      "removeBody": "{{name}} ya no podrá darte un PIN. Se lo diremos a los demás.",
+      "removeBody": "{{name}} ya no podrá darte un PIN. Se lo diré a los demás.",
       "removeInvited": "El enlace que enviaste dejará de funcionar.",
       "lockedNote": "Mientras tus guardianes tienen las llaves, invitar a alguien, crear un enlace nuevo o quitar una llave necesita un PIN: el siguiente guardián podrías ser tú.",
       "form": {
@@ -875,7 +844,7 @@
       "lastSeen": "Visto {{when}}",
       "remove": "Olvidarlo",
       "removeTitle": "¿Olvidar {{name}}?",
-      "removeBody": "Desaparece de esta lista. Se lo diremos a tus guardianes.",
+      "removeBody": "Desaparece de esta lista. Se lo diré a tus guardianes.",
       "none": "Aún no está",
       "seenNow": "Visto ahora mismo"
     },
@@ -883,7 +852,7 @@
       "lockedBody": "Tus guardianes tienen las llaves desde el {{date}}. Para quitar algo necesitas el PIN de alguno.",
       "turnOff": "Quitar el candado",
       "turnOffTitle": "¿Quitar el candado?",
-      "turnOffBody": "Se abre todo, en todos los dispositivos, hasta que vuelvas a entregar las llaves. Se lo diremos a tus guardianes.",
+      "turnOffBody": "Se abre todo, en todos los dispositivos, hasta que vuelvas a entregar las llaves. Se lo diré a tus guardianes.",
       "waiting": "Ver tu petición",
       "turnOffHint": "Todo se abre hasta que vuelvas a entregar las llaves.",
       "turnOffShort": "Quitarlo",
@@ -893,7 +862,7 @@
     },
     "goodbye": {
       "title": "Dopaminita ya no está en este navegador",
-      "body": "Aquí ya no se bloquea nada. Se lo hemos dicho a tus guardianes.",
+      "body": "Aquí ya no se bloquea nada. Se lo he dicho a tus guardianes.",
       "again": "¿Has cambiado de idea? Vuelve a añadirla y entra con tu cuenta.",
       "addAgain": "Volver a añadirla",
       "openApp": "Abrir Dopaminita",
@@ -1007,7 +976,7 @@
       "anotherSent": "Enviado. Ábrelo en el otro dispositivo.",
       "resign": "Devolver la llave",
       "resignTitle": "¿Devolver la llave?",
-      "resignBody": "Ya no podrás ayudar a {{owner}}. Se lo diremos, también a los demás guardianes.",
+      "resignBody": "Ya no podrás ayudar a {{owner}}. Se lo diré, también a los demás guardianes.",
       "resignConfirm": "Devolverla"
     },
     "gone": {

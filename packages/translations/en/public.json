@@ -67,7 +67,7 @@
     "sections": {
       "what": {
         "title": "What it does",
-        "body": "It keeps the apps and websites you choose closed. To open one for a while, or to loosen the rules, you need a PIN from somebody you picked. If nobody answers for 24 hours, it opens by itself."
+        "body": "It keeps the apps and websites you choose closed. To open one for a while, or to loosen the rules, you need a PIN from somebody you picked. If nobody answers for 24 hours, you can open it yourself."
       },
       "choice": {
         "title": "You lock yourself out on purpose",

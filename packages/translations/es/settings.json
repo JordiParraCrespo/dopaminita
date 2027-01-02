@@ -87,7 +87,7 @@
     "delete": "Eliminar tu cuenta",
     "deleteDescription": "Con ella se van tu candado, tus guardianes y todo lo que ha pasado.",
     "deleteTitle": "¿Eliminar tu cuenta?",
-    "deleteBody": "Se abre todo en todos los dispositivos, y no se puede deshacer. Se lo diremos a tus guardianes.",
+    "deleteBody": "Se abre todo en todos los dispositivos, y no se puede deshacer. Se lo diré a tus guardianes.",
     "deletePassword": "Tu contraseña",
     "deleteTyped": "Escribe {{word}} para confirmar",
     "deleteWord": "ELIMINAR",

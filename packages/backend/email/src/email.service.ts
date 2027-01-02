@@ -1,42 +1,34 @@
-/** Copy and presentation shared by every transactional email. */
-export interface EmailFrameParams {
-  /** Resolved recipient locale, used for the document's `lang` attribute. */
+/** What an email is for. Each is also the name of its job in the queue. */
+export const EMAIL_KINDS = ['password-reset', 'email-verification', 'guardian-note'] as const;
+
+export type EmailKind = (typeof EMAIL_KINDS)[number];
+
+/** An email in finished words, in the language of whoever reads it. */
+export interface EmailContent {
   locale: string;
   subject: string;
+  /** What an inbox shows next to the subject. */
   preview: string;
-  brandName: string;
+  /** Who is speaking, and their picture. */
+  sender: string;
+  pictureUrl: string;
+  heading: string;
+  body: string;
+  /** Left out when there is nowhere left to go. */
+  link?: EmailLink;
+  closing?: string;
   footer: string;
 }
 
-/** A transactional email whose primary purpose is opening one secure link. */
-export interface ActionEmailParams extends EmailFrameParams {
-  heading: string;
-  body: string;
-  actionLabel: string;
+export interface EmailLink {
   url: string;
-  helperText: string;
-  fallbackLabel: string;
-  closingText: string;
-  recipientEmail?: string;
-}
-
-export type PasswordResetEmailParams = ActionEmailParams;
-export type EmailVerificationEmailParams = ActionEmailParams;
-/** Something a guardian has to know, with their page one tap away while they have one. */
-export type GuardianNoteEmailParams = Omit<ActionEmailParams, 'url'> & { url?: string };
-
-export interface WelcomeEmailParams extends EmailFrameParams {
-  eyebrow: string;
-  heading: string;
-  greeting: string;
-  body: string;
-  supportText: string;
-  signoff: string;
+  label: string;
+  /** How long it works, or where to open it. */
+  helper?: string;
+  /** Comes before the address itself, for whoever cannot press the button. */
+  fallback: string;
 }
 
 export abstract class EmailService {
-  abstract sendPasswordReset(to: string, params: PasswordResetEmailParams): Promise<void>;
-  abstract sendEmailVerification(to: string, params: EmailVerificationEmailParams): Promise<void>;
-  abstract sendWelcome(to: string, params: WelcomeEmailParams): Promise<void>;
-  abstract sendGuardianNote(to: string, params: GuardianNoteEmailParams): Promise<void>;
+  abstract send(kind: EmailKind, to: string, email: EmailContent): Promise<void>;
 }

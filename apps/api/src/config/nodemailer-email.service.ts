@@ -1,13 +1,8 @@
 import {
+  type EmailContent,
+  type EmailKind,
   EmailService,
-  type EmailVerificationEmailParams,
-  type GuardianNoteEmailParams,
-  type PasswordResetEmailParams,
-  renderEmailVerificationEmail,
-  renderGuardianNoteEmail,
-  renderPasswordResetEmail,
-  renderWelcomeEmail,
-  type WelcomeEmailParams,
+  renderEmail,
 } from '@dopaminita/backend-email';
 import { Injectable } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
@@ -15,7 +10,7 @@ import * as nodemailer from 'nodemailer';
 
 @Injectable()
 export class NodemailerEmailService extends EmailService {
-  private transporter: nodemailer.Transporter;
+  private readonly transporter: nodemailer.Transporter;
 
   constructor(private readonly configService: ConfigService) {
     super();
@@ -34,43 +29,12 @@ export class NodemailerEmailService extends EmailService {
     });
   }
 
-  async sendPasswordReset(to: string, params: PasswordResetEmailParams): Promise<void> {
-    const html = await renderPasswordResetEmail(params);
+  async send(_kind: EmailKind, to: string, email: EmailContent): Promise<void> {
     await this.transporter.sendMail({
-      from: this.configService.get('email.from'),
+      from: this.configService.getOrThrow<string>('email.from'),
       to,
-      subject: params.subject,
-      html,
-    });
-  }
-
-  async sendEmailVerification(to: string, params: EmailVerificationEmailParams): Promise<void> {
-    const html = await renderEmailVerificationEmail(params);
-    await this.transporter.sendMail({
-      from: this.configService.get('email.from'),
-      to,
-      subject: params.subject,
-      html,
-    });
-  }
-
-  async sendWelcome(to: string, params: WelcomeEmailParams): Promise<void> {
-    const html = await renderWelcomeEmail(params);
-    await this.transporter.sendMail({
-      from: this.configService.get('email.from'),
-      to,
-      subject: params.subject,
-      html,
-    });
-  }
-
-  async sendGuardianNote(to: string, params: GuardianNoteEmailParams): Promise<void> {
-    const html = await renderGuardianNoteEmail(params);
-    await this.transporter.sendMail({
-      from: this.configService.get('email.from'),
-      to,
-      subject: params.subject,
-      html,
+      subject: email.subject,
+      ...(await renderEmail(email)),
     });
   }
 }

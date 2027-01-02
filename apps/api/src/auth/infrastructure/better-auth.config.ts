@@ -11,7 +11,7 @@ import { orUndefined } from '../../config/env';
 import { adminPluginRoles } from './admin-roles.util';
 import { authIpAddressOptions } from './auth-client-ip.util';
 import { refuseBlankName } from './blank-name-gate.util';
-import { emailQueue, enqueueEmailBestEffort } from './email-queue.util';
+import { emailQueue } from './email-queue.util';
 import { accountLinking, socialProviders } from './oauth-providers.config';
 import { spokenLocale } from './spoken-locale.util';
 import { protectSuperadmins } from './superadmin-guard.util';
@@ -46,6 +46,14 @@ pool.on('error', (error: Error) => {
 });
 
 const adminUserIds = superadminIdsFromEnv();
+
+/** The emails, and the page that asks for a new password, say how long each works. */
+const RESET_LINK_SECONDS = 60 * 60;
+const CONFIRM_LINK_SECONDS = 24 * 60 * 60;
+
+/** The callbacks' types leave out the additional fields, which the user has. */
+const firstNameOf = (user: { name: string; firstName?: unknown }): string =>
+  typeof user.firstName === 'string' && user.firstName ? user.firstName : user.name;
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL ?? 'http://localhost:3001',
@@ -144,6 +152,7 @@ export const auth = betterAuth({
     // the new password (the web flow already lands on /login on success).
     // `changePassword` offers the same thing through `revokeOtherSessions`.
     revokeSessionsOnPasswordReset: true,
+    resetPasswordTokenExpiresIn: RESET_LINK_SECONDS,
     sendResetPassword: async ({ user, url }, request) => {
       await emailQueue.add('password-reset', {
         to: user.email,
@@ -156,12 +165,18 @@ export const auth = betterAuth({
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
+    expiresIn: CONFIRM_LINK_SECONDS,
     sendVerificationEmail: async ({ user, url }, request) => {
+      // Back to the web app wherever the account was made: the iPhone and the
+      // extension have no page to come back to, and `/` alone is the API's.
+      const link = new URL(url);
+      link.searchParams.set('callbackURL', frontendUrl);
       await emailQueue.add('email-verification', {
         to: user.email,
         userId: user.id,
+        name: firstNameOf(user),
         locale: spokenLocale(request?.headers.get('accept-language')),
-        url,
+        url: link.href,
       });
     },
   },
@@ -190,11 +205,6 @@ export const auth = betterAuth({
               [user.id, locale],
             );
           }
-          await enqueueEmailBestEffort('welcome', {
-            to: user.email,
-            userId: user.id,
-            name: user.name,
-          });
           // Assign the default `user` role in the RBAC join so new sign-ups get
           // their permissions from the same source as everyone else. Best-effort:
           // the AbilityFactory falls back to the legacy `user.role` column if the

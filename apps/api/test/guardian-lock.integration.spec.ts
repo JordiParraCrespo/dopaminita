@@ -628,19 +628,21 @@ describe('A lock whose keys friends hold (integration)', () => {
       expect(JSON.stringify(await lockOf(owner))).not.toContain('mum@example.com');
 
       const { EmailService } = await import('@dopaminita/backend-email');
-      const send = vi.spyOn(booted.app.get(EmailService), 'sendGuardianNote');
+      const send = vi.spyOn(booted.app.get(EmailService), 'send');
       world.pushStatus = 410;
       await ask(owner, [x]);
       await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1), 5000);
-      expect(send).toHaveBeenCalledWith(
-        'mum@example.com',
-        expect.objectContaining({
-          locale: 'es',
-          subject: 'Some quiere abrir X',
-          body: 'Durante 30 minutos. ¿Le das un PIN?',
+      const [kind, to, email] = send.mock.calls[0];
+      expect([kind, to]).toEqual(['guardian-note', 'mum@example.com']);
+      expect(email).toMatchObject({
+        locale: 'es',
+        subject: 'Some quiere abrir X',
+        body: 'Durante 30 minutos. ¿Le das un PIN?',
+        link: {
           url: `http://localhost:3000/g/${mum.id}`,
-        }),
-      );
+          helper: 'Ábrelo donde aceptaste la llave.',
+        },
+      });
       expect((await lockOf(owner)).guardians).toMatchObject([{ reach: 'email' }]);
       send.mockRestore();
     });
@@ -733,15 +735,17 @@ describe('A lock whose keys friends hold (integration)', () => {
       const [mum, nil] = guardians;
       await mum.call('PATCH', `/guardian/${mum.id}`, { email: 'mum@example.com' });
       const { EmailService } = await import('@dopaminita/backend-email');
-      const send = vi.spyOn(booted.app.get(EmailService), 'sendGuardianNote');
+      const send = vi.spyOn(booted.app.get(EmailService), 'send');
       const lost = (guardianId: string) => world.call()('POST', '/invites/lost', { guardianId });
       const answers = await Promise.all([lost(mum.id), lost(nil.id), lost(randomUUID())]);
       expect(answers.map(({ status }) => status)).toEqual([202, 202, 202]);
       await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1), 5000);
-      const [to, { url }] = send.mock.calls[0];
+      const [, to, { link }] = send.mock.calls[0];
       expect(to).toBe('mum@example.com');
+      // It is for a browser that holds nothing yet.
+      expect(link?.helper).toBeUndefined();
       const back = await world.call()('POST', '/invites/accept', {
-        token: url?.split('#')[1],
+        token: link?.url.split('#')[1],
         locale: 'en',
       });
       expect(back.body).toEqual({ guardianId: mum.id });
@@ -805,12 +809,13 @@ describe('A lock whose keys friends hold (integration)', () => {
       const mum = await world.guardian(owner, 'Mum', { locale: 'es', push: false });
       await mum.call('PATCH', `/guardian/${mum.id}`, { email: 'mum@example.com' });
       const { EmailService } = await import('@dopaminita/backend-email');
-      const send = vi.spyOn(booted.app.get(EmailService), 'sendGuardianNote');
+      const send = vi.spyOn(booted.app.get(EmailService), 'send');
       await owner.call('DELETE', '/profile', { password });
       await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1), 5000);
-      const [to, email] = send.mock.calls[0];
+      const [, to, email] = send.mock.calls[0];
       expect(to).toBe('mum@example.com');
-      expect(email).toMatchObject({ heading: 'Some ha eliminado su cuenta', url: undefined });
+      expect(email.heading).toBe('Some ha eliminado su cuenta');
+      expect(email.link).toBeUndefined();
       send.mockRestore();
     });
   });

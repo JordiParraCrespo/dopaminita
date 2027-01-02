@@ -131,7 +131,7 @@ it('forgets a PIN that ran out', async () => {
 it('opens without a PIN only once nobody answered for a day', async () => {
   show(lock({ guardians, request: requestDto() }));
   expect(
-    await screen.findByText('If nobody answers, it opens by itself in 24 hours.'),
+    await screen.findByText('If nobody answers, you can open it yourself in 24 hours.'),
   ).toBeTruthy();
   expect(screen.queryByRole('button', { name: 'Open it without a PIN' })).toBeNull();
   cleanup();

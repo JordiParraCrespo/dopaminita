@@ -342,5 +342,5 @@ DeleteUserCommand → UserEntity.delete() raises UserDeletedDomainEvent (with re
 - DDD building blocks (entity/value-object/aggregate/event/command/query bases,
   ports, mapper interface, domain exceptions) live in `@dopaminita/backend-ddd`
 - Filters, interceptors, pipes, and shared interfaces go in `@dopaminita/backend-core`, not in `apps/api`
-- Email templates go in `packages/backend/email/src/templates/` as React components
+- Every email has the one look of `packages/backend/email`; a new one is words in `packages/translations` and a case in `apps/api/src/queue/email-job.mapper.ts`
 - Shared types/schemas go in `packages/shared`, not duplicated in apps

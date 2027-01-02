@@ -85,7 +85,7 @@
     "handOverTitle": "Hand over the keys?",
     "handOverBody_one": "{{names}} will hold the key. To open an app, or to change the rules, you will need a PIN from them.",
     "handOverBody_other": "{{names}} will hold the keys. To open an app, or to change the rules, you will need a PIN from one of them.",
-    "handOverAlone": "If nobody answers for a day, it opens by itself. You are never locked out for good.",
+    "handOverAlone": "If nobody answers for a day, you can open it yourself. You are never locked out for good.",
     "handOverConfirm": "Hand them over"
   },
   "ask": {
@@ -117,7 +117,7 @@
     "nudge": "Remind them",
     "nudgeWait": "Remind them in {{time}}",
     "cancel": "Never mind",
-    "alone": "If nobody answers, it opens by itself in {{time}}.",
+    "alone": "If nobody answers, you can open it yourself in {{time}}.",
     "aloneReady": "A day went by and nobody answered. You can open it yourself.",
     "aloneButton": "Open it without a PIN",
     "waitingAny_one": "They can open it with a PIN.",

@@ -27,8 +27,8 @@ const driverNames = Object.keys(emailDrivers) as [
 // API log instead of delivering it.
 const schema = z.object({
   provider: z.enum(driverNames).default('console'),
-  // The sender address a delivering driver sends from.
-  from: z.string().default('noreply@dopaminita.example'),
+  // Who a delivering driver says an email is from.
+  from: z.string().default('Dopaminita <noreply@dopaminita.example>'),
 });
 
 export const emailConfig = registerAs('email', () =>

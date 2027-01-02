@@ -27,7 +27,7 @@ cp .env.example .env && chmod 600 .env
 | `TRUST_PROXY` | `2` |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | `docker run --rm node:26-alpine npx --yes web-push generate-vapid-keys` |
 | `VAPID_SUBJECT`, `VITE_CONTACT_EMAIL` | An address you read: `mailto:you@example.com` in the first, without `mailto:` in the second |
-| `EMAIL_PROVIDER`, `EMAIL_FROM` and the keys of that provider | `resend` or `nodemailer`. Without it nobody can get a new password, and a guardian who does not allow notifications hears of nothing |
+| `EMAIL_PROVIDER`, `EMAIL_FROM` and the keys of that provider | `resend` or `nodemailer`, and who the emails are from: `"Dopaminita <hello@example.com>"`. Without a provider nobody can get a new password, and a guardian who does not allow notifications hears of nothing |
 | `EXTENSION_IDS` | Empty, until the extension is in the Chrome Web Store |
 | `CLOUDFLARE_TUNNEL_TOKEN` | From the next step |
 

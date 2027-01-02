@@ -64,6 +64,7 @@ describe('NotesProcessor', () => {
       title: 'T',
       body: 'B',
       action: 'Abrir mi página',
+      helper: 'Ábrelo donde aceptaste la llave.',
       url: note.url,
     });
   });

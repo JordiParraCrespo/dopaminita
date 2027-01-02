@@ -7,6 +7,8 @@ export interface GuardianNote {
   title: string;
   body: string;
   action: string;
+  /** Where to open it, when the words do not say so. */
+  helper?: string;
   /** Left out when there is nothing to open. */
   url?: string;
 }

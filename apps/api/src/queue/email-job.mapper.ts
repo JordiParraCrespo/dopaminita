@@ -1,9 +1,4 @@
-import type {
-  EmailVerificationEmailParams,
-  GuardianNoteEmailParams,
-  PasswordResetEmailParams,
-  WelcomeEmailParams,
-} from '@dopaminita/backend-email';
+import { EMAIL_KINDS, type EmailContent, type EmailKind } from '@dopaminita/backend-email';
 import type { LocalizedFormatter } from '@dopaminita/backend-i18n';
 
 export interface EmailLocaleTarget {
@@ -15,14 +10,23 @@ export interface EmailLocaleTarget {
 }
 
 /**
- * Pure queue-payload → email-template mapper.
+ * Turns what a job carries into an email in finished words.
  *
  * The processor resolves one recipient locale, binds a formatter to it, and
- * hands both to this mapper. Templates therefore receive finished copy and do
- * not depend on Nest, the translation package, or whichever delivery provider
- * happens to be active. Copy lives under `emails.*` in `packages/translations`.
+ * hands both to this mapper, so the template depends on neither Nest, the
+ * translation package, nor whichever driver delivers it. Copy lives under
+ * `emails.*` in `packages/translations`; a guardian's note brings its own.
  */
 export class EmailJobMapper {
+  /** @param webUrl Where the web app is: it serves the picture, too. */
+  constructor(private readonly webUrl: string) {}
+
+  toKind(name: string): EmailKind {
+    const kind = EMAIL_KINDS.find((known) => known === name);
+    if (!kind) throw new Error(`Unknown email job: ${name}`);
+    return kind;
+  }
+
   toLocaleTarget(input: unknown): EmailLocaleTarget {
     const data = this.record(input);
     return {
@@ -32,87 +36,68 @@ export class EmailJobMapper {
     };
   }
 
-  toPasswordReset(input: unknown, t: LocalizedFormatter): PasswordResetEmailParams {
+  toEmail(kind: EmailKind, input: unknown, t: LocalizedFormatter): EmailContent {
     const data = this.record(input);
-    return {
-      ...this.securityFrame(t, 'passwordReset'),
-      heading: t.t('emails.passwordReset.heading'),
-      body: t.t('emails.passwordReset.body'),
-      actionLabel: t.t('emails.passwordReset.action'),
-      url: this.required(data, 'url'),
-      helperText: t.t('emails.passwordReset.helper'),
-      fallbackLabel: t.t('emails.common.pasteLink'),
-      closingText: t.t('emails.passwordReset.closing'),
-      recipientEmail: this.required(data, 'to'),
-    };
+    switch (kind) {
+      case 'password-reset':
+        return this.letter(t, 'passwordReset', this.required(data, 'url'));
+      case 'email-verification':
+        return this.letter(t, 'emailVerification', this.required(data, 'url'), {
+          name: this.required(data, 'name'),
+        });
+      case 'guardian-note':
+        return this.guardianNote(t, data);
+    }
   }
 
-  toEmailVerification(input: unknown, t: LocalizedFormatter): EmailVerificationEmailParams {
-    const data = this.record(input);
+  private letter(
+    t: LocalizedFormatter,
+    copy: 'passwordReset' | 'emailVerification',
+    url: string,
+    vars: Record<string, string> = {},
+  ): EmailContent {
+    const say = (part: string) => t.t(`emails.${copy}.${part}`, vars);
     return {
-      ...this.securityFrame(t, 'emailVerification'),
-      heading: t.t('emails.emailVerification.heading'),
-      body: t.t('emails.emailVerification.body'),
-      actionLabel: t.t('emails.emailVerification.action'),
-      url: this.required(data, 'url'),
-      helperText: t.t('emails.emailVerification.helper'),
-      fallbackLabel: t.t('emails.common.pasteLink'),
-      closingText: t.t('emails.emailVerification.closing'),
-      recipientEmail: this.required(data, 'to'),
-    };
-  }
-
-  toWelcome(input: unknown, t: LocalizedFormatter): WelcomeEmailParams {
-    const data = this.record(input);
-    const name = this.required(data, 'name');
-    return {
-      ...this.frame(t, 'welcome'),
-      eyebrow: t.t('emails.welcome.eyebrow'),
-      heading: t.t('emails.welcome.heading'),
-      greeting: t.t('emails.welcome.greeting', { name }),
-      body: t.t('emails.welcome.body'),
-      supportText: t.t('emails.welcome.support'),
-      signoff: t.t('emails.welcome.signoff'),
-    };
-  }
-
-  toGuardianNote(input: unknown, t: LocalizedFormatter): GuardianNoteEmailParams {
-    const data = this.record(input);
-    const title = this.required(data, 'title');
-    return {
-      locale: t.locale,
-      subject: title,
-      preview: this.required(data, 'body'),
-      brandName: t.t('emails.common.brandName'),
-      footer: t.t('emails.guardianNote.footer'),
-      heading: title,
-      body: this.required(data, 'body'),
-      actionLabel: this.required(data, 'action'),
-      url: this.optional(data, 'url') ?? undefined,
-      helperText: t.t('emails.guardianNote.helper'),
-      fallbackLabel: t.t('emails.common.pasteLink'),
-      closingText: t.t('emails.guardianNote.closing'),
-    };
-  }
-
-  private frame(t: LocalizedFormatter, template: 'welcome', vars: Record<string, string> = {}) {
-    return {
-      locale: t.locale,
-      subject: t.t(`emails.${template}.subject`, vars),
-      preview: t.t(`emails.${template}.preview`, vars),
-      brandName: t.t('emails.common.brandName'),
+      ...this.frame(t),
+      subject: say('subject'),
+      preview: say('preview'),
+      heading: say('heading'),
+      body: say('body'),
+      link: this.link(t, url, say('action'), say('helper')),
+      closing: say('closing'),
       footer: t.t('emails.common.footer'),
     };
   }
 
-  private securityFrame(t: LocalizedFormatter, template: 'passwordReset' | 'emailVerification') {
+  private guardianNote(t: LocalizedFormatter, data: Record<string, unknown>): EmailContent {
+    const heading = this.required(data, 'title');
+    const body = this.required(data, 'body');
+    const url = this.optional(data, 'url');
+    const note = { ...this.frame(t), subject: heading, preview: body, heading, body };
+    if (!url) return { ...note, footer: t.t('emails.guardianNote.lastFooter') };
+    return {
+      ...note,
+      link: this.link(
+        t,
+        url,
+        this.required(data, 'action'),
+        this.optional(data, 'helper') ?? undefined,
+      ),
+      closing: t.t('emails.guardianNote.closing'),
+      footer: t.t('emails.guardianNote.footer'),
+    };
+  }
+
+  private frame(t: LocalizedFormatter) {
     return {
       locale: t.locale,
-      subject: t.t(`emails.${template}.subject`),
-      preview: t.t(`emails.${template}.preview`),
-      brandName: t.t('emails.common.brandName'),
-      footer: `${t.t('emails.common.footer')}\n${t.t(`emails.${template}.footerNote`)}`,
+      sender: t.t('emails.common.brandName'),
+      pictureUrl: new URL('/characters/dopaminita-icon-192.png', this.webUrl).href,
     };
+  }
+
+  private link(t: LocalizedFormatter, url: string, label: string, helper?: string) {
+    return { url, label, helper, fallback: t.t('emails.common.pasteLink') };
   }
 
   private record(input: unknown): Record<string, unknown> {

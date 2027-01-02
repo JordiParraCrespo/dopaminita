@@ -1,12 +1,12 @@
 import { EmailService } from '@dopaminita/backend-email';
-import { I18nService, type LocalizedFormatter } from '@dopaminita/backend-i18n';
+import { I18nService } from '@dopaminita/backend-i18n';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { OnWorkerEvent, Processor, WorkerHost } from '@nestjs/bullmq';
 import { Inject, Logger } from '@nestjs/common';
 import type { Job } from 'bullmq';
 import type { LocaleResolverPort } from '../../profile/application/locale-resolver.port';
 import { LOCALE_RESOLVER } from '../../profile/profile.di-tokens';
-import { EmailJobMapper, type EmailLocaleTarget } from '../email-job.mapper';
+import { EmailJobMapper } from '../email-job.mapper';
 
 /**
  * Sends the queued transactional mail. A job it cannot send fails, so it is
@@ -31,43 +31,10 @@ export class EmailProcessor extends WorkerHost {
   async process(job: Job): Promise<void> {
     this.logger.log(`Processing email job ${job.id}: ${job.name}`);
 
-    switch (job.name) {
-      case 'password-reset': {
-        const target = this.mapper.toLocaleTarget(job.data);
-        const t = await this.formatter(target);
-        await this.emailService.sendPasswordReset(
-          target.to,
-          this.mapper.toPasswordReset(job.data, t),
-        );
-        break;
-      }
-      case 'email-verification': {
-        const target = this.mapper.toLocaleTarget(job.data);
-        const t = await this.formatter(target);
-        await this.emailService.sendEmailVerification(
-          target.to,
-          this.mapper.toEmailVerification(job.data, t),
-        );
-        break;
-      }
-      case 'welcome': {
-        const target = this.mapper.toLocaleTarget(job.data);
-        const t = await this.formatter(target);
-        await this.emailService.sendWelcome(target.to, this.mapper.toWelcome(job.data, t));
-        break;
-      }
-      case 'guardian-note': {
-        const target = this.mapper.toLocaleTarget(job.data);
-        const t = await this.formatter(target);
-        await this.emailService.sendGuardianNote(
-          target.to,
-          this.mapper.toGuardianNote(job.data, t),
-        );
-        break;
-      }
-      default:
-        throw new Error(`Unknown email job: ${job.name}`);
-    }
+    const kind = this.mapper.toKind(job.name);
+    const { to, userId, locale } = this.mapper.toLocaleTarget(job.data);
+    const t = this.i18n.for(await this.locales.resolve(userId, locale));
+    await this.emailService.send(kind, to, this.mapper.toEmail(kind, job.data, t));
   }
 
   /**
@@ -80,9 +47,5 @@ export class EmailProcessor extends WorkerHost {
     this.logger.error(
       `Email job ${job.id} (${job.name}) was not sent after ${job.attemptsMade} attempts`,
     );
-  }
-
-  private async formatter({ userId, locale }: EmailLocaleTarget): Promise<LocalizedFormatter> {
-    return this.i18n.for(await this.locales.resolve(userId, locale));
   }
 }

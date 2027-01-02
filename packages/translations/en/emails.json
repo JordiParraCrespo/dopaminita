@@ -1,42 +1,30 @@
 {
   "common": {
     "brandName": "Dopaminita",
-    "footer": "You are receiving this email because you have an account at Dopaminita.",
-    "pasteLink": "Or paste this into your browser:"
+    "footer": "You get this because you have an account with Dopaminita.",
+    "pasteLink": "If the button does nothing, open this address:"
   },
   "passwordReset": {
-    "subject": "Reset your password",
-    "preview": "Reset your Dopaminita password — the link works once and expires soon.",
-    "heading": "Reset your password",
-    "body": "We received a request to reset the password for your account. Choose a new one and you'll be back in your workspace.",
-    "action": "Reset password",
-    "helper": "This link can only be used once and expires soon. If it has, request a new one from the sign-in page.",
-    "closing": "Didn't ask for this? Ignore this email — your password stays the same.",
-    "footerNote": "This is a security email, so you always receive it."
+    "subject": "Choose a new password",
+    "preview": "The link works once, for the next hour.",
+    "heading": "Choose a new password",
+    "body": "You asked me for a new password. Once you choose it, every browser and phone has to sign in again.",
+    "action": "Choose a new password",
+    "helper": "The link works once, for the next hour. After that, ask for another where you sign in.",
+    "closing": "If it was not you, do nothing. Your password stays the same."
   },
   "emailVerification": {
-    "subject": "Verify your email",
-    "preview": "Verify your Dopaminita email address to finish setting up your account.",
-    "heading": "Verify your email",
-    "body": "Confirm this email address to finish setting up your account and keep it secure.",
-    "action": "Verify email",
-    "helper": "This verification link expires shortly and can only be used for this account.",
-    "closing": "Didn't create an account? You can safely ignore this email.",
-    "footerNote": "This is a security email, so you always receive it."
-  },
-  "welcome": {
-    "subject": "Welcome to Dopaminita",
-    "preview": "Your Dopaminita account is ready.",
-    "eyebrow": "Account ready",
-    "heading": "Welcome to Dopaminita",
-    "greeting": "Hi {{name}},",
-    "body": "Your account has been created successfully. We're excited to have you on board.",
-    "support": "If you have any questions, reply to this email and our team will help.",
-    "signoff": "— The Dopaminita team"
+    "subject": "Confirm your email",
+    "preview": "It is how you get back in if you forget your password.",
+    "heading": "Hi {{name}}! Is this your email?",
+    "body": "I am Dopaminita. I keep the apps that eat your day out of reach, and your friends hold the key. Tell me that this address is yours: it is how you get back in if you forget your password.",
+    "action": "Yes, it is mine",
+    "helper": "The link works for a day.",
+    "closing": "If you did not create an account, do nothing."
   },
   "guardianNote": {
-    "footer": "You are receiving this because you are a guardian on Dopaminita.",
-    "helper": "Open it where you accepted being a guardian.",
-    "closing": "You can stop being a guardian whenever you want, from the settings of that page."
+    "footer": "You get this because you hold a key on Dopaminita.",
+    "lastFooter": "You get this because you held a key on Dopaminita. It is the last one.",
+    "closing": "You can give the key back whenever you want, in the settings of that page."
   }
 }

@@ -5,6 +5,7 @@
   },
   "notes": {
     "action": "Abrir mi página",
+    "helper": "Ábrelo donde aceptaste la llave.",
     "asked": {
       "title": "{{owner}} quiere abrir {{things}}",
       "body": "Durante {{time}}: «{{reason}}»"
@@ -47,7 +48,7 @@
     },
     "lockOn": {
       "title": "Ya tienes la llave de {{owner}}",
-      "body": "Cuando {{owner}} quiera abrir algo, te avisaremos aquí."
+      "body": "Cuando {{owner}} quiera abrir algo, te avisaré aquí."
     },
     "lockOff": {
       "title": "{{owner}} ha quitado el candado",

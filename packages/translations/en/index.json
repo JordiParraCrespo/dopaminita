@@ -41,22 +41,6 @@
       "ROLE_002": "A role with that name already exists.",
       "ROLE_003": "System roles cannot be deleted or renamed.",
       "ROLE_004": "This role must keep full access.",
-      "ORG_001": "That organization could not be found.",
-      "ORG_002": "That organization address is already taken.",
-      "ORG_003": "You are not a member of this organization.",
-      "ORG_004": "Your role in this organization does not allow that.",
-      "ORG_005": "That member could not be found.",
-      "ORG_006": "That person is already a member of this organization.",
-      "ORG_007": "An organization must always have an owner.",
-      "ORG_008": "That invitation could not be found.",
-      "ORG_009": "That invitation was sent to a different account.",
-      "ORG_010": "That person has already been invited.",
-      "ORG_011": "Please verify your email address first.",
-      "ORG_012": "That workspace could not be found.",
-      "ORG_013": "A workspace with that name already exists.",
-      "ORG_014": "This organization has reached one of its limits.",
-      "ORG_015": "That request could not be completed.",
-      "ORG_016": "Organizations are temporarily unavailable. Please try again.",
       "INVALID_EMAIL_OR_PASSWORD": "Incorrect email or password.",
       "INVALID_EMAIL": "That email address is not valid.",
       "INVALID_PASSWORD": "That password is not correct.",
@@ -76,18 +60,13 @@
       "ROLE_008": "Switch to an organization to create a role in it.",
       "AUTHZ_001": "You are not a member of that organization.",
       "AUTHZ_002": "Something is misconfigured on the server. Please try again later.",
-      "GRANT_001": "That access grant could not be found.",
-      "GRANT_002": "You cannot grant more access than you have yourself.",
-      "GRANT_003": "That person or team is not part of this organization.",
-      "GRANT_004": "Choose an organization before managing access grants.",
       "RATE_001": "You're sending requests too quickly. Wait a moment and try again.",
-      "PROFILE_001": "We could not find your profile.",
+      "PROFILE_001": "Your profile could not be found.",
       "PROFILE_002": "That is not your password.",
       "PROFILE_003": "That session could not be found.",
       "PROFILE_006": "That new password is not strong enough.",
       "PROFILE_007": "You cannot sign out the device you are using right now.",
-      "PROFILE_008": "We could not reach the account service. Please try again.",
-      "OAUTH_CONSENT_NO_REDIRECT": "The server did not say where to send you next.",
+      "PROFILE_008": "The account service did not answer. Please try again.",
       "AUTH_CLIENT_004": "This account has two-step sign-in on. Sign in from the login page with your authenticator app.",
       "INVALID_CODE": "That code is not correct. Check your authenticator app and try again.",
       "INVALID_BACKUP_CODE": "That backup code is not correct, or it has already been used.",
@@ -154,14 +133,14 @@
     },
     "forgotPassword": {
       "title": "Forgot password",
-      "description": "Enter your email and we'll send you a reset link",
+      "description": "Enter your email and I will send you a link",
       "submit": "Send reset link",
       "submitting": "Sending...",
       "successTitle": "Check your email",
       "backToSignIn": "Back to sign in",
       "error": "Something went wrong",
       "notReceived": "Didn't get it? Check your spam folder, or <retry>try another email</retry>.",
-      "sentMessage": "We sent a password reset link to <address>{{email}}</address>. It expires in 30 minutes."
+      "sentMessage": "If <address>{{email}}</address> has an account, a link is on its way. It works once, for the next hour."
     },
     "resetPassword": {
       "title": "Reset password",
@@ -180,9 +159,10 @@
       "confirmPasswordPlaceholder": "Re-enter the password",
       "continue": "Go to sign in"
     },
+    "linkGone": "That link no longer works, and you do not need it. Sign in as always.",
     "session": {
       "errorTitle": "Connection problem",
-      "errorMessage": "We couldn't restore your session. Check your connection and try again.",
+      "errorMessage": "Your session could not be opened. Check your connection and try again.",
       "retry": "Try again",
       "retrying": "Retrying..."
     },
@@ -352,7 +332,7 @@
       "sections": {
         "what": {
           "title": "What it does",
-          "body": "It keeps the apps and websites you choose closed. To open one for a while, or to loosen the rules, you need a PIN from somebody you picked. If nobody answers for 24 hours, it opens by itself."
+          "body": "It keeps the apps and websites you choose closed. To open one for a while, or to loosen the rules, you need a PIN from somebody you picked. If nobody answers for 24 hours, you can open it yourself."
         },
         "choice": {
           "title": "You lock yourself out on purpose",
@@ -502,43 +482,31 @@
   "emails": {
     "common": {
       "brandName": "Dopaminita",
-      "footer": "You are receiving this email because you have an account at Dopaminita.",
-      "pasteLink": "Or paste this into your browser:"
+      "footer": "You get this because you have an account with Dopaminita.",
+      "pasteLink": "If the button does nothing, open this address:"
     },
     "passwordReset": {
-      "subject": "Reset your password",
-      "preview": "Reset your Dopaminita password — the link works once and expires soon.",
-      "heading": "Reset your password",
-      "body": "We received a request to reset the password for your account. Choose a new one and you'll be back in your workspace.",
-      "action": "Reset password",
-      "helper": "This link can only be used once and expires soon. If it has, request a new one from the sign-in page.",
-      "closing": "Didn't ask for this? Ignore this email — your password stays the same.",
-      "footerNote": "This is a security email, so you always receive it."
+      "subject": "Choose a new password",
+      "preview": "The link works once, for the next hour.",
+      "heading": "Choose a new password",
+      "body": "You asked me for a new password. Once you choose it, every browser and phone has to sign in again.",
+      "action": "Choose a new password",
+      "helper": "The link works once, for the next hour. After that, ask for another where you sign in.",
+      "closing": "If it was not you, do nothing. Your password stays the same."
     },
     "emailVerification": {
-      "subject": "Verify your email",
-      "preview": "Verify your Dopaminita email address to finish setting up your account.",
-      "heading": "Verify your email",
-      "body": "Confirm this email address to finish setting up your account and keep it secure.",
-      "action": "Verify email",
-      "helper": "This verification link expires shortly and can only be used for this account.",
-      "closing": "Didn't create an account? You can safely ignore this email.",
-      "footerNote": "This is a security email, so you always receive it."
-    },
-    "welcome": {
-      "subject": "Welcome to Dopaminita",
-      "preview": "Your Dopaminita account is ready.",
-      "eyebrow": "Account ready",
-      "heading": "Welcome to Dopaminita",
-      "greeting": "Hi {{name}},",
-      "body": "Your account has been created successfully. We're excited to have you on board.",
-      "support": "If you have any questions, reply to this email and our team will help.",
-      "signoff": "— The Dopaminita team"
+      "subject": "Confirm your email",
+      "preview": "It is how you get back in if you forget your password.",
+      "heading": "Hi {{name}}! Is this your email?",
+      "body": "I am Dopaminita. I keep the apps that eat your day out of reach, and your friends hold the key. Tell me that this address is yours: it is how you get back in if you forget your password.",
+      "action": "Yes, it is mine",
+      "helper": "The link works for a day.",
+      "closing": "If you did not create an account, do nothing."
     },
     "guardianNote": {
-      "footer": "You are receiving this because you are a guardian on Dopaminita.",
-      "helper": "Open it where you accepted being a guardian.",
-      "closing": "You can stop being a guardian whenever you want, from the settings of that page."
+      "footer": "You get this because you hold a key on Dopaminita.",
+      "lastFooter": "You get this because you held a key on Dopaminita. It is the last one.",
+      "closing": "You can give the key back whenever you want, in the settings of that page."
     }
   },
   "guardian": {
@@ -548,6 +516,7 @@
     },
     "notes": {
       "action": "Open my page",
+      "helper": "Open it where you accepted the key.",
       "asked": {
         "title": "{{owner}} wants to open {{things}}",
         "body": "For {{time}}: “{{reason}}”"
@@ -726,7 +695,7 @@
       "handOverTitle": "Hand over the keys?",
       "handOverBody_one": "{{names}} will hold the key. To open an app, or to change the rules, you will need a PIN from them.",
       "handOverBody_other": "{{names}} will hold the keys. To open an app, or to change the rules, you will need a PIN from one of them.",
-      "handOverAlone": "If nobody answers for a day, it opens by itself. You are never locked out for good.",
+      "handOverAlone": "If nobody answers for a day, you can open it yourself. You are never locked out for good.",
       "handOverConfirm": "Hand them over"
     },
     "ask": {
@@ -758,7 +727,7 @@
       "nudge": "Remind them",
       "nudgeWait": "Remind them in {{time}}",
       "cancel": "Never mind",
-      "alone": "If nobody answers, it opens by itself in {{time}}.",
+      "alone": "If nobody answers, you can open it yourself in {{time}}.",
       "aloneReady": "A day went by and nobody answered. You can open it yourself.",
       "aloneButton": "Open it without a PIN",
       "waitingAny_one": "They can open it with a PIN.",

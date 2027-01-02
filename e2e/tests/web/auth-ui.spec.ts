@@ -49,6 +49,25 @@ test('an account speaks the language it was made in, and so do its emails', asyn
   await expect(other.getByText('¡Hola, Test! Soy Dopaminita.')).toBeVisible();
 });
 
+test('confirming an address opens the app, and a link too old says so', async ({
+  browser,
+  page,
+}) => {
+  const user = newUser('uiconfirm');
+  await registerThroughUi(page, user);
+  const link = await waitForEmailUrl('EMAIL VERIFICATION', user.email);
+
+  // The email is often read on a phone where nobody is signed in.
+  const phone = await (await browser.newContext()).newPage();
+  await phone.goto(link);
+  await expect(phone).toHaveURL(/\/home/);
+
+  const later = await (await browser.newContext()).newPage();
+  await later.goto(link.replace(/token=[^&]+/, 'token=made.up.token'));
+  await expect(later).toHaveURL(/\/login/);
+  await expect(later.getByRole('alert')).toContainText('That link no longer works');
+});
+
 test('an address that is taken says so', async ({ browser, page }) => {
   const { user } = await provisionedUser('uidupe');
   await registerThroughUi(page, user);

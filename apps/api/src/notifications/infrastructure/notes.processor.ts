@@ -60,7 +60,8 @@ export class NotesProcessor extends WorkerHost {
   ): Promise<void> {
     if (!reader?.email) return;
     const { email, locale } = reader;
-    const action = this.i18n.for(locale).t('guardian.notes.action');
-    await this.mail.send({ to: email, locale, title, body, action, url });
+    const t = this.i18n.for(locale);
+    const words = { action: t.t('guardian.notes.action'), helper: t.t('guardian.notes.helper') };
+    await this.mail.send({ to: email, locale, title, body, url, ...words });
   }
 }

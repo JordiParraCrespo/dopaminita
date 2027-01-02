@@ -5,6 +5,7 @@
   },
   "notes": {
     "action": "Open my page",
+    "helper": "Open it where you accepted the key.",
     "asked": {
       "title": "{{owner}} wants to open {{things}}",
       "body": "For {{time}}: “{{reason}}”"

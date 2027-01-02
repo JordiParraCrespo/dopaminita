@@ -43,7 +43,7 @@ test.describe('sign-up', () => {
     await expect.poll(async () => findRoleNames(userId), { timeout: 10_000 }).toContain('user');
   });
 
-  test('sends verification and welcome email on sign-up', async () => {
+  test('asks to confirm the address on sign-up', async () => {
     const api = await newContext();
     const user = newUser('verifymail');
     await signUp(api, user);

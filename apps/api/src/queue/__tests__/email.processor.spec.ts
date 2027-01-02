@@ -9,12 +9,7 @@ import { EmailJobMapper } from '../email-job.mapper';
 import { EmailProcessor } from '../infrastructure/email.processor';
 
 function setup() {
-  const email = {
-    sendPasswordReset: vi.fn(),
-    sendEmailVerification: vi.fn(),
-    sendWelcome: vi.fn(),
-    sendGuardianNote: vi.fn(),
-  };
+  const email = { send: vi.fn() };
   const locales = {
     resolve: vi.fn(async (userId: string | null, spoken: string | null) =>
       userId === 'user-1' ? 'es' : (spoken ?? 'en'),
@@ -30,7 +25,7 @@ function setup() {
     email as unknown as EmailService,
     i18n,
     locales,
-    new EmailJobMapper(),
+    new EmailJobMapper('https://dopaminita.example'),
   );
   return { email, locales, processor };
 }
@@ -46,9 +41,10 @@ describe('EmailProcessor', () => {
     } as Job);
 
     expect(locales.resolve).toHaveBeenCalledWith('user-1', null);
-    expect(email.sendPasswordReset).toHaveBeenCalledWith(
+    expect(email.send).toHaveBeenCalledWith(
+      'password-reset',
       'ana@example.com',
-      expect.objectContaining({ locale: 'es', subject: 'Restablece tu contraseña' }),
+      expect.objectContaining({ locale: 'es', subject: 'Elige una contraseña nueva' }),
     );
   });
 
@@ -68,7 +64,8 @@ describe('EmailProcessor', () => {
       },
     } as Job);
 
-    expect(email.sendGuardianNote).toHaveBeenCalledWith(
+    expect(email.send).toHaveBeenCalledWith(
+      'guardian-note',
       'mum@example.com',
       expect.objectContaining({ locale: 'es', subject: 'Alex quiere abrir X' }),
     );
@@ -81,7 +78,7 @@ describe('EmailProcessor', () => {
       processor.process({ id: 'job-3', name: 'receipt', data: { to: 'ana@example.com' } } as Job),
     ).rejects.toThrow('Unknown email job: receipt');
 
-    for (const send of Object.values(email)) expect(send).not.toHaveBeenCalled();
+    expect(email.send).not.toHaveBeenCalled();
   });
 
   it('logs an email it gave up on once, without the address', () => {
@@ -90,7 +87,7 @@ describe('EmailProcessor', () => {
     const failed = (attemptsMade: number) =>
       processor.onFailed({
         id: 'job-4',
-        name: 'welcome',
+        name: 'password-reset',
         data: { to: 'ana@example.com' },
         attemptsMade,
         opts: { attempts: 5 },
@@ -98,7 +95,9 @@ describe('EmailProcessor', () => {
 
     for (const attempt of [1, 2, 3, 4, 5]) failed(attempt);
 
-    expect(error.mock.calls).toEqual([['Email job job-4 (welcome) was not sent after 5 attempts']]);
+    expect(error.mock.calls).toEqual([
+      ['Email job job-4 (password-reset) was not sent after 5 attempts'],
+    ]);
     error.mockRestore();
   });
 });
