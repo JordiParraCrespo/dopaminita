@@ -68,6 +68,9 @@ elsewhere.
   and never refreshes is stale for as long as it is open; a mutation
   invalidates every query key that shows what it changed, not only the one
   on screen.
+- **Every request has an end.** A query asks again only once its last request
+  is over, and a phone can leave one without an answer for good. The API client
+  gives up after `PATIENCE`; whatever does not go through it does the same.
 - **State kept per device in `localStorage` listens to the `storage` event**,
   so every open tab agrees.
 
