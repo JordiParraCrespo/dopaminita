@@ -120,7 +120,8 @@ export function JoinScreen({
           variant="blue"
           size="lg"
           className="w-full"
-          disabled={accept.isPending}
+          // Until the next page is here: a second press would find the link used.
+          disabled={accept.isPending || accept.isSuccess}
           onClick={() =>
             accept.mutate(
               { token, locale: LOCALES.find((it) => it === ownLocale) ?? LOCALES[0] },

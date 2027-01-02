@@ -44,9 +44,12 @@ it('says who asks, and takes one press to hold the key', async () => {
   expect(await title('Alex trusts you with the key')).toBeTruthy();
   expect(screen.getByText('You are “Mum”')).toBeTruthy();
 
-  fireEvent.click(screen.getByRole('button', { name: 'I will hold the key' }));
+  const take = screen.getByRole('button', { name: 'I will hold the key' });
+  fireEvent.click(take);
   await waitFor(() => expect(onJoined).toHaveBeenCalledOnce());
   expect(onJoined.mock.calls[0][0]).toBe('mum');
+  // The next page may take a moment, and an impatient thumb takes none.
+  fireEvent.click(take);
   expect(acceptInvite).toHaveBeenCalledExactlyOnceWith('token', 'en');
 });
 

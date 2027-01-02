@@ -23,6 +23,32 @@ test('an invitation gives the key to the first who takes it', async ({ browser }
   await expect(second.getByText('This link no longer works')).toBeVisible();
 });
 
+test('whoever takes the key on a slow line is not told that their link is wrong', async ({
+  browser,
+}) => {
+  const { url } = await invitation();
+  const page = await phone(browser);
+  await page.goto(url);
+  const take = page.getByRole('button', { name: 'I will hold the key' });
+  await expect(take).toBeVisible();
+
+  let arrives = () => {};
+  const line = new Promise<void>((resolve) => {
+    arrives = resolve;
+  });
+  await page.route('**/assets/**', async (route) => {
+    await line;
+    await route.continue();
+  });
+  await take.click();
+  await expect(page).toHaveURL(/\/g\/[0-9a-f-]{36}$/);
+
+  // The next page is on its way: the one they read is still theirs, and done.
+  await expect(take).toBeDisabled();
+  arrives();
+  await expect(page.getByRole('heading', { name: /^You will hold/ })).toBeVisible();
+});
+
 test('a link that was cut short says so, and so does one that nobody made', async ({ browser }) => {
   const { url } = await invitation();
   for (const [link, said] of [
@@ -33,6 +59,10 @@ test('a link that was cut short says so, and so does one that nobody made', asyn
     const page = await phone(browser);
     await page.goto(link);
     await expect(page.getByText(said)).toBeVisible();
+
+    // The whole one, pasted where the wrong one was.
+    await page.goto(url);
+    await expect(page.getByRole('button', { name: 'I will hold the key' })).toBeVisible();
   }
 });
 
