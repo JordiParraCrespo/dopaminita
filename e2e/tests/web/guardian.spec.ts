@@ -1,4 +1,4 @@
-import { expect } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { askForX, ownerWith, takeTheKey } from '../../support/lock';
 import { emailWasSent } from '../../support/mail';
 import { phone, provisionedUser, slowLine, test } from '../../support/web';
@@ -117,6 +117,53 @@ test('somebody without notifications can have an email instead', async ({ browse
 
   await askForX(page, 'Somebody sent me a meme');
   await expect.poll(() => emailWasSent('GUARDIAN NOTE', address), { timeout: 15_000 }).toBe(true);
+});
+
+/** The page goes to the back and comes to the front again, as when somebody looks at something else. */
+async function comesBack(page: Page) {
+  for (const state of ['hidden', 'visible']) {
+    await page.evaluate((now) => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => now });
+      document.dispatchEvent(new Event('visibilitychange', { bubbles: true }));
+    }, state);
+  }
+}
+
+test('who comes back to the page sees what was asked, whatever hangs since before', async ({
+  browser,
+}) => {
+  const { page, guardians } = await ownerWith(browser);
+  const [mum] = guardians;
+  await mum.reload();
+  await expect(mum.getByText('All quiet')).toBeVisible();
+
+  // Safari can leave a request without an answer when a page goes or comes back.
+  const lost = new Promise<void>((isLost) => {
+    void mum.route(/\/api\/v1\/guardian\/[0-9a-f-]{36}$/, () => isLost(), { times: 1 });
+  });
+  await comesBack(mum);
+  await lost;
+
+  await askForX(page);
+  await comesBack(mum);
+  await expect(mum.getByRole('button', { name: 'Give a PIN' })).toBeVisible();
+});
+
+test('a yes without a network says so, and counts once it is back', async ({ browser }) => {
+  const { page, guardians } = await ownerWith(browser);
+  const [mum] = guardians;
+  await askForX(page);
+  await mum.reload();
+  const yes = mum.getByRole('button', { name: 'Give a PIN' });
+  await expect(yes).toBeVisible();
+
+  await mum.context().setOffline(true);
+  await yes.click();
+  await expect(mum.getByRole('alert')).toContainText('Could not reach the server');
+
+  await mum.context().setOffline(false);
+  await yes.click();
+  await expect(mum.getByRole('status', { name: /^\d \d \d \d$/ })).toBeVisible();
 });
 
 test('a key that is given back opens nothing, and the owner is told', async ({ browser }) => {

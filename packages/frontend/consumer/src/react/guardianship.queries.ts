@@ -22,7 +22,7 @@ export const guardianshipKeys = {
   page: (guardianId: string) => [...guardianshipKeys.all, 'page', guardianId] as const,
 };
 
-/** A guardian's page is read more often while somebody waits for their answer. */
+/** Often while somebody waits for their answer, and after a try that failed. */
 export const GUARDIANSHIP_POLL = { waiting: 5_000, quiet: 30_000 } as const;
 
 /**
@@ -35,7 +35,7 @@ export function guardianshipPollInterval(
   error: Error | null,
 ): number | false {
   if ((error as AppError | null)?.code === 'GUARDIAN_006') return false;
-  return page?.waiting ? GUARDIANSHIP_POLL.waiting : GUARDIANSHIP_POLL.quiet;
+  return error || page?.waiting ? GUARDIANSHIP_POLL.waiting : GUARDIANSHIP_POLL.quiet;
 }
 
 /** What an invitation says. `null` while the address has no token in it. */

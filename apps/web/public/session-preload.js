@@ -16,6 +16,7 @@
 window.__DOPAMINITA_SESSION_PRELOAD__ = fetch('/api/auth/get-session', {
   credentials: 'same-origin',
   headers: { accept: 'application/json' },
+  signal: AbortSignal.timeout(15000),
 })
   .then((response) => (response.ok ? response.json() : undefined))
   .catch(() => undefined);

@@ -70,7 +70,7 @@ describe('a page that stays open', () => {
     await act(() => vi.advanceTimersByTimeAsync(GUARDIANSHIP_POLL.quiet * times + 10));
   }
 
-  it('hears of the next request after a moment without a network', async () => {
+  it('hears of the next request soon after a moment without a network', async () => {
     vi.useFakeTimers();
     const asked = { ...PAGE, waiting: { id: 'request' } };
     const get = vi
@@ -90,7 +90,7 @@ describe('a page that stays open', () => {
     expect(result.current.error?.message).toBe('no network');
     expect(result.current.data).toEqual(PAGE);
 
-    await wait(1);
+    await act(() => vi.advanceTimersByTimeAsync(GUARDIANSHIP_POLL.waiting + 10));
     expect(result.current.data).toEqual(asked);
 
     // Somebody waits for the answer now.

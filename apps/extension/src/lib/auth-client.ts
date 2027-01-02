@@ -1,3 +1,4 @@
+import { PATIENCE } from '@dopaminita/api-client';
 import { sharedClientPlugins, toAuthSession, unwrap } from '@dopaminita/auth/client';
 import type { IAuthClient } from '@dopaminita/frontend-core';
 import { TwoFactorRequiredError } from '@dopaminita/frontend-core/react';
@@ -21,6 +22,7 @@ import { apiBaseUrl, webAppUrl } from '@/runtime/env';
  */
 export const authClient = createAuthClient({
   baseURL: `${apiBaseUrl}/api/auth`,
+  fetchOptions: { timeout: PATIENCE },
   // The shared plugin set (additional user fields, admin, two-factor) comes
   // from @dopaminita/auth so the client types stay in lockstep with the server.
   plugins: [...sharedClientPlugins()],

@@ -26,13 +26,13 @@ export const locksKeys = {
   activity: () => [...locksKeys.all, 'activity'] as const,
 };
 
-/** While a guardian may answer any second, and while nothing is going on. */
+/** While a guardian may answer any second, or after a try that failed, and while nothing is going on. */
 export const LOCK_POLL = { waiting: 4_000, quiet: 30_000 } as const;
 
 /** Often while somebody is about to answer: a request, or an invitation the setup waits for. */
-export function lockPollInterval(lock: LockEntity | undefined): number {
+export function lockPollInterval(lock: LockEntity | undefined, error: Error | null = null): number {
   const isSettingUp = lock && !lock.isOn && lock.guardians.some(({ hasJoined }) => !hasJoined);
-  return lock?.request?.isWaiting || isSettingUp ? LOCK_POLL.waiting : LOCK_POLL.quiet;
+  return error || lock?.request?.isWaiting || isSettingUp ? LOCK_POLL.waiting : LOCK_POLL.quiet;
 }
 
 /** The lock, kept fresh: the other side of it moves on somebody else's phone. */
@@ -42,7 +42,7 @@ export function useLock(options?: EntityQueryOptions<LockEntity>) {
   return useEntityQuery({
     queryKey: locksKeys.current(),
     queryFn: () => app.locks.get(),
-    refetchInterval: (query) => lockPollInterval(query.state.data),
+    refetchInterval: (query) => lockPollInterval(query.state.data, query.state.error),
     staleTime: 0,
     ...options,
   });
@@ -65,8 +65,10 @@ export function useLockActivity() {
     // page is asked for again, so the more there are, the less often: the API
     // only answers so many a minute.
     refetchInterval: (query) =>
-      lockPollInterval(queryClient.getQueryData<LockEntity>(locksKeys.current())) *
-      (query.state.data?.pages.length ?? 1),
+      lockPollInterval(
+        queryClient.getQueryData<LockEntity>(locksKeys.current()),
+        query.state.error,
+      ) * (query.state.data?.pages.length ?? 1),
     structuralSharing: shareEntities,
     staleTime: 0,
     select: ({ pages }) => storyOf(pages),

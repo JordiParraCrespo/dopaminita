@@ -1,3 +1,5 @@
+import { patientFetch } from './patience';
+
 export type ApiClientConfig = {
   baseUrl: string;
   credentials?: RequestCredentials;
@@ -9,5 +11,6 @@ export async function applyApiClientConfig(config: ApiClientConfig): Promise<voi
   client.setConfig({
     baseUrl: config.baseUrl,
     credentials: config.credentials ?? 'include',
+    fetch: patientFetch,
   });
 }

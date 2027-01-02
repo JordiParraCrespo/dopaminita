@@ -120,6 +120,7 @@ function generateRootIndex() {
     "export { client as heyApiClient } from './generated/client.gen';",
     "export * as heyApiQuery from './generated/@tanstack/react-query.gen';",
     "export * as heyApiSdk from './generated/sdk.gen';",
+    "export { PATIENCE } from './patience';",
     '',
     BANNER,
     '',

@@ -124,7 +124,9 @@ export function createQueryPersistOptions(appVersion: string, config: QueryPersi
 /**
  * Query defaults the apps share. `gcTime` is pinned to the persist window;
  * `staleTime` is per app because "how stale is too stale" differs between a tab
- * that stays open and a popup that is opened for a moment.
+ * that stays open and a popup that is opened for a moment. `networkMode`: a
+ * browser that calls itself offline may be wrong, and a request that waits for
+ * it to think otherwise looks like one that hangs.
  */
 export function defaultQueryClientOptions(staleTime: number) {
   return {
@@ -132,6 +134,9 @@ export function defaultQueryClientOptions(staleTime: number) {
       staleTime,
       gcTime: QUERY_PERSIST_GC_TIME,
       retry: 1,
+      networkMode: 'always' as const,
+      refetchOnReconnect: true,
     },
+    mutations: { networkMode: 'always' as const },
   };
 }

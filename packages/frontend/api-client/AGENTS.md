@@ -37,6 +37,7 @@ src/
 ├── generated/       # hey-api output: types, SDK, client, react-query (do not hand-edit)
 ├── data-access/     # legacy client (services), no longer regenerated
 ├── configure.ts     # ApiClientConfig, auth header helpers
+├── patience.ts      # fetch that gives up after a while, for every request
 └── index.ts         # written by `generate`
 ```
 

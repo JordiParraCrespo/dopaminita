@@ -43,6 +43,7 @@ describe('how often the lock is read', () => {
     expect(lockPollInterval(lockOf(requestDto({ status: 'opened' })))).toBe(LOCK_POLL.quiet);
     expect(lockPollInterval(lockOf(null))).toBe(LOCK_POLL.quiet);
     expect(lockPollInterval(undefined)).toBe(LOCK_POLL.quiet);
+    expect(lockPollInterval(lockOf(null), new Error('no network'))).toBe(LOCK_POLL.waiting);
   });
 
   it('is often while the setup waits for somebody to accept, and not once it is done', () => {

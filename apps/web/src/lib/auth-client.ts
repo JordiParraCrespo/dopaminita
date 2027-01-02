@@ -1,3 +1,4 @@
+import { PATIENCE } from '@dopaminita/api-client';
 import {
   consumeSessionPreload,
   sharedClientPlugins,
@@ -31,6 +32,7 @@ const authBaseUrl = new URL(`${apiBaseUrl}/api/auth`, window.location.origin).to
 export const authClient = createAuthClient({
   baseURL: authBaseUrl,
   fetchOptions: {
+    timeout: PATIENCE,
     // The language on the page, which may not be the browser's: an account
     // starts in it, and so do the emails.
     onRequest: ({ headers }) => headers.set('Accept-Language', i18n.language),

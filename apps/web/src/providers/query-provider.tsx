@@ -2,6 +2,7 @@ import { CONSUMER_NON_PERSISTED_FEATURES } from '@dopaminita/frontend-consumer/r
 import {
   createQueryPersistOptions,
   defaultQueryClientOptions,
+  useRefetchOnReturn,
 } from '@dopaminita/frontend-core/react';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import { QueryClient } from '@tanstack/react-query';
@@ -47,6 +48,7 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
     () => new QueryClient({ defaultOptions: defaultQueryClientOptions(60_000) }),
   );
+  useRefetchOnReturn(queryClient);
 
   return (
     <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
