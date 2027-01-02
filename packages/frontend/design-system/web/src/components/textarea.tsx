@@ -1,13 +1,14 @@
-import * as React from "react";
+import type * as React from 'react';
 
-import { cn } from "../lib/utils";
+import { cn } from '../lib/utils';
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+/** Grows with what is written in it. */
+function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {
   return (
     <textarea
       data-slot="textarea"
       className={cn(
-        "flex field-sizing-content min-h-16 w-full resize-none rounded-2xl border border-border-default bg-card px-3 py-2 text-base transition-[color,box-shadow,background-color,border-color] outline-none placeholder:text-ink-400 hover:border-border-strong disabled:cursor-not-allowed disabled:opacity-40 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20",
+        'field-sizing-content min-h-20 w-full resize-none rounded-xl border border-transparent bg-surface-sunken px-4 py-3 text-base leading-normal text-ink-900 transition-[background-color,border-color] placeholder:text-ink-400 hover:bg-surface-hover focus-visible:border-focus-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40 aria-invalid:border-destructive',
         className,
       )}
       {...props}

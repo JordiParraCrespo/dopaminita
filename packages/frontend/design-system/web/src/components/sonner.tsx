@@ -1,51 +1,33 @@
 'use client';
 
-import {
-  CircleCheckIcon,
-  InfoIcon,
-  Loader2Icon,
-  OctagonXIcon,
-  TriangleAlertIcon,
-} from 'lucide-react';
-import { useTheme } from 'next-themes';
-import * as React from 'react';
-import { Toaster as Sonner, toast, type ToasterProps } from 'sonner';
+import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
+import type * as React from 'react';
+import { Toaster as Sonner, type ToasterProps, toast } from 'sonner';
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = 'system' } = useTheme();
+const PILL = {
+  '--normal-bg': 'var(--surface-inverse)',
+  '--normal-text': 'var(--on-inverse)',
+  '--normal-border': 'transparent',
+  '--border-radius': '24px',
+} as React.CSSProperties;
 
+/** Drawn in the inverse colours, so it needs no theme: it reads on both. */
+function Toaster(props: ToasterProps) {
   return (
     <Sonner
-      theme={theme as ToasterProps['theme']}
-      className="toaster group"
+      position="top-center"
       icons={{
-        success: <CircleCheckIcon className="size-4" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
-        loading: <Loader2Icon className="size-4 animate-spin" />,
+        success: <CircleCheckIcon className="size-4.5" />,
+        info: <InfoIcon className="size-4.5" />,
+        warning: <TriangleAlertIcon className="size-4.5" />,
+        error: <OctagonXIcon className="size-4.5" />,
+        loading: <Loader2Icon className="size-4.5 animate-spin" />,
       }}
-      style={
-        {
-          '--normal-bg': 'var(--popover)',
-          '--normal-text': 'var(--popover-foreground)',
-          '--normal-border': 'var(--border)',
-          '--border-radius': 'var(--radius)',
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: 'cn-toast',
-        },
-      }}
+      style={PILL}
       {...props}
     />
   );
-};
+}
 
-/**
- * Re-exported so apps reach the toast through the design system rather than
- * taking their own `sonner` dependency — the same reason every other primitive
- * is published from here.
- */
-export { toast, Toaster };
+/** Re-exported so that apps need no `sonner` of their own. */
+export { Toaster, toast };

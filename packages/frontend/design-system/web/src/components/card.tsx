@@ -2,19 +2,16 @@ import * as React from "react";
 
 import { cn } from "../lib/utils";
 
-/**
- * Card — the base surface: 16px radius, a hairline border, and **no shadow**.
- * The system is flat; surfaces separate by their border and the surface-colour
- * step, never by elevation. Interior padding is the brand's 16px.
- */
+/** A filled surface a step away from the page. No border and no shadow. */
 function Card({
   className,
   size = "default",
   interactive = false,
   ...props
 }: React.ComponentProps<"div"> & {
-  size?: "default" | "sm";
-  /** Marketplace/agent cards: the border darkens on hover. Never a shadow. */
+  /** `lg` is padded all around: it holds something to read or answer, not rows. */
+  size?: "default" | "sm" | "lg";
+  /** The whole card is pressed: it lightens under the pointer. */
   interactive?: boolean;
 }) {
   return (
@@ -23,8 +20,8 @@ function Card({
       data-size={size}
       data-interactive={interactive || undefined}
       className={cn(
-        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl border border-border-default bg-card py-4 text-base text-card-foreground shadow-none has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
-        interactive && "cursor-pointer transition-colors hover:border-border-strong",
+        "group/card flex flex-col gap-4 overflow-hidden rounded-2xl bg-card py-4 text-base text-card-foreground shadow-none has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=lg]:gap-5 data-[size=lg]:rounded-3xl data-[size=lg]:p-5 md:data-[size=lg]:p-6 *:[img:first-child]:rounded-t-2xl *:[img:last-child]:rounded-b-2xl",
+        interactive && "cursor-pointer transition-colors hover:bg-surface-hover",
         className,
       )}
       {...props}
@@ -50,7 +47,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "cn-font-heading text-base font-medium text-ink-900",
+        "text-base font-semibold text-ink-900",
         className,
       )}
       {...props}
