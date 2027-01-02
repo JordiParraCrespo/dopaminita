@@ -26,6 +26,13 @@ Arguments): its value names a made-up lock, such as `guarding`, `pin` or
 
 Run `project` again after changing them.
 
+Without a server, `pnpm dev` on the Mac is enough for every phone in the same
+network. In `.env`, give these five the name the Mac has there, such as
+`http://my-mac.local:3000` (System Settings, General, Sharing): `FRONTEND_URL`,
+`IOS_API_URL`, `IOS_WEB_URL`, `EXTENSION_PUBLIC_API_URL` and
+`EXTENSION_PUBLIC_WEB_URL`. Browsers only give notifications to `https`, so a
+guardian keeps their page open to see what is asked.
+
 Apple lets any paid team try Family Controls on its own iPhones. Selling the app
 needs its permission, for the app and for each of `ShieldLook`, `ShieldTap` and
 `Watch`:

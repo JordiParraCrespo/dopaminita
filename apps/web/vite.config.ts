@@ -4,7 +4,7 @@ import { vendorChunks } from '@dopaminita/tsconfig/vite-chunks.mjs';
 import tailwindcss from '@tailwindcss/vite';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defaultClientConditions, defineConfig } from 'vite';
+import { defaultClientConditions, defineConfig, loadEnv } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 
 /** What the server lets a page do, so that a test runs into it before a visitor does. */
@@ -13,10 +13,15 @@ const policy = /Content-Security-Policy "([^"]+)"/.exec(
 )?.[1];
 if (!policy) throw new Error('nginx.conf has no Content-Security-Policy');
 
+// There is one .env, at the monorepo root; a .env placed in apps/web is
+// deliberately not read.
+const envDir = path.resolve(import.meta.dirname, '../..');
+const { FRONTEND_URL } = loadEnv('development', envDir, 'FRONTEND_URL');
+const { hostname } = new URL(FRONTEND_URL || 'http://localhost:3000');
+
 export default defineConfig({
-  // There is one .env, at the monorepo root; a .env placed in apps/web is
-  // deliberately not read. Only VITE_-prefixed values reach the client bundle.
-  envDir: path.resolve(import.meta.dirname, '../..'),
+  // Only VITE_-prefixed values reach the client bundle.
+  envDir,
   // Busts the persisted query cache on release: a version bump drops entries
   // that may not match the new response shapes.
   define: {
@@ -77,6 +82,10 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+    // With the name this computer has in its network, phones there can open it
+    // as well, which is how an iPhone and a guardian try it without a server.
+    host: hostname !== 'localhost',
+    allowedHosts: [hostname],
     proxy: {
       '/api': {
         // Reuse the API's canonical URL when development needs isolated ports
