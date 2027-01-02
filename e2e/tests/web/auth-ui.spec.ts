@@ -45,6 +45,8 @@ test('an account speaks the language it was made in, and so do its emails', asyn
   await page.fill('#password', user.password);
   await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
   await expect(page.getByText('¡Hola, Test! Soy Dopaminita.')).toBeVisible();
+  // What only a screen reader says is easily left in English.
+  await expect(page.getByRole('region', { name: /^Avisos/ })).toBeAttached();
   await expect
     .poll(() => emailWasSent('EMAIL VERIFICATION', `${user.email} | Locale: es`))
     .toBe(true);

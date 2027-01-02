@@ -2,6 +2,7 @@ import { Toaster } from '@dopaminita/design-system-web';
 import { useAuthState } from '@dopaminita/frontend-core/react';
 import { useTheme } from '@dopaminita/frontend-web';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { SessionGate } from '@/features/auth/sections/session-gate';
 import { app } from '@/lib/dopaminita';
 import { routeTree } from './routeTree.gen';
@@ -60,13 +61,14 @@ export function App() {
   // Left to itself the `Toaster` follows the device, not what was chosen here.
   const { theme } = useTheme();
   const { isAuthenticated } = useAuthState();
+  const { t } = useTranslation();
 
   return (
     <>
       <SessionGate>
         <RouterProvider router={router} context={{ auth: { isAuthenticated } }} />
       </SessionGate>
-      <Toaster theme={theme} position="bottom-right" />
+      <Toaster theme={theme} position="bottom-right" containerAriaLabel={t('common.notices')} />
     </>
   );
 }

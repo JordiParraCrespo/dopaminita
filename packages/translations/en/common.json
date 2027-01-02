@@ -1,6 +1,7 @@
 {
   "appName": "Dopaminita",
   "loading": "Loading...",
+  "notices": "Notices",
   "error": "Something went wrong",
   "cancel": "Cancel",
   "confirm": "Confirm",

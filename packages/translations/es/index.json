@@ -2,6 +2,7 @@
   "common": {
     "appName": "Dopaminita",
     "loading": "Cargando...",
+    "notices": "Avisos",
     "error": "Algo salió mal",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
