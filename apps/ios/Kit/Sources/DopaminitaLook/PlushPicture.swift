@@ -55,7 +55,10 @@
       }
     }
 
-    public static func picture(_ mood: Mood, size: CGFloat, scale: CGFloat) -> UIImage? {
+    /// For the page over a locked app, which iOS asks for off the main thread.
+    nonisolated public static func picture(_ mood: Mood, size: CGFloat, scale: CGFloat)
+      -> UIImage?
+    {
       PlushFile.thumbnail("dopaminita", "\(mood.rawValue)-still", size: size, scale: scale)
     }
   }

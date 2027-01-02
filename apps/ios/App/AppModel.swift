@@ -59,11 +59,11 @@ final class AppModel {
     let follower = LockFollower(copy: parts.copy)
     let store = LockStore(
       server: parts.server, keeper: parts.keeper, memory: parts.memory, engine: parts.engine,
-      copy: parts.copy
-    ) { snapshot in
-      WidgetCenter.shared.reloadAllTimelines()
-      follower.follow(snapshot)
-    }
+      copy: parts.copy,
+      onChange: { snapshot in
+        WidgetCenter.shared.reloadAllTimelines()
+        follower.follow(snapshot)
+      })
     return AppModel(store: store, access: SystemAccess())
   }
 

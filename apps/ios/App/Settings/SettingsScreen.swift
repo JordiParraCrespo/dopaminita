@@ -92,11 +92,11 @@ private struct ThisPhone: View {
   var body: some View {
     Section {
       row(
-        copy("iphone.settings.screenTime"), "hourglass", isOn: store.protection == .on,
-        action: store.protection == .off ? { app.place = .chat } : nil)
+        copy("iphone.settings.screenTime"), "hourglass", isOn: store.protection == .on, action: mend
+      )
       row(
         copy("iphone.settings.notifications"), "bell.badge.fill", isOn: hasNotifications == true,
-        action: hasNotifications == true ? nil : allowNotifications)
+        action: ring)
       Toggle(isOn: keepsApps) {
         Label(copy("iphone.settings.keepsApps"), systemImage: "trash.slash.fill")
       }
@@ -132,6 +132,16 @@ private struct ThisPhone: View {
       Label(title, systemImage: symbol)
     }
     if let action { Button(action: action) { said }.foregroundStyle(.primary) } else { said }
+  }
+
+  /// Nothing to tap where there is nothing to fix.
+  private var mend: (() -> Void)? {
+    guard store.protection == .off else { return nil }
+    return { app.place = .chat }
+  }
+
+  private var ring: (() -> Void)? {
+    hasNotifications == true ? nil : allowNotifications
   }
 
   private func allowNotifications() {
