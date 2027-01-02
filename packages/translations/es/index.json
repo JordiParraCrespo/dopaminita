@@ -1069,5 +1069,110 @@
         "gone": "{{owner}} quitó Dopaminita de {{device}}"
       }
     }
+  },
+  "iphone": {
+    "welcome": {
+      "title": "Tus amigos tienen la llave",
+      "body": "Duermo las apps que se comen tu día. Solo las despierta un PIN de alguien en quien confías.",
+      "start": "Crear una cuenta",
+      "signIn": "Ya tengo cuenta",
+      "stillLocked": "Tus apps siguen dormidas aunque cierres sesión. Entra para pedir un PIN."
+    },
+    "another": {
+      "title": "Este iPhone tiene otros guardianes",
+      "body": "Lo bloqueó otra cuenta, y una segunda no lo abre. Entra con la primera para pedir un PIN."
+    },
+    "screenTime": {
+      "title": "Déjame ponerme en la puerta",
+      "body": "Para dormir una app, iOS te pide que permitas Tiempo de uso. Nunca veo lo que haces en tus apps.",
+      "allow": "Permitir Tiempo de uso",
+      "denied": "iOS no lo ha permitido. Prueba otra vez y elige Permitir.",
+      "offTitle": "No puedo bloquear este iPhone",
+      "offBody": "Tiempo de uso está desactivado para Dopaminita, así que todo se abre. Tus guardianes ya lo saben."
+    },
+    "choose": {
+      "header": "Elige {{name}}. Solo tu iPhone sabe lo que escoges.",
+      "button": "Elegir la app",
+      "change": "Cambiar la app",
+      "here": "En este iPhone",
+      "loosens": "Eso deja fuera una app bloqueada. Pide antes cambiar las reglas.",
+      "tooMany": "iOS duerme como mucho 50 apps. Elige mejor una categoría entera.",
+      "againTitle": "Enséñame tus apps",
+      "againBody": "Cuáles son es un secreto de cada iPhone, y este no lo sabe. Hasta que las elijas se abren, y tus guardianes ven este iPhone como apagado."
+    },
+    "shield": {
+      "title": "{{name}} está durmiendo",
+      "titleBare": "Esta app está durmiendo",
+      "body": "{{names}} puede despertarla con un PIN.",
+      "bodyBare": "Tus guardianes tienen la llave.",
+      "ask": "Pedir un PIN",
+      "leave": "Dejarla dormir",
+      "tapped": "Toca la notificación para pedir un PIN."
+    },
+    "notes": {
+      "yes": "{{name}} ha dicho que sí",
+      "yesBody": "Pídele el PIN a {{name}} y escríbelo.",
+      "no": "{{name}} ha dicho que no",
+      "soon": "{{things}} se cierra en 2 minutos",
+      "soonMany": "{{things}} se cierran en 2 minutos",
+      "soonBody": "Acaba lo que venías a hacer.",
+      "shut": "{{things}} vuelve a dormir",
+      "shutMany": "{{things}} vuelven a dormir",
+      "shutBody": "Hasta el próximo PIN.",
+      "alone": "Ha pasado un día",
+      "ask": "Pedir abrir {{name}}",
+      "askBare": "Pedir un PIN",
+      "askBody": "Toca aquí para escribir a tus guardianes."
+    },
+    "bar": {
+      "setup": "Termina de prepararme",
+      "ask": "Pedir abrir algo",
+      "waiting": "Esperando a {{names}}",
+      "pin": "Escribe el PIN de {{names}}",
+      "alone": "Ábrelo sin PIN",
+      "open": "{{things}} abierto",
+      "rules": "Las reglas están abiertas"
+    },
+    "opened": {
+      "title_one": "{{things}} está despierto",
+      "title_other": "{{things}} están despiertos",
+      "body": "Hasta las {{time}}. Luego vuelve a dormir.",
+      "done": "Listo"
+    },
+    "home": {
+      "locked_one": "{{count}} app dormida",
+      "locked_other": "{{count}} apps dormidas"
+    },
+    "widget": {
+      "name": "El candado",
+      "description": "Qué está dormido y cuánto rato queda algo abierto.",
+      "guard": "De guardia",
+      "off": "Aún sin bloquear",
+      "until": "Vuelve a dormir a las {{time}}",
+      "askName": "Pedir un PIN",
+      "askDescription": "Escribe a tus guardianes para abrir una app."
+    },
+    "live": {
+      "waiting": "Esperando a un guardián",
+      "left": "Vuelve a dormir en",
+      "over": "Durmiendo otra vez"
+    },
+    "settings": {
+      "thisPhone": "Este iPhone",
+      "screenTime": "Tiempo de uso",
+      "on": "Activado",
+      "off": "Desactivado",
+      "notifications": "Notificaciones",
+      "keepsApps": "No borrar apps",
+      "keepsAppsHint": "Mientras tus guardianes tengan las llaves, no se puede borrar ninguna app de este iPhone. Ni siquiera a mí.",
+      "keepsAppsLocked": "Para desactivarlo hace falta el PIN de un guardián.",
+      "otherDevices": "Otros dispositivos",
+      "password": "Contraseña y sesiones",
+      "onTheWeb": "Se abre en la web",
+      "privacy": "Privacidad",
+      "terms": "Condiciones",
+      "signOutBody": "Tus apps siguen dormidas. Para pedir un PIN tendrás que volver a entrar.",
+      "version": "Versión {{version}}"
+    }
   }
 }

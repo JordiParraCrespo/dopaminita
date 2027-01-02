@@ -52,3 +52,10 @@ dump.rdb
 packages/mascots/studio/.venv/
 packages/mascots/studio/.frames
 packages/mascots/studio/__pycache__/
+
+# The iPhone app: XcodeGen writes the project, and the root .env its settings
+apps/ios/*.xcodeproj/
+apps/ios/Generated/
+apps/ios/Config/Local.xcconfig
+apps/ios/Kit/.build/
+apps/ios/Kit/.swiftpm/

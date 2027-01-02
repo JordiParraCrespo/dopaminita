@@ -1,0 +1,80 @@
+name: iPhone app
+
+on:
+  push:
+    branches: [main, feat/guardian-lock]
+    paths: &paths
+      - apps/ios/**
+      - packages/frontend/web/src/services/lib/glyphs.ts
+      - packages/mascots/assets/**
+      - packages/shared/src/constants/**
+      - packages/translations/**
+      - .github/workflows/ios.yml
+  pull_request:
+    branches: [main]
+    paths: *paths
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    name: What needs no iPhone
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    defaults:
+      run:
+        working-directory: apps/ios
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift format lint --strict --recursive App Extensions Kit Shared UITests
+      - run: swift test --package-path Kit
+
+  app:
+    name: The app in the simulator
+    runs-on: xcode-27
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/ios
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: brew install xcodegen
+      - run: node scripts/project.mjs
+      - name: Build for the simulator
+        run: |
+          set -o pipefail
+          xcodebuild build-for-testing -project Dopaminita.xcodeproj -scheme Dopaminita \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            | tee build.log | xcbeautify --renderer github-actions
+      # Screen Time is only in this one. Nothing signs it: it is not going anywhere.
+      - name: Build for an iPhone
+        run: |
+          set -o pipefail
+          xcodebuild build -project Dopaminita.xcodeproj -scheme Dopaminita -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            | tee device.log | xcbeautify --renderer github-actions
+      - name: Walk through it
+        run: |
+          set -o pipefail
+          phone=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
+          TEST_RUNNER_SHOTS="$PWD/shots" xcodebuild test-without-building \
+            -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
+            -destination "id=$phone" \
+            | tee test.log | xcbeautify --renderer github-actions
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pictures
+          path: |
+            apps/ios/shots
+            apps/ios/*.log
+          if-no-files-found: ignore

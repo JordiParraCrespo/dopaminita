@@ -1,0 +1,180 @@
+# The Xcode project, which `pnpm --filter @dopaminita/ios project` writes from
+# this. It is not in the repository: change it here.
+name: Dopaminita
+
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  fileTypes:
+    icon:
+      file: true
+      buildPhase: resources
+
+configFiles:
+  Debug: Config/App.xcconfig
+  Release: Config/App.xcconfig
+
+settings:
+  SWIFT_VERSION: "6.0"
+  TARGETED_DEVICE_FAMILY: "1"
+  MARKETING_VERSION: 1.0.0
+  CURRENT_PROJECT_VERSION: "1"
+  CODE_SIGN_STYLE: Automatic
+
+packages:
+  Kit:
+    path: Kit
+
+targetTemplates:
+  # What iOS runs on its own, with the app's memory.
+  Extension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: App/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(DOPAMINITA_BUNDLE_ID).${target_name}
+      APPLICATION_EXTENSION_API_ONLY: true
+      SKIP_INSTALL: true
+    info:
+      path: Generated/${target_name}.plist
+      properties: &names
+        CFBundleDisplayName: Dopaminita
+        CFBundleLocalizations: [en, es]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        DopaminitaGroup: group.$(DOPAMINITA_BUNDLE_ID)
+        DopaminitaAPI: $(DOPAMINITA_API_URL)
+        DopaminitaWeb: $(DOPAMINITA_WEB_URL)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    dependencies:
+      - package: Kit
+        products: [DopaminitaKit, DopaminitaPhone, DopaminitaLook]
+
+  ScreenTime:
+    entitlements:
+      path: Generated/${target_name}.entitlements
+      properties: &rights
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.$(DOPAMINITA_BUNDLE_ID)]
+
+targets:
+  Dopaminita:
+    type: application
+    platform: iOS
+    templates: [ScreenTime]
+    sources:
+      - App
+      - Shared
+      - path: ../../packages/mascots/assets
+        type: folder
+        buildPhase: resources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(DOPAMINITA_BUNDLE_ID)
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/Dopaminita.plist
+      properties:
+        <<: *names
+        CFBundleURLTypes:
+          - CFBundleURLName: dopaminita
+            CFBundleURLSchemes: [dopaminita]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.dopaminita.app.look]
+        NSSupportsLiveActivities: true
+        ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - package: Kit
+        products: [DopaminitaKit, DopaminitaPhone, DopaminitaLook, DopaminitaFakes]
+      - target: ShieldLook
+      - target: ShieldTap
+      - target: Watch
+      - target: Widgets
+
+  # The page over what is asleep.
+  ShieldLook:
+    templates: [Extension, ScreenTime]
+    sources:
+      - Extensions/ShieldLook
+      - path: ../../packages/mascots/assets/dopaminita/asleep-still.webp
+        buildPhase: resources
+    info:
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettingsUI.shield-configuration-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldPage
+
+  # The buttons of that page.
+  ShieldTap:
+    templates: [Extension, ScreenTime]
+    sources: [Extensions/ShieldTap]
+    info:
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.ManagedSettings.shield-action-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShieldButtons
+
+  # Closes what is open when its time is up.
+  Watch:
+    templates: [Extension, ScreenTime]
+    sources: [Extensions/Watch]
+    info:
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).LockWatch
+
+  # The widgets, the Live Activity and the button of Control Center.
+  Widgets:
+    templates: [Extension]
+    sources:
+      - Extensions/Widgets
+      - Shared
+      - App/Resources/Glyphs.xcassets
+      - path: ../../packages/mascots/assets/dopaminita
+        includes: ["*-still.webp"]
+        buildPhase: resources
+    info:
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(DOPAMINITA_BUNDLE_ID)]
+
+  # Walks through the app with a made-up lock.
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(DOPAMINITA_BUNDLE_ID).UITests
+      GENERATE_INFOPLIST_FILE: true
+    dependencies:
+      - target: Dopaminita
+
+schemes:
+  Dopaminita:
+    build:
+      targets:
+        Dopaminita: all
+    run:
+      config: Debug
+      environmentVariables:
+        # A made-up lock instead of a server: see `LockScene` for the others.
+        - variable: DEMO
+          value: guarding
+          isEnabled: false
+    test:
+      config: Debug
+      targets: [UITests]
+    archive:
+      config: Release

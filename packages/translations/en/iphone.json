@@ -1,0 +1,105 @@
+{
+  "welcome": {
+    "title": "Your friends hold the key",
+    "body": "I put the apps that eat your day to sleep. Only a PIN from someone you trust wakes them up.",
+    "start": "Create an account",
+    "signIn": "I have an account",
+    "stillLocked": "Your apps stay asleep while you are signed out. Sign in to ask for a PIN."
+  },
+  "another": {
+    "title": "This iPhone has other guardians",
+    "body": "Another account locked it, and a second one does not open it. Sign in with the first to ask for a PIN."
+  },
+  "screenTime": {
+    "title": "Let me stand in the doorway",
+    "body": "To put an app to sleep, iOS asks you to allow Screen Time. I never see what you do in your apps.",
+    "allow": "Allow Screen Time",
+    "denied": "iOS did not allow it. Try again, and choose Allow.",
+    "offTitle": "I cannot block this iPhone",
+    "offBody": "Screen Time is off for Dopaminita, so every app opens. Your guardians have been told."
+  },
+  "choose": {
+    "header": "Choose {{name}}. Only your iPhone knows what you pick.",
+    "button": "Choose the app",
+    "change": "Change the app",
+    "here": "On this iPhone",
+    "loosens": "That leaves out an app that is locked. Ask to change the rules first.",
+    "tooMany": "iOS keeps at most 50 apps asleep. Choose a whole category instead.",
+    "againTitle": "Show me your apps",
+    "againBody": "Which ones they are is a secret of each iPhone, and this one does not know it. Until you choose them they open, and your guardians see this iPhone as switched off."
+  },
+  "shield": {
+    "title": "{{name}} is asleep",
+    "titleBare": "This app is asleep",
+    "body": "{{names}} can wake it up with a PIN.",
+    "bodyBare": "Your guardians hold the key.",
+    "ask": "Ask for a PIN",
+    "leave": "Leave it asleep",
+    "tapped": "Tap the notification to ask for a PIN."
+  },
+  "notes": {
+    "yes": "{{name}} said yes",
+    "yesBody": "Ask {{name}} for the PIN and type it in.",
+    "no": "{{name}} said no",
+    "soon": "{{things}} closes in 2 minutes",
+    "soonMany": "{{things}} close in 2 minutes",
+    "soonBody": "Finish what you came for.",
+    "shut": "{{things}} is asleep again",
+    "shutMany": "{{things}} are asleep again",
+    "shutBody": "Until the next PIN.",
+    "alone": "A day went by",
+    "ask": "Ask to open {{name}}",
+    "askBare": "Ask for a PIN",
+    "askBody": "Tap here to write to your guardians."
+  },
+  "bar": {
+    "setup": "Finish setting me up",
+    "ask": "Ask to open something",
+    "waiting": "Waiting for {{names}}",
+    "pin": "Type the PIN from {{names}}",
+    "alone": "Open it without a PIN",
+    "open": "{{things}} open",
+    "rules": "The rules are open"
+  },
+  "opened": {
+    "title_one": "{{things}} is awake",
+    "title_other": "{{things}} are awake",
+    "body": "Until {{time}}. Then it goes back to sleep.",
+    "done": "Done"
+  },
+  "home": {
+    "locked_one": "{{count}} app asleep",
+    "locked_other": "{{count}} apps asleep"
+  },
+  "widget": {
+    "name": "The lock",
+    "description": "What is asleep, and how long something stays open.",
+    "guard": "On guard",
+    "off": "Not locked yet",
+    "until": "Asleep again at {{time}}",
+    "askName": "Ask for a PIN",
+    "askDescription": "Write to your guardians to open an app."
+  },
+  "live": {
+    "waiting": "Waiting for a guardian",
+    "left": "Goes back to sleep in",
+    "over": "Asleep again"
+  },
+  "settings": {
+    "thisPhone": "This iPhone",
+    "screenTime": "Screen Time",
+    "on": "On",
+    "off": "Off",
+    "notifications": "Notifications",
+    "keepsApps": "No deleting apps",
+    "keepsAppsHint": "While your guardians hold the keys, no app can be deleted from this iPhone. Not even me.",
+    "keepsAppsLocked": "Switching this off needs a guardian’s PIN.",
+    "otherDevices": "Other devices",
+    "password": "Password and sessions",
+    "onTheWeb": "Opens on the web",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "signOutBody": "Your apps stay asleep. To ask for a PIN you will have to sign in again.",
+    "version": "Version {{version}}"
+  }
+}

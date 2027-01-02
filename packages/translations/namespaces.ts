@@ -25,6 +25,7 @@ export const namespaces = namespaceList as unknown as readonly [
   'guardian',
   'lock',
   'guardianship',
+  'iphone',
 ];
 
 export type Namespace = (typeof namespaces)[number];

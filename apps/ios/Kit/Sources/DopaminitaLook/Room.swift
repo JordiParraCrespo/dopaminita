@@ -1,0 +1,72 @@
+#if os(iOS)
+  import DopaminitaKit
+  import SwiftUI
+
+  /// The page with the light of a mood on it, which is what the glass bends.
+  public struct Room: View {
+    private let mood: Mood
+    @Environment(\.colorScheme) private var scheme
+
+    public init(_ mood: Mood) { self.mood = mood }
+
+    public var body: some View {
+      let strength = scheme == .dark ? 0.5 : 0.26
+      GeometryReader { space in
+        let size = max(space.size.width, space.size.height)
+        ZStack {
+          Color.page
+          glow(mood.light[0], size: size * 0.9)
+            .position(x: space.size.width * 0.18, y: size * 0.04)
+          glow(mood.light[1], size: size * 0.8)
+            .position(x: space.size.width * 0.9, y: size * 0.16)
+          glow(mood.light[0], size: size * 0.7)
+            .position(x: space.size.width * 0.8, y: size * 1.02)
+        }
+        .compositingGroup()
+        .animation(.smooth(duration: 1.2), value: mood)
+      }
+      .overlay { Color.page.opacity(1 - strength) }
+      .ignoresSafeArea()
+      .accessibilityHidden(true)
+    }
+
+    private func glow(_ color: Color, size: CGFloat) -> some View {
+      RadialGradient(
+        colors: [color, color.opacity(0)], center: .center, startRadius: 0, endRadius: size / 2
+      )
+      .frame(width: size, height: size)
+    }
+  }
+
+  /// The sky of the welcome: slow, and still for who asked for less motion.
+  public struct Aurora: View {
+    @Environment(\.accessibilityReduceMotion) private var hasLessMotion
+
+    public init() {}
+
+    public var body: some View {
+      TimelineView(.animation(minimumInterval: 1 / 30, paused: hasLessMotion)) { context in
+        let time = context.date.timeIntervalSinceReferenceDate
+        MeshGradient(
+          width: 3, height: 3, points: points(at: time),
+          colors: [
+            Color(hex: 0x101423), Color(hex: 0x2A3A8F), Color(hex: 0x151A33),
+            Color(hex: 0x6A35A8), Color(hex: 0xE0679A), Color(hex: 0x3B4FC4),
+            Color(hex: 0x121213), Color(hex: 0x3A1F4D), Color(hex: 0x121213),
+          ])
+      }
+      .ignoresSafeArea()
+      .accessibilityHidden(true)
+    }
+
+    private func points(at time: TimeInterval) -> [SIMD2<Float>] {
+      func sway(_ speed: Double, _ reach: Double) -> Float { Float(sin(time * speed) * reach) }
+      return [
+        [0, 0], [0.5 + sway(0.21, 0.12), 0], [1, 0],
+        [0, 0.42 + sway(0.17, 0.1)], [0.5 + sway(0.13, 0.16), 0.38 + sway(0.19, 0.08)],
+        [1, 0.46 + sway(0.23, 0.1)],
+        [0, 1], [0.5 + sway(0.11, 0.14), 1], [1, 1],
+      ]
+    }
+  }
+#endif
