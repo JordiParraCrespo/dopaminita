@@ -11,6 +11,8 @@ struct AddAppSheet: View {
   @State private var adding: Service?
   @State private var added: [String] = []
   @State private var attempt = Attempt()
+  /// Room for a name, however large the text is.
+  @ScaledMetric private var column = 96.0
 
   var body: some View {
     NavigationStack {
@@ -18,7 +20,7 @@ struct AddAppSheet: View {
         VStack(alignment: .leading, spacing: 18) {
           Text(copy("lock.apps.addDescription")).foregroundStyle(.secondary)
           GlassEffectContainer(spacing: 12) {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 12)], spacing: 12) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: column), spacing: 12)], spacing: 12) {
               ForEach(Service.known, id: \.self) { service in tile(service) }
             }
           }

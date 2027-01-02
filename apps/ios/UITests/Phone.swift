@@ -85,8 +85,16 @@ struct Phone {
     }
   }
 
-  /// The tabs, from the left.
-  func open(tab: Int) { app.tabBars.buttons.element(boundBy: tab).tap() }
+  /// The tabs, from the left. A tap is lost while something of iOS is on its
+  /// way out over them, so it makes sure, once.
+  func open(tab: Int, file: StaticString = #filePath, line: UInt = #line) {
+    let button = app.tabBars.buttons.element(boundBy: tab)
+    for _ in 0..<2 {
+      tap(button, file: file, line: line)
+      if button.wait(for: \.isSelected, toEqual: true, timeout: 5) { return }
+    }
+    XCTFail("Tab \(tab) does not open", file: file, line: line)
+  }
 
   /// A place on the screen, whatever is there: from 0 to 1, from the top left.
   func at(_ x: Double, _ y: Double) -> XCUICoordinate {

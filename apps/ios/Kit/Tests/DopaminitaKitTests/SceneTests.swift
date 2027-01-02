@@ -11,6 +11,7 @@ struct SceneTests {
     let store = await store(scene, language)
     switch (scene, store.state) {
     case (.welcome, _): #expect(store.phase == .signedOut)
+    case (.another, _): #expect(store.phase == .another)
     case (.setup, .setup), (.ready, .setup), (.guarding, .guarding), (.waiting, .waiting),
       (.pin, .pin), (.open, .open), (.refused, .waiting), (.rules, .rules), (.alone, .alone):
       #expect(store.phase == .ready)

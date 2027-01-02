@@ -5,8 +5,8 @@ import XCTest
 @MainActor
 final class TourTests: Walk {
   private let look = ProcessInfo.processInfo.environment["LOOK"] ?? "light"
-  /// The light one reads English and the dark one Spanish: that is both.
-  private var language: String { look == "dark" ? "es" : "en" }
+  /// Both are read. Spanish is the longer one, so the small iPhone gets it.
+  private var language: String { look == "light" ? "en" : "es" }
 
   override func setUp() async throws {
     try await super.setUp()
@@ -15,11 +15,33 @@ final class TourTests: Walk {
   }
 
   func testEveryScreen() {
-    Phone("welcome", language: language).picture("\(look)/welcome", with: "welcome-start")
-    for scene in ["setup", "ready", "waiting", "open", "refused", "alone"] {
+    let welcome = Phone("welcome", language: language)
+    welcome.picture("\(look)/welcome", with: "welcome-start")
+    welcome.tap("welcome-start")
+    welcome.picture("\(look)/sign-up")
+    welcome.tap(welcome.app.navigationBars.buttons.firstMatch)
+    welcome.tap("welcome-sign-in")
+    welcome.picture("\(look)/sign-in", with: "email")
+    Phone("another", language: language).picture("\(look)/another", with: "another-sign-out")
+
+    let setup = Phone("setup", language: language)
+    setup.picture("\(look)/setup", with: "lock-bar")
+    setup.open(tab: 1)
+    setup.picture("\(look)/no-apps")
+    setup.open(tab: 2)
+    setup.picture("\(look)/no-guardians")
+    for scene in ["ready", "waiting", "open", "refused", "alone"] {
       Phone(scene, language: language).picture("\(look)/\(scene)", with: "lock-bar")
     }
-    Phone("pin", language: language).picture("\(look)/pin", with: "pin")
+
+    let pin = Phone("pin", language: language)
+    // The first keyboard of a new iPhone takes its time, and until it is there
+    // the screen shows what came before.
+    XCTAssertTrue(
+      pin.app.keyboards.firstMatch.waitForExistence(timeout: 30), "There is no keyboard")
+    pin.picture("\(look)/pin", with: "pin")
+    pin.type(Phone.pin, in: "pin")
+    pin.picture("\(look)/opened", with: "opened-done")
 
     let guarding = Phone("guarding", language: language)
     guarding.picture("\(look)/guarding", with: "lock-bar")

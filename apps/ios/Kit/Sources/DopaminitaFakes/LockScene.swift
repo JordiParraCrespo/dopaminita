@@ -39,6 +39,8 @@ public enum LockScene: String, CaseIterable, Sendable {
   case rules
   /// A day went by.
   case alone
+  /// Somebody else's guardians hold the keys of this phone.
+  case another
 
   /// What the guardians read out in every scene.
   public static let guardiansPin = "4271"
@@ -55,6 +57,11 @@ public enum LockScene: String, CaseIterable, Sendable {
       person: .init(profile: ada, password: "correct-horse"),
       lock: Lock(ownerId: ada.id, now: clock.now, lock: .init(isOn: false)),
       signedInWith: token, clock: { clock.now })
+    if self == .another {
+      memory.snapshot = Snapshot(
+        readAt: clock.now,
+        lock: Lock(ownerId: UUID().uuidString, now: clock.now, lock: .init(isOn: true)))
+    }
     let past = Task {
       do {
         try await play(
@@ -72,7 +79,7 @@ public enum LockScene: String, CaseIterable, Sendable {
   private func play(
     on fake: FakeServer, as phone: Server, _ memory: Memory, _ clock: SceneClock, _ lines: Lines
   ) async throws {
-    guard self != .welcome, self != .setup else { return }
+    guard ![.welcome, .setup, .another].contains(self) else { return }
     let day: Double = 24 * 60
 
     clock.go(back: 3 * day + 40)
@@ -115,7 +122,7 @@ public enum LockScene: String, CaseIterable, Sendable {
     clock.go(back: 0)
 
     switch self {
-    case .welcome, .setup, .ready, .guarding: break
+    case .welcome, .setup, .ready, .guarding, .another: break
     case .waiting:
       clock.go(back: 1)
       _ = try await phone.make(.open([ids[0]], minutes: 30, reason: lines.reasons[2]))

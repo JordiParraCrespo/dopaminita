@@ -48,17 +48,20 @@ private struct AnotherAccountScreen: View {
   @Environment(\.copy) private var copy
 
   var body: some View {
-    VStack(spacing: 14) {
-      PlushClip(.no, size: 200)
-      Text(copy("iphone.another.title")).font(.title2.bold())
-      Text(copy("iphone.another.body")).foregroundStyle(.secondary)
-      Button(copy("settings.signOut")) { Task { await store.signOut() } }
-        .buttonStyle(.glass)
-        .controlSize(.large)
-        .padding(.top, 10)
+    PlushPage(200) { size in
+      VStack(spacing: 14) {
+        PlushClip(.no, size: size)
+        Text(copy("iphone.another.title")).font(.title2.bold())
+        Text(copy("iphone.another.body")).foregroundStyle(.secondary)
+        Button(copy("settings.signOut")) { Task { await store.signOut() } }
+          .buttonStyle(.glass)
+          .controlSize(.large)
+          .padding(.top, 10)
+          .accessibilityIdentifier("another-sign-out")
+      }
+      .multilineTextAlignment(.center)
+      .padding(32)
     }
-    .multilineTextAlignment(.center)
-    .padding(32)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .background { Room(.no) }
   }

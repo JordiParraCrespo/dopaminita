@@ -20,6 +20,7 @@ struct LockBar: View {
           .contentTransition(.symbolEffect(.replace))
         Text(copy.bar(state))
           .lineLimit(1)
+          .minimumScaleFactor(0.8)
           .foregroundStyle(state == .guarding ? .secondary : .primary)
         Spacer(minLength: 8)
         if let until = state.until {
@@ -39,6 +40,12 @@ struct LockBar: View {
     }
     .buttonStyle(.plain)
     .animation(.smooth, value: state)
+    // As tall as the tabs under it, and as they do, it shows itself large to
+    // who reads large text and holds a finger on it.
+    .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+    .accessibilityShowsLargeContentViewer {
+      Label(copy.bar(state), systemImage: symbol(state))
+    }
     .accessibilityIdentifier("lock-bar")
   }
 

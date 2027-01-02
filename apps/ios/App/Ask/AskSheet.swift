@@ -12,6 +12,8 @@ struct AskSheet: View {
   @State private var minutes = Limits.openMinutes[0]
   @State private var reason = ""
   @State private var attempt = Attempt()
+  /// Room for a name, however large the text is.
+  @ScaledMetric private var column = 92.0
 
   init(blockId: String?) {
     _picked = State(initialValue: Set([blockId].compactMap(\.self)))
@@ -52,7 +54,7 @@ struct AskSheet: View {
         Text(copy("lock.ask.nothingLocked")).foregroundStyle(.secondary)
       }
       GlassEffectContainer(spacing: 10) {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 92), spacing: 10)], spacing: 10) {
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: column), spacing: 10)], spacing: 10) {
           ForEach(locked) { block in
             Choice(title: block.name, isOn: picked.contains(block.id)) {
               ServiceTile(block.service, name: block.name, size: 46)

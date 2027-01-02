@@ -156,77 +156,84 @@ struct LinkSheet: View {
   @Environment(\.copy) private var copy
   @Environment(\.dismiss) private var dismiss
   @Environment(\.openURL) private var openURL
+  @Environment(\.dynamicTypeSize) private var textSize
   @State private var isCopied = false
+  @ScaledMetric private var height = 590.0
 
   var body: some View {
     let isNew = !guardian.hasJoined
-    VStack(spacing: 12) {
-      PlushClip(guardian.character, gives: true, size: 170)
-      Text(
-        isNew
-          ? copy("lock.guardians.link.title", ["name": guardian.name])
-          : copy("lock.guardians.link.newTitle", ["name": guardian.name])
-      )
-      .font(.system(.title2, design: .rounded, weight: .bold))
-      Text(
-        isNew
-          ? copy("lock.guardians.link.body", ["date": copy.day(link.expiresAt)])
-          : copy("lock.guardians.link.newBody", ["date": copy.day(link.expiresAt)])
-      )
-      .foregroundStyle(.secondary)
-      GlassEffectContainer(spacing: 10) {
-        VStack(spacing: 10) {
-          Button {
-            openURL(whatsApp(message))
-          } label: {
-            Label {
-              Text(copy("lock.guardians.link.whatsapp"))
-            } icon: {
-              Image("glyph-whatsapp").resizable().scaledToFit().frame(width: 20, height: 20)
-            }
-            .frame(maxWidth: .infinity)
-          }
-          .prominent()
-          HStack(spacing: 10) {
-            ShareLink(item: message) {
-              Label(copy("lock.guardians.link.share"), systemImage: "square.and.arrow.up")
-                .frame(maxWidth: .infinity)
-            }
+    let sideBySide =
+      textSize.isAccessibilitySize
+      ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+    PlushPage(170) { size in
+      VStack(spacing: 12) {
+        PlushClip(guardian.character, gives: true, size: size)
+        Text(
+          isNew
+            ? copy("lock.guardians.link.title", ["name": guardian.name])
+            : copy("lock.guardians.link.newTitle", ["name": guardian.name])
+        )
+        .font(.system(.title2, design: .rounded, weight: .bold))
+        Text(
+          isNew
+            ? copy("lock.guardians.link.body", ["date": copy.day(link.expiresAt)])
+            : copy("lock.guardians.link.newBody", ["date": copy.day(link.expiresAt)])
+        )
+        .foregroundStyle(.secondary)
+        GlassEffectContainer(spacing: 10) {
+          VStack(spacing: 10) {
             Button {
-              // Somebody's key is no business of the other devices, or of tomorrow.
-              UIPasteboard.general.setItems(
-                [[UTType.url.identifier: link.url]],
-                options: [.localOnly: true, .expirationDate: Date(timeIntervalSinceNow: 10 * 60)])
-              isCopied = true
+              openURL(whatsApp(message))
             } label: {
-              Label(
-                isCopied ? copy("lock.guardians.link.copied") : copy("lock.guardians.link.copy"),
-                systemImage: isCopied ? "checkmark" : "doc.on.doc"
-              )
+              Label {
+                Text(copy("lock.guardians.link.whatsapp"))
+              } icon: {
+                Image("glyph-whatsapp").resizable().scaledToFit().frame(width: 20, height: 20)
+              }
               .frame(maxWidth: .infinity)
-              .contentTransition(.symbolEffect(.replace))
             }
-            .accessibilityIdentifier("copy-link")
+            .prominent()
+            sideBySide {
+              ShareLink(item: message) {
+                Label(copy("lock.guardians.link.share"), systemImage: "square.and.arrow.up")
+                  .frame(maxWidth: .infinity)
+              }
+              Button {
+                // Somebody's key is no business of the other devices, or of tomorrow.
+                UIPasteboard.general.setItems(
+                  [[UTType.url.identifier: link.url]],
+                  options: [.localOnly: true, .expirationDate: Date(timeIntervalSinceNow: 10 * 60)])
+                isCopied = true
+              } label: {
+                Label(
+                  isCopied ? copy("lock.guardians.link.copied") : copy("lock.guardians.link.copy"),
+                  systemImage: isCopied ? "checkmark" : "doc.on.doc"
+                )
+                .frame(maxWidth: .infinity)
+                .contentTransition(.symbolEffect(.replace))
+              }
+              .accessibilityIdentifier("copy-link")
+            }
+            .buttonStyle(.glass)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
           }
-          .buttonStyle(.glass)
-          .lineLimit(1)
-          .minimumScaleFactor(0.7)
+          .font(.headline)
+          .controlSize(.extraLarge)
         }
-        .font(.headline)
-        .controlSize(.extraLarge)
+        .padding(.top, 10)
+        if isNew {
+          Text(copy("lock.guardians.link.warning")).font(.footnote).foregroundStyle(.secondary)
+        }
+        Button(copy("lock.guardians.link.done")) { dismiss() }
+          .fontWeight(.semibold)
+          .padding(.top, 6)
+          .accessibilityIdentifier("link-done")
       }
-      .padding(.top, 10)
-      if isNew {
-        Text(copy("lock.guardians.link.warning")).font(.footnote).foregroundStyle(.secondary)
-      }
-      Button(copy("lock.guardians.link.done")) { dismiss() }
-        .fontWeight(.semibold)
-        .padding(.top, 6)
-        .accessibilityIdentifier("link-done")
+      .multilineTextAlignment(.center)
+      .padding(24)
     }
-    .multilineTextAlignment(.center)
-    .padding(24)
-    .presentationDetents([.height(590), .large])
+    .presentationDetents([.height(height), .large])
     .sensoryFeedback(.success, trigger: isCopied)
   }
 

@@ -15,18 +15,22 @@ struct WelcomeScreen: View {
 
   var body: some View {
     VStack(spacing: 0) {
-      Spacer(minLength: 20)
-      PlushClip(.guarding, size: 300)
-      VStack(spacing: 12) {
-        Text(copy("iphone.welcome.title"))
-          .font(.system(.largeTitle, design: .rounded, weight: .bold))
-        Text(isKeeping ? copy("iphone.welcome.stillLocked") : copy("iphone.welcome.body"))
-          .font(.body)
-          .foregroundStyle(.white.opacity(0.78))
+      PlushPage(300) { size in
+        VStack(spacing: 0) {
+          Spacer(minLength: 20)
+          PlushClip(.guarding, size: size)
+          VStack(spacing: 12) {
+            Text(copy("iphone.welcome.title"))
+              .font(.system(.largeTitle, design: .rounded, weight: .bold))
+            Text(isKeeping ? copy("iphone.welcome.stillLocked") : copy("iphone.welcome.body"))
+              .font(.body)
+              .foregroundStyle(.white.opacity(0.78))
+          }
+          .multilineTextAlignment(.center)
+          .padding(.horizontal, 12)
+          Spacer(minLength: 28)
+        }
       }
-      .multilineTextAlignment(.center)
-      .padding(.horizontal, 12)
-      Spacer(minLength: 28)
       buttons
     }
     .padding(.horizontal, 24)
