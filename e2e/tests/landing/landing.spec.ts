@@ -60,7 +60,10 @@ test('every link of the page leads somewhere', async ({ page }) => {
 test('who is asked changes, and the title is read with one of them', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Want Instagram? Ask your mum.');
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toHaveText('Want Instagram? Ask your mum.');
+  // What CSS writes is read out too, unless it is hidden.
+  await expect(title).toHaveAccessibleName('Want Instagram? Ask your mum.');
   // With less motion, mum stays.
   const words = page.getByRole('heading', { level: 1 }).locator('[data-word]');
   await expect(words).toHaveCount(3);

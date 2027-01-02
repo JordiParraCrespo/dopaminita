@@ -24,7 +24,7 @@ const { hero } = copy;
         <span style="--turn:0">{hero.title.mum}</span>
         {
           Object.values(hero.title.others).map((who, index) => (
-            <span data-word={who} style={`--turn:${index + 1}`} />
+            <span aria-hidden="true" data-word={who} style={`--turn:${index + 1}`} />
           ))
         }
       </span>
