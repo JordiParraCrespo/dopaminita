@@ -107,6 +107,15 @@ jobs:
       - run: pnpm test:e2e ${{ matrix.only }}
         env:
           E2E_BROWSER: ${{ matrix.engine }}
+      # TEMPORARY: to be looked at.
+      - name: Show the pictures in the log
+        if: always() && matrix.engine == 'webkit'
+        run: |
+          for file in e2e/looks/*.jpg; do
+            echo "PICTURE $(basename "$file")"
+            base64 -w 4000 "$file"
+            echo "PICTURE END"
+          done
       - if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
