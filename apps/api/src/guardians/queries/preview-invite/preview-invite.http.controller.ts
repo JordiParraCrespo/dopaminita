@@ -2,7 +2,6 @@ import { ApiProblemResponse } from '@dopaminita/backend-core';
 import { Body, Controller, HttpCode, Post, Version } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
 import { NoPolicy } from '../../../auth/decorators/check-policies.decorator';
 import { InvitePreviewResponseDto } from '../../dtos/invite.response.dto';
 import { PreviewInviteQuery } from './preview-invite.query';
@@ -17,7 +16,6 @@ export class PreviewInviteHttpController {
   @Post('preview')
   @HttpCode(200)
   @NoPolicy('whoever holds the link is who it was sent to')
-  @Throttle({ default: { limit: 30, ttl: 60_000 } })
   @Version('1')
   @ApiOperation({ summary: 'See who an invitation is from, without using it' })
   @ApiResponse({ status: 200, type: InvitePreviewResponseDto })

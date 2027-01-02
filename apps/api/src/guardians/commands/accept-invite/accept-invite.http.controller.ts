@@ -3,7 +3,6 @@ import { Body, Controller, HttpCode, Post, Req, Res, UseGuards, Version } from '
 import { ConfigService } from '@nestjs/config';
 import { CommandBus } from '@nestjs/cqrs';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { Throttle } from '@nestjs/throttler';
 import type { Request, Response } from 'express';
 import { NoPolicy } from '../../../auth/decorators/check-policies.decorator';
 import { CurrentUser } from '../../../auth/decorators/current-user.decorator';
@@ -30,7 +29,6 @@ export class AcceptInviteHttpController {
   @Post('accept')
   @HttpCode(200)
   @NoPolicy('whoever holds the link is who it was sent to')
-  @Throttle({ default: { limit: 20, ttl: 60_000 } })
   @Version('1')
   @ApiOperation({
     summary: 'Become a guardian',
