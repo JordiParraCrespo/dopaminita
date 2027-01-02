@@ -1,7 +1,6 @@
 import {
   Avatar,
   AvatarFallback,
-  AvatarImage,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -9,27 +8,21 @@ import {
   DropdownMenuTrigger,
   IconButton,
 } from '@dopaminita/design-system-web';
-import { LogOut } from '@dopaminita/design-system-web/icons';
+import { ExternalLink, LogOut, Settings } from '@dopaminita/design-system-web/icons';
 import { useMyProfile } from '@dopaminita/frontend-consumer/react';
 import { useLogout } from '@dopaminita/frontend-core/react';
 import { useTranslation } from 'react-i18next';
 import { Person } from '@/features/profile/components/person';
-import { useCurrentWindow } from '@/features/profile/hooks/use-current-window';
-import { MENU } from '@/lib/nav';
+import { LINKS } from '@/lib/nav';
 import { broadcast } from '@/runtime/messaging';
 
-/**
- * The account button in a page's header: who is signed in, where else to go,
- * and the way out. Signing out tells the other open pages, whose gates then
- * fall back to the sign-in screen.
- */
+/** Who is signed in, where else to go, and the way out. */
 export function AccountMenu() {
   const { t } = useTranslation();
   const { data: user } = useMyProfile();
   // The broadcast is the hook's, not `mutate`'s: signing out unmounts this
-  // component before a `mutate` callback could run (see `SignInScreen`).
+  // component before a `mutate` callback could run (see `SignIn`).
   const logout = useLogout({ onSuccess: () => void broadcast('session/changed') });
-  const windowId = useCurrentWindow();
 
   return (
     <DropdownMenu>
@@ -38,30 +31,27 @@ export function AccountMenu() {
           <IconButton variant="ghost" size="default" aria-label={t('extension.nav.account')} />
         }
       >
-        <Avatar size="sm">
-          {user?.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+        <Avatar className="size-9">
           <AvatarFallback>{user?.initials ?? ''}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-        {user && (
+        {user ? (
           <>
             <div className="px-2 py-1.5">
               <Person user={user} />
             </div>
             <DropdownMenuSeparator />
           </>
-        )}
-        {MENU.map((item) => (
-          <DropdownMenuItem
-            key={item.labelKey}
-            disabled={windowId === undefined}
-            onClick={() => windowId !== undefined && void item.go(windowId)}
-          >
-            <item.icon className="size-4" />
-            {t(`extension.nav.${item.labelKey}`)}
-          </DropdownMenuItem>
-        ))}
+        ) : null}
+        <DropdownMenuItem onClick={() => void LINKS.app()}>
+          <ExternalLink className="size-4" />
+          {t('extension.nav.openApp')}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => void LINKS.settings()}>
+          <Settings className="size-4" />
+          {t('extension.nav.settings')}
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={logout.isPending} onClick={() => logout.mutate()}>
           <LogOut className="size-4" />

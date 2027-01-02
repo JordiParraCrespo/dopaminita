@@ -1,32 +1,18 @@
-import { ExternalLink, PanelRight, Settings } from '@dopaminita/design-system-web/icons';
-import { openOptions, openSidePanel, openUrl, SHORTCUTS_URL } from '@/runtime/tabs';
-import { webAppUrl } from './auth-client';
+import { webAppUrl } from '@/runtime/env';
+import { aboutUrl, openOptions, openUrl, SHORTCUTS_URL } from '@/runtime/tabs';
 
 /**
- * Where the extension can send someone, in one list. The account menu draws
- * `MENU`; the screens that link out (sign-up, a forgotten password, the
- * shortcut settings) take the rest from `LINKS`.
- *
- * Each destination is a function, not a URL: an extension cannot navigate an
- * `<a>` to its side panel or to chrome://, so "going" somewhere is a call.
+ * Where the extension can send someone. Each is a function and not a URL: an
+ * `<a>` cannot go to chrome://, and a popup that is left closes.
  */
 export const LINKS = {
-  workspace: () => openUrl(`${webAppUrl}/dashboard`),
+  app: () => openUrl(`${webAppUrl}/home`),
   register: () => openUrl(`${webAppUrl}/register`),
   forgotPassword: () => openUrl(`${webAppUrl}/forgot-password`),
   shortcuts: () => openUrl(SHORTCUTS_URL),
   settings: () => openOptions(),
+  incognito: () => openUrl(aboutUrl()),
 };
 
-export interface MenuItem {
-  labelKey: 'openSidePanel' | 'openWorkspace' | 'settings';
-  icon: typeof Settings;
-  /** `windowId` is the window the click came from — the side panel opens in it. */
-  go: (windowId: number) => Promise<void>;
-}
-
-export const MENU: readonly MenuItem[] = [
-  { labelKey: 'openSidePanel', icon: PanelRight, go: (windowId) => openSidePanel(windowId) },
-  { labelKey: 'openWorkspace', icon: ExternalLink, go: () => LINKS.workspace() },
-  { labelKey: 'settings', icon: Settings, go: () => LINKS.settings() },
-];
+/** The page where a guardian answers, which is on the web and not in here. */
+export const guardianPageUrl = (guardianId: string) => `${webAppUrl}/g/${guardianId}`;

@@ -1,3 +1,5 @@
+import { SERVICES } from '@dopaminita/shared/constants/lock';
+
 /**
  * The extension's manifest, as code.
  *
@@ -9,21 +11,22 @@
  * `package.json`, the API origin from the root `.env`, and `manifest.spec.ts`
  * holds the permission list to what the code actually uses.
  *
- * The permissions are the least that makes the product work:
+ * The permissions are the least that puts a site to sleep:
  *
- * - Host access to the API's origin only, which is what lets the session
- *   cookie ride along (Chrome treats a request to a host the extension holds
- *   permission for as same-site). No website: the install prompt asks for
- *   access to none.
- * - `storage` and `sidePanel` for what they say.
- *
- * An extension built on this one adds what its feature needs, and no more:
- * `activeTab` + `scripting` to read a page the person invoked it on, rather
- * than host access to every site; an `optional_permissions` entry requested
- * inside the click that needs it, rather than one every install asks for.
+ * - `declarativeNetRequest` blocks, by rules Chrome keeps and applies itself:
+ *   no request passes through this code.
+ * - Host access to the API's origin, which is what lets the session cookie
+ *   ride along (Chrome treats a request to a host the extension holds
+ *   permission for as same-site), and to the sites of the services the product
+ *   knows. Without it Chrome shows its own error page there instead of ours,
+ *   and there is nowhere to type the PIN. A site the person adds by hand is
+ *   asked for when they say so (`optional_host_permissions`).
+ * - `alarms` to put a site back to sleep with every page closed, `storage` to
+ *   remember the lock until then, and `notifications` to say that a guardian
+ *   answered.
  *
  * Every string a person reads is a `__MSG_*__` reference into `_locales/`,
- * which the build writes from `@dopaminita/translations` (`extension.manifest`).
+ * which the build writes from `@dopaminita/translations` (`extension.chrome`).
  */
 export interface ManifestInput {
   /** `package.json` version; Chrome wants one to four dot-separated integers. */
@@ -43,6 +46,10 @@ export const ICON_SIZES = [16, 32, 48, 128] as const;
 
 const icons = Object.fromEntries(ICON_SIZES.map((size) => [size, `icons/icon-${size}.png`]));
 
+const serviceSites = Object.values(SERVICES).flatMap(({ domains }) =>
+  domains.map((domain) => `*://*.${domain}/*`),
+);
+
 export function defineManifest(input: ManifestInput): chrome.runtime.ManifestV3 {
   const apiOrigin = new URL(input.apiUrl).origin;
 
@@ -53,29 +60,32 @@ export function defineManifest(input: ManifestInput): chrome.runtime.ManifestV3 
     description: '__MSG_extDescription__',
     default_locale: 'en',
     version: input.version,
-    // `sidePanel.open()` and a service worker kept alive by its WebSocket both
-    // arrived in 116.
-    minimum_chrome_version: '116',
+    // An alarm every half a minute, which is what waiting for an answer takes,
+    // arrived in 120.
+    minimum_chrome_version: '120',
     icons,
     action: {
       default_title: '__MSG_extName__',
       default_popup: 'popup.html',
       default_icon: icons,
     },
-    side_panel: { default_path: 'sidepanel.html' },
     options_ui: { page: 'options.html', open_in_tab: true },
     background: { service_worker: 'background.js', type: 'module' },
-    permissions: ['sidePanel', 'storage'],
-    host_permissions: [`${apiOrigin}/*`],
+    permissions: ['alarms', 'declarativeNetRequest', 'notifications', 'storage'],
+    host_permissions: [`${apiOrigin}/*`, ...serviceSites],
+    optional_host_permissions: ['*://*/*'],
+    // Chrome only answers a site with a page of ours that the site may open.
+    web_accessible_resources: [{ resources: ['asleep.html'], matches: ['*://*/*'] }],
     commands: {
       _execute_action: {
-        suggested_key: { default: 'Alt+Shift+F' },
+        suggested_key: { default: 'Alt+Shift+D' },
       },
     },
-    // MV3's default, written out so a change to it is a reviewed diff: no
-    // inline script, no eval, no remote code — every script is in the package.
+    // No inline script, no eval, no remote code: every script is in the
+    // package. And no frame: the asleep page is open to every site, and a site
+    // that drew it under its own buttons could have a guardian asked.
     content_security_policy: {
-      extension_pages: "script-src 'self'; object-src 'self'",
+      extension_pages: "script-src 'self'; object-src 'self'; frame-ancestors 'none'",
     },
     ...(input.publicKey ? { key: input.publicKey } : {}),
   };

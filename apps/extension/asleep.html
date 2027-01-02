@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- No title: it is the site's name, which the page knows. -->
+    <link rel="icon" href="/icons/icon-32.png" />
+    <!-- The theme before first paint, from a file: the extension's CSP admits
+         no inline script (see public/theme-init.js). -->
+    <script src="/theme-init.js"></script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/entrypoints/asleep.tsx"></script>
+  </body>
+</html>

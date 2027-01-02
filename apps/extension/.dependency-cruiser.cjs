@@ -22,39 +22,24 @@ module.exports = {
     {
       name: 'runtime-is-the-floor',
       comment:
-        'src/runtime/ is the only code that touches chrome.*, and everything else builds on it. It renders nothing and knows no page, worker or script above it.',
+        'src/runtime/ is the only code that touches chrome.*, and everything else builds on it. It renders nothing and knows no page or worker above it.',
       severity: 'error',
       from: { path: '^src/runtime/' },
       to: {
-        path: ['^src/(background|content|entrypoints|features|lib|providers)/', ...REACT],
+        path: ['^src/(background|entrypoints|features|lib|providers)/', ...REACT],
         dependencyTypesNot: ['type-only'],
       },
     },
     {
       name: 'worker-holds-no-pages',
       comment:
-        'The service worker has no DOM and runs no React. It builds on the runtime alone; a page, a feature or the kernel in its bundle would be code that cannot run there.',
+        "The service worker has no DOM and runs no React. It builds on the runtime, the generated API client and what a lock means (the product package's light entry); a page, a feature or the kernel in its bundle would be code that cannot run there.",
       severity: 'error',
       from: { path: '^src/background/' },
       to: {
         path: [
-          '^src/(content|entrypoints|features|lib|providers)/',
-          'packages/frontend/',
-          ...REACT,
-        ],
-        dependencyTypesNot: ['type-only'],
-      },
-    },
-    {
-      name: 'content-script-stays-small',
-      comment:
-        "The content script is injected into somebody else's page: the runtime and its own modules, nothing heavier.",
-      severity: 'error',
-      from: { path: '^src/content/' },
-      to: {
-        path: [
-          '^src/(background|entrypoints|features|lib|providers)/',
-          'packages/frontend/',
+          '^src/(entrypoints|features|lib|providers)/',
+          'packages/frontend/(?!api-client/|consumer/(src|dist)/lock\\.)',
           ...REACT,
         ],
         dependencyTypesNot: ['type-only'],
@@ -63,10 +48,10 @@ module.exports = {
     {
       name: 'pages-ask-the-worker',
       comment:
-        "A page never imports the worker's or the content script's modules: it asks them, through the protocol in src/runtime/protocol.ts.",
+        "A page never imports the worker's modules: it asks it, through the protocol in src/runtime/protocol.ts.",
       severity: 'error',
       from: { path: '^src/(entrypoints|features|lib|providers)/' },
-      to: { path: '^src/(background|content)/', dependencyTypesNot: ['type-only'] },
+      to: { path: '^src/background/', dependencyTypesNot: ['type-only'] },
     },
   ],
 };

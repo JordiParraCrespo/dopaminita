@@ -2,6 +2,7 @@ import { sharedClientPlugins, toAuthSession, unwrap } from '@dopaminita/auth/cli
 import type { IAuthClient } from '@dopaminita/frontend-core';
 import { TwoFactorRequiredError } from '@dopaminita/frontend-core/react';
 import { createAuthClient } from 'better-auth/react';
+import { apiBaseUrl, webAppUrl } from '@/runtime/env';
 
 /**
  * Better Auth from an extension page.
@@ -15,14 +16,9 @@ import { createAuthClient } from 'better-auth/react';
  * its trusted origins.
  *
  * Every extension page shares the browser's cookie jar, so a sign-in in the
- * popup is a sign-in in the side panel and the options page; `session/changed`
- * tells the open ones to look again.
+ * popup is a sign-in on the asleep page too; `session/changed` tells the open
+ * ones to look again.
  */
-export const apiBaseUrl = import.meta.env.EXTENSION_PUBLIC_API_URL || 'http://localhost:3001';
-
-/** The web app, where the flows an extension has no screen for live: sign-up, password reset. */
-export const webAppUrl = import.meta.env.EXTENSION_PUBLIC_WEB_URL || 'http://localhost:3000';
-
 export const authClient = createAuthClient({
   baseURL: `${apiBaseUrl}/api/auth`,
   // The shared plugin set (additional user fields, admin, two-factor,

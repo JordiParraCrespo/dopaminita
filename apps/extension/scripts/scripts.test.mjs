@@ -1,13 +1,15 @@
 /**
  * The build's own tools. What breaks if these fail: the store rejects the
  * package as a corrupt archive; the dev reloader's handshake is refused and
- * nothing reloads; the id printed for the API is not the id Chrome assigns.
+ * nothing reloads; the id printed for the API is not the id Chrome assigns; a
+ * version the store refused is marked as released.
  */
 import assert from 'node:assert/strict';
 import { createHash, generateKeyPairSync } from 'node:crypto';
 import { test } from 'node:test';
 import { inflateRawSync } from 'node:zlib';
 import { extensionId } from './keygen.mjs';
+import { publish } from './publish.mjs';
 import { acceptKey, textFrame } from './reload-server.mjs';
 import { zip } from './zip.mjs';
 
@@ -66,4 +68,90 @@ test("keygen: the id is Chrome's — SHA-256 of the key, first 32 hex digits map
   assert.match(id, /^[a-p]{32}$/);
   const hex = createHash('sha256').update(der).digest('hex');
   assert.equal(id.charCodeAt(0) - 97, Number.parseInt(hex[0], 16));
+});
+
+const SETTINGS = {
+  CWS_PUBLISHER_ID: 'publisher',
+  CWS_EXTENSION_ID: 'item',
+  CWS_CLIENT_ID: 'client',
+  CWS_CLIENT_SECRET: 'secret',
+  CWS_REFRESH_TOKEN: 'refresh',
+};
+
+/** The store, giving these answers in turn. */
+function store(...answers) {
+  const calls = [];
+  const fetch = async (url, { method = 'GET', headers, body } = {}) => {
+    calls.push({ call: `${method} ${url}`, headers, body });
+    const { status = 200, ...json } = answers.shift();
+    return new Response(JSON.stringify(json), { status });
+  };
+  return { calls, send: (env = SETTINGS) => publish('zip', { env, fetch, pause: 0 }) };
+}
+const ITEM = 'v2/publishers/publisher/items/item';
+const HOST = 'https://chromewebstore.googleapis.com';
+
+test('publish: signs in, uploads, and submits it for review', async () => {
+  const { calls, send } = store(
+    { access_token: 'token' },
+    { uploadState: 'SUCCEEDED' },
+    { state: 'PENDING_REVIEW' },
+  );
+  assert.equal(await send(), 'submitted: PENDING_REVIEW');
+  assert.deepEqual(
+    calls.map(({ call }) => call),
+    [
+      'POST https://oauth2.googleapis.com/token',
+      `POST ${HOST}/upload/${ITEM}:upload`,
+      `POST ${HOST}/${ITEM}:publish`,
+    ],
+  );
+  assert.equal(calls[1].body, 'zip');
+  assert.equal(calls[1].headers.authorization, 'Bearer token');
+});
+
+test('publish: waits for a slow upload, and passes on what the store warns about', async () => {
+  const { send } = store(
+    { access_token: 'token' },
+    { uploadState: 'IN_PROGRESS' },
+    { lastAsyncUploadState: 'IN_PROGRESS' },
+    { lastAsyncUploadState: 'SUCCEEDED' },
+    {
+      state: 'PENDING_REVIEW',
+      warningInfo: { warnings: [{ reason: 'HOSTS', description: 'asks for many sites' }] },
+    },
+  );
+  assert.equal(await send(), 'submitted: PENDING_REVIEW\nwarning: HOSTS, asks for many sites');
+});
+
+test('publish: fails, and submits nothing, when the store does not take the package', async () => {
+  const refused = store({ access_token: 'token' }, { uploadState: 'FAILED' });
+  await assert.rejects(refused.send(), /upload: FAILED/);
+  assert.equal(refused.calls.length, 2);
+
+  const lost = store(
+    { access_token: 'token' },
+    { uploadState: 'IN_PROGRESS' },
+    { lastAsyncUploadState: 'NOT_FOUND' },
+  );
+  await assert.rejects(lost.send(), /upload: NOT_FOUND/);
+
+  const expired = store({ status: 400, error: 'invalid_grant' });
+  await assert.rejects(expired.send(), /sign-in: 400 .*invalid_grant/);
+
+  const turnedDown = store(
+    { access_token: 'token' },
+    { uploadState: 'SUCCEEDED' },
+    { status: 400, error: { message: 'privacy policy is missing' } },
+  );
+  await assert.rejects(turnedDown.send(), /publish: 400 .*privacy policy/);
+});
+
+test('publish: names every setting that is missing before it calls anybody', async () => {
+  const { calls, send } = store();
+  await assert.rejects(
+    send({ ...SETTINGS, CWS_CLIENT_ID: '', CWS_REFRESH_TOKEN: undefined }),
+    /missing CWS_CLIENT_ID, CWS_REFRESH_TOKEN/,
+  );
+  assert.equal(calls.length, 0);
 });

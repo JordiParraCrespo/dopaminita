@@ -69,22 +69,9 @@ export async function send<K extends MessageType>(
   return unwrap(reply, type);
 }
 
-/** Ask the content script in one tab, for an extension that has one. It has to have been injected first. */
-export async function sendToTab<K extends MessageType>(
-  tabId: number,
-  type: K,
-  ...args: Args<K>
-): Promise<ResponseOf<K>> {
-  const reply = (await chrome.tabs.sendMessage(tabId, envelope(type, args))) as
-    | Reply<K>
-    | undefined;
-  return unwrap(reply, type);
-}
-
 /**
  * Tell every other open context, expecting no answer. Nobody answering is
- * normal — the side panel is usually closed, and the worker hears a page's
- * broadcast without a handler for it — so that failure is quiet.
+ * normal: most of the time one page is open and no other. That failure is quiet.
  */
 export async function broadcast<K extends MessageType>(type: K, ...args: Args<K>): Promise<void> {
   try {

@@ -226,39 +226,59 @@
     "chrome": {
       "extName": "Dopaminita",
       "extShortName": "Dopaminita",
-      "extDescription": "Tu cuenta de Dopaminita, a un clic desde cualquier pestaña."
+      "extDescription": "Duerme las webs que se comen tu día. Solo el PIN de un amigo las despierta.",
+      "saidYes": "$1 ha dicho que sí",
+      "saidYesBody": "Pídele el PIN a $1 y escríbelo.",
+      "saidNo": "$1 ha dicho que no"
     },
     "signIn": {
       "title": "Inicia sesión en Dopaminita",
-      "description": "Usa tu cuenta de Dopaminita para llegar a tu espacio de trabajo desde cualquier pestaña.",
-      "noAccount": "¿Eres nuevo en Dopaminita?",
-      "createAccount": "Crea una cuenta"
+      "description": "Con la cuenta que cuidan tus guardianes."
     },
-    "account": {
-      "title": "Tu cuenta",
-      "connectedTo": "Conectado a {{host}}",
-      "loadError": "Dopaminita no ha podido cargar tu cuenta.",
-      "retry": "Volver a intentarlo"
+    "asleep": {
+      "title": "{{site}} duerme",
+      "body": "Tus guardianes tienen la llave. Con un PIN de cualquiera de ellos se despierta un rato.",
+      "signedOut": "Tus guardianes tienen la llave. Inicia sesión para pedirles un PIN.",
+      "awakeTitle": "{{site}} se ha despertado",
+      "awakeUntil": "Hasta las {{time}}. Luego vuelve a dormir.",
+      "awakeBody": "Ahora mismo nada hace que duerma.",
+      "goIn": "Ir a {{site}}",
+      "unknownTitle": "Aquí no duerme nadie",
+      "unknownBody": "Esta no es una de las webs que quieres lejos.",
+      "failed": "Dopaminita no ha podido cargar tu candado."
+    },
+    "another": {
+      "title": "Este Chrome tiene otros guardianes",
+      "body": "Lo cerró otra cuenta, y una segunda no lo abre. Inicia sesión con la primera para pedir un PIN."
+    },
+    "popup": {
+      "setup": "Todavía no duerme nada. Elige qué quieres lejos y quién tiene la llave.",
+      "setupButton": "Terminar de prepararlo"
+    },
+    "doorways": {
+      "noAccess": "En {{sites}} ves un error en vez de verme a mí.",
+      "allow": "Déjame entrar",
+      "incognito": "El modo incógnito no está vigilado. Activa «Permitir en modo Incógnito» en la página que se abre.",
+      "guard": "Vigilarlo"
     },
     "nav": {
       "account": "Cuenta",
-      "openSidePanel": "Abrir el panel lateral",
-      "openWorkspace": "Abrir Dopaminita",
+      "openApp": "Abrir Dopaminita",
       "settings": "Ajustes",
       "signOut": "Cerrar sesión"
     },
     "options": {
       "title": "Ajustes",
-      "description": "Cómo se comporta Dopaminita en este navegador.",
       "accountTitle": "Cuenta",
-      "appearanceTitle": "Apariencia",
+      "stays": "Tus webs siguen durmiendo aunque cierres sesión.",
+      "appearanceTitle": "Aspecto",
       "theme": "Tema",
       "language": "Idioma",
       "shortcutsTitle": "Atajo de teclado",
       "shortcutsDescription": "Abre Dopaminita desde cualquier pestaña con <kbd>{{open}}</kbd>.",
       "manageShortcuts": "Cambiar el atajo",
       "privacyTitle": "Privacidad",
-      "privacyDescription": "Dopaminita solo se comunica con tu servidor de Dopaminita, para iniciar tu sesión y cargar tu cuenta. No pide a Chrome acceso a ningún sitio web ni lee las páginas que visitas.",
+      "privacyDescription": "Dopaminita le da a Chrome la lista de webs que quieres lejos, y es Chrome quien las duerme. No lee las páginas que visitas y no le cuenta a nadie cuáles has intentado abrir. Solo habla con tu servidor de Dopaminita.",
       "version": "Versión {{version}}"
     }
   },

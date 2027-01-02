@@ -4,8 +4,8 @@ import { SettingsCard } from '@/features/user-settings/components/settings-card'
 
 /**
  * Theme and language for this browser. Both are stored in the extension
- * origin's `localStorage`, which every extension page shares, so the popup
- * and the side panel open in what was picked here.
+ * origin's `localStorage`, which every extension page shares, so the others
+ * open in what was picked here.
  */
 export function Appearance() {
   const { t } = useTranslation();

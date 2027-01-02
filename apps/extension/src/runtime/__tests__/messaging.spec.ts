@@ -20,7 +20,7 @@ describe('messaging', () => {
   });
 
   it('carries a message to the context that answers it and the answer back', async () => {
-    fake.as('sidepanel');
+    fake.as('options');
     const handler = vi.fn(async () => undefined);
     listen({ 'session/changed': handler });
 
@@ -57,7 +57,7 @@ describe('messaging', () => {
   it('leaves a message it has no handler for to the context that has one', async () => {
     fake.as('worker');
     listen({});
-    fake.as('sidepanel');
+    fake.as('options');
     listen({ 'session/changed': async () => undefined });
 
     fake.as('popup');
