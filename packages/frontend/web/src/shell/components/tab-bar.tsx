@@ -13,10 +13,10 @@ export function TabBar({ label, items }: { label: string; items: readonly NavIte
         <Link
           key={to}
           to={to}
-          className="relative flex h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-full text-ink-600 transition-colors aria-[current=page]:bg-surface-knob aria-[current=page]:text-ink-900"
+          className="relative flex h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full text-ink-600 transition-colors aria-[current=page]:bg-surface-knob aria-[current=page]:text-ink-900"
         >
           <Icon className="size-5" strokeWidth={1.9} aria-hidden="true" />
-          <span className="max-w-full truncate px-1 text-[10.5px] leading-none font-medium">
+          <span className="max-w-full truncate px-1 text-[10.5px] leading-tight font-medium">
             {name}
           </span>
           {hasNews ? <NewsDot /> : null}
