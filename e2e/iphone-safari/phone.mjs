@@ -15,6 +15,18 @@ async function note(name) {
   }
 }
 
+// An account made from here, should the app's own form not make one.
+note('no-account').then(async () => {
+  const [email, password] = (await note('real-owner')).split(' ');
+  const made = await fetch(`${WEB}/api/auth/sign-up/email`, {
+    method: 'POST',
+    headers: { origin: WEB, 'content-type': 'application/json' },
+    body: JSON.stringify({ email, password, name: 'Alex', firstName: 'Alex', lastName: 'User' }),
+  });
+  say('made an account', made.status);
+  writeFileSync(`${folder}/real-account`, 'yes');
+});
+
 // The link that the app copied, as whoever pastes it gets it.
 await note('copied');
 let pasted = '';

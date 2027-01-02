@@ -46,30 +46,60 @@ final class RealTests: Walk {
     XCTFail("\(service) was not added")
   }
 
+  /// Letter by letter, as a thumb does it. What XCTest types at once into a new
+  /// password does not arrive: iOS has an offer of its own over the field.
+  private func thumb(_ text: String, on phone: Phone) {
+    for letter in text {
+      let key = phone.app.keyboards.keys[String(letter)].firstMatch
+      guard key.waitForExistence(timeout: 5) else { return XCTFail("There is no key \(letter)") }
+      key.tap()
+    }
+  }
+
+  private func signUp(_ email: String, _ password: String, on phone: Phone) {
+    phone.tap("welcome-start")
+    // The return key leads from each field to the next.
+    phone.tap(phone.app.textFields["First name"].firstMatch)
+    for text in ["Alex\n", "User\n", email + "\n"] { phone.app.typeText(text) }
+    let secret = phone.app.secureTextFields.firstMatch
+    let isThere = (secret.value(forKey: "hasKeyboardFocus") as? Bool) == true
+    XCTAssertTrue(isThere, "The return key did not lead to the password")
+    if !isThere { phone.tap(secret) }
+    Thread.sleep(forTimeInterval: 2)
+    Phone.picture("real/01-signing-up")
+    write(phone.app.debugDescription, to: "tree-new-password.txt")
+    thumb(password, on: phone)
+    Phone.picture("real/01-typed")
+    let create = phone.app.buttons["Create account"].firstMatch
+    if !create.wait(for: \.isEnabled, toEqual: true, timeout: 5) {
+      XCTFail("The thumb's password did not arrive")
+      write(phone.app.debugDescription, to: "tree-typed.txt")
+      write(phone.home.debugDescription, to: "tree-around-typed.txt")
+      secret.typeText(password)
+    }
+    phone.tap(create)
+  }
+
   func testTheWholeOfIt() throws {
     let email = "app-\(Int(Date().timeIntervalSince1970))@e2e.dopaminita.test"
-    let password = "Sup3rSecret!Pass"
+    let password = "correcthorse"
     let phone = Phone(nil)
-    phone.tap("welcome-start")
-    for (field, text) in [("First name", "Alex"), ("Last name", "User"), ("Email", email)] {
-      phone.tap(phone.app.textFields[field].firstMatch)
-      phone.app.textFields[field].firstMatch.typeText(text)
-    }
-    let secret = phone.app.secureTextFields.firstMatch
-    phone.tap(secret)
-    Thread.sleep(forTimeInterval: 1)
-    Phone.picture("real/01-signing-up")
-    for owner in [phone.app, phone.home] {
-      let own = owner.buttons
-        .matching(NSPredicate(format: "label CONTAINS[c] 'own password'")).firstMatch
-      if own.exists { own.tap() }
-    }
-    secret.typeText(password)
-    Phone.picture("real/01-typed")
-    phone.tap(button: "Create account")
+    signUp(email, password, on: phone)
     phone.keepsNoPassword()
     write("\(email) \(password)", to: "real-owner")
     Phone.picture("real/02-signed-up")
+    if !phone["allow-screen-time"].waitForExistence(timeout: 15) {
+      XCTFail("There is no new account")
+      write(phone.app.debugDescription, to: "tree-not-signed-up.txt")
+      write("yes", to: "no-account")
+      XCTAssertNotNil(waits(for: "real-account"))
+      phone.tap(button: "Close")
+      phone.tap("welcome-sign-in")
+      phone.type(email, in: "email")
+      phone.type(password, in: "password")
+      phone.tap("sign-in")
+      phone.keepsNoPassword()
+    }
 
     phone.tap("allow-screen-time")
     allowsWhateverIsAsked(phone)
