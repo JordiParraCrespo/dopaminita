@@ -42,13 +42,13 @@
     "check:hooks": "node --test .agents/hooks/git-guard.test.mjs"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
-    "@commitlint/cli": "^21.2.4",
-    "@commitlint/config-conventional": "^21.2.4",
-    "@shadcn/lint": "0.2.3",
-    "oxlint": "1.90.0",
-    "turbo": "^2.11.10",
-    "typescript": "^6.0.3"
+    "@biomejs/biome": "^2.6.12",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@shadcn/lint": "0.2.5",
+    "oxlint": "1.100.0",
+    "turbo": "^2.11.18",
+    "typescript": "^7.1.2"
   },
   "pnpm": {
     "overrides": {

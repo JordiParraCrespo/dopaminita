@@ -27,11 +27,11 @@
   },
   "dependencies": {
     "@dopaminita/shared": "workspace:*",
-    "better-auth": "^1.7.14"
+    "better-auth": "^1.7.32"
   },
   "devDependencies": {
     "@dopaminita/tsconfig": "workspace:^",
-    "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

@@ -21,22 +21,22 @@
     "arch": "depcruise src --config .dependency-cruiser.cjs"
   },
   "dependencies": {
-    "@casl/ability": "^7.1.1",
+    "@casl/ability": "^7.1.4",
     "@dopaminita/backend-core": "workspace:*",
     "@dopaminita/shared": "workspace:*",
-    "@nestjs/common": "^12.3.2",
-    "@nestjs/core": "^12.3.2"
+    "@nestjs/common": "^12.8.0",
+    "@nestjs/core": "^12.8.0"
   },
   "peerDependencies": {
-    "typeorm": "^1.1.2"
+    "typeorm": "^1.1.4"
   },
   "devDependencies": {
     "@dopaminita/tsconfig": "workspace:^",
-    "dependency-cruiser": "^18.7.0",
+    "dependency-cruiser": "^18.9.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
-    "typeorm": "^1.1.2",
-    "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "typeorm": "^1.1.4",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
