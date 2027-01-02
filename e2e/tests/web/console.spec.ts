@@ -16,7 +16,7 @@ const NO_NEWS = /was preloaded using link preload but not used/;
 function listen(page: Page, said: string[]) {
   page.on('console', (message) => {
     if (!['error', 'warning'].includes(message.type()) || NO_NEWS.test(message.text())) return;
-    said.push(`${page.url()}: ${message.text()}`);
+    said.push(`${page.url()}: ${message.text()} (${message.location().url})`);
   });
   page.on('pageerror', (error) => said.push(`${page.url()}: ${error.message}`));
 }
