@@ -104,30 +104,10 @@ jobs:
       - run: pnpm docker:dev
       - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
       - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps ${{ matrix.engine }}
-      # TEMPORARY: what needed a second try in Safari, and why.
-      - name: What needed a second try
-        if: matrix.engine == 'webkit'
-        continue-on-error: true
-        timeout-minutes: 7
-        env:
-          E2E_BROWSER: webkit
-        run: |
-          pnpm --filter @dopaminita/e2e exec playwright test --project=web --retries=0 \
-            --repeat-each=4 --reporter=line --output=test-results-again \
-            lock.spec.ts:10 lock.spec.ts:62 guardian.spec.ts:84
       - run: pnpm test:e2e ${{ matrix.only }}
         timeout-minutes: 8
         env:
           E2E_BROWSER: ${{ matrix.engine }}
-      # TEMPORARY: to be looked at.
-      - name: Show the pictures in the log
-        if: always() && matrix.engine == 'webkit'
-        run: |
-          find e2e/test-results-again e2e/test-results -name '*.png' | while read -r file; do
-            echo "PICTURE $(echo "$file" | tr '/ ' '__')"
-            base64 -w 4000 "$file"
-            echo "PICTURE END"
-          done
       - if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -192,6 +172,7 @@ jobs:
         run: |
           set -o pipefail
           (nohup node e2e/iphone-safari/owner.mjs "$PWD/shots" > /tmp/owner.log 2>&1 &)
+          (nohup node e2e/iphone-safari/phone.mjs "$PWD/shots" "$PHONE" > /tmp/phone.log 2>&1 &)
           xcrun simctl bootstatus "$PHONE" -b
           xcrun simctl ui "$PHONE" appearance dark
           xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
@@ -200,21 +181,21 @@ jobs:
           TEST_RUNNER_SHOTS="$GITHUB_WORKSPACE/shots" xcodebuild test-without-building \
             -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
             -destination "id=$PHONE" -collect-test-diagnostics never \
-            -only-testing:UITests/SafariTests \
+            -only-testing:UITests/SafariTests -only-testing:UITests/RealTests \
             | tee test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
       - name: Show it in the log
         if: always()
         run: |
-          cat /tmp/owner.log || true
+          cat /tmp/owner.log /tmp/phone.log || true
           grep -i -E "push|note|warn|error" /tmp/api.log | tail -40 | cut -c1-500 || true
           for file in shots/*.txt; do
             echo "TREE $(basename "$file")"
             cut -c1-220 "$file" | head -400
             echo "TREE END"
           done
-          for file in shots/*.png; do
+          find shots -name '*.png' | sort | while read -r file; do
             sips -Z 1000 -s format jpeg -s formatOptions 60 "$file" --out "${file%.png}.jpg" > /dev/null
-            echo "PICTURE $(basename "${file%.png}.jpg")"
+            echo "PICTURE $(echo "${file%.png}.jpg" | sed 's#^shots/##' | tr / _)"
             base64 -b 4000 -i "${file%.png}.jpg"
             echo "PICTURE END"
           done

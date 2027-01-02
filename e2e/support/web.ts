@@ -1,7 +1,20 @@
-import { type Browser, devices, expect, type Page } from '@playwright/test';
+import { type Browser, test as base, devices, expect, type Page } from '@playwright/test';
 import { signedUpContext, type TestUser } from './auth';
 
-/** What every browser spec starts from. */
+/**
+ * What every browser spec starts from. A test opens a window for each person in
+ * it, and an open window goes on asking for news: whatever one test leaves open
+ * slows down all that come after it.
+ */
+export const test = base.extend<{ closesWhatItOpened: undefined }>({
+  closesWhatItOpened: [
+    async ({ browser }, use) => {
+      await use(undefined);
+      await Promise.all(browser.contexts().map((context) => context.close()));
+    },
+    { auto: true },
+  ],
+});
 
 export async function registerThroughUi(page: Page, user: TestUser): Promise<void> {
   await page.goto('/register');

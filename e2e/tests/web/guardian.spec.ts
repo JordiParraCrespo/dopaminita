@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { askForX, ownerWith, takeTheKey } from '../../support/lock';
 import { emailWasSent } from '../../support/mail';
-import { phone, provisionedUser } from '../../support/web';
+import { phone, provisionedUser, test } from '../../support/web';
 
 /** The page of somebody who installed nothing and has no account. */
 

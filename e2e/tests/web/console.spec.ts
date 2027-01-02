@@ -1,5 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { ownerWith } from '../../support/lock';
+import { test } from '../../support/web';
 
 /**
  * The preview server sends the policy of `nginx.conf`, and a browser writes

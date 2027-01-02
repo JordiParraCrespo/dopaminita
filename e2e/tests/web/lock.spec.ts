@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { askForX, notThe, ownerWith, pinField, readPin, takeTheKey } from '../../support/lock';
-import { provisionedUser, signInAs } from '../../support/web';
+import { provisionedUser, signInAs, test } from '../../support/web';
 
 /**
  * What the product is for: an app is closed, a friend says a PIN, and it opens
@@ -12,7 +12,7 @@ test('somebody new locks themselves out', async ({ browser, page }) => {
   await signInAs(page, user);
 
   await page.getByRole('button', { name: 'X', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'X', exact: true })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'X', exact: true, pressed: true })).toBeVisible();
   await expect(page.getByText('Now, who holds the key?')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Hand over the keys' })).toHaveCount(0);
 

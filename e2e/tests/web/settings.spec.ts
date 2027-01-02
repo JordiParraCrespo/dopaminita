@@ -1,8 +1,14 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { findUserByEmail } from '../../support/db';
 import { ownerWith } from '../../support/lock';
 import { totpCode } from '../../support/totp';
-import { loginThroughUi, provisionedUser, reloadFromServer, signInAs } from '../../support/web';
+import {
+  loginThroughUi,
+  provisionedUser,
+  reloadFromServer,
+  signInAs,
+  test,
+} from '../../support/web';
 
 const NEW_PASSWORD = 'Rotated!Password9';
 

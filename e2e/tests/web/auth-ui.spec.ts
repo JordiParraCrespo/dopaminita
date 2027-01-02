@@ -1,8 +1,14 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { newUser, VALID_PASSWORD } from '../../support/auth';
 import { findUserByEmail } from '../../support/db';
 import { emailWasSent, waitForEmailUrl } from '../../support/mail';
-import { loginThroughUi, provisionedUser, registerThroughUi, signInAs } from '../../support/web';
+import {
+  loginThroughUi,
+  provisionedUser,
+  registerThroughUi,
+  signInAs,
+  test,
+} from '../../support/web';
 
 const NEW_PASSWORD = 'Rotated!Password9';
 
