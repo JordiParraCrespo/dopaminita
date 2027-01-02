@@ -82,7 +82,7 @@
       "GRANT_004": "Elige una organización antes de gestionar las concesiones de acceso.",
       "RATE_001": "Estás enviando solicitudes demasiado rápido. Espera un momento y vuelve a intentarlo.",
       "PROFILE_001": "No hemos encontrado tu perfil.",
-      "PROFILE_002": "La contraseña actual no es correcta.",
+      "PROFILE_002": "Esa no es tu contraseña.",
       "PROFILE_003": "No hemos encontrado esa sesión.",
       "PROFILE_006": "Esa nueva contraseña no es lo bastante segura.",
       "PROFILE_007": "No puedes cerrar la sesión del dispositivo que estás usando ahora.",

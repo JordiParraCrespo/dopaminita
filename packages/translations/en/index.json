@@ -82,7 +82,7 @@
       "GRANT_004": "Choose an organization before managing access grants.",
       "RATE_001": "You're sending requests too quickly. Wait a moment and try again.",
       "PROFILE_001": "We could not find your profile.",
-      "PROFILE_002": "That current password is not right.",
+      "PROFILE_002": "That is not your password.",
       "PROFILE_003": "That session could not be found.",
       "PROFILE_006": "That new password is not strong enough.",
       "PROFILE_007": "You cannot sign out the device you are using right now.",

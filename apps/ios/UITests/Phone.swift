@@ -70,6 +70,15 @@ struct Phone {
     self[name].typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: text.count))
   }
 
+  /// Writes it before what is there. Where in the text a tap lands is up to
+  /// iOS, so whatever was before the tap goes, and is written again.
+  func prepend(_ text: String, in name: String) {
+    let all = self[name].value as? String ?? ""
+    erase(all, in: name)
+    let left = self[name].value as? String ?? ""
+    self[name].typeText(text + (all.hasSuffix(left) ? all.dropLast(left.count) : all[...]))
+  }
+
   func sees(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
     let found = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text))
       .firstMatch

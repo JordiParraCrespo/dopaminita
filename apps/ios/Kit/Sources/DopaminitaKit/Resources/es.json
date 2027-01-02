@@ -76,7 +76,7 @@
   "errors.byCode.PASSWORD_TOO_LONG": "Esa contraseña es demasiado larga.",
   "errors.byCode.PASSWORD_TOO_SHORT": "Esa contraseña es demasiado corta.",
   "errors.byCode.PROFILE_001": "No hemos encontrado tu perfil.",
-  "errors.byCode.PROFILE_002": "La contraseña actual no es correcta.",
+  "errors.byCode.PROFILE_002": "Esa no es tu contraseña.",
   "errors.byCode.PROFILE_003": "No hemos encontrado esa sesión.",
   "errors.byCode.PROFILE_006": "Esa nueva contraseña no es lo bastante segura.",
   "errors.byCode.PROFILE_007": "No puedes cerrar la sesión del dispositivo que estás usando ahora.",

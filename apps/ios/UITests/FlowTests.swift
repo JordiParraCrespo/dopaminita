@@ -90,18 +90,20 @@ final class FlowTests: Walk {
     XCTAssertTrue(phone["welcome-start"].waitForExistence(timeout: 10))
   }
 
-  func testAddingIsFreeAndTakingAwayIsNot() {
+  func testWhileLockedAWebsiteCanBeAddedAndANameCannotChange() {
     let phone = Phone("guarding")
     phone.open(tab: 1)
     phone.tap("block-x")
     phone.tap(button: "Change websites")
-    phone.erase("\ntwitter.com", in: "app-sites")
+    phone.type("2", in: "app-name")
     phone.tap("save-app")
     XCTAssertTrue(phone["problem"].waitForExistence(timeout: 10))
     phone.picture("flow/10-refused")
-    phone["app-sites"].typeText("\ntwitter.com\nx.org")
+    phone["app-name"].typeText(XCUIKeyboardKey.delete.rawValue)
+    phone.prepend("x.org\n", in: "app-sites")
     phone.tap("save-app")
     XCTAssertTrue(phone["save-app"].waitForNonExistence(timeout: 10))
+    phone.picture("flow/12-added")
   }
 
   func testDeletingTheAccount() {

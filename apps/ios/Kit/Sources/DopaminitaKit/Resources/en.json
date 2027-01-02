@@ -76,7 +76,7 @@
   "errors.byCode.PASSWORD_TOO_LONG": "That password is too long.",
   "errors.byCode.PASSWORD_TOO_SHORT": "That password is too short.",
   "errors.byCode.PROFILE_001": "We could not find your profile.",
-  "errors.byCode.PROFILE_002": "That current password is not right.",
+  "errors.byCode.PROFILE_002": "That is not your password.",
   "errors.byCode.PROFILE_003": "That session could not be found.",
   "errors.byCode.PROFILE_006": "That new password is not strong enough.",
   "errors.byCode.PROFILE_007": "You cannot sign out the device you are using right now.",
