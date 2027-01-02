@@ -21,7 +21,7 @@ wired into the API.
 | `resolveCorrelationId`, `CORRELATION_HEADER`              | The validated `x-correlation-id` (≤64 of `[A-Za-z0-9._:-]`) or a fresh UUID |
 | `LoggingModule`, `buildPinoHttpOptions`                   | Hardened request logging (`nestjs-pino`): no headers/query/bodies; with `file`, also JSON lines to that file for a log shipper |
 | `UserContextInterceptor`                                  | Attaches `userId` + credential scopes to the request log context        |
-| `createAuthRouteLoggingMiddleware`                        | Request logging for Better Auth routes (its `middleware` option)        |
+| `createAuthRouteMiddleware`                               | Request log and error answers for Better Auth's routes (its `middleware` option) |
 | `likeContains`                                            | An `ILIKE` contains-pattern with the term's `%`, `_` and `\` escaped     |
 | `MetricsModule.forRoot`, `METRICS_REGISTRY`               | The application's own Prometheus registry (global), with process metrics |
 | `createMetricsProvider`, `InjectMetric`, `ModuleMetrics`  | Declare a module's counters, gauges and histograms; inject them by name |

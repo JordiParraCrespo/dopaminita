@@ -26,10 +26,6 @@ export {
 export { AllExceptionsFilter } from './filters/all-exceptions.filter';
 export type { Mapper } from './interfaces/mapper.interface';
 export {
-  type AuthRouteLoggingMiddleware,
-  createAuthRouteLoggingMiddleware,
-} from './logging/auth-route-logging.middleware';
-export {
   CORRELATION_HEADER,
   resolveCorrelationId,
 } from './logging/correlation-id';
@@ -67,6 +63,10 @@ export {
   metricToken,
 } from './metrics/metric';
 export { MetricsModule, type MetricsModuleOptions } from './metrics/metrics.module';
+export {
+  type AuthRouteMiddleware,
+  createAuthRouteMiddleware,
+} from './middleware/auth-route.middleware';
 export { RequestContextMiddleware } from './middleware/request-context.middleware';
 export { SanitizePipe } from './pipes/sanitize.pipe';
 export { ZodValidationPipe } from './pipes/zod-validation.pipe';

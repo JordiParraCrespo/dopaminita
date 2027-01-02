@@ -2,7 +2,7 @@ import { AuthzModule as AuthzKernelModule } from '@dopaminita/backend-authz';
 import { CacheModule } from '@dopaminita/backend-cache';
 import {
   AllExceptionsFilter,
-  createAuthRouteLoggingMiddleware,
+  createAuthRouteMiddleware,
   LoggingModule,
   MetricsModule,
   RequestContextMiddleware,
@@ -87,10 +87,6 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        // Under the test runner, skip migrations entirely: TypeORM would load
-        // the .ts migration files through vitest's module system and crash.
-        // Migrations are exercised separately against a real database.
-        const isTest = configService.get('app.nodeEnv') === 'test';
         // Building the OpenAPI document only needs the module graph, not a
         // live database, so `pnpm generate:openapi` runs anywhere.
         const isSchemaOnly = process.env.OPENAPI_GENERATION === 'true';
@@ -103,10 +99,9 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
           password: configService.get('database.password'),
           database: configService.get('database.database'),
           autoLoadEntities: true,
-          // Schema is managed through versioned migrations, never auto-sync.
+          // The schema is what the migrations make of it, and `main.ts` runs
+          // them before it loads this module.
           synchronize: false,
-          migrations: isTest ? [] : [`${__dirname}/migrations/*{.ts,.js}`],
-          migrationsRun: !isTest,
           // Opt-in query logging (`DB_LOG_QUERIES=true`), off by default. The
           // custom logger drops bound parameters — they carry user data.
           ...(configService.get('database.logQueries')
@@ -153,10 +148,9 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     // `bodyParser.rawBody` attaches the raw request buffer to `req.rawBody`,
     // which a webhook controller needs to verify the sender's signature.
     //
-    // `middleware` is what gets `/api/auth/*` into the request log: Better
-    // Auth mounts its handler straight onto the HTTP adapter before Nest
-    // binds consumer middleware, so the `nestjs-pino` logger never sees those
-    // routes. The wrapper logs them with the same hardened defaults.
+    // `middleware` does for `/api/auth/*` what Nest does for every other
+    // route: Better Auth mounts its handler straight onto the HTTP adapter,
+    // where neither the request log nor the exception filter sees it.
     BetterAuthModule.forRoot({
       auth,
       disableGlobalAuthGuard: true,
@@ -165,7 +159,7 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
       // Wrapped so Better Auth's rate limit keys on the address `TRUST_PROXY`
       // trusts, never on a forwarded header as sent (`auth-client-ip.util.ts`).
       middleware: withAuthClientIp(
-        createAuthRouteLoggingMiddleware({
+        createAuthRouteMiddleware({
           pretty: process.env.NODE_ENV !== 'production',
           file: logFile,
         }),

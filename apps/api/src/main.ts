@@ -8,7 +8,7 @@ import { SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { ZodValidationPipe } from 'nestjs-zod';
-import { AppModule } from './app.module';
+import { migrate } from './database/migrate';
 import {
   exitWhenShutdownStalls,
   SHUTDOWN_SIGNALS,
@@ -16,6 +16,12 @@ import {
 import { createOpenApiDocument } from './openapi-document';
 
 async function bootstrap() {
+  // Better Auth compares the tables with its own as soon as `AppModule` is
+  // imported, and holds on to what it saw: on a database that is still to be
+  // migrated, every sign-in would fail until the next restart.
+  await migrate();
+  const { AppModule } = await import('./app.module.js');
+
   // `bodyParser: false` is required by `@thallesp/nestjs-better-auth` so that
   // Better Auth can read the raw request body. The module re-registers the
   // JSON / urlencoded parsers for the rest of the controllers.

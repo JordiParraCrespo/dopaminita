@@ -18,7 +18,7 @@ src/
 ├── dtos/           # Swagger models (ProblemDetailsDto)
 ├── logging/        # hardened nestjs-pino setup (LoggingModule + helpers, correlation ids)
 ├── metrics/        # Prometheus: the registry module, metric providers, HTTP request metrics
-├── middleware/     # Nest middleware (RequestContextMiddleware)
+├── middleware/     # the request's context, and what Better Auth's routes miss of Nest
 ├── pipes/          # validation & transform pipes
 ├── services/       # shared base services
 ├── upstream/       # calling systems we do not run: rate-limit signals, the shared pause, the concurrency cap

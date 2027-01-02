@@ -733,7 +733,7 @@ describe('A lock whose keys friends hold (integration)', () => {
       const [to, { url }] = send.mock.calls[0];
       expect(to).toBe('mum@example.com');
       const back = await world.call()('POST', '/invites/accept', {
-        token: url.split('#')[1],
+        token: url?.split('#')[1],
         locale: 'en',
       });
       expect(back.body).toEqual({ guardianId: mum.id });

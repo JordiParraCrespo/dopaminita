@@ -10,7 +10,7 @@ paths:
 # Database Design Rules
 
 The schema is Postgres 18, written by hand in versioned TypeORM migrations
-(`synchronize: false`, `migrationsRun` at boot). These rules are the standard a
+(`synchronize: false`, `database/migrate.ts` at boot). These rules are the standard a
 new table is held to. `typeorm.md` covers the decorator mechanics; this file
 covers the design. Designing a table from scratch is the `/design-database`
 skill, which walks the process and ends on the checklist at the bottom here.
