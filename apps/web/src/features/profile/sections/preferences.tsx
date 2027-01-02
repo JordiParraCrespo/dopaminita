@@ -1,95 +1,89 @@
-import { Alert, AlertDescription, Skeleton } from '@dopaminita/design-system-web';
-import { useUpdateUserSettings, useUserSettings } from '@dopaminita/frontend-core/react';
 import {
-  LoadFailed,
+  Alert,
+  AlertDescription,
+  ToggleGroup,
+  ToggleGroupItem,
+} from '@dopaminita/design-system-web';
+import { useUpdateUserSettings } from '@dopaminita/frontend-core/react';
+import {
+  RowControl,
+  RowMeta,
   SectionCard,
   SectionHead,
+  SectionRow,
   useErrorMessage,
   useLocale,
   useTheme,
 } from '@dopaminita/frontend-web';
-import {
-  DEFAULT_USER_SETTINGS,
-  LOCALES,
-  type Locale,
-  type UpdateUserSettingsDto,
-} from '@dopaminita/shared/schemas/profile';
+import { LOCALES, type Locale, THEMES, type Theme } from '@dopaminita/shared/schemas/profile';
 import { useTranslation } from 'react-i18next';
-import { PreferencesForm } from '@/features/profile/forms/preferences-form';
 
+/**
+ * How everything looks and reads. A change shows here at once, saved or not:
+ * this browser keeps what was chosen on it, and what the server has is only
+ * where the next device starts.
+ */
 export function PreferencesSection() {
   const { t, i18n } = useTranslation();
   const resolveError = useErrorMessage();
-  const settings = useUserSettings();
   const update = useUpdateUserSettings();
-  const { theme, setTheme } = useTheme();
+  const { choice, setTheme } = useTheme();
   const shown = useLocale();
-  const locale = (LOCALES as readonly string[]).includes(shown)
-    ? (shown as Locale)
-    : DEFAULT_USER_SETTINGS.locale;
-
-  /**
-   * Theme and language are applied here, the moment they change, not once the
-   * save lands: both are also chosen per device and persist locally, so the
-   * server's copy is the cross-device default, not the truth about what this
-   * browser shows. A failed save leaves the device's choice and says so above.
-   */
-  const onSubmit = (changes: Partial<UpdateUserSettingsDto>) => {
-    if (changes.theme && changes.theme !== 'system') setTheme(changes.theme);
-    if (changes.locale) void i18n.changeLanguage(changes.locale);
-    update.mutate(changes);
-  };
-
-  if (settings.isPending) {
-    return (
-      <>
-        <SectionHead
-          title={t('profile.preferences.title')}
-          sub={t('profile.preferences.description')}
-        />
-        <SectionCard>
-          <div className="flex flex-col gap-3 p-4.5">
-            <Skeleton className="h-5 w-64" />
-            <Skeleton className="h-5 w-48" />
-          </div>
-        </SectionCard>
-      </>
-    );
-  }
+  const locale = LOCALES.find((it) => shown.startsWith(it)) ?? LOCALES[0];
 
   return (
     <>
       <SectionHead
-        title={t('profile.preferences.title')}
-        sub={t('profile.preferences.description')}
+        title={t('settings.sections.preferences')}
+        sub={t('settings.preferences.description')}
       />
-
-      {settings.error && (
-        <LoadFailed
-          className="mb-4"
-          error={settings.error}
-          isRetrying={settings.isFetching}
-          onRetry={() => void settings.refetch()}
-        />
-      )}
-
-      {update.error && (
-        <Alert variant="destructive" className="mb-4">
+      <SectionCard>
+        <SectionRow className="flex-wrap">
+          <RowMeta name={t('settings.preferences.theme')} />
+          <RowControl>
+            <ToggleGroup
+              aria-label={t('settings.preferences.theme')}
+              value={[choice]}
+              onValueChange={([theme]) => {
+                if (!theme) return;
+                setTheme(theme as Theme);
+                update.mutate({ theme: theme as Theme });
+              }}
+            >
+              {THEMES.map((theme) => (
+                <ToggleGroupItem key={theme} value={theme}>
+                  {t(`settings.preferences.themes.${theme}`)}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </RowControl>
+        </SectionRow>
+        <SectionRow className="flex-wrap">
+          <RowMeta name={t('settings.preferences.language')} />
+          <RowControl>
+            <ToggleGroup
+              aria-label={t('settings.preferences.language')}
+              value={[locale]}
+              onValueChange={([next]) => {
+                if (!next) return;
+                void i18n.changeLanguage(next);
+                update.mutate({ locale: next as Locale });
+              }}
+            >
+              {LOCALES.map((it) => (
+                <ToggleGroupItem key={it} value={it}>
+                  {t(`language.${it}`)}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </RowControl>
+        </SectionRow>
+      </SectionCard>
+      {update.error ? (
+        <Alert variant="destructive" className="mt-6">
           <AlertDescription>{resolveError(update.error).message}</AlertDescription>
         </Alert>
-      )}
-
-      {/* Without the saved document there is nothing true to draw: the defaults
-          would read as this person's own choices. */}
-      {settings.data && (
-        <PreferencesForm
-          saved={settings.data}
-          theme={theme}
-          locale={locale}
-          disabled={update.isPending}
-          onSubmit={onSubmit}
-        />
-      )}
+      ) : null}
     </>
   );
 }

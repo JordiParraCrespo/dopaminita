@@ -2,8 +2,6 @@ import { Button, FieldGroup, Input } from '@dopaminita/design-system-web';
 import {
   AuthField,
   AuthFormError,
-  authControlClass,
-  authInputClass,
   PasswordChecklist,
   PasswordInput,
   type PasswordRule,
@@ -39,7 +37,7 @@ export function RegisterForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <FieldGroup className="gap-4">
+      <FieldGroup>
         {error && <AuthFormError>{error}</AuthFormError>}
 
         <div className="grid grid-cols-2 gap-3">
@@ -51,7 +49,6 @@ export function RegisterForm({
               placeholder={t('auth.firstNamePlaceholder')}
               aria-invalid={Boolean(errors.firstName)}
               disabled={isPending}
-              className={authInputClass}
             />
           </AuthField>
           <AuthField label={t('auth.lastName')} htmlFor="lastName" error={errors.lastName}>
@@ -62,7 +59,6 @@ export function RegisterForm({
               placeholder={t('auth.lastNamePlaceholder')}
               aria-invalid={Boolean(errors.lastName)}
               disabled={isPending}
-              className={authInputClass}
             />
           </AuthField>
         </div>
@@ -76,7 +72,6 @@ export function RegisterForm({
             placeholder={t('auth.emailPlaceholder')}
             aria-invalid={Boolean(errors.email)}
             disabled={isPending}
-            className={authInputClass}
           />
         </AuthField>
 
@@ -102,7 +97,7 @@ export function RegisterForm({
           className="-mt-1.5 mb-1.5"
         >
           {(satisfied) => (
-            <Button type="submit" disabled={isPending || !satisfied} className={authControlClass}>
+            <Button type="submit" disabled={isPending || !satisfied} size="lg">
               {isPending ? t('auth.register.submitting') : t('auth.register.submit')}
             </Button>
           )}

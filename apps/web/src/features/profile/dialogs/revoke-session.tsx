@@ -19,11 +19,11 @@ export function RevokeSessionDialog({
 
   return (
     <ConfirmDialog
-      title={t('profile.sessions.revokeTitle', {
-        device: session.deviceLabel ?? t('profile.sessions.unknownDevice'),
+      title={t('settings.sessions.revokeTitle', {
+        device: session.deviceLabel ?? t('settings.sessions.unknownDevice'),
       })}
-      description={t('profile.sessions.revokeDescription')}
-      confirmLabel={t('profile.sessions.signOut')}
+      description={t('settings.sessions.revokeDescription')}
+      confirmLabel={t('settings.sessions.signOut')}
       pending={revoke.isPending}
       error={revoke.error}
       onClose={onClose}

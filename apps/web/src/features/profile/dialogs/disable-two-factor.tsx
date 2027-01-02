@@ -7,12 +7,9 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogHero,
-  DialogHeroPlate,
   DialogTitle,
   toast,
 } from '@dopaminita/design-system-web';
-import { ShieldOff } from '@dopaminita/design-system-web/icons';
 import { useDisableTwoFactor } from '@dopaminita/frontend-consumer/react';
 import { useErrorMessage } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
@@ -25,20 +22,15 @@ export function DisableTwoFactorDialog({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
   const resolveError = useErrorMessage();
   const disable = useDisableTwoFactor({
-    onSuccess: () => toast.success(t('toasts.twoFactorDisabled')),
+    onSuccess: () => toast.success(t('settings.twoFactor.turnedOff')),
   });
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
-        <DialogHero gradient="pinkCoral">
-          <DialogHeroPlate>
-            <ShieldOff className="text-destructive" />
-          </DialogHeroPlate>
-        </DialogHero>
         <DialogHeader>
-          <DialogTitle>{t('profile.twoFactor.disableTitle')}</DialogTitle>
-          <DialogDescription>{t('profile.twoFactor.disableDescription')}</DialogDescription>
+          <DialogTitle>{t('settings.twoFactor.disableTitle')}</DialogTitle>
+          <DialogDescription>{t('settings.twoFactor.disableDescription')}</DialogDescription>
         </DialogHeader>
         {disable.error && (
           <Alert variant="destructive">
@@ -54,11 +46,11 @@ export function DisableTwoFactorDialog({ onClose }: { onClose: () => void }) {
           onSubmit={({ password }) => disable.mutate(password, { onSuccess: onClose })}
         />
         <DialogFooter>
-          <Button type="button" variant="outline" onClick={onClose}>
+          <Button type="button" variant="secondary" onClick={onClose}>
             {t('common.cancel')}
           </Button>
           <Button type="submit" form={FORM} variant="destructive" disabled={disable.isPending}>
-            {t('profile.twoFactor.disable')}
+            {t('settings.twoFactor.disable')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,15 +1,7 @@
 import { Button } from '@dopaminita/design-system-web';
-import { Mail, ShieldAlert, ShieldCheck } from '@dopaminita/design-system-web/icons';
+import { Mail } from '@dopaminita/design-system-web/icons';
 import { useResetPassword } from '@dopaminita/frontend-core/react';
-import {
-  AuthBackLink,
-  AuthEmailChip,
-  AuthIconCircle,
-  AuthSubtitle,
-  AuthTitle,
-  authControlClass,
-  useErrorMessage,
-} from '@dopaminita/frontend-web';
+import { AuthBackLink, AuthEmailChip, AuthHead, useErrorMessage } from '@dopaminita/frontend-web';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -32,12 +24,10 @@ export function ResetPasswordScreen({
   if (!token || linkError) {
     return (
       <>
-        <AuthIconCircle>
-          <ShieldAlert />
-        </AuthIconCircle>
-        <AuthTitle>{t('auth.resetPassword.invalidTitle')}</AuthTitle>
-        <AuthSubtitle>{t('auth.resetPassword.invalidMessage')}</AuthSubtitle>
-        <Button render={<Link to="/forgot-password" />} className={authControlClass}>
+        <AuthHead mood="no" title={t('auth.resetPassword.invalidTitle')}>
+          {t('auth.resetPassword.invalidMessage')}
+        </AuthHead>
+        <Button render={<Link to="/forgot-password" />} size="lg">
           {t('auth.resetPassword.requestNewLink')}
         </Button>
         <AuthBackLink />
@@ -48,12 +38,10 @@ export function ResetPasswordScreen({
   if (done) {
     return (
       <>
-        <AuthIconCircle>
-          <ShieldCheck />
-        </AuthIconCircle>
-        <AuthTitle>{t('auth.resetPassword.successTitle')}</AuthTitle>
-        <AuthSubtitle>{t('auth.resetPassword.successMessage')}</AuthSubtitle>
-        <Button render={<Link to="/login" />} className={authControlClass}>
+        <AuthHead mood="open" title={t('auth.resetPassword.successTitle')}>
+          {t('auth.resetPassword.successMessage')}
+        </AuthHead>
+        <Button render={<Link to="/login" />} size="lg">
           {t('auth.resetPassword.continue')}
         </Button>
       </>
@@ -62,8 +50,9 @@ export function ResetPasswordScreen({
 
   return (
     <>
-      <AuthTitle>{t('auth.resetPassword.title')}</AuthTitle>
-      <AuthSubtitle>{t('auth.resetPassword.description')}</AuthSubtitle>
+      <AuthHead mood="guard" title={t('auth.resetPassword.title')}>
+        {t('auth.resetPassword.description')}
+      </AuthHead>
 
       {email && (
         <AuthEmailChip>

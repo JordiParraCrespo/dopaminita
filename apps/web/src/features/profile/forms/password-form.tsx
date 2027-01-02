@@ -1,4 +1,4 @@
-import { Button, FieldError, Input } from '@dopaminita/design-system-web';
+import { Alert, AlertDescription, Button, FieldError, Input } from '@dopaminita/design-system-web';
 import { CardFoot, FieldRow, SectionCard, useZodResolver } from '@dopaminita/frontend-web';
 import { changeOwnPasswordSchema } from '@dopaminita/shared/schemas/profile';
 import { Controller, useForm } from 'react-hook-form';
@@ -19,9 +19,12 @@ const EMPTY_FORM: PasswordFormValues = {
 
 export function PasswordForm({
   isPending,
+  problem,
   onSubmit,
 }: {
   isPending: boolean;
+  /** Why the last try did not get through. Already translated. */
+  problem: string | null;
   /** Resolves once the password is changed; rejects when the request fails. */
   onSubmit: (values: PasswordFormValues) => Promise<void>;
 }) {
@@ -32,10 +35,7 @@ export function PasswordForm({
   // component because that is where a translated `t` exists.
   const schema = passwordFormBase.refine(
     (values) => values.newPassword === values.confirmPassword,
-    {
-      message: t('profile.password.mismatch'),
-      path: ['confirmPassword'],
-    },
+    { message: t('settings.password.mismatch'), path: ['confirmPassword'] },
   );
 
   const {
@@ -52,7 +52,7 @@ export function PasswordForm({
     try {
       await onSubmit(values);
     } catch {
-      // The section shows the failure; the fields stay for another attempt.
+      // `problem` says why; the fields stay for another attempt.
       return;
     }
     // The fields are cleared, not left filled: the card is done, and a
@@ -62,8 +62,8 @@ export function PasswordForm({
 
   return (
     <form onSubmit={submit} noValidate>
-      <SectionCard className="mb-6">
-        <FieldRow label={t('profile.password.current')}>
+      <SectionCard>
+        <FieldRow label={t('settings.password.current')} htmlFor="current-password">
           <Controller
             control={control}
             name="currentPassword"
@@ -72,7 +72,6 @@ export function PasswordForm({
                 {...field}
                 id="current-password"
                 type="password"
-                aria-label={t('profile.password.current')}
                 autoComplete="current-password"
                 placeholder="••••••••"
                 aria-invalid={Boolean(errors.currentPassword)}
@@ -83,7 +82,11 @@ export function PasswordForm({
           <FieldError errors={[errors.currentPassword]} />
         </FieldRow>
 
-        <FieldRow label={t('profile.password.new')} hint={t('profile.password.newDescription')}>
+        <FieldRow
+          label={t('settings.password.new')}
+          htmlFor="new-password"
+          hint={t('settings.password.newDescription')}
+        >
           <Controller
             control={control}
             name="newPassword"
@@ -92,9 +95,8 @@ export function PasswordForm({
                 {...field}
                 id="new-password"
                 type="password"
-                aria-label={t('profile.password.new')}
                 autoComplete="new-password"
-                placeholder={t('profile.password.newPlaceholder')}
+                placeholder={t('settings.password.newPlaceholder')}
                 aria-invalid={Boolean(errors.newPassword)}
                 disabled={isPending}
               />
@@ -103,7 +105,7 @@ export function PasswordForm({
           <FieldError errors={[errors.newPassword]} />
         </FieldRow>
 
-        <FieldRow label={t('profile.password.confirm')}>
+        <FieldRow label={t('settings.password.confirm')} htmlFor="confirm-password">
           <Controller
             control={control}
             name="confirmPassword"
@@ -112,9 +114,8 @@ export function PasswordForm({
                 {...field}
                 id="confirm-password"
                 type="password"
-                aria-label={t('profile.password.confirm')}
                 autoComplete="new-password"
-                placeholder={t('profile.password.confirmPlaceholder')}
+                placeholder={t('settings.password.confirmPlaceholder')}
                 aria-invalid={Boolean(errors.confirmPassword)}
                 disabled={isPending}
               />
@@ -123,9 +124,17 @@ export function PasswordForm({
           <FieldError errors={[errors.confirmPassword]} />
         </FieldRow>
 
+        {problem ? (
+          <div className="px-5 py-4">
+            <Alert variant="destructive">
+              <AlertDescription>{problem}</AlertDescription>
+            </Alert>
+          </div>
+        ) : null}
+
         <CardFoot>
-          <Button type="submit" size="lg" disabled={isPending}>
-            {t('profile.password.submit')}
+          <Button type="submit" variant="blue" disabled={isPending}>
+            {t('settings.password.submit')}
           </Button>
         </CardFoot>
       </SectionCard>

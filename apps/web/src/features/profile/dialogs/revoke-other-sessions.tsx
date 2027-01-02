@@ -9,9 +9,9 @@ export function RevokeOtherSessionsDialog({ onClose }: { onClose: () => void }) 
 
   return (
     <ConfirmDialog
-      title={t('profile.sessions.revokeOthersTitle')}
-      description={t('profile.sessions.revokeOthersDescription')}
-      confirmLabel={t('profile.sessions.signOutAll')}
+      title={t('settings.sessions.revokeOthersTitle')}
+      description={t('settings.sessions.revokeOthersDescription')}
+      confirmLabel={t('settings.sessions.signOutAll')}
       pending={revokeOthers.isPending}
       error={revokeOthers.error}
       onClose={onClose}

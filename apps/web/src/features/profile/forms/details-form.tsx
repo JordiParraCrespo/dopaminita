@@ -1,4 +1,4 @@
-import { Button, FieldError, Input } from '@dopaminita/design-system-web';
+import { Alert, AlertDescription, Button, FieldError, Input } from '@dopaminita/design-system-web';
 import type { ProfileEntity } from '@dopaminita/frontend-consumer';
 import {
   CardFoot,
@@ -12,31 +12,16 @@ import {
 import { updateProfileSchema } from '@dopaminita/shared/schemas/profile';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { z } from 'zod';
+import type { z } from 'zod';
 
-/**
- * The card checks every field at once, so the shared PATCH schema's
- * optionality is not what this form validates against — and its `phone` and
- * `jobTitle` reject the empty string a cleared input produces, because in a
- * PATCH "leave it alone" is `undefined` and "clear it" is `null`. The two
- * optional fields are therefore plain bounded strings here — same bounds as
- * `updateProfileSchema`, without its `min(1)` — and the submit handler maps a
- * blank one back to `null`.
- */
-const detailsFormSchema = updateProfileSchema.required({ firstName: true, lastName: true }).extend({
-  phone: z.string().trim().max(32),
-  jobTitle: z.string().trim().max(120),
-});
+const detailsFormSchema = updateProfileSchema
+  .pick({ firstName: true, lastName: true })
+  .required({ firstName: true, lastName: true });
 
 export type DetailsFormValues = z.infer<typeof detailsFormSchema>;
 
 export function toDetailsFormValues(profile: ProfileEntity): DetailsFormValues {
-  return {
-    firstName: profile.firstName,
-    lastName: profile.lastName,
-    phone: profile.phone ?? '',
-    jobTitle: profile.jobTitle ?? '',
-  };
+  return { firstName: profile.firstName, lastName: profile.lastName };
 }
 
 /**
@@ -48,12 +33,15 @@ export function DetailsForm({
   values,
   email,
   isPending,
+  problem,
   onSubmit,
 }: {
   values: DetailsFormValues;
   /** Shown read-only: the address is the account's identity. */
   email: string;
   isPending: boolean;
+  /** Why the last save did not get through. Already translated. */
+  problem: string | null;
   /** Resolves with the profile as it was stored; rejects when the request fails. */
   onSubmit: (changes: Partial<DetailsFormValues>) => Promise<DetailsFormValues>;
 }) {
@@ -78,14 +66,14 @@ export function DetailsForm({
       const stored = Object.keys(changes).length > 0 ? await onSubmit(changes) : values;
       reset(stored, DROP_TYPED);
     } catch {
-      // The section shows the failure; the edits stay for another attempt.
+      // `problem` says why; the edits stay for another attempt.
     }
   });
 
   return (
     <form onSubmit={submit} noValidate>
       <SectionCard>
-        <FieldRow label={t('profile.details.firstName')}>
+        <FieldRow label={t('settings.profile.firstName')} htmlFor="profile-first-name">
           <Controller
             control={control}
             name="firstName"
@@ -93,7 +81,6 @@ export function DetailsForm({
               <Input
                 {...field}
                 id="profile-first-name"
-                aria-label={t('profile.details.firstName')}
                 autoComplete="given-name"
                 aria-invalid={Boolean(errors.firstName)}
                 disabled={isPending}
@@ -103,7 +90,7 @@ export function DetailsForm({
           <FieldError errors={[errors.firstName]} />
         </FieldRow>
 
-        <FieldRow label={t('profile.details.lastName')}>
+        <FieldRow label={t('settings.profile.lastName')} htmlFor="profile-last-name">
           <Controller
             control={control}
             name="lastName"
@@ -111,7 +98,6 @@ export function DetailsForm({
               <Input
                 {...field}
                 id="profile-last-name"
-                aria-label={t('profile.details.lastName')}
                 autoComplete="family-name"
                 aria-invalid={Boolean(errors.lastName)}
                 disabled={isPending}
@@ -121,70 +107,30 @@ export function DetailsForm({
           <FieldError errors={[errors.lastName]} />
         </FieldRow>
 
-        <FieldRow label={t('profile.details.email')} hint={t('profile.details.emailDescription')}>
-          <Input
-            id="profile-email"
-            type="email"
-            aria-label={t('profile.details.email')}
-            value={email}
-            readOnly
-            className="bg-surface-sunken text-ink-600"
-          />
-          <p className="mt-1.5 text-xs text-ink-400">{t('profile.details.emailHint')}</p>
+        <FieldRow label={t('settings.profile.email')} htmlFor="profile-email">
+          <Input id="profile-email" type="email" value={email} readOnly />
+          <p className="mt-2 text-sm text-ink-400">{t('settings.profile.emailHint')}</p>
         </FieldRow>
 
-        <FieldRow label={t('profile.details.phone')}>
-          <Controller
-            control={control}
-            name="phone"
-            render={({ field }) => (
-              <Input
-                {...field}
-                id="profile-phone"
-                type="tel"
-                aria-label={t('profile.details.phone')}
-                autoComplete="tel"
-                aria-invalid={Boolean(errors.phone)}
-                disabled={isPending}
-              />
-            )}
-          />
-          <FieldError errors={[errors.phone]} />
-        </FieldRow>
-
-        <FieldRow
-          label={t('profile.details.jobTitle')}
-          hint={t('profile.details.jobTitleDescription')}
-        >
-          <Controller
-            control={control}
-            name="jobTitle"
-            render={({ field }) => (
-              <Input
-                {...field}
-                id="profile-job-title"
-                aria-label={t('profile.details.jobTitle')}
-                autoComplete="organization-title"
-                aria-invalid={Boolean(errors.jobTitle)}
-                disabled={isPending}
-              />
-            )}
-          />
-          <FieldError errors={[errors.jobTitle]} />
-        </FieldRow>
+        {problem ? (
+          <div className="px-5 py-4">
+            <Alert variant="destructive">
+              <AlertDescription>{problem}</AlertDescription>
+            </Alert>
+          </div>
+        ) : null}
 
         <CardFoot>
           <Button
             type="button"
             variant="ghost"
-            size="lg"
             disabled={!isDirty || isPending}
             onClick={() => reset(values, DROP_TYPED)}
           >
-            {t('profile.details.cancel')}
+            {t('settings.profile.cancel')}
           </Button>
-          <Button type="submit" size="lg" disabled={!isDirty || isPending}>
-            {t('profile.details.save')}
+          <Button type="submit" variant="blue" disabled={!isDirty || isPending}>
+            {t('settings.profile.save')}
           </Button>
         </CardFoot>
       </SectionCard>

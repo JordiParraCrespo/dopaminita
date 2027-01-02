@@ -1,18 +1,14 @@
-// Apply the stored theme before first paint, so a returning dark-mode user
-// never sees a white flash. Mirrors the default in
-// src/components/theme-provider.tsx — light unless told otherwise.
-//
-// A file rather than an inline block in index.html, because the app is served
-// under `script-src 'self'` (apps/web/nginx.conf). Admitting an inline script
-// would mean either `'unsafe-inline'`, which gives up the directive that makes
-// an injection a no-op, or a hash that silently stops matching the first time
-// somebody edits these lines — and the failure is a white flash nobody
-// attributes to a CSP. Same-origin and render-blocking in `<head>`, so it still
-// runs before the first paint.
-try {
-  document.documentElement.classList.add(
-    localStorage.getItem('theme') === 'dark' ? 'dark' : 'light',
-  );
-} catch {
-  document.documentElement.classList.add('light');
-}
+// The theme before the first paint, so nobody in the dark is flashed with
+// white. The same rule as `packages/frontend/web/src/theme`: what this device
+// picked, and what it asks for until then. A file and not an inline script
+// because the page is served under `script-src 'self'` (nginx.conf).
+(() => {
+  let stored = null;
+  try {
+    stored = localStorage.getItem('theme');
+  } catch {
+    // No storage: the device decides.
+  }
+  const system = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.classList.add(stored === 'dark' || stored === 'light' ? stored : system);
+})();

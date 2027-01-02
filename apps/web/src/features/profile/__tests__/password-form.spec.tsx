@@ -11,12 +11,12 @@ afterEach(cleanup);
 
 const FIELDS = ['current', 'new', 'confirm'] as const;
 const field = (name: (typeof FIELDS)[number]) =>
-  screen.getByLabelText<HTMLInputElement>(`profile.password.${name}`);
+  screen.getByLabelText<HTMLInputElement>(`settings.password.${name}`);
 const fill = (current: string, next: string) => {
   fireEvent.change(field('current'), { target: { value: current } });
   fireEvent.change(field('new'), { target: { value: next } });
   fireEvent.change(field('confirm'), { target: { value: next } });
-  fireEvent.click(screen.getByRole('button', { name: 'profile.password.submit' }));
+  fireEvent.click(screen.getByRole('button', { name: 'settings.password.submit' }));
 };
 
 describe('PasswordForm', () => {
@@ -27,7 +27,7 @@ describe('PasswordForm', () => {
    */
   it('empties its inputs once the password is changed, and takes another change', async () => {
     const onSubmit = vi.fn(async () => {});
-    render(<PasswordForm isPending={false} onSubmit={onSubmit} />);
+    render(<PasswordForm isPending={false} problem={null} onSubmit={onSubmit} />);
 
     fill('first-password', 'second-password');
     await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));

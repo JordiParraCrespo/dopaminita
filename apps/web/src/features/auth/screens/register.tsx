@@ -1,8 +1,7 @@
 import { useRegister } from '@dopaminita/frontend-consumer/react';
 import {
   AuthFooterNote,
-  AuthSubtitle,
-  AuthTitle,
+  AuthHead,
   OAuthCallbackNotice,
   SocialLoginButtons,
   useErrorMessage,
@@ -34,17 +33,14 @@ export function RegisterScreen({
       });
     }
 
-    mutate(values, {
-      onSuccess: () => {
-        navigate({ to: '/login' });
-      },
-    });
+    mutate(values, { onSuccess: () => navigate({ to: '/home' }) });
   };
 
   return (
     <>
-      <AuthTitle>{t('auth.register.title')}</AuthTitle>
-      <AuthSubtitle>{t('auth.register.description')}</AuthSubtitle>
+      <AuthHead mood="ask" title={t('auth.register.title')}>
+        {t('auth.register.description')}
+      </AuthHead>
 
       <OAuthCallbackNotice code={oauthError} className="mb-4" />
 

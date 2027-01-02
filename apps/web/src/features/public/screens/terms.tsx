@@ -1,40 +1,32 @@
 import { useTranslation } from 'react-i18next';
-import { LegalSection } from '@/features/public/components/legal-section';
-import { LegalPage } from '@/features/public/sections/legal-page';
+import { LegalPage } from '@/features/public/components/legal-page';
+
+const SECTIONS = [
+  'what',
+  'choice',
+  'own',
+  'account',
+  'guardians',
+  'manners',
+  'promises',
+  'liability',
+  'end',
+  'law',
+  'changes',
+] as const;
 
 export function TermsScreen() {
   const { t } = useTranslation();
 
-  const sections = [
-    'service',
-    'accounts',
-    'acceptableUse',
-    'content',
-    'thirdParties',
-    'availability',
-    'intellectualProperty',
-    'termination',
-    'liability',
-    'law',
-    'changes',
-  ] as const;
-
   return (
     <LegalPage
-      eyebrow={t('public.terms.eyebrow')}
       title={t('public.terms.title')}
       summary={t('public.terms.summary')}
-    >
-      {sections.map((section) => (
-        <LegalSection key={section} title={t(`public.terms.${section}.title`)}>
-          <p>{t(`public.terms.${section}.body`)}</p>
-        </LegalSection>
-      ))}
-
-      <LegalSection title={t('public.terms.contact.title')}>
-        <p>{t('public.terms.contact.body')}</p>
-        <p>{t('public.terms.lastUpdated')}</p>
-      </LegalSection>
-    </LegalPage>
+      sections={SECTIONS.map((key) => ({
+        key,
+        title: t(`public.terms.sections.${key}.title`),
+        body: t(`public.terms.sections.${key}.body`),
+      }))}
+    />
   );
 }

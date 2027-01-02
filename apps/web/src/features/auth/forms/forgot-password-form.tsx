@@ -1,11 +1,5 @@
 import { Button, FieldGroup, Input } from '@dopaminita/design-system-web';
-import {
-  AuthField,
-  AuthFormError,
-  authControlClass,
-  authInputClass,
-  useZodResolver,
-} from '@dopaminita/frontend-web';
+import { AuthField, AuthFormError, useZodResolver } from '@dopaminita/frontend-web';
 import { type ForgotPasswordDto, forgotPasswordSchema } from '@dopaminita/shared/schemas/auth';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -33,7 +27,7 @@ export function ForgotPasswordForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <FieldGroup className="gap-4">
+      <FieldGroup>
         {error && <AuthFormError>{error}</AuthFormError>}
 
         <AuthField label={t('auth.email')} htmlFor="email" error={errors.email}>
@@ -45,11 +39,10 @@ export function ForgotPasswordForm({
             placeholder={t('auth.emailPlaceholder')}
             aria-invalid={Boolean(errors.email)}
             disabled={isPending}
-            className={authInputClass}
           />
         </AuthField>
 
-        <Button type="submit" disabled={isPending} className={authControlClass}>
+        <Button type="submit" disabled={isPending} size="lg">
           {isPending ? t('auth.forgotPassword.submitting') : t('auth.forgotPassword.submit')}
         </Button>
       </FieldGroup>

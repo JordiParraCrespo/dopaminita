@@ -1,62 +1,82 @@
 import type { DopaminitaApp } from '@dopaminita/frontend-core';
 import { DopaminitaProvider } from '@dopaminita/frontend-core/react';
+import { ThemeProvider } from '@dopaminita/frontend-web';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreferencesSection } from '@/features/profile/sections/preferences';
 
+const changeLanguage = vi.fn();
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en' } }),
+  useTranslation: () => ({
+    t: (key: string) => key,
+    i18n: { language: 'en', resolvedLanguage: 'en', changeLanguage },
+  }),
   initReactI18next: { type: '3rdParty', init: () => {} },
 }));
 
-afterEach(cleanup);
+beforeEach(() => {
+  localStorage.clear();
+  changeLanguage.mockClear();
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+});
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
-const SAVED = {
-  theme: 'system',
-  locale: 'en',
-  density: 'compact',
-  weeklyDigest: false,
-  productUpdates: true,
-};
+const STORED = { theme: 'system', locale: 'en' };
 
-function openPane(get: () => Promise<unknown>) {
-  const userSettings = { get: vi.fn(get), update: vi.fn(async (dto: object) => dto) };
+function openPane(update = vi.fn(async (dto: object) => dto)) {
+  const userSettings = { get: vi.fn(async () => STORED), update };
   render(
-    <QueryClientProvider
-      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
-    >
+    <QueryClientProvider client={new QueryClient()}>
       <DopaminitaProvider app={{ userSettings } as unknown as DopaminitaApp}>
-        <PreferencesSection />
+        <ThemeProvider>
+          <PreferencesSection />
+        </ThemeProvider>
       </DopaminitaProvider>
     </QueryClientProvider>,
   );
   return userSettings;
 }
-const digest = () => screen.queryByRole('switch', { name: 'profile.preferences.weeklyDigest' });
+const option = (key: string) => screen.getByRole('button', { name: key });
+const isTaken = (key: string) => option(key).getAttribute('aria-pressed') === 'true';
 
 describe('PreferencesSection', () => {
-  it('draws a failed read as a failure, never as the defaults', async () => {
-    // Drawn over the defaults, the first switch moved saved them all: a read
-    // that failed cost the person every preference they had chosen.
-    const userSettings = openPane(() => Promise.reject(new Error('offline')));
-    const retry = await screen.findByRole('button', { name: 'common.retry' });
-    expect(digest()).toBeNull();
+  it('shows the theme that was chosen here, and saves only what was changed', async () => {
+    const { update } = openPane();
+    expect(isTaken('settings.preferences.themes.system')).toBe(true);
 
-    userSettings.get.mockResolvedValue(SAVED);
-    fireEvent.click(retry);
-    await waitFor(() => expect(digest()?.getAttribute('aria-checked')).toBe('false'));
-    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.click(option('settings.preferences.themes.dark'));
+    expect(isTaken('settings.preferences.themes.dark')).toBe(true);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    await waitFor(() => expect(update).toHaveBeenCalledWith({ ...STORED, theme: 'dark' }));
   });
 
-  it('changes the switch that moved and nothing else', async () => {
-    const userSettings = openPane(async () => SAVED);
-    await waitFor(() => expect(digest()).not.toBeNull());
-    fireEvent.click(digest() as HTMLElement);
+  it('goes back to what the device says', async () => {
+    const { update } = openPane();
+    fireEvent.click(option('settings.preferences.themes.dark'));
+    fireEvent.click(option('settings.preferences.themes.system'));
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    await waitFor(() => expect(update).toHaveBeenLastCalledWith({ ...STORED, theme: 'system' }));
+  });
 
-    // The browser shows the light theme; the stored one stays as it was.
-    await waitFor(() =>
-      expect(userSettings.update).toHaveBeenCalledWith({ ...SAVED, weeklyDigest: true }),
-    );
+  it('keeps one choice taken when it is pressed again', () => {
+    const { update } = openPane();
+    fireEvent.click(option('settings.preferences.themes.system'));
+    expect(isTaken('settings.preferences.themes.system')).toBe(true);
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it('changes the language here at once, and says so when it was not saved', async () => {
+    openPane(vi.fn(async () => Promise.reject(new Error('offline'))));
+    fireEvent.click(option('language.es'));
+    expect(changeLanguage).toHaveBeenCalledWith('es');
+    expect((await screen.findByRole('alert')).textContent).not.toBe('');
   });
 });

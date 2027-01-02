@@ -31,11 +31,10 @@ export default defineConfig({
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
-    // One i18next, the one main.tsx initializes. i18next declares TypeScript as
-    // a peer; this app compiles with TypeScript 7 while @dopaminita/frontend-core
-    // (shared with apps/mobile, which pins 6) resolves 6, so pnpm installs two
-    // copies. Without this a package's useTranslation() finds no instance:
-    // `t` returns keys and `i18n.exists` is undefined.
+    // One i18next, the one main.tsx initializes. It declares TypeScript as a
+    // peer, and packages that compile with different versions of it each get a
+    // copy. Without this a package's useTranslation() finds no instance: `t`
+    // returns keys and `i18n.exists` is undefined.
     dedupe: ['i18next', 'react-i18next'],
     // `@dopaminita/shared` builds to CommonJS for the API's sake, and a CommonJS
     // `require('zod')` drags in all of Zod 4 (every locale) beside the copy the
@@ -47,11 +46,13 @@ export default defineConfig({
     // Workspace packages are linked, not installed, so dev has to be told to
     // pre-bundle this CommonJS entrypoint into ESM.
     include: [
-      '@dopaminita/shared/schemas/auth',
-      '@dopaminita/shared/schemas/organization',
-      '@dopaminita/shared/schemas/profile',
-      '@dopaminita/shared/schemas/role',
+      '@dopaminita/shared/constants/lock',
       '@dopaminita/shared/permissions',
+      '@dopaminita/shared/schemas/auth',
+      '@dopaminita/shared/schemas/domain-name',
+      '@dopaminita/shared/schemas/guardian',
+      '@dopaminita/shared/schemas/lock',
+      '@dopaminita/shared/schemas/profile',
     ],
   },
   build: {

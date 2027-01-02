@@ -11,21 +11,14 @@ import {
 } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
 
-/**
- * One signed-in device. Signing it out only asks: the confirm dialog owns the
- * revoke, so one row's request in flight leaves the others usable.
- *
- * `now` is a prop, not a `new Date()` read in render: the compiler caches the
- * age on `lastSeenAt` and the locale, so it would stop moving. The list above
- * owns the one clock every row reads, and the row stays pure.
- */
+/** One place the owner is signed in, and the way to end it. */
 export function SessionRow({
   session,
   now,
   onSignOut,
 }: {
   session: UserSessionEntity;
-  /** The time the age is measured to, from the list's `useNow`. */
+  /** The list's one clock, which every row is read against. */
   now: number;
   onSignOut: () => void;
 }) {
@@ -35,23 +28,23 @@ export function SessionRow({
   const DeviceIcon = session.deviceKind === 'mobile' ? Smartphone : Monitor;
   const lastSeen =
     formatRelativeTime(session.lastSeenAt, locale, new Date(now)) ??
-    t('profile.sessions.activeNow');
+    t('settings.sessions.activeNow');
 
   return (
-    <SectionRow className="py-3.5">
+    <SectionRow>
       <RowMedia>
-        <DeviceIcon className="size-4.25 text-ink-600" />
+        <DeviceIcon className="text-ink-600" />
       </RowMedia>
       <RowMeta
-        name={session.deviceLabel ?? t('profile.sessions.unknownDevice')}
-        description={`${session.ipAddress ?? t('profile.sessions.unknownLocation')} · ${lastSeen}`}
+        name={session.deviceLabel ?? t('settings.sessions.unknownDevice')}
+        description={`${session.ipAddress ?? t('settings.sessions.unknownLocation')} · ${lastSeen}`}
       />
       <RowControl>
         {session.current ? (
-          <Badge variant="active">{t('profile.sessions.thisDevice')}</Badge>
+          <Badge variant="active">{t('settings.sessions.thisDevice')}</Badge>
         ) : (
-          <Button variant="ghost" size="sm" onClick={onSignOut}>
-            {t('profile.sessions.signOut')}
+          <Button type="button" variant="ghost" size="sm" onClick={onSignOut}>
+            {t('settings.sessions.signOut')}
           </Button>
         )}
       </RowControl>

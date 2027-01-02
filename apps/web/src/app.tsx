@@ -57,9 +57,7 @@ app.auth.store.subscribe((state, previous) => {
  * toast twice — mount it here and nowhere else.
  */
 export function App() {
-  // The design system's `Toaster` reads `next-themes`, which this app does not
-  // run — left to itself it would fall back to `system` and light up against
-  // `prefers-color-scheme` while the rest of the product follows the toggle.
+  // Left to itself the `Toaster` follows the device, not what was chosen here.
   const { theme } = useTheme();
   const { isAuthenticated } = useAuthState();
 
