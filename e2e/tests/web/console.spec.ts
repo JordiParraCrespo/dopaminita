@@ -3,13 +3,20 @@ import { ownerWith } from '../../support/lock';
 import { test } from '../../support/web';
 
 /**
+ * Safari takes a script it asked for ahead for one that nobody used, when the
+ * server says that the one it has from the page before is still good. The
+ * preview server makes it ask each time; `nginx.conf` does not.
+ */
+const NO_NEWS = /was preloaded using link preload but not used/;
+
+/**
  * The preview server sends the policy of `nginx.conf`, and a browser writes
  * what that policy refused in the console of a page that may look right.
  */
 function listen(page: Page, said: string[]) {
   page.on('console', (message) => {
-    if (['error', 'warning'].includes(message.type()))
-      said.push(`${page.url()}: ${message.text()}`);
+    if (!['error', 'warning'].includes(message.type()) || NO_NEWS.test(message.text())) return;
+    said.push(`${page.url()}: ${message.text()}`);
   });
   page.on('pageerror', (error) => said.push(`${page.url()}: ${error.message}`));
 }

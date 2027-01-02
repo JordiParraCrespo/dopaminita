@@ -42,6 +42,21 @@ test('whoever takes the key on a slow line is not told that their link is wrong'
   await expect(page.getByRole('heading', { name: /^You will hold/ })).toBeVisible();
 });
 
+test('a phone that was never here fetches no script twice', async ({ browser }) => {
+  const { url } = await invitation();
+  const page = await phone(browser);
+  const fetched: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') fetched.push(new URL(request.url()).pathname);
+  });
+  await page.goto(url);
+  await expect(page.getByRole('button', { name: 'I will hold the key' })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+
+  expect(fetched).not.toEqual([]);
+  expect(fetched.filter((path, place) => fetched.indexOf(path) !== place)).toEqual([]);
+});
+
 test('a link that was cut short says so, and so does one that nobody made', async ({ browser }) => {
   const { url } = await invitation();
   for (const [link, said] of [

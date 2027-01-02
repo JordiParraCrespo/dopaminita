@@ -155,7 +155,8 @@ test('signing out closes the door again', async ({ page }) => {
   await signInAs(page, user);
   await page.goto('/settings');
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page).toHaveURL(/\/login/);
+  // Where the next person starts, and not on their way to somebody else's page.
+  await expect(page).toHaveURL(/\/login$/);
 
   await page.goto('/home');
   await expect(page).toHaveURL(/\/login/);
