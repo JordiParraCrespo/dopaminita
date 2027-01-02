@@ -32,18 +32,13 @@ export async function loginThroughUi(page: Page, email: string, password: string
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
 
-/**
- * Signs in through the real form and waits for the home page, all of it: a test
- * goes elsewhere at once, Safari's engine drops what is still on its way then,
- * and the app takes that for a file that got lost and loads the page again.
- */
+/** Signs in through the real form and waits for the home page. */
 export async function signInAs(
   page: Page,
   user: { email: string; password: string },
 ): Promise<void> {
   await loginThroughUi(page, user.email, user.password);
   await expect(page).toHaveURL(/\/home/, { timeout: 30_000 });
-  await page.waitForLoadState('networkidle');
 }
 
 /** An account made through the API, so a spec spends its time on its own screen. */

@@ -26,7 +26,7 @@ function setup(guardianship: Record<string, unknown>) {
       </QueryClientProvider>
     );
   }
-  return { wrapper, invalidate };
+  return { wrapper, invalidate, queryClient };
 }
 
 describe('useGuardianship', () => {
@@ -131,6 +131,16 @@ describe('useGivePin', () => {
 
     expect(approve).toHaveBeenCalledWith('mum', 'request');
     expect(invalidate).toHaveBeenCalledWith({ queryKey: guardianshipKeys.page('mum') });
+  });
+
+  it('leaves no PIN behind once nothing shows it', async () => {
+    const approve = vi.fn().mockResolvedValue({ pin: '4821', expiresAt: new Date() });
+    const { wrapper, queryClient } = setup({ approve });
+    const { result, unmount } = renderHook(() => useGivePin('mum'), { wrapper });
+    await act(() => result.current.mutateAsync('request'));
+
+    unmount();
+    await waitFor(() => expect(queryClient.getMutationCache().getAll()).toEqual([]));
   });
 
   it('reads the page again when somebody answered first', async () => {

@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render } from '@testing-library/react';
 import { afterEach, expect, it } from 'vitest';
 import { Plush } from '../components/plush';
+import { PlushFace } from '../components/plush-face';
 
 afterEach(cleanup);
 
@@ -16,6 +17,7 @@ function show(mood: typeof CALM) {
     seen,
     coming,
     arrives: (image: Element | null) => fireEvent.load(image as Element),
+    isLost: (image: Element | null) => fireEvent.error(image as Element),
     becomes: (next: typeof CALM) => rerender(<Plush {...next} />),
   };
 }
@@ -63,4 +65,25 @@ it('starts another mood from its own first frame, however far the last one got',
   becomes(CALM);
   expect(seen('source')).toBeNull();
   expect(seen('img')?.getAttribute('src')).toBe(CALM.still);
+});
+
+it('leaves nothing behind when its picture does not come, and the next mood tries again', () => {
+  const { seen, coming, isLost, becomes } = show(CALM);
+  expect(seen('img')?.hasAttribute('hidden')).toBe(false);
+  isLost(seen('img'));
+  expect(seen('img')?.hasAttribute('hidden')).toBe(true);
+  expect(coming('img')).toBeNull();
+
+  becomes(GLAD);
+  expect(seen('img')?.hasAttribute('hidden')).toBe(false);
+});
+
+it('leaves an empty circle where a face does not come', () => {
+  const { container, rerender } = render(<PlushFace character="dopaminita" />);
+  const face = () => container.querySelector('img') as Element;
+  fireEvent.error(face());
+  expect(face().hasAttribute('hidden')).toBe(true);
+
+  rerender(<PlushFace character="bruna" />);
+  expect(face().hasAttribute('hidden')).toBe(false);
 });

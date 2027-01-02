@@ -1,5 +1,6 @@
 import { cn } from '@dopaminita/design-system-web';
 import { useState } from 'react';
+import { useLostPicture } from '../hooks/use-lost-picture';
 
 const MOVES = '(prefers-reduced-motion: no-preference)';
 
@@ -21,12 +22,14 @@ export function Plush({
 }) {
   /** The last of the two that came. What another mood left here is neither. */
   const [loaded, setLoaded] = useState('');
+  const lost = useLostPicture(still);
 
   return (
     <>
       <picture>
         {loaded === clip ? <source media={MOVES} srcSet={clip} /> : null}
         <img
+          {...lost}
           src={still}
           alt=""
           draggable={false}
