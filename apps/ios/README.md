@@ -47,7 +47,7 @@ pnpm --filter @dopaminita/ios test:kit   # everything that needs no iPhone
 
 `test:kit` also runs on Linux, in the image `swift:6.2`. With
 `DOPAMINITA_API_URL=http://localhost:3001` it goes through the whole product
-against a real API. The walk through the screens is the scheme's test, and CI
+against a real API, as CI does. The walk through the screens is the scheme's test, and CI
 keeps its pictures.
 
 [`ARCHITECTURE.md`](./ARCHITECTURE.md) says how it is built.
