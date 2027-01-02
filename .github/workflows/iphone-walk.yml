@@ -1,87 +1,32 @@
-# TEMPORARY: walks on an iPhone with the whole product behind them.
-name: Walks with everything behind them
+# TEMPORARY: a guardian on a simulated iPhone, with the whole product behind it.
+name: A guardian on an iPhone
 
 on:
-  pull_request:
-    branches: [main]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  push:
+    branches: [claude/ready-for-updates]
 
 permissions:
   contents: read
 
 env:
   TURBO_TELEMETRY_DISABLED: "1"
-  ASTRO_TELEMETRY_DISABLED: "1"
   HOMEBREW_NO_AUTO_UPDATE: "1"
   HOMEBREW_NO_INSTALL_CLEANUP: "1"
 
 jobs:
-  firefox:
-    name: The product in Firefox
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: cp .env.example .env
-      - run: pnpm docker:dev
-      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
-      - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps firefox
-      - run: pnpm test:e2e --project=web --project=landing
-        env:
-          E2E_BROWSER: firefox
-  engine:
-    name: Safari's engine and a lost file
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps webkit
-      - working-directory: e2e
-        run: |
-          (nohup node iphone-safari/stuck.mjs > /tmp/stuck.log 2>&1 &)
-          sleep 1
-          node --input-type=module -e "
-            import { webkit } from '@playwright/test';
-            const browser = await webkit.launch();
-            const page = await browser.newPage();
-            await page.goto('http://localhost:3020/');
-            await page.waitForURL('**/scene/19', { timeout: 120000 }).catch(() => {});
-            await page.waitForTimeout(8000);
-            await browser.close();"
-          cat /tmp/stuck.log
   safari:
     name: A guardian on an iPhone
     runs-on: xcode-27
     timeout-minutes: 45
     steps:
-      - &checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - &pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-      - &node
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
-      - &install
-        run: pnpm install --frozen-lockfile
-      - &servers
-        name: Postgres, Redis and the settings
+      - run: pnpm install --frozen-lockfile
+      - name: Postgres, Redis and the settings
         run: |
           for try in 1 2 3; do brew install postgresql@18 redis xcodegen && break; done
           postgres=$(brew --prefix postgresql@18)/bin
@@ -93,10 +38,8 @@ jobs:
           sed -e "s|^VAPID_PUBLIC_KEY=.*|VAPID_PUBLIC_KEY=$(jq -r .publicKey /tmp/keys.json)|" \
             -e "s|^VAPID_PRIVATE_KEY=.*|VAPID_PRIVATE_KEY=$(jq -r .privateKey /tmp/keys.json)|" \
             -e 's|^VAPID_SUBJECT=.*|VAPID_SUBJECT=mailto:push@example.com|' .env.example > .env
-      - &build
-        run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web...
-      - &start
-        name: Start it all
+      - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web...
+      - name: Start it all
         run: |
           mkdir -p shots
           export NODE_OPTIONS=--network-family-autoselection-attempt-timeout=10000
@@ -105,8 +48,7 @@ jobs:
           (nohup node e2e/iphone-safari/spy.mjs 3000 3010 > /tmp/spy.log 2>&1 &)
           curl -sS --retry 150 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3001/api/v1/health 2> /dev/null || (tail -40 /tmp/api.log; exit 1)
           curl -sS --retry 60 --retry-delay 1 --retry-all-errors --fail -o /dev/null http://localhost:3000/
-      - &phone
-        name: Start an iPhone
+      - name: Start an iPhone
         run: |
           phone=$(xcrun simctl list devices available --json \
             | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
@@ -121,21 +63,12 @@ jobs:
           xcodebuild build-for-testing -project Guardian.xcodeproj -scheme Guardian \
             -destination "id=$PHONE" -derivedDataPath build \
             | xcbeautify --renderer github-actions
-      - &ready
-        name: Wait for the iPhone
+      - name: Wait for the iPhone
         run: |
           xcrun simctl bootstatus "$PHONE" -b
           xcrun simctl ui "$PHONE" appearance dark
           xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
             DidShowContinuousPathIntroduction -bool true
-      - name: What Safari does with a lost file
-        continue-on-error: true
-        run: |
-          (nohup node e2e/iphone-safari/stuck.mjs > /tmp/stuck.log 2>&1 &)
-          sleep 2
-          xcrun simctl openurl "$PHONE" http://localhost:3020/
-          for try in $(seq 1 30); do sleep 5; grep -q "an import     static   502" /tmp/stuck.log && break; done
-          cat /tmp/stuck.log
       - name: Walk through it
         working-directory: e2e/iphone-safari
         run: |
@@ -152,8 +85,7 @@ jobs:
           }
           walk -only-testing:UITests/SafariTests/test0InsideAnotherApp \
             -only-testing:UITests/SafariTests/test1AGuardian
-      - &show
-        name: Show it in the log
+      - name: Show it in the log
         if: always()
         run: |
           cat /tmp/owner.log /tmp/phone.log || true
@@ -180,52 +112,3 @@ jobs:
             echo "PICTURE END"
           done
 
-  app:
-    name: The app with the API behind it
-    runs-on: xcode-27
-    timeout-minutes: 60
-    steps:
-      - *checkout
-      - *pnpm
-      - *node
-      - *install
-      - *servers
-      - *build
-      - *start
-      - *phone
-      - name: Build the app and its walk
-        working-directory: apps/ios
-        run: |
-          set -o pipefail
-          node scripts/project.mjs
-          xcodebuild build-for-testing -project Dopaminita.xcodeproj -scheme Dopaminita \
-            -destination "id=$PHONE" -derivedDataPath build \
-            | xcbeautify --renderer github-actions
-      - *ready
-      - name: Walk through it
-        working-directory: apps/ios
-        run: |
-          set -o pipefail
-          (nohup node ../../e2e/iphone-safari/phone.mjs "$GITHUB_WORKSPACE/shots" "$PHONE" > /tmp/phone.log 2>&1 &)
-          walk() {
-            TEST_RUNNER_SHOTS="$GITHUB_WORKSPACE/shots" TEST_RUNNER_LOOK=$1 xcodebuild test-without-building \
-              -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
-              -destination "id=$PHONE" -collect-test-diagnostics never "-only-testing:UITests/$2" \
-              | tee -a /tmp/test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
-          }
-          outcome=0
-          walk dark RealTests || outcome=1
-          xcrun simctl ui "$PHONE" appearance light
-          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState discharging \
-            --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          walk light TourTests/testForTheLanding || outcome=1
-          xcrun simctl shutdown "$PHONE"
-          PHONE=$(xcrun simctl create Small 'iPhone SE (3rd generation)')
-          xcrun simctl boot "$PHONE"
-          xcrun simctl bootstatus "$PHONE" -b
-          xcrun simctl ui "$PHONE" content_size accessibility-medium
-          xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
-            DidShowContinuousPathIntroduction -bool true
-          walk light SmallTests || outcome=1
-          exit $outcome
-      - *show
