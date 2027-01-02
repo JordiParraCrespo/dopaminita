@@ -31,6 +31,9 @@ services:
 
   redis:
     image: redis:8-alpine
+    # Writes down what it holds as it goes, not just now and then: a crash would
+    # lose the hourly look for devices that went quiet until the API starts again.
+    command: ["redis-server", "--appendonly", "yes"]
     restart: always
     logging: *logs
     volumes:

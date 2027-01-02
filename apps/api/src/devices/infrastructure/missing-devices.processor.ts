@@ -1,3 +1,4 @@
+import { briefly } from '@dopaminita/backend-ddd';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { InjectQueue, Processor, WorkerHost } from '@nestjs/bullmq';
 import type { OnApplicationBootstrap } from '@nestjs/common';
@@ -17,11 +18,14 @@ export class MissingDevicesProcessor extends WorkerHost implements OnApplication
     super();
   }
 
+  /** The API answers nobody until this ends, so it does not wait for a Redis that is away. */
   async onApplicationBootstrap(): Promise<void> {
-    await this.queue.upsertJobScheduler(
-      'report-missing',
-      { every: EVERY_HOUR },
-      { opts: { removeOnComplete: 1, removeOnFail: 10 } },
+    await briefly(
+      this.queue.upsertJobScheduler(
+        'report-missing',
+        { every: EVERY_HOUR },
+        { opts: { removeOnComplete: 1, removeOnFail: 10 } },
+      ),
     );
   }
 
