@@ -58,6 +58,7 @@
       "!**/.astro",
       "!**/coverage",
       "!**/playwright-report",
+      "!**/.lighthouseci",
       "!**/blob-report",
       "!**/test-results",
       "!**/node-compile-cache",

@@ -9,7 +9,6 @@ from a stock library.
 | `assets/dopaminita` | Seven moods: a large clip, a small one and a still of each |
 | `assets/<guardian>` | The key around the neck (`idle`) and held up (`give`) |
 | `assets/*/face.webp`, `icon-*.png` | The face for a circle, and for an app icon |
-| `large` | The same, larger, for the landing page: no app carries these |
 | `src` | The addresses, one entry point per set so an app ships only what it draws |
 | `studio` | Blender, driven from Python |
 
@@ -23,8 +22,13 @@ python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python encode.py dopaminita-guard          # into ../assets
 ```
 
-With `--size 1000` a picture or a clip is a large one, which `encode.py` puts in
-`large`.
+The landing page's jar, key and the rest are `things.py`, which puts them in
+`apps/landing/src/assets/things`. The jar needs the marks of the services first:
+
+```bash
+node marks.mjs
+.venv/bin/python things.py jar --size 1600 --samples 110 --ship   # about five minutes
+```
 
 `characters.py` says what each one is and wears, `motion.py` how a mood moves,
 `sets.py` what it holds.

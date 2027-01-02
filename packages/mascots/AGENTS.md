@@ -11,10 +11,10 @@ no picture or model taken from anywhere.
 - `assets/<who>/` holds what the apps ship: an animated WebP per mood, its still
   for whoever asked for less motion, a face and two icons. The iPhone app carries
   the whole folder. Nothing is drawn by hand: change the studio and render again.
-- `large/<who>/` holds the same, larger, for the landing page.
 - `src/` names the files for a bundler: `./dopaminita`, `./guardians` and
   `./faces`, apart so a page that shows a face does not load nine plushes.
 - `studio/` is Blender, driven from Python. [`README.md`](README.md) is how to render.
+  `things.py` there makes what is not a plush, for the landing page.
 
 Which picture goes where on a screen is the kit's to say (`Mascot`,
 `GuardianPlush`, `PlushFace`): see

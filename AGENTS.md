@@ -13,7 +13,7 @@ dopaminita/
 │   ├── web/              # Vite + TanStack Router SPA: the owner's dashboard, the guardians' pages
 │   ├── extension/        # Manifest V3 Chrome extension
 │   ├── ios/              # SwiftUI iPhone app and its Screen Time extensions
-│   └── landing/          # Astro, static
+│   └── landing/          # Astro, static, on the structure of Astro Ignite
 ├── packages/
 │   ├── auth/             # Better Auth config + client helpers
 │   ├── backend/          # NestJS building blocks: authz, cache, core, ddd, email, i18n, queue

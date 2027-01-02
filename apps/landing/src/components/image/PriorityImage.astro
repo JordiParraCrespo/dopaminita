@@ -1,0 +1,9 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Image from './Image.astro';
+
+/** The one picture a page opens on. Any other waits its turn in `Image`. */
+type Props = Omit<ComponentProps<typeof Image>, 'loading' | 'fetchpriority'>;
+---
+
+<Image {...Astro.props} loading="eager" fetchpriority="high" />

@@ -1,0 +1,27 @@
+---
+import { ChevronDown } from '@dopaminita/design-system-web/icons';
+import Heading from '@/components/ui/Heading.astro';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+---
+
+<section id="questions" class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24">
+  <Heading title={copy.questions.title} class="reveal text-center" />
+  <div class="mt-10 flex flex-col gap-2.5">
+    {
+      Object.values(copy.questions.items).map(({ question, answer }) => (
+        <details class="group rounded-3xl bg-surface-card" name="questions">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-3xl px-6 py-5 text-lg font-medium [&::-webkit-details-marker]:hidden">
+            {question}
+            <ChevronDown
+              aria-hidden="true"
+              className="size-5 shrink-0 text-ink-400 transition-transform group-open:rotate-180"
+            />
+          </summary>
+          <p class="px-6 pb-6 text-lg leading-normal text-pretty text-ink-600">{answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>

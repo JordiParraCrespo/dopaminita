@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
+import { absoluteUrl } from '@/lib/url';
 
-export const GET: APIRoute = ({ site }) =>
-  new Response(
-    `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap-index.xml', site).href}\n`,
-    { headers: { 'content-type': 'text/plain' } },
-  );
+export const GET: APIRoute = () =>
+  new Response(`User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl('/sitemap-index.xml')}\n`, {
+    headers: { 'content-type': 'text/plain' },
+  });

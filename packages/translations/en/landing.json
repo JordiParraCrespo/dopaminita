@@ -1,13 +1,14 @@
 {
   "meta": {
-    "title": "Dopaminita: your friends hold the key",
-    "description": "Dopaminita puts the apps that eat your day to sleep, on your iPhone and in Chrome. Only a PIN from someone you trust wakes them up."
+    "title": "Dopaminita: far from the feed, close to your friends",
+    "description": "Dopaminita locks away the apps that eat your day, on your iPhone and in Chrome. Your friends and family hold the key, and help you stay away."
   },
   "nav": {
     "label": "Sections of this page",
+    "menu": "Menu",
     "skip": "Skip to the content",
     "how": "How it works",
-    "guardians": "Guardians",
+    "guardians": "Your people",
     "tricks": "Ways around it",
     "questions": "Questions",
     "signIn": "Sign in",
@@ -16,14 +17,43 @@
     "theme": "Dark theme"
   },
   "hero": {
-    "title": "Your friends hold the key",
-    "body": "I put the apps that eat your day to sleep, on your iPhone and in Chrome. Only a PIN from someone you trust wakes them up.",
+    "title": "Far from the feed, close to your friends",
+    "body": "Lock away the apps that eat your day, on your iPhone and in Chrome. Your people hold the key, so the way back in goes through them.",
     "try": "Try it here",
-    "status": {
-      "guard": "is on guard",
-      "x": "put X to sleep",
-      "instagram": "put Instagram to sleep",
-      "tiktok": "put TikTok to sleep"
+    "alt": "A glass jar full of social media apps, shut with a golden padlock",
+    "chat": {
+      "label": "What asking sounds like",
+      "me": "Can I open Instagram for 15 minutes?",
+      "mum": "Call your gran first.",
+      "friend": "No. Football at seven?",
+      "partner": "I am right here. Talk to me."
+    }
+  },
+  "people": {
+    "title": "A no that comes with a better plan",
+    "body": "You do not have to be strong on your own. Ask, and somebody who likes you answers in their own words.",
+    "note": "Up to eight people can hold your key, and any one of them can use it.",
+    "items": {
+      "mum": {
+        "who": "Mum",
+        "me": "Instagram, 15 minutes?",
+        "them": "Call me instead. I have news."
+      },
+      "friend": {
+        "who": "Your best friend",
+        "me": "TikTok? I am bored.",
+        "them": "Perfect. Football at seven, and bring water."
+      },
+      "partner": {
+        "who": "Your partner",
+        "me": "YouTube, just half an hour.",
+        "them": "Dinner is ready. Come and sit with me."
+      },
+      "brother": {
+        "who": "Your brother",
+        "me": "Reddit. It is for work.",
+        "them": "It is not. Coffee at five?"
+      }
     }
   },
   "demo": {
@@ -62,7 +92,7 @@
       },
       "give": {
         "title": "Give away the key",
-        "body": "A friend, your partner, your mum. Send them a link, and from then on it is theirs."
+        "body": "A friend, your partner, your mum. Send them a link, and from then on staying away is something you do together."
       },
       "ask": {
         "title": "Ask when you need it",
@@ -70,10 +100,6 @@
       }
     },
     "link": "Your link to my key"
-  },
-  "guardians": {
-    "title": "Who likes you enough to say no?",
-    "body": "Up to eight people can hold your key, and any one of them can use it."
   },
   "page": {
     "title": "They install nothing",

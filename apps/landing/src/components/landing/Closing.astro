@@ -1,0 +1,21 @@
+---
+import key from '@/assets/things/key.webp';
+import Image from '@/components/image/Image.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+---
+
+<section class="relative isolate overflow-x-clip px-5 pt-16 pb-24 text-center sm:pt-24 sm:pb-36">
+  <div class="reveal relative mx-auto w-44 sm:w-56">
+    <span aria-hidden="true" class="glow absolute -inset-[60%] -z-10 opacity-70"></span>
+    <Image src={key} alt="" widths={[240, 400, 640]} sizes="14rem" class="h-auto w-full motion-safe:animate-float" />
+  </div>
+  <h2 class="reveal mx-auto mt-10 max-w-4xl text-loud font-bold tracking-[-0.045em] text-balance">
+    {copy.closing.title}
+  </h2>
+  <p class="reveal mt-6 text-xl text-ink-600 sm:text-2xl">{copy.closing.body}</p>
+  <ButtonLink href={links.start} size="lg" class="mt-9">{copy.nav.start}</ButtonLink>
+</section>

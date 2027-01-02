@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
+import { siteConfig } from './src/config/site';
 
 /** There is one .env, at the root of the monorepo. */
 const ENV_DIR = path.resolve(import.meta.dirname, '../..');
@@ -20,13 +21,18 @@ const addresses = {
 export default defineConfig({
   site,
   output: 'static',
-  i18n: { locales: ['en', 'es'], defaultLocale: 'en' },
+  i18n: { locales: [...siteConfig.locales], defaultLocale: siteConfig.defaultLocale },
   // The stylesheet goes in the page, so the first paint waits for no second request.
   build: { inlineStylesheets: 'always' },
   integrations: [
     // React draws the design system's marks while the site is built; no page loads it.
     react(),
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } } }),
+    sitemap({
+      i18n: {
+        defaultLocale: siteConfig.defaultLocale,
+        locales: Object.fromEntries(siteConfig.locales.map((locale) => [locale, locale])),
+      },
+    }),
   ],
   vite: {
     define: { __ADDRESSES__: JSON.stringify(addresses) },

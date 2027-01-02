@@ -86,11 +86,34 @@ test('a part comes up as it enters the window, and is whole halfway', async ({ p
   await expect(part).toHaveCSS('opacity', '1');
 });
 
+test('on a phone the menu leads to a part of the page, and gets out of the way', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const menu = page.getByRole('navigation', { name: 'Sections of this page' });
+  await expect(menu).toBeHidden();
+
+  await page.locator('summary[aria-label="Menu"]').click();
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+
+  await page.keyboard.press('Enter');
+  await menu.getByRole('link', { name: 'Questions' }).click();
+  await expect(menu).toBeHidden();
+  await expect(page).toHaveURL(/#questions$/);
+  await expect(page.getByRole('heading', { name: 'Questions' })).toBeInViewport();
+});
+
 test('nothing sticks out of a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['/', '/es/']) {
+  for (const path of ['/', '/es/', '/nowhere']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    // The header is fixed, and what leaves it does not widen the page.
+    const bar = page.getByRole('banner').locator('> div');
+    expect(await bar.evaluate((div) => div.scrollWidth - div.clientWidth), path).toBe(0);
   }
 });
 

@@ -1,6 +1,6 @@
 # Dopaminita
 
-![Dopaminita holds a closed padlock in front of four sleeping apps. Your friends hold the key.](./apps/landing/public/og-en.jpg)
+![A glass jar full of social media apps, shut with a golden padlock. Far from the feed, close to your friends.](./apps/landing/public/og-en.jpg)
 
 Your friends hold the key. Dopaminita blocks the apps and sites that eat your
 day, and the only way back in is a PIN that one of your guardians gives you: a

@@ -1,0 +1,87 @@
+---
+import mum from '@dopaminita/mascots/assets/bruna/face.webp';
+import partner from '@dopaminita/mascots/assets/lua/face.webp';
+import friend from '@dopaminita/mascots/assets/nil/face.webp';
+import jar from '@/assets/things/jar.webp';
+import PriorityImage from '@/components/image/PriorityImage.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import Said from '@/components/ui/Said.astro';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+const { hero, people } = copy;
+const { chat } = hero;
+
+/* Where each one floats. A phone has room for two of them, over the foot of the jar. */
+const said = [
+  { line: chat.me, place: 'right-0 top-[64%] md:right-[3%] md:top-[14%]' },
+  {
+    line: chat.mum,
+    face: mum,
+    who: people.items.mum.who,
+    place: 'left-0 top-[85%] md:left-[4%] md:top-[24%]',
+  },
+  {
+    line: chat.friend,
+    face: friend,
+    who: people.items.friend.who,
+    place: 'max-md:hidden md:right-[1%] md:top-[50%]',
+  },
+  {
+    line: chat.partner,
+    face: partner,
+    who: people.items.partner.who,
+    place: 'max-md:hidden md:left-0 md:top-[63%]',
+  },
+];
+---
+
+<section class="relative isolate overflow-x-clip px-5 pt-24 pb-16 sm:pt-25 sm:pb-24">
+  <div class="mx-auto flex max-w-6xl flex-col items-center text-center">
+    <div class="relative flex w-full max-w-5xl justify-center">
+      <div class="relative w-[min(58vw,20rem)] sm:w-[min(28svh,22rem)] sm:min-w-52">
+        <span aria-hidden="true" class="glow absolute -inset-x-[70%] -inset-y-[18%] -z-10 opacity-70 dark:opacity-100"></span>
+        <PriorityImage
+          src={jar}
+          alt={hero.alt}
+          widths={[320, 480, 720, 1000]}
+          sizes="(min-width: 40rem) 22rem, 58vw"
+          class="h-auto w-full"
+        />
+      </div>
+      <ul aria-label={chat.label}>
+        {
+          said.map(({ line, face, who, place }, index) => (
+            <li
+              class:list={['absolute motion-safe:animate-arrive', place]}
+              style={`animation-delay:${0.35 + index * 0.55}s`}
+            >
+              <div
+                class="flex flex-col motion-safe:animate-float"
+                style={`animation-delay:${index * -1.9}s`}
+              >
+                <Said
+                  face={face}
+                  who={who}
+                  class="max-w-56 text-left text-sm shadow-menu sm:max-w-64 sm:text-md"
+                >
+                  {line}
+                </Said>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <h1 class="mt-10 max-w-5xl sm:mt-8 text-loud font-bold tracking-[-0.045em] text-balance">{hero.title}</h1>
+    <p class="mt-5 max-w-3xl text-lg leading-normal text-balance text-ink-600 sm:text-xl sm:leading-snug">
+      {hero.body}
+    </p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <ButtonLink href={links.start} size="lg">{copy.nav.start}</ButtonLink>
+      <ButtonLink href="#try" size="lg" variant="secondary">{hero.try}</ButtonLink>
+    </div>
+  </div>
+</section>
