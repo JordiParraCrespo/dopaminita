@@ -89,6 +89,10 @@
       "title": "Tu enlace a la llave de {{owner}}",
       "body": "Ábrelo donde quieras contestar a {{owner}}. Funciona una sola vez, durante los próximos 7 días.",
       "action": "Abrir mi página"
+    },
+    "farewell": {
+      "title": "{{owner}} ha eliminado su cuenta",
+      "body": "Ya no hay nada bloqueado, y tu llave se ha ido con ella. Gracias por guardarla."
     }
   }
 }

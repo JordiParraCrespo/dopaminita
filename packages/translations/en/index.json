@@ -1,30 +1,14 @@
 {
   "common": {
     "appName": "Dopaminita",
-    "controlAppName": "Dopaminita Control",
     "loading": "Loading...",
     "error": "Something went wrong",
     "save": "Save",
     "cancel": "Cancel",
-    "delete": "Delete",
-    "edit": "Edit",
-    "create": "Create",
-    "search": "Search",
-    "back": "Back",
-    "next": "Next",
     "confirm": "Confirm",
     "retry": "Try again",
-    "orContinueWith": "Or continue with",
     "or": "or",
-    "relative": {
-      "day": "{{count}}d",
-      "hour": "{{count}}h",
-      "minute": "{{count}}m",
-      "month": "{{count}}mo",
-      "now": "now",
-      "week": "{{count}}w",
-      "year": "{{count}}y"
-    }
+    "back": "Back"
   },
   "validation": {
     "title": "Validation error",
@@ -104,13 +88,9 @@
       "PROFILE_001": "We could not find your profile.",
       "PROFILE_002": "That current password is not right.",
       "PROFILE_003": "That session could not be found.",
-      "PROFILE_004": "That file type cannot be used as a profile picture.",
-      "PROFILE_005": "That image is too large. Pick one under 2 MB.",
       "PROFILE_006": "That new password is not strong enough.",
       "PROFILE_007": "You cannot sign out the device you are using right now.",
       "PROFILE_008": "We could not reach the account service. Please try again.",
-      "PROFILE_CLIENT_010": "That file type cannot be used as a profile picture.",
-      "PROFILE_CLIENT_011": "That image is too large. Pick one under 2 MB.",
       "OAUTH_CONSENT_NO_REDIRECT": "The server did not say where to send you next.",
       "AUTH_CLIENT_004": "This account has two-factor authentication on. Sign in from the login page with your authenticator app.",
       "INVALID_CODE": "That code is not correct. Check your authenticator app and try again.",
@@ -155,29 +135,25 @@
     "lastName": "Last name",
     "login": {
       "title": "Welcome back",
-      "description": "Sign in to pick up where your team left off.",
+      "description": "Your apps are right where you left them: out of reach.",
       "submit": "Sign in",
       "submitting": "Signing in...",
       "forgotPassword": "Forgot your password?",
-      "noAccount": "Don't have an account?",
-      "signUp": "Sign up",
+      "noAccount": "New here?",
+      "signUp": "Create an account",
       "invalidCredentials": "Invalid email or password",
-      "failedTitle": "Login failed",
-      "failedMessage": "Could not sign in.",
       "continueWith": "Continue with {{provider}}",
       "socialFailed": "Could not start social sign-in. Try again, or sign in with your email and password."
     },
     "register": {
-      "title": "Create an account",
-      "description": "Set up your account to start working with your team.",
+      "title": "Meet Dopaminita",
+      "description": "Make an account, pick the apps to lock, and give the keys to your friends.",
       "passwordPlaceholder": "Create a password",
       "submit": "Create account",
       "submitting": "Creating account...",
       "hasAccount": "Already have an account?",
       "signIn": "Sign in",
       "failed": "Registration failed",
-      "successTitle": "Account created",
-      "successMessage": "You can now sign in.",
       "passwordLabel": "Create password"
     },
     "forgotPassword": {
@@ -186,10 +162,8 @@
       "submit": "Send reset link",
       "submitting": "Sending...",
       "successTitle": "Check your email",
-      "successMessage": "If an account exists with that email, you will receive a reset link shortly.",
       "backToSignIn": "Back to sign in",
       "error": "Something went wrong",
-      "legal": "Only members of this workspace can reset a password.",
       "notReceived": "Didn't get it? Check your spam folder, or <retry>try another email</retry>.",
       "sentMessage": "We sent a password reset link to <address>{{email}}</address>. It expires in 30 minutes."
     },
@@ -205,12 +179,10 @@
       "requestNewLink": "Request a new link",
       "successTitle": "Password updated",
       "successMessage": "You can now sign in.",
-      "failedTitle": "Reset failed",
       "error": "Could not reset password",
       "confirmPassword": "Confirm password",
       "confirmPasswordPlaceholder": "Re-enter the password",
-      "continue": "Continue to workspace",
-      "legal": "Only members of this workspace can reset a password."
+      "continue": "Go to sign in"
     },
     "session": {
       "errorTitle": "Connection problem",
@@ -218,37 +190,13 @@
       "retry": "Try again",
       "retrying": "Retrying..."
     },
-    "acceptInvitation": {
-      "acceptExisting": "Join workspace",
-      "createPassword": "Create password",
-      "createPasswordPlaceholder": "Choose a password",
-      "description": "Finish setting up your account to start working with your team.",
-      "eyebrow": "You're invited",
-      "fullName": "Full name",
-      "fullNamePlaceholder": "Your full name",
-      "invalidLink": "This invitation link is incomplete. Ask the workspace owner to send a new invitation.",
-      "invitedYou": "{{inviter}} invited you",
-      "joining": "Joining…",
-      "joiningAs": "Joining as {{role}}",
-      "submit": "Create account & join",
-      "title": "Join the workspace"
-    },
-    "art": {
-      "body": "Invite your team, manage who can do what, and keep the work moving from a single place.",
-      "features": {
-        "team": "Roles and permissions that match how you work",
-        "workspaces": "Create a workspace and invite your team",
-        "security": "Sessions, API keys and sign-in under your control"
-      },
-      "headline": "Everything your team needs, in one workspace."
-    },
     "firstNamePlaceholder": "Your first name",
     "hidePassword": "Hide password",
     "lastNamePlaceholder": "Your last name",
     "oauth": {
       "accountNotLinked": "That address already has an account with a password. Sign in with your password; once the address is verified, this button works too.",
       "failed": "That sign-in didn't complete. Try again, or use your email and password.",
-      "noAccount": "There's no account here for that sign-in yet. Create one below — the provider buttons will do it in one step."
+      "noAccount": "There is no account for that sign-in yet. Create one below."
     },
     "passwordRules": {
       "case": "Upper & lowercase letters",
@@ -271,143 +219,8 @@
       "invalidCode": "That code is not correct."
     }
   },
-  "dashboard": {
-    "title": "Dashboard",
-    "welcome": "Welcome back, {{name}}.",
-    "gettingStarted": "Getting Started",
-    "gettingStartedDescription": "This is a placeholder dashboard. Connect your data and customize it.",
-    "accountStatus": "Your role is <role>{{role}}</role> and your account is <status>{{status}}</status>.",
-    "active": "active",
-    "inactive": "inactive"
-  },
-  "home": {
-    "greeting": "Welcome back, {{name}}",
-    "greetingFallback": "Welcome back",
-    "subtitle": "Here's what's happening with your account.",
-    "overview": "Overview",
-    "totalUsers": "Total Users",
-    "activeSessions": "Active Sessions",
-    "apiCalls": "API Calls",
-    "uptime": "Uptime",
-    "account": "Account",
-    "accountDescription": "Your profile and current status.",
-    "email": "Email",
-    "role": "Role",
-    "status": "Status",
-    "active": "Active",
-    "inactive": "Inactive",
-    "memberSince": "Member since",
-    "admin": "Admin",
-    "accountUnavailable": "We couldn't load your account. Check your connection and try again.",
-    "retry": "Try again",
-    "retrying": "Retrying...",
-    "signOut": "Sign out",
-    "signingOut": "Signing out..."
-  },
   "nav": {
-    "menu": "Menu",
-    "dashboard": "Dashboard",
-    "logOut": "Log out",
-    "commandEmpty": "No matches.",
-    "commandPlaceholder": "Search pages and actions…",
-    "goTo": "Go to",
-    "primaryNavigation": "Main navigation",
-    "profile": "Profile",
-    "search": "Search",
-    "settings": "Settings",
-    "team": "Team",
-    "users": "Users",
-    "roles": "Roles",
-    "toggleSidebar": "Toggle sidebar",
-    "viewProfile": "View profile"
-  },
-  "control": {
-    "accessDeniedTitle": "Control plane access required",
-    "accessDeniedDescription": "This workspace is reserved for platform administrators.",
-    "auth": {
-      "headline": "Run your product from one secure control plane.",
-      "body": "Sign in with a platform administrator account to manage access across your applications.",
-      "noAccount": "This identity has no control-plane account. Ask an existing platform administrator to provision it.",
-      "features": {
-        "users": "Create and manage consumer accounts",
-        "roles": "Define reusable application roles",
-        "security": "Revoke sessions and block access immediately"
-      }
-    },
-    "roles": {
-      "title": "Roles and permissions",
-      "description": "Define reusable access rules for the consumer applications.",
-      "permissionCount_one": "{{count}} permission",
-      "permissionCount_other": "{{count}} permissions"
-    },
-    "users": {
-      "title": "Users",
-      "description": "Manage consumer accounts, application roles and active access.",
-      "search": "Search users…",
-      "add": "Add user",
-      "empty": "No users yet",
-      "noMatches": "No users match this search",
-      "noRoles": "No roles",
-      "superAdmin": "Super admin",
-      "consumer": "Consumer",
-      "active": "Active",
-      "banned": "Banned",
-      "columns": {
-        "name": "User",
-        "email": "Email",
-        "roles": "App roles",
-        "access": "Platform access",
-        "status": "Status",
-        "joined": "Joined"
-      },
-      "actions": {
-        "roles": "Manage app roles",
-        "password": "Set password",
-        "sessions": "Revoke sessions",
-        "ban": "Ban user",
-        "unban": "Unban user",
-        "delete": "Delete user"
-      },
-      "create": {
-        "title": "Add a user",
-        "description": "Create a consumer account. You can assign application roles afterward.",
-        "password": "Temporary password (optional)",
-        "submit": "Create user"
-      },
-      "roles": {
-        "title": "Application roles",
-        "description": "Choose the roles {{name}} uses in consumer applications.",
-        "noDescription": "No description"
-      },
-      "password": {
-        "title": "Set a new password",
-        "description": "Replace the sign-in password for {{name}}.",
-        "label": "New password",
-        "submit": "Set password"
-      },
-      "confirm": {
-        "ban": {
-          "title": "Ban this user?",
-          "description": "{{name}} will immediately lose access.",
-          "submit": "Ban user"
-        },
-        "unban": {
-          "title": "Unban this user?",
-          "description": "{{name}} will be able to sign in again.",
-          "submit": "Unban user"
-        },
-        "sessions": {
-          "title": "Revoke all sessions?",
-          "description": "{{name}} will be signed out on every device.",
-          "submit": "Revoke sessions"
-        },
-        "delete": {
-          "title": "Delete this user?",
-          "description": "The account for {{name}} and its access will be permanently removed.",
-          "submit": "Delete user"
-        }
-      }
-    }
+    "main": "Main"
   },
   "extension": {
     "chrome": {
@@ -454,249 +267,177 @@
     "en": "English",
     "es": "Español"
   },
-  "consent": {
-    "title": "{{client}} wants to access your account",
-    "description": "Signed in as {{email}}. Approving lets it act on your behalf with the permissions below.",
-    "noPermissions": "This application asked for no permissions.",
-    "unknownScopes": "It also asked for permissions this deployment does not recognise: {{scopes}}",
-    "effectiveNote": "It can never do more than your own roles allow, and you can disconnect it at any time.",
-    "narrowerAlternative": "Need to grant something narrower?",
-    "apiTokensLink": "Create an API token instead",
-    "approve": "Approve",
-    "deny": "Deny",
-    "invalidTitle": "This link has expired",
-    "invalidDescription": "Start the connection again from the application that sent you here.",
-    "backToDashboard": "Back to dashboard",
-    "unknownClient": "An application"
-  },
-  "onboarding": {
-    "description": "Your account is ready. Create a workspace for your team, or join one you have been invited to.",
-    "eyebrow": "Almost there",
-    "invitation": {
-      "join": "Join",
-      "joining": "Joining…",
-      "loadFailed": "Your invitations could not be loaded.",
-      "role": "Joining as {{role}}",
-      "title": "You’ve been invited to a workspace"
+  "public": {
+    "footer": {
+      "legalNavigation": "Legal information",
+      "contact": "Questions? Write to {{email}}"
     },
-    "signOut": "Sign out",
-    "title": "Create your workspace",
-    "create": {
-      "name": "Workspace name",
-      "namePlaceholder": "Acme Inc.",
-      "hint": "You can rename it later from Settings.",
-      "submit": "Create workspace",
-      "submitting": "Creating…"
-    }
-  },
-  "pages": {
-    "profile": {
-      "description": "Manage your personal account for this workspace.",
-      "title": "My profile"
+    "navigation": {
+      "privacy": "Privacy",
+      "terms": "Terms"
     },
-    "team": {
-      "common": {
-        "cancel": "Cancel",
-        "error": "Something went wrong. Please try again.",
-        "loading": "Loading…"
-      },
-      "confirm": {
-        "cancelDescription": "The invitation link will stop working.",
-        "cancelTitle": "Cancel this invitation?",
-        "deleteRoleDescription": "Members assigned to it will lose the permissions it grants.",
-        "deleteRoleTitle": "Delete this role?",
-        "removeDescription": "They will lose access to this workspace. Their account will not be deleted.",
-        "removeTitle": "Remove this member?"
-      },
-      "description": "Manage who can access the {{workspace}} workspace and what their role lets them do.",
-      "invite": {
-        "description": "Add teammates by email. Their role can be adjusted after they join.",
-        "emails": "Email addresses",
-        "emailsHint": "Separate multiple addresses with commas or new lines.",
-        "emailsPlaceholder": "name@company.com, another@company.com",
-        "role": "Organization access",
-        "roles": {
-          "admin": "Admin",
-          "member": "Member",
-          "owner": "Owner"
+    "updated": "Last changed on 2 January 2027",
+    "privacy": {
+      "title": "Privacy",
+      "summary": "Dopaminita keeps as little as it can: what you block, who holds your keys, and what you asked them for. It shows no ads, follows nobody and sells nothing.",
+      "sections": {
+        "who": {
+          "title": "Who answers for your data",
+          "body": "Whoever runs the copy of Dopaminita you signed up to. They decide where it is hosted, and they answer your questions about it."
         },
-        "send": "Send invite",
-        "sendMany": "Send {{count}} invites",
-        "sending": "Sending…",
-        "title": "Invite members"
-      },
-      "memberRole": {
-        "description": "Choose the application role for {{name}}.",
-        "noRole": "No custom role",
-        "role": "Role",
-        "save": "Save role",
-        "title": "Edit member role"
-      },
-      "members": {
-        "cancelInvite": "Cancel invitation",
-        "columns": {
-          "email": "Email",
-          "joined": "Joined",
-          "name": "Name",
-          "organizationRole": "Organization role",
-          "role": "Role",
-          "status": "Status"
+        "you": {
+          "title": "What it keeps about you",
+          "body": "Your name, your email, and your password as a code that cannot be turned back into it. If you sign in with another service, that service gives your name, email and picture, and nothing else.\n\nAbout your lock: the apps and websites you block, the names and plushes of your guardians, every time you asked for something with the reason you gave and what they said, and the name of each device that blocks with when it was last heard of."
         },
-        "editRole": "Edit role",
-        "export": "Export CSV",
-        "invite": "Invite",
-        "remove": "Remove member",
-        "search": "Search members",
-        "status": {
-          "active": "Active",
-          "inactive": "Inactive",
-          "invited": "Invited"
+        "iphone": {
+          "title": "What stays on your iPhone",
+          "body": "The apps you choose there. Apple hands Dopaminita codes that only that phone can read. All the server learns is that you chose some."
         },
-        "empty": "No members found.",
-        "noMatches": "No members match your filters."
-      },
-      "roleForm": {
-        "create": "Create role",
-        "description": "Name the role and choose what it can do.",
-        "details": "Description",
-        "detailsPlaceholder": "What can this role do?",
-        "edit": "Edit",
-        "editTitle": "Edit role",
-        "name": "Role name",
-        "namePlaceholder": "e.g. Content editor",
-        "newTitle": "New custom role",
-        "noPermissionResults": "No permissions match your search.",
-        "none": "None",
-        "permissions": "Permissions",
-        "save": "Save changes",
-        "saving": "Saving…",
-        "searchPermissions": "Search permissions",
-        "view": "View"
-      },
-      "roles": {
-        "columns": {
-          "description": "Description",
-          "role": "Role",
-          "type": "Type"
+        "chrome": {
+          "title": "What the Chrome extension sees",
+          "body": "It gives Chrome the list of websites you block, and Chrome does the blocking. It does not read the pages you visit or your history, and it tells nobody which ones you tried to open."
         },
-        "custom": "Custom",
-        "delete": "Delete",
-        "duplicate": "Duplicate",
-        "edit": "Edit",
-        "empty": "No roles found.",
-        "export": "Export CSV",
-        "new": "New role",
-        "search": "Search roles",
-        "system": "System"
-      },
-      "stats": {
-        "active": "Active accounts",
-        "members": "Members",
-        "pending": "Pending invites"
-      },
-      "tabs": {
-        "members": "Members",
-        "roles": "Roles"
-      },
-      "title": "Team",
-      "permissionAreas": {
-        "team": {
-          "name": "Team",
-          "hint": "Members, invitations and roles"
+        "guardians": {
+          "title": "If you are a guardian",
+          "body": "It keeps the name you were given, your language, your answers, and the kind of browser you answer from with when it last opened your page. If you turn on notifications, it keeps the address your browser gives for them. If you leave your email, only Dopaminita sees it: not the person you guard, and not the other guardians.\n\nGive the key back and all of that is deleted, except your name in the history of what happened."
         },
-        "organization": {
-          "name": "Organization",
-          "hint": "Workspace name, mark and workspaces"
+        "seen": {
+          "title": "What guardians see about you",
+          "body": "Your first name, what you block, what you ask for and why, where Dopaminita is installed and whether it is working, and what happened lately. If you turn it off or remove it, they are told."
         },
-        "users": {
-          "name": "Users",
-          "hint": "The user directory"
+        "helpers": {
+          "title": "Who else touches it",
+          "body": "The company that hosts the server, the one that sends the emails, and the notification services of Apple, Google, Mozilla or Microsoft, which carry messages they cannot read. Some of them may be outside the European Union, with the guarantees its law asks for."
         },
-        "api": {
-          "name": "API keys",
-          "hint": "Personal API tokens"
+        "cookies": {
+          "title": "Cookies",
+          "body": "One that keeps you signed in, and one for each key you hold. Your browser also remembers your theme, your language and the last thing you saw, so that the page opens quickly. None of it follows you anywhere else."
         },
-        "billing": {
-          "name": "Billing",
-          "hint": "Subscription and invoices"
+        "why": {
+          "title": "Why it may keep it",
+          "body": "Because it cannot do what you asked for without it, and because you said yes to the parts that are up to you, like notifications and emails. You can take that yes back whenever you want."
         },
-        "audit": {
-          "name": "Audit log",
-          "hint": "Who did what, and when"
+        "time": {
+          "title": "How long",
+          "body": "For as long as you have an account. Delete it in Settings and your lock, your guardians and everything that happened go with it, at once. A backup, if there is one, loses it when it is replaced by a newer one."
+        },
+        "rights": {
+          "title": "Your rights",
+          "body": "You can see, correct, take with you or delete what it keeps about you, and object to how it is used. Write to whoever runs it and they have to answer. If they do not, complain to your data protection authority; in Spain that is the AEPD."
+        },
+        "changes": {
+          "title": "If this changes",
+          "body": "The new text will be on this page with its date. If it changes something that matters to you, you will be told first."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms",
+      "summary": "What you agree to when you use Dopaminita, in plain words.",
+      "sections": {
+        "what": {
+          "title": "What it does",
+          "body": "It keeps the apps and websites you choose closed. To open one for a while, or to loosen the rules, you need a PIN from somebody you picked. If nobody answers for 24 hours, it opens by itself."
+        },
+        "choice": {
+          "title": "You lock yourself out on purpose",
+          "body": "That is the point of it, so think about what you put in. Do not block anything you may need in an emergency, for your health or for your work."
+        },
+        "own": {
+          "title": "Only on what is yours",
+          "body": "Install it on your own phone and your own browser. It is not made to control somebody else, and using it for that is not allowed."
+        },
+        "account": {
+          "title": "Your account",
+          "body": "Give a real email, keep your password to yourself, and do not share the account. You have to be at least 14 years old."
+        },
+        "guardians": {
+          "title": "Being a guardian",
+          "body": "It is a favour, not a duty. You may answer or not, say no without a reason, and give the key back at any time. You are not responsible for what the person you guard does."
+        },
+        "manners": {
+          "title": "What is not allowed",
+          "body": "Bothering guardians who do not want to be asked, trying to get into accounts that are not yours, or overloading the service."
+        },
+        "promises": {
+          "title": "What it cannot promise",
+          "body": "It helps with a habit. It is not a treatment, and it cannot block everything: your phone and your browser always let you switch it off in their settings. It may fail, change or stop."
+        },
+        "liability": {
+          "title": "If something goes wrong",
+          "body": "Whoever runs it answers for what the law says they must, and not for losses nobody could have expected. Nothing here takes away the rights you have as a consumer."
+        },
+        "end": {
+          "title": "Leaving",
+          "body": "Delete your account whenever you want. Whoever runs it may close an account that breaks these terms, and will tell you first when they can."
+        },
+        "law": {
+          "title": "Which law",
+          "body": "Spanish law, and the courts that correspond to you as a consumer."
+        },
+        "changes": {
+          "title": "If this changes",
+          "body": "The new text will be on this page with its date. If it changes something that matters to you, you will be told first."
         }
       }
     }
   },
-  "profile": {
-    "changePhoto": "Change photo",
-    "details": {
-      "cancel": "Cancel",
-      "description": "Your personal information. This is how teammates see you across the workspace.",
-      "email": "Email",
-      "emailDescription": "Used to sign in and receive alerts",
-      "emailHint": "Managed by your workspace — contact an admin to change.",
-      "firstName": "First name",
-      "jobTitle": "Job title",
-      "jobTitleDescription": "Shown on your profile card",
-      "lastName": "Last name",
-      "phone": "Phone",
-      "save": "Save changes",
-      "title": "Profile"
+  "settings": {
+    "title": "Settings",
+    "signOut": "Sign out",
+    "sections": {
+      "lock": "The lock",
+      "profile": "You",
+      "password": "Password",
+      "sessions": "Sessions",
+      "preferences": "Look and language"
     },
-    "joined": "Joined {{date}}",
+    "profile": {
+      "description": "Your guardians see your first name when you ask them for something.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "emailHint": "You sign in with it, and it cannot be changed yet.",
+      "save": "Save",
+      "cancel": "Undo"
+    },
     "password": {
-      "confirm": "Confirm password",
-      "confirmPlaceholder": "Re-enter new password",
+      "description": "Use a password you use nowhere else.",
       "current": "Current password",
-      "description": "Keep your account secure with a strong password and two-factor authentication.",
-      "mismatch": "Both passwords must be the same.",
       "new": "New password",
       "newDescription": "At least 8 characters",
       "newPlaceholder": "New password",
-      "submit": "Update password",
-      "title": "Password",
-      "twoFactor": "Two-factor authentication",
-      "twoFactorDescription": "Require a code from your authenticator app when signing in.",
-      "twoFactorOn": "On"
-    },
-    "sections": {
-      "details": "Profile",
-      "password": "Password",
-      "sessions": "Sessions",
-      "preferences": "Preferences"
+      "confirm": "Once more",
+      "confirmPlaceholder": "The new password again",
+      "mismatch": "Both passwords must be the same.",
+      "submit": "Change password",
+      "changed": "Password changed. Your other devices have been signed out.",
+      "none": "You sign in with Google, so there is no password to change here."
     },
     "sessions": {
+      "title": "Where you are signed in",
+      "description": "Sign out anything you do not recognise.",
+      "note": "Signing a phone or a browser out does not open what it blocks: it keeps its rules until your guardians say otherwise.",
       "activeNow": "Active now",
-      "credentialsNote": "Only devices appear here. API keys and connected apps are revoked under API & webhooks — signing out a device leaves them working.",
-      "description": "Devices currently signed in to your account. Sign out anything you don't recognise.",
-      "empty": "No devices are signed in.",
-      "revokeDescription": "That device will have to sign in again before it can reach your account.",
-      "revokeOthersDescription": "Every device but this one will have to sign in again. API keys and connected apps keep working.",
-      "revokeOthersTitle": "Sign out every other device?",
-      "revokeTitle": "Sign out {{device}}?",
+      "thisDevice": "This one",
       "signOut": "Sign out",
-      "signOutAll": "Sign out all other sessions",
-      "thisDevice": "This device",
-      "title": "Sessions",
-      "unknownDevice": "Unrecognised device",
+      "signOutAll": "Sign out everywhere else",
+      "revokeTitle": "Sign out {{device}}?",
+      "revokeDescription": "It will have to sign in again.",
+      "revokeOthersTitle": "Sign out everywhere else?",
+      "revokeOthersDescription": "Everything but this browser will have to sign in again.",
+      "unknownDevice": "Unknown device",
       "unknownLocation": "Unknown address"
     },
     "preferences": {
-      "title": "Preferences",
-      "description": "How the workspace looks and what lands in your inbox.",
-      "darkTheme": "Dark theme",
-      "darkThemeDescription": "Switch the whole workspace to a dark palette.",
-      "language": "Language",
-      "density": "Table density",
-      "densityDescription": "Row height in the workspace tables",
-      "densities": {
-        "comfortable": "Comfortable",
-        "compact": "Compact"
+      "description": "Saved for every device you sign in on. A device that chose for itself keeps its own.",
+      "theme": "Theme",
+      "themes": {
+        "system": "Automatic",
+        "light": "Light",
+        "dark": "Dark"
       },
-      "weeklyDigest": "Weekly digest",
-      "weeklyDigestDescription": "Monday summary of what happened in your workspace.",
-      "productUpdates": "Product updates",
-      "productUpdatesDescription": "Occasional emails about new features."
+      "language": "Language"
     },
     "twoFactor": {
       "enableTitle": "Set up two-factor authentication",
@@ -718,209 +459,30 @@
       "regenerateTitle": "New backup codes",
       "regenerateDescription": "Your current backup codes will stop working. Enter your password to get new ones.",
       "regenerate": "New backup codes",
-      "needsPassword": "Needs a password sign-in"
+      "title": "Two-step sign-in",
+      "description": "Ask for a code from your phone too.",
+      "on": "On",
+      "needsPassword": "For sign-ins with a password",
+      "turnedOn": "Two-step sign-in is on.",
+      "turnedOff": "Two-step sign-in is off."
+    },
+    "account": {
+      "title": "Your account",
+      "delete": "Delete your account",
+      "deleteDescription": "Your lock, your guardians and everything that happened go with it.",
+      "deleteTitle": "Delete your account?",
+      "deleteBody": "Everything opens on every device, and it cannot be undone. Your guardians will be told.",
+      "deletePassword": "Your password",
+      "deleteTyped": "Type {{word}} to confirm",
+      "deleteWord": "DELETE",
+      "deleteConfirm": "Delete it"
     }
-  },
-  "public": {
-    "footer": {
-      "legalNavigation": "Legal information",
-      "operator": "Operated by the workspace owner."
-    },
-    "home": {
-      "cta": "Sign in to the workspace",
-      "description": "Invite teammates, shape roles and permissions, and connect the tools you rely on — all from one secure workspace.",
-      "eyebrow": "Team workspace",
-      "featuresTitle": "What the workspace gives your team",
-      "socialSignIn": {
-        "body": "When you sign in with another service's account, we use your basic profile information to authenticate you and create or match your account.",
-        "eyebrow": "Clear sign-in data use",
-        "scope": "Social sign-in requests only your name, email address and profile picture. It does not read your email, your files or any other data that service holds. Optional integrations require a separate, explicit authorization.",
-        "title": "Social sign-in is only for your account."
-      },
-      "privacyCta": "How we protect data",
-      "title": "One workspace for your team, with the right access for everyone.",
-      "features": {
-        "team": {
-          "title": "Team management",
-          "body": "Invite members, see who is active, and keep the roster in one place."
-        },
-        "access": {
-          "title": "Roles and permissions",
-          "body": "Give each role exactly what it needs, and change it without a deploy."
-        },
-        "api": {
-          "title": "API access",
-          "body": "Mint scoped API keys so your own tools and automations can work alongside the team."
-        }
-      }
-    },
-    "navigation": {
-      "home": "Home",
-      "privacy": "Privacy policy",
-      "signIn": "Sign in",
-      "terms": "Terms of service"
-    },
-    "privacy": {
-      "changes": {
-        "body": "We may update this policy when the service or legal requirements change. We will publish the current version here and provide additional notice when a change materially affects your rights.",
-        "title": "Changes to this policy"
-      },
-      "children": {
-        "body": "The service is a business tool and is not intended for children under 16.",
-        "title": "Children"
-      },
-      "contactLabel": "Contact the workspace operator for privacy requests.",
-      "controller": {
-        "body": "The workspace operator is responsible for the personal data described in this policy. The service is a business workspace used by authorized teams.",
-        "title": "Who is responsible for your data"
-      },
-      "cookies": {
-        "body": "The service uses essential cookies and browser storage to maintain your signed-in session, protect the service, remember language and theme choices, and cache application data for reliable performance. These technologies are necessary to provide the workspace. If optional analytics is introduced, we will provide any notice or choice required by law before using it.",
-        "title": "Cookies and local storage"
-      },
-      "data": {
-        "account": "Account and identity data, such as your name, work email, profile picture, authentication provider and organization membership.",
-        "content": "Content entered or uploaded by your organization, including notes, messages and attachments where those features are used.",
-        "integrations": "Connection details and tokens for third-party services that an authorized user chooses to connect.",
-        "intro": "The data we process depends on how you and your organization use the service. It may include:",
-        "socialSignIn": "Profile details from a service you choose to sign in with: your name, email address, profile picture and provider identifiers. We use them only to authenticate you, protect access and create or match your profile, and we do not sell them or use them for advertising.",
-        "socialSignInConsent": "Signing in with another service does not grant access to your email, your files or any other service of that provider. If your organization later enables a supported integration with it, we request the relevant permissions through a separate consent screen and use that data only to provide the integration you selected.",
-        "technical": "Technical and security data, including IP address, browser information, timestamps, session records, error logs and security events.",
-        "title": "Data we process",
-        "workspace": "Workspace data, including team roles, permissions, settings, audit events and activity needed to provide the service."
-      },
-      "eyebrow": "Legal",
-      "lastUpdated": "Last updated: 27 August 2026.",
-      "purposes": {
-        "body": "We process data to provide and administer the service, authenticate users, support team collaboration, keep the service secure, respond to requests and comply with law. Depending on the context, our legal basis is performance of a contract, our legitimate interests in operating and securing the service, consent where required, or compliance with a legal obligation.",
-        "title": "Purposes and legal bases"
-      },
-      "retention": {
-        "body": "We keep account and workspace data while the relevant account or organization is active and for the limited period needed for security, recovery, dispute resolution and legal obligations. Deleted data may remain in encrypted backups until those backups expire through their normal cycle. Integration credentials are removed when the connection is deleted, subject to short-lived operational backups.",
-        "title": "How long we keep data"
-      },
-      "rights": {
-        "authority": "You may also lodge a complaint with the Spanish Data Protection Agency (AEPD) or your local supervisory authority.",
-        "body": "Where applicable, you may request access, correction, deletion, restriction or portability of your personal data, object to certain processing, or withdraw consent without affecting earlier lawful processing. Contact us from the email associated with your account so we can verify and answer your request.",
-        "title": "Your privacy rights"
-      },
-      "security": {
-        "body": "We use technical and organizational safeguards designed to protect data, including encrypted connections, access controls, isolated infrastructure, secret management, security logging and restricted administrative access. No system can guarantee absolute security, but we review and improve these measures as the service evolves.",
-        "title": "Security"
-      },
-      "sharing": {
-        "body": "We share data only when needed to operate the service, comply with law or follow your organization's instructions. Providers may include the hosting, storage, authentication, email and integration providers your organization enables. Some providers may process data outside the European Economic Area using applicable safeguards such as adequacy decisions or standard contractual clauses. We do not sell personal data.",
-        "title": "Service providers and international transfers"
-      },
-      "summary": "This policy explains what personal data the service processes, why we use it, and the choices and rights available to you.",
-      "title": "Privacy policy"
-    },
-    "terms": {
-      "acceptableUse": {
-        "body": "You may not use the service unlawfully; infringe another person's rights; send spam or harmful content; introduce malware; bypass access controls; disrupt the service; scrape it abusively; or attempt to access data, accounts or infrastructure without authorization.",
-        "title": "3. Acceptable use"
-      },
-      "accounts": {
-        "body": "You must provide accurate information, protect your credentials and use only accounts and workspaces you are authorized to access. You are responsible for activity performed through your account and must tell us promptly if you suspect unauthorized access. Organization administrators control membership, roles and workspace content.",
-        "title": "2. Accounts and access"
-      },
-      "availability": {
-        "body": "We work to keep the service secure and available, but maintenance, failures and events outside our reasonable control may interrupt access. We may change or discontinue features and will try to give reasonable notice when a material change adversely affects active customers.",
-        "title": "6. Availability and changes"
-      },
-      "changes": {
-        "body": "We may update these terms to reflect service, business or legal changes. The current version will be published here. We will provide reasonable notice before materially adverse changes apply to active customers.",
-        "title": "11. Changes to these terms"
-      },
-      "contact": {
-        "body": "Questions about these terms can be sent to the workspace operator.",
-        "title": "12. Contact"
-      },
-      "content": {
-        "body": "You and your organization retain ownership of content submitted to the service. You grant us the limited permission needed to host, process, transmit and back up that content solely to provide, secure and support the service. You are responsible for having the rights and lawful basis needed to submit and use that content.",
-        "title": "4. Your content"
-      },
-      "eyebrow": "Legal",
-      "intellectualProperty": {
-        "body": "The service, its software, design, branding and documentation belong to the workspace operator or its licensors. These terms give you a limited, non-exclusive and non-transferable right to use the service during your authorized access; they do not transfer ownership.",
-        "title": "7. Our intellectual property"
-      },
-      "lastUpdated": "Last updated: 27 August 2026.",
-      "law": {
-        "body": "Spanish law governs these terms. Disputes will be submitted to the competent courts in Spain, without affecting any mandatory rights or jurisdiction available to consumers under applicable law.",
-        "title": "10. Governing law"
-      },
-      "liability": {
-        "body": "The service is provided with reasonable care and skill. To the maximum extent permitted by law, we are not liable for indirect or unforeseeable loss, lost profits, or failures caused by third parties or events outside our reasonable control. Nothing in these terms excludes liability that cannot legally be excluded or limits mandatory consumer rights.",
-        "title": "9. Warranties and liability"
-      },
-      "service": {
-        "body": "The service provides tools for team collaboration, access management and supported integrations. Features may change as we improve the service. Your organization's separate commercial agreement, if any, also applies; where it conflicts with these public terms, the signed agreement controls.",
-        "title": "1. The service"
-      },
-      "summary": "These terms govern authorized access to and use of the service, a business workspace operated by the workspace owner.",
-      "termination": {
-        "body": "You may stop using the service at any time. We may restrict or suspend access when reasonably necessary to address a security risk, unlawful activity, material breach or non-payment under an applicable agreement. We will use proportionate measures and provide notice when circumstances allow.",
-        "title": "8. Suspension and termination"
-      },
-      "thirdParties": {
-        "body": "The service may connect to third-party products at your request. Their own terms and privacy policies apply, and their availability or conduct is outside our control. You can disconnect optional integrations from the workspace where supported.",
-        "title": "5. Third-party services"
-      },
-      "title": "Terms of service"
-    }
-  },
-  "settings": {
-    "general": {
-      "description": "How your workspace is named and shown to everyone on the team.",
-      "logo": "Logo",
-      "logoHint": "Square PNG or SVG, at least 128×128",
-      "logoUrl": "Logo URL",
-      "name": "Organisation name",
-      "nameHint": "Shown in the sidebar and to everyone in the workspace",
-      "remove": "Remove",
-      "save": "Save changes",
-      "saveSuccess": "Organization settings saved",
-      "title": "General"
-    },
-    "nav": {
-      "general": "General",
-      "integrations": "Integrations",
-      "label": "Settings sections",
-      "notifications": "Notifications",
-      "security": "Security"
-    },
-    "security": {
-      "description": "Every device signed in to your account, and a way to end any of them.",
-      "sessions": "Active sessions",
-      "title": "Security"
-    },
-    "subtitle": "Your account and its security.",
-    "title": "Settings"
-  },
-  "table": {
-    "clearFilter": "Clear filter",
-    "clearSelection": "Clear selection",
-    "nextPage": "Next page",
-    "page": "Page {{page}} of {{totalPages}}",
-    "previousPage": "Previous page",
-    "range": "{{first}}–{{last}} of {{total}}",
-    "rowActions": "Row actions",
-    "selectPage": "Select every row on this page",
-    "selectRow": "Select row",
-    "selected_one": "{{count}} selected",
-    "selected_other": "{{count}} selected"
   },
   "theme": {
     "toggle": "Toggle theme"
   },
   "toasts": {
-    "copied": "Copied to clipboard.",
-    "memberRemoved": "Member removed.",
-    "membersInvited": "Invitations sent.",
-    "passwordChanged": "Password updated. Your other devices have been signed out.",
-    "twoFactorEnabled": "Two-factor authentication is on.",
-    "twoFactorDisabled": "Two-factor authentication is off."
+    "copied": "Copied to clipboard."
   },
   "emails": {
     "common": {
@@ -1055,13 +617,17 @@
         "title": "Your link to {{owner}}’s key",
         "body": "Open it where you want to answer {{owner}}. It works once, for the next 7 days.",
         "action": "Open my page"
+      },
+      "farewell": {
+        "title": "{{owner}} deleted their account",
+        "body": "Nothing is blocked any more, and your key went with it. Thank you for holding it."
       }
     }
   },
   "lock": {
     "nav": {
       "chat": "Chat",
-      "apps": "Blocked apps",
+      "apps": "Apps",
       "guardians": "Guardians",
       "devices": "Devices",
       "settings": "Settings"
@@ -1087,9 +653,7 @@
     "chat": {
       "title": "Chat with Dopaminita",
       "loadEarlier": "Show earlier",
-      "failed": "Dopaminita could not load your chat.",
-      "today": "Today",
-      "yesterday": "Yesterday"
+      "failed": "Dopaminita could not load your chat."
     },
     "story": {
       "request": {
@@ -1169,7 +733,6 @@
     },
     "request": {
       "waitingTitle": "Waiting for {{names}}",
-      "waitingAny": "Any of them can open it.",
       "asked": "Asked",
       "saidYes": "Has a PIN for you",
       "saidNo": "Said no",
@@ -1189,8 +752,10 @@
       "alone": "If nobody answers, it opens by itself in {{time}}.",
       "aloneReady": "A day went by and nobody answered. You can open it yourself.",
       "aloneButton": "Open it without a PIN",
-      "refused": "{{names}} said no. The others can still say yes.",
-      "sent": "Sent. I will tell you as soon as somebody answers."
+      "waitingAny_one": "They can open it with a PIN.",
+      "waitingAny_other": "Any of them can open it with a PIN.",
+      "refused_one": "{{names}} said no. The others can still say yes.",
+      "refused_other": "{{names}} said no. The others can still say yes."
     },
     "open": {
       "title": "{{things}} is open",
@@ -1231,7 +796,9 @@
       "removeBody": "It opens without a PIN from now on. Your guardians will be told.",
       "removeBodySetup": "You can add it again whenever you want.",
       "lockedNote": "Adding is free. Taking something away needs a guardian’s PIN.",
-      "askRules": "Ask to change the rules"
+      "askRules": "Ask to change the rules",
+      "addDescription": "Tap what should be out of reach.",
+      "editDescription": "Its name, and the websites it covers."
     },
     "guardians": {
       "title": "Guardians",
@@ -1253,7 +820,7 @@
       "removeTitle": "Take the key back from {{name}}?",
       "removeBody": "{{name}} can no longer give you a PIN. The others will be told.",
       "removeInvited": "The link you sent stops working.",
-      "lockedNote": "Inviting is free. Taking a key back needs a PIN.",
+      "lockedNote": "While your guardians hold the keys, inviting somebody, making a new link or taking a key back needs a PIN: the next guardian could be you.",
       "form": {
         "title": "Invite a guardian",
         "editTitle": "Change {{name}}",
@@ -1262,7 +829,8 @@
         "character": "Pick their plush",
         "language": "Their language",
         "submit": "Make the link",
-        "save": "Save"
+        "save": "Save",
+        "editDescription": "Your other guardians see this name and this plush too."
       },
       "link": {
         "title": "Send this to {{name}}",
@@ -1276,7 +844,8 @@
         "message": "I am giving you the key to the apps I want to stop opening. When I ask, you decide: {{url}}",
         "newMessage": "Your link to my key: {{url}}",
         "warning": "Do not open it yourself: nobody can be their own guardian.",
-        "done": "Done"
+        "done": "Done",
+        "renewBody": "It works once, and the link from before stops working."
       }
     },
     "devices": {
@@ -1299,24 +868,30 @@
       "remove": "Forget it",
       "removeTitle": "Forget {{name}}?",
       "removeBody": "It disappears from this list. Your guardians will be told.",
-      "none": "Not there yet"
+      "none": "Not there yet",
+      "seenNow": "Last seen just now"
     },
     "rules": {
-      "lockedTitle": "The rules are locked",
       "lockedBody": "Your guardians hold the keys since {{date}}. To take something away you need a PIN from one of them.",
-      "openTitle": "The rules are open",
-      "openBody": "Change what you need. They lock again by themselves.",
       "turnOff": "Turn the lock off",
       "turnOffTitle": "Turn the lock off?",
-      "turnOffBody": "Everything opens, on every device, until you hand over the keys again. Your guardians will be told."
+      "turnOffBody": "Everything opens, on every device, until you hand over the keys again. Your guardians will be told.",
+      "waiting": "See your request",
+      "turnOffHint": "Everything opens until you hand over the keys again.",
+      "turnOffShort": "Turn it off",
+      "finishSetup": "Finish setting it up",
+      "lockedHint": "Turning it off needs a guardian’s PIN.",
+      "offBody": "It is off: nothing is blocked until you hand over the keys."
     },
     "goodbye": {
       "title": "Dopaminita is gone from this browser",
       "body": "Nothing is blocked here any more. Your guardians have been told.",
       "again": "Changed your mind? Add it again and sign in.",
       "addAgain": "Add it again",
-      "openApp": "Open Dopaminita"
-    }
+      "openApp": "Open Dopaminita",
+      "bodyBare": "Nothing is blocked here any more."
+    },
+    "options": "Options for {{name}}"
   },
   "guardianship": {
     "join": {
@@ -1338,7 +913,6 @@
       "ownBody": "Send this link to somebody else. The account of this lock is open in this browser."
     },
     "page": {
-      "title": "{{owner}}’s key",
       "holds": "You hold {{owner}}’s key",
       "holdsSetup": "You will hold {{owner}}’s key",
       "quiet": "All quiet. You will hear about it when {{owner}} asks.",
@@ -1346,8 +920,6 @@
       "blocks": "Out of {{owner}}’s reach",
       "blocksSetup": "What {{owner}} wants out of reach",
       "blocksEmpty": "Nothing yet.",
-      "openFor": "Open, {{time}} left",
-      "locked": "Locked",
       "others": "Who else holds a key",
       "onlyYou": "Only you hold a key.",
       "devices": "Where it is blocked",
@@ -1359,17 +931,17 @@
       "wants": "{{owner}} wants to open",
       "wantsChange": "{{owner}} wants to change the rules",
       "changeNote": "With your PIN, {{owner}} can take apps or guardians off the list for {{time}}.",
-      "for": "for {{time}}",
-      "asked": "Asked {{when}}",
       "noReason": "{{owner}} gave no reason.",
       "covers": "It covers {{sites}}",
       "give": "Give a PIN",
-      "giveMinutes": "Give {{time}}",
       "decline": "Not now",
       "changedMind": "Changed your mind? Give a PIN",
       "youSaidNo": "You said no.",
-      "otherYes": "{{names}} already gave a PIN.",
-      "otherNo": "{{names}} said no."
+      "now": "Just now",
+      "otherYes_one": "{{names}} already gave a PIN.",
+      "otherYes_other": "{{names}} already gave a PIN.",
+      "otherNo_one": "{{names}} said no.",
+      "otherNo_other": "{{names}} said no."
     },
     "pin": {
       "title": "Give {{owner}} this PIN",
@@ -1379,7 +951,7 @@
       "share": "Send it",
       "shareText": "Your PIN is {{pin}}",
       "takeBack": "Take it back",
-      "used": "{{owner}} used your PIN."
+      "elsewhere": "You gave a PIN already. It is shown only once, where you gave it."
     },
     "decline": {
       "title": "What do you want to tell {{owner}}?",
@@ -1400,7 +972,6 @@
       "body": "Turn on notifications, so that {{owner}} does not have to chase you.",
       "turnOn": "Turn on notifications",
       "on": "Notifications are on in this browser",
-      "onElsewhere": "Notifications are on in another browser of yours",
       "off": "Turn off here",
       "blocked": "Notifications are blocked for this page. Allow them in your browser’s settings, next to the address.",
       "failed": "This browser could not turn on notifications.",
@@ -1452,7 +1023,8 @@
         "openedAlone": "{{things}} opened without a PIN: nobody answered for a day",
         "openedAloneChange": "The rules opened without a PIN: nobody answered for a day",
         "closed": "{{owner}} locked {{things}} early",
-        "cancelled": "{{owner}} took the request back"
+        "cancelled": "{{owner}} took the request back",
+        "closedChange": "{{owner}} locked the rules early"
       },
       "lock": {
         "on": "{{owner}} handed over the keys",

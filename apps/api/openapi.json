@@ -101,151 +101,6 @@
         "tags": ["Profile"]
       }
     },
-    "/api/v1/profile/avatar": {
-      "post": {
-        "operationId": "uploadAvatar",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "multipart/form-data": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "file": {
-                    "type": "string",
-                    "format": "binary"
-                  }
-                },
-                "required": ["file"]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProfileResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "PROFILE_001 — Profile not found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          },
-          "413": {
-            "description": "PROFILE_005 — Image too large",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          },
-          "415": {
-            "description": "PROFILE_004 — Unsupported image type",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Upload the current user’s avatar",
-        "tags": ["Profile"]
-      },
-      "delete": {
-        "operationId": "deleteAvatar",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProfileResponseDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "PROFILE_001 — Profile not found",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetailsDto"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Remove the current user’s avatar",
-        "tags": ["Profile"]
-      }
-    },
     "/api/v1/profile/sessions": {
       "get": {
         "description": "Devices signed in to this account. Internal sessions minted for API tokens and OAuth clients are not devices and are not listed — revoke those where they are managed. Session tokens are never returned — revoke by session id instead.",
@@ -584,6 +439,83 @@
           }
         ],
         "summary": "Update the current user’s profile",
+        "tags": ["Profile"]
+      },
+      "delete": {
+        "description": "Everything that belongs to it goes too, at once: the lock, its guardians, what happened. The guardians are told.",
+        "operationId": "deleteAccount",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteAccountRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Account deleted"
+          },
+          "400": {
+            "description": "PROFILE_002 — The account has a password, and this is not it",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "PROFILE_001 — Profile not found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_001 — Rate limit reached",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Delete the current user’s account",
         "tags": ["Profile"]
       }
     },
@@ -3632,16 +3564,6 @@
             "type": "string",
             "enum": ["en", "es"]
           },
-          "density": {
-            "type": "string",
-            "enum": ["comfortable", "compact"]
-          },
-          "weeklyDigest": {
-            "type": "boolean"
-          },
-          "productUpdates": {
-            "type": "boolean"
-          },
           "createdAt": {
             "format": "date-time",
             "type": "string"
@@ -3651,16 +3573,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "userId",
-          "theme",
-          "locale",
-          "density",
-          "weeklyDigest",
-          "productUpdates",
-          "createdAt",
-          "updatedAt"
-        ]
+        "required": ["userId", "theme", "locale", "createdAt", "updatedAt"]
       },
       "UpdateUserSettingsRequest": {
         "type": "object",
@@ -3672,86 +3585,9 @@
           "locale": {
             "type": "string",
             "enum": ["en", "es"]
-          },
-          "density": {
-            "type": "string",
-            "enum": ["comfortable", "compact"]
-          },
-          "weeklyDigest": {
-            "type": "boolean"
-          },
-          "productUpdates": {
-            "type": "boolean"
           }
         },
-        "required": ["theme", "locale", "density", "weeklyDigest", "productUpdates"]
-      },
-      "ProfileResponseDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string",
-            "description": "Read-only here — changing it is an admin operation."
-          },
-          "firstName": {
-            "type": "string"
-          },
-          "lastName": {
-            "type": "string"
-          },
-          "phone": {
-            "type": "string",
-            "nullable": true
-          },
-          "jobTitle": {
-            "type": "string",
-            "nullable": true
-          },
-          "avatarUrl": {
-            "type": "string",
-            "nullable": true
-          },
-          "role": {
-            "type": "string"
-          },
-          "emailVerified": {
-            "type": "boolean"
-          },
-          "twoFactorEnabled": {
-            "type": "boolean",
-            "description": "True once the user has confirmed an authenticator app; signing in with a password then also asks for a code."
-          },
-          "hasPassword": {
-            "type": "boolean",
-            "description": "Whether the user can sign in with a password. False for an account made through a social provider until a password is set; two-factor authentication only guards password sign-in, so it needs one."
-          },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "email",
-          "firstName",
-          "lastName",
-          "phone",
-          "jobTitle",
-          "avatarUrl",
-          "role",
-          "emailVerified",
-          "twoFactorEnabled",
-          "hasPassword",
-          "createdAt",
-          "updatedAt"
-        ]
+        "required": ["theme", "locale"]
       },
       "UserSessionResponseDto": {
         "type": "object",
@@ -3812,6 +3648,68 @@
           }
         },
         "required": ["currentPassword", "newPassword"]
+      },
+      "ProfileResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "description": "Read-only here — changing it is an admin operation."
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "jobTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "role": {
+            "type": "string"
+          },
+          "emailVerified": {
+            "type": "boolean"
+          },
+          "twoFactorEnabled": {
+            "type": "boolean",
+            "description": "True once the user has confirmed an authenticator app; signing in with a password then also asks for a code."
+          },
+          "hasPassword": {
+            "type": "boolean",
+            "description": "Whether the user can sign in with a password. False for an account made through a social provider until a password is set; two-factor authentication only guards password sign-in, so it needs one."
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "firstName",
+          "lastName",
+          "phone",
+          "jobTitle",
+          "role",
+          "emailVerified",
+          "twoFactorEnabled",
+          "hasPassword",
+          "createdAt",
+          "updatedAt"
+        ]
       },
       "UpdateProfileRequest": {
         "type": "object",
@@ -4968,9 +4866,15 @@
             "type": "string",
             "nullable": true,
             "description": "Open until then; null while locked"
+          },
+          "openRequestId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "The request that keeps it open: closing that one locks it again"
           }
         },
-        "required": ["id", "name", "service", "domains", "onPhone", "openUntil"]
+        "required": ["id", "name", "service", "domains", "onPhone", "openUntil", "openRequestId"]
       },
       "GuardianBrowserDto": {
         "type": "object",
@@ -5363,6 +5267,16 @@
           "activity",
           "pushKey"
         ]
+      },
+      "DeleteAccountRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
       }
     }
   }

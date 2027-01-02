@@ -32,6 +32,14 @@ export class BlockDto {
 
   @ApiProperty({ type: Date, nullable: true, description: 'Open until then; null while locked' })
   openUntil!: Date | null;
+
+  @ApiProperty({
+    type: String,
+    format: 'uuid',
+    nullable: true,
+    description: 'The request that keeps it open: closing that one locks it again',
+  })
+  openRequestId!: string | null;
 }
 
 export class RequestedBlockDto {

@@ -12,7 +12,6 @@ function makeUser(firstName: string, lastName: string): UserEntity {
       lastName,
       phone: null,
       jobTitle: null,
-      avatarUrl: 'avatars/user-uuid.png',
       role: 'user',
       isActive: true,
       emailVerified: true,
@@ -60,7 +59,7 @@ describe('UserMapper.toPersistence', () => {
     expect(mapper.toPersistence(makeUser(' Adri ', ' Rodrigo ')).name).toBe('Adri   Rodrigo');
   });
 
-  it('round-trips the avatar key through `image`', () => {
-    expect(mapper.toPersistence(makeUser('A', 'B')).image).toBe('avatars/user-uuid.png');
+  it('leaves the picture of a social sign-in to Better Auth, whose column it is', () => {
+    expect(mapper.toPersistence(makeUser('A', 'B')).image).toBeUndefined();
   });
 });

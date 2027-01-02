@@ -20,7 +20,6 @@ COPY packages/backend/cache/package.json ./packages/backend/cache/
 COPY packages/backend/email/package.json ./packages/backend/email/
 COPY packages/backend/i18n/package.json ./packages/backend/i18n/
 COPY packages/backend/queue/package.json ./packages/backend/queue/
-COPY packages/backend/storage/package.json ./packages/backend/storage/
 
 # Everything the build needs, devDependencies included.
 FROM manifests AS deps

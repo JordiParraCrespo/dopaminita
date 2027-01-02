@@ -1,28 +1,96 @@
 {
-  "general": {
-    "description": "Cómo se llama tu espacio de trabajo y cómo lo ve todo el equipo.",
-    "logo": "Logotipo",
-    "logoHint": "PNG o SVG cuadrado, de al menos 128×128",
-    "logoUrl": "URL del logotipo",
-    "name": "Nombre de la organización",
-    "nameHint": "Se muestra en la barra lateral y a todos los miembros del espacio de trabajo",
-    "remove": "Quitar",
-    "save": "Guardar cambios",
-    "saveSuccess": "Configuración de la organización guardada",
-    "title": "General"
+  "title": "Ajustes",
+  "signOut": "Cerrar sesión",
+  "sections": {
+    "lock": "El candado",
+    "profile": "Tú",
+    "password": "Contraseña",
+    "sessions": "Sesiones",
+    "preferences": "Aspecto e idioma"
   },
-  "nav": {
-    "general": "General",
-    "integrations": "Integraciones",
-    "label": "Secciones de configuración",
-    "notifications": "Notificaciones",
-    "security": "Seguridad"
+  "profile": {
+    "description": "Tus guardianes ven tu nombre cuando les pides algo.",
+    "firstName": "Nombre",
+    "lastName": "Apellidos",
+    "email": "Correo electrónico",
+    "emailHint": "Es con el que inicias sesión, y aún no se puede cambiar.",
+    "save": "Guardar",
+    "cancel": "Deshacer"
   },
-  "security": {
-    "description": "Todos los dispositivos con sesión iniciada en tu cuenta, y una forma de cerrar cualquiera de ellas.",
-    "sessions": "Sesiones activas",
-    "title": "Seguridad"
+  "password": {
+    "description": "Usa una contraseña que no uses en ningún otro sitio.",
+    "current": "Contraseña actual",
+    "new": "Nueva contraseña",
+    "newDescription": "Al menos 8 caracteres",
+    "newPlaceholder": "Nueva contraseña",
+    "confirm": "Otra vez",
+    "confirmPlaceholder": "Repite la nueva contraseña",
+    "mismatch": "Las dos contraseñas deben coincidir.",
+    "submit": "Cambiar contraseña",
+    "changed": "Contraseña cambiada. Se ha cerrado la sesión en tus otros dispositivos.",
+    "none": "Entras con Google, así que aquí no hay contraseña que cambiar."
   },
-  "subtitle": "Tu cuenta y su seguridad.",
-  "title": "Configuración"
+  "sessions": {
+    "title": "Dónde has iniciado sesión",
+    "description": "Cierra la sesión en lo que no reconozcas.",
+    "note": "Cerrar la sesión de un móvil o un navegador no abre lo que bloquea: mantiene sus reglas hasta que tus guardianes digan otra cosa.",
+    "activeNow": "Activa ahora",
+    "thisDevice": "Este",
+    "signOut": "Cerrar sesión",
+    "signOutAll": "Cerrar sesión en los demás",
+    "revokeTitle": "¿Cerrar la sesión en {{device}}?",
+    "revokeDescription": "Tendrá que volver a iniciar sesión.",
+    "revokeOthersTitle": "¿Cerrar la sesión en los demás?",
+    "revokeOthersDescription": "Todo menos este navegador tendrá que volver a iniciar sesión.",
+    "unknownDevice": "Dispositivo desconocido",
+    "unknownLocation": "Dirección desconocida"
+  },
+  "preferences": {
+    "description": "Se guarda para todos tus dispositivos. El que haya elegido por su cuenta conserva lo suyo.",
+    "theme": "Tema",
+    "themes": {
+      "system": "Automático",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "language": "Idioma"
+  },
+  "twoFactor": {
+    "enableTitle": "Configurar la verificación en dos pasos",
+    "enablePasswordStep": "Introduce tu contraseña para empezar. A partir de entonces, iniciar sesión con contraseña también pedirá un código de tu aplicación de autenticación.",
+    "enableScanStep": "Escanea el código QR con tu aplicación de autenticación e introduce el código de 6 dígitos que muestra.",
+    "enableCodesStep": "Guarda estos códigos de respaldo en un lugar seguro. Cada uno te permite iniciar sesión una vez si pierdes tu aplicación de autenticación, y no se volverán a mostrar.",
+    "password": "Contraseña",
+    "code": "Código de tu aplicación",
+    "qrLabel": "Código QR para tu aplicación de autenticación",
+    "manualEntry": "¿No puedes escanearlo? Introduce esta clave:",
+    "backupCodesLabel": "Códigos de respaldo",
+    "copyCodes": "Copiar códigos",
+    "continue": "Continuar",
+    "verify": "Activar",
+    "done": "Hecho",
+    "disableTitle": "¿Desactivar la verificación en dos pasos?",
+    "disableDescription": "Iniciar sesión solo pedirá tu contraseña, y los dispositivos de confianza volverán a pedir el código si la activas de nuevo. Introduce tu contraseña para confirmar.",
+    "disable": "Desactivar",
+    "regenerateTitle": "Nuevos códigos de respaldo",
+    "regenerateDescription": "Tus códigos de respaldo actuales dejarán de funcionar. Introduce tu contraseña para obtener otros nuevos.",
+    "regenerate": "Nuevos códigos de respaldo",
+    "title": "Acceso en dos pasos",
+    "description": "Pide también un código de tu móvil.",
+    "on": "Activado",
+    "needsPassword": "Para quien entra con contraseña",
+    "turnedOn": "El acceso en dos pasos está activado.",
+    "turnedOff": "El acceso en dos pasos está desactivado."
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "delete": "Eliminar tu cuenta",
+    "deleteDescription": "Con ella se van tu candado, tus guardianes y todo lo que ha pasado.",
+    "deleteTitle": "¿Eliminar tu cuenta?",
+    "deleteBody": "Se abre todo en todos los dispositivos, y no se puede deshacer. Se lo diremos a tus guardianes.",
+    "deletePassword": "Tu contraseña",
+    "deleteTyped": "Escribe {{word}} para confirmar",
+    "deleteWord": "ELIMINAR",
+    "deleteConfirm": "Eliminarla"
+  }
 }

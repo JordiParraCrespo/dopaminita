@@ -19,15 +19,6 @@ export type Theme = (typeof THEMES)[number];
 export const LOCALES = ['en', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** Row height in data tables. */
-export const TABLE_DENSITIES = ['comfortable', 'compact'] as const;
-export type TableDensity = (typeof TABLE_DENSITIES)[number];
-
-/** Image types accepted for an avatar, and the ceiling on its size. */
-export const AVATAR_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
-export type AvatarMimeType = (typeof AVATAR_MIME_TYPES)[number];
-export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
-
 /**
  * Editable profile fields. Every field is optional — the screen saves the whole
  * card, but a client may patch a single one. `phone` and `jobTitle` accept
@@ -53,6 +44,11 @@ export const changeOwnPasswordSchema = changePasswordSchema.extend({
   revokeOtherSessions: z.boolean().optional().default(true),
 });
 
+/** Deleting your own account. An account that signs in with Google alone has no password to give. */
+export const deleteAccountSchema = z.object({
+  password: z.string().min(1).max(128).optional(),
+});
+
 /**
  * Preferences are replaced wholesale (`PUT`) rather than patched: the settings
  * pane always holds every value, and a full replace means a client can never
@@ -61,9 +57,6 @@ export const changeOwnPasswordSchema = changePasswordSchema.extend({
 export const updateUserSettingsSchema = z.object({
   theme: z.enum(THEMES),
   locale: z.enum(LOCALES),
-  density: z.enum(TABLE_DENSITIES),
-  weeklyDigest: z.boolean(),
-  productUpdates: z.boolean(),
 });
 
 /** Alias kept for callers that think of the whole record as "the settings". */
@@ -115,6 +108,7 @@ export type UpdateUserSettingsDto = z.infer<typeof updateUserSettingsSchema>;
 export type UserSettingsDto = UpdateUserSettingsDto;
 export type UserSettingsResponse = z.infer<typeof userSettingsResponseSchema>;
 export type ChangeOwnPasswordDto = z.infer<typeof changeOwnPasswordSchema>;
+export type DeleteAccountDto = z.infer<typeof deleteAccountSchema>;
 export type ProfileResponse = z.infer<typeof profileResponseSchema>;
 export type UserSessionResponse = z.infer<typeof userSessionResponseSchema>;
 
@@ -126,7 +120,4 @@ export type UserSessionResponse = z.infer<typeof userSessionResponseSchema>;
 export const DEFAULT_USER_SETTINGS: UpdateUserSettingsDto = {
   theme: 'system',
   locale: 'en',
-  density: 'comfortable',
-  weeklyDigest: true,
-  productUpdates: false,
 };

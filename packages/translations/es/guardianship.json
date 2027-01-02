@@ -18,7 +18,6 @@
     "ownBody": "Envía este enlace a otra persona. En este navegador está abierta la cuenta de este candado."
   },
   "page": {
-    "title": "La llave de {{owner}}",
     "holds": "Tienes la llave de {{owner}}",
     "holdsSetup": "Tendrás la llave de {{owner}}",
     "quiet": "Todo tranquilo. Te avisaremos cuando {{owner}} pida algo.",
@@ -26,8 +25,6 @@
     "blocks": "Fuera del alcance de {{owner}}",
     "blocksSetup": "Lo que {{owner}} quiere tener lejos",
     "blocksEmpty": "Nada todavía.",
-    "openFor": "Abierto, quedan {{time}}",
-    "locked": "Bloqueado",
     "others": "Quién más tiene una llave",
     "onlyYou": "Solo tú tienes una llave.",
     "devices": "Dónde se bloquea",
@@ -39,17 +36,17 @@
     "wants": "{{owner}} quiere abrir",
     "wantsChange": "{{owner}} quiere cambiar las reglas",
     "changeNote": "Con tu PIN, {{owner}} podrá quitar apps o guardianes de la lista durante {{time}}.",
-    "for": "durante {{time}}",
-    "asked": "Lo pidió {{when}}",
     "noReason": "{{owner}} no ha dicho para qué.",
     "covers": "Incluye {{sites}}",
     "give": "Dar un PIN",
-    "giveMinutes": "Dar {{time}}",
     "decline": "Ahora no",
     "changedMind": "¿Has cambiado de idea? Dale un PIN",
     "youSaidNo": "Has dicho que no.",
-    "otherYes": "{{names}} ya ha dado un PIN.",
-    "otherNo": "{{names}} ha dicho que no."
+    "now": "Ahora mismo",
+    "otherYes_one": "{{names}} ya ha dado un PIN.",
+    "otherYes_other": "{{names}} ya han dado un PIN.",
+    "otherNo_one": "{{names}} ha dicho que no.",
+    "otherNo_other": "{{names}} han dicho que no."
   },
   "pin": {
     "title": "Dale este PIN a {{owner}}",
@@ -59,7 +56,7 @@
     "share": "Enviarlo",
     "shareText": "Tu PIN es {{pin}}",
     "takeBack": "Retirarlo",
-    "used": "{{owner}} ha usado tu PIN."
+    "elsewhere": "Ya has dado un PIN. Solo se enseña una vez, donde lo diste."
   },
   "decline": {
     "title": "¿Qué le quieres decir a {{owner}}?",
@@ -80,7 +77,6 @@
     "body": "Activa las notificaciones para que {{owner}} no tenga que perseguirte.",
     "turnOn": "Activar las notificaciones",
     "on": "Las notificaciones están activadas en este navegador",
-    "onElsewhere": "Las notificaciones están activadas en otro de tus navegadores",
     "off": "Desactivar aquí",
     "blocked": "Las notificaciones están bloqueadas para esta página. Permítelas en los ajustes del navegador, junto a la dirección.",
     "failed": "Este navegador no ha podido activar las notificaciones.",
@@ -132,7 +128,8 @@
       "openedAlone": "{{things}} se abrió sin PIN: nadie contestó en un día",
       "openedAloneChange": "Las reglas se abrieron sin PIN: nadie contestó en un día",
       "closed": "{{owner}} cerró {{things}} antes de tiempo",
-      "cancelled": "{{owner}} retiró la petición"
+      "cancelled": "{{owner}} retiró la petición",
+      "closedChange": "{{owner}} volvió a cerrar las reglas antes de tiempo"
     },
     "lock": {
       "on": "{{owner}} entregó las llaves",

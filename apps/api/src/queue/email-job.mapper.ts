@@ -82,7 +82,7 @@ export class EmailJobMapper {
       heading: title,
       body: this.required(data, 'body'),
       actionLabel: this.required(data, 'action'),
-      url: this.required(data, 'url'),
+      url: this.optional(data, 'url') ?? undefined,
       helperText: t.t('emails.guardianNote.helper'),
       fallbackLabel: t.t('emails.common.pasteLink'),
       closingText: t.t('emails.guardianNote.closing'),

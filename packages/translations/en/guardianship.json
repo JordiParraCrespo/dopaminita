@@ -18,7 +18,6 @@
     "ownBody": "Send this link to somebody else. The account of this lock is open in this browser."
   },
   "page": {
-    "title": "{{owner}}’s key",
     "holds": "You hold {{owner}}’s key",
     "holdsSetup": "You will hold {{owner}}’s key",
     "quiet": "All quiet. You will hear about it when {{owner}} asks.",
@@ -26,8 +25,6 @@
     "blocks": "Out of {{owner}}’s reach",
     "blocksSetup": "What {{owner}} wants out of reach",
     "blocksEmpty": "Nothing yet.",
-    "openFor": "Open, {{time}} left",
-    "locked": "Locked",
     "others": "Who else holds a key",
     "onlyYou": "Only you hold a key.",
     "devices": "Where it is blocked",
@@ -39,17 +36,17 @@
     "wants": "{{owner}} wants to open",
     "wantsChange": "{{owner}} wants to change the rules",
     "changeNote": "With your PIN, {{owner}} can take apps or guardians off the list for {{time}}.",
-    "for": "for {{time}}",
-    "asked": "Asked {{when}}",
     "noReason": "{{owner}} gave no reason.",
     "covers": "It covers {{sites}}",
     "give": "Give a PIN",
-    "giveMinutes": "Give {{time}}",
     "decline": "Not now",
     "changedMind": "Changed your mind? Give a PIN",
     "youSaidNo": "You said no.",
-    "otherYes": "{{names}} already gave a PIN.",
-    "otherNo": "{{names}} said no."
+    "now": "Just now",
+    "otherYes_one": "{{names}} already gave a PIN.",
+    "otherYes_other": "{{names}} already gave a PIN.",
+    "otherNo_one": "{{names}} said no.",
+    "otherNo_other": "{{names}} said no."
   },
   "pin": {
     "title": "Give {{owner}} this PIN",
@@ -59,7 +56,7 @@
     "share": "Send it",
     "shareText": "Your PIN is {{pin}}",
     "takeBack": "Take it back",
-    "used": "{{owner}} used your PIN."
+    "elsewhere": "You gave a PIN already. It is shown only once, where you gave it."
   },
   "decline": {
     "title": "What do you want to tell {{owner}}?",
@@ -80,7 +77,6 @@
     "body": "Turn on notifications, so that {{owner}} does not have to chase you.",
     "turnOn": "Turn on notifications",
     "on": "Notifications are on in this browser",
-    "onElsewhere": "Notifications are on in another browser of yours",
     "off": "Turn off here",
     "blocked": "Notifications are blocked for this page. Allow them in your browser’s settings, next to the address.",
     "failed": "This browser could not turn on notifications.",
@@ -132,7 +128,8 @@
       "openedAlone": "{{things}} opened without a PIN: nobody answered for a day",
       "openedAloneChange": "The rules opened without a PIN: nobody answered for a day",
       "closed": "{{owner}} locked {{things}} early",
-      "cancelled": "{{owner}} took the request back"
+      "cancelled": "{{owner}} took the request back",
+      "closedChange": "{{owner}} locked the rules early"
     },
     "lock": {
       "on": "{{owner}} handed over the keys",

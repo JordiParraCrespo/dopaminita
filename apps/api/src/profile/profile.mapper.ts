@@ -35,9 +35,6 @@ export class ProfileMapper
     record.userId = entity.userId;
     record.theme = entity.theme;
     record.locale = entity.locale;
-    record.density = entity.density;
-    record.weeklyDigest = entity.weeklyDigest;
-    record.productUpdates = entity.productUpdates;
     return record;
   }
 
@@ -49,9 +46,6 @@ export class ProfileMapper
       props: {
         theme: record.theme,
         locale: record.locale,
-        density: record.density,
-        weeklyDigest: record.weeklyDigest,
-        productUpdates: record.productUpdates,
       },
     });
   }
@@ -61,21 +55,12 @@ export class ProfileMapper
     dto.userId = entity.userId;
     dto.theme = entity.theme;
     dto.locale = entity.locale;
-    dto.density = entity.density;
-    dto.weeklyDigest = entity.weeklyDigest;
-    dto.productUpdates = entity.productUpdates;
     dto.createdAt = entity.createdAt;
     dto.updatedAt = entity.updatedAt;
     return dto;
   }
 
-  /**
-   * `avatarUrl` is passed in rather than read off the user: what is persisted
-   * is a storage key, and turning it into a loadable URL needs the storage
-   * driver (and, on a private bucket, a signature). Resolving it stays in `AvatarStorageAdapter`
-   * so this mapper remains pure.
-   */
-  toProfileResponse(user: UserEntity, avatarUrl: string | null): ProfileResponseDto {
+  toProfileResponse(user: UserEntity): ProfileResponseDto {
     const dto = new ProfileResponseDto();
     dto.id = user.id;
     dto.email = user.email;
@@ -83,7 +68,6 @@ export class ProfileMapper
     dto.lastName = user.lastName;
     dto.phone = user.phone;
     dto.jobTitle = user.jobTitle;
-    dto.avatarUrl = avatarUrl;
     dto.role = user.role;
     dto.emailVerified = user.emailVerified;
     dto.twoFactorEnabled = user.twoFactorEnabled;

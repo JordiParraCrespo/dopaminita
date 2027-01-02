@@ -9,7 +9,6 @@ import {
 } from '@dopaminita/backend-core';
 import { EmailModule } from '@dopaminita/backend-email';
 import { I18nModule } from '@dopaminita/backend-i18n';
-import { StorageModule } from '@dopaminita/backend-storage';
 // The JSON files directly, not the package root: that entry is a TypeScript
 // source the API's CommonJS build cannot require at runtime.
 import en from '@dopaminita/translations/en/index.json';
@@ -34,9 +33,9 @@ import { CapabilitiesModule } from './capabilities/capabilities.module';
 import { configs } from './config';
 import { resolveLogFile } from './config/app.config';
 import { emailDrivers } from './config/email.config';
-import { storageDrivers } from './config/storage.config';
 import { TypeOrmQueryLogger } from './config/typeorm-query.logger';
 import { DevicesModule } from './devices/devices.module';
+import { FarewellModule } from './farewell/farewell.module';
 import { GuardiansModule } from './guardians/guardians.module';
 import { HealthModule } from './health/health.module';
 import { HomeModule } from './home/home.module';
@@ -145,7 +144,6 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     EventEmitterModule.forRoot(),
     CapabilitiesModule,
     EmailModule.register(emailDrivers),
-    StorageModule.register(storageDrivers),
     // Every read is counted (`cache_reads_total`), for the hit rate.
     CacheModule.registerAsync({
       imports: [CacheMetricsModule],
@@ -200,6 +198,7 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     ActivityModule,
     NotificationsModule,
     HomeModule,
+    FarewellModule,
   ],
   providers: [
     // Keyed on the calling credential, not the source IP — see the guard.

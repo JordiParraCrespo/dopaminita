@@ -58,9 +58,6 @@ export type UserSettingsResponseDto = {
     userId: string;
     theme: 'light' | 'dark' | 'system';
     locale: 'en' | 'es';
-    density: 'comfortable' | 'compact';
-    weeklyDigest: boolean;
-    productUpdates: boolean;
     createdAt: string;
     updatedAt: string;
 };
@@ -68,34 +65,6 @@ export type UserSettingsResponseDto = {
 export type UpdateUserSettingsRequest = {
     theme: 'light' | 'dark' | 'system';
     locale: 'en' | 'es';
-    density: 'comfortable' | 'compact';
-    weeklyDigest: boolean;
-    productUpdates: boolean;
-};
-
-export type ProfileResponseDto = {
-    id: string;
-    /**
-     * Read-only here — changing it is an admin operation.
-     */
-    email: string;
-    firstName: string;
-    lastName: string;
-    phone: string | null;
-    jobTitle: string | null;
-    avatarUrl: string | null;
-    role: string;
-    emailVerified: boolean;
-    /**
-     * True once the user has confirmed an authenticator app; signing in with a password then also asks for a code.
-     */
-    twoFactorEnabled: boolean;
-    /**
-     * Whether the user can sign in with a password. False for an account made through a social provider until a password is set; two-factor authentication only guards password sign-in, so it needs one.
-     */
-    hasPassword: boolean;
-    createdAt: string;
-    updatedAt: string;
 };
 
 export type UserSessionResponseDto = {
@@ -118,6 +87,30 @@ export type ChangePasswordRequest = {
     currentPassword: string;
     newPassword: string;
     revokeOtherSessions?: boolean;
+};
+
+export type ProfileResponseDto = {
+    id: string;
+    /**
+     * Read-only here — changing it is an admin operation.
+     */
+    email: string;
+    firstName: string;
+    lastName: string;
+    phone: string | null;
+    jobTitle: string | null;
+    role: string;
+    emailVerified: boolean;
+    /**
+     * True once the user has confirmed an authenticator app; signing in with a password then also asks for a code.
+     */
+    twoFactorEnabled: boolean;
+    /**
+     * Whether the user can sign in with a password. False for an account made through a social provider until a password is set; two-factor authentication only guards password sign-in, so it needs one.
+     */
+    hasPassword: boolean;
+    createdAt: string;
+    updatedAt: string;
 };
 
 export type UpdateProfileRequest = {
@@ -561,6 +554,10 @@ export type BlockDto = {
      * Open until then; null while locked
      */
     openUntil: string | null;
+    /**
+     * The request that keeps it open: closing that one locks it again
+     */
+    openRequestId: string | null;
 };
 
 export type GuardianBrowserDto = {
@@ -720,6 +717,10 @@ export type GuardianPageResponseDto = {
     pushKey: string | null;
 };
 
+export type DeleteAccountRequest = {
+    password?: string;
+};
+
 export type GetSettingsData = {
     body?: never;
     path?: never;
@@ -771,76 +772,6 @@ export type UpdateSettingsResponses = {
 };
 
 export type UpdateSettingsResponse = UpdateSettingsResponses[keyof UpdateSettingsResponses];
-
-export type DeleteAvatarData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/api/v1/profile/avatar';
-};
-
-export type DeleteAvatarErrors = {
-    /**
-     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
-     */
-    401: ProblemDetailsDto;
-    /**
-     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
-     */
-    403: ProblemDetailsDto;
-    /**
-     * PROFILE_001 — Profile not found
-     */
-    404: ProblemDetailsDto;
-};
-
-export type DeleteAvatarError = DeleteAvatarErrors[keyof DeleteAvatarErrors];
-
-export type DeleteAvatarResponses = {
-    200: ProfileResponseDto;
-};
-
-export type DeleteAvatarResponse = DeleteAvatarResponses[keyof DeleteAvatarResponses];
-
-export type UploadAvatarData = {
-    body: {
-        file: Blob | File;
-    };
-    path?: never;
-    query?: never;
-    url: '/api/v1/profile/avatar';
-};
-
-export type UploadAvatarErrors = {
-    /**
-     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
-     */
-    401: ProblemDetailsDto;
-    /**
-     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
-     */
-    403: ProblemDetailsDto;
-    /**
-     * PROFILE_001 — Profile not found
-     */
-    404: ProblemDetailsDto;
-    /**
-     * PROFILE_005 — Image too large
-     */
-    413: ProblemDetailsDto;
-    /**
-     * PROFILE_004 — Unsupported image type
-     */
-    415: ProblemDetailsDto;
-};
-
-export type UploadAvatarError = UploadAvatarErrors[keyof UploadAvatarErrors];
-
-export type UploadAvatarResponses = {
-    201: ProfileResponseDto;
-};
-
-export type UploadAvatarResponse = UploadAvatarResponses[keyof UploadAvatarResponses];
 
 export type RevokeOtherSessionsData = {
     body?: never;
@@ -974,6 +905,47 @@ export type ChangePasswordResponses = {
 };
 
 export type ChangePasswordResponse = ChangePasswordResponses[keyof ChangePasswordResponses];
+
+export type DeleteAccountData = {
+    body: DeleteAccountRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/profile';
+};
+
+export type DeleteAccountErrors = {
+    /**
+     * PROFILE_002 — The account has a password, and this is not it
+     */
+    400: ProblemDetailsDto;
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * PROFILE_001 — Profile not found
+     */
+    404: ProblemDetailsDto;
+    /**
+     * RATE_001 — Rate limit reached
+     */
+    429: ProblemDetailsDto;
+};
+
+export type DeleteAccountError = DeleteAccountErrors[keyof DeleteAccountErrors];
+
+export type DeleteAccountResponses = {
+    /**
+     * Account deleted
+     */
+    204: void;
+};
+
+export type DeleteAccountResponse = DeleteAccountResponses[keyof DeleteAccountResponses];
 
 export type GetProfileData = {
     body?: never;

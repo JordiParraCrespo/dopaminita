@@ -48,5 +48,7 @@ dump.rdb
 # Claude Code agent worktrees (isolated checkouts, never repo content)
 .claude/worktrees/
 
-# Local storage (STORAGE_PROVIDER=local, UPLOAD_DIR=./uploads): files the API and the e2e suite write
-uploads/
+# The mascot studio: its Python, and the pictures a clip is made from
+packages/mascots/studio/.venv/
+packages/mascots/studio/.frames
+packages/mascots/studio/__pycache__/

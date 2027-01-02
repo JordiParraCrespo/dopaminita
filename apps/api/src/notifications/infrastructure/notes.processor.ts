@@ -13,7 +13,7 @@ import {
 } from '../../guardians/guardians.di-tokens';
 import type { GuardianMailPort } from '../../guardians/infrastructure/guardian-mail.port';
 import type { PushOutcome, PushSenderPort } from '../application/push-sender.port';
-import type { Note } from '../domain/note.types';
+import type { Note, NoteReader } from '../domain/note.types';
 import { PUSH_SENDER } from '../notifications.di-tokens';
 import type { NoteJob } from './note-queue.adapter';
 
@@ -35,13 +35,13 @@ export class NotesProcessor extends WorkerHost {
   }
 
   async process(job: Job<NoteJob>): Promise<void> {
-    const { guardianId, note } = job.data;
-    const targets = await this.devices.findPushTargets(guardianId);
+    const { guardianId, note, reader } = job.data;
+    const targets = reader?.targets ?? (await this.devices.findPushTargets(guardianId));
     const outcomes = await Promise.all(targets.map((target) => this.deliver(target, note)));
     if (outcomes.includes('sent')) return;
     const isLastTry = job.attemptsMade + 1 >= (job.opts.attempts ?? 1);
     if (outcomes.includes('failed') && !isLastTry) throw new Error('No browser took the note');
-    await this.write(guardianId, note);
+    await this.write(reader ?? (await this.find(guardianId)), note);
   }
 
   private async deliver(target: PushTarget, note: Note): Promise<PushOutcome> {
@@ -50,11 +50,16 @@ export class NotesProcessor extends WorkerHost {
     return outcome;
   }
 
-  private async write(guardianId: string, { title, body, url }: Note): Promise<void> {
-    const found = await this.guardians.findOne(guardianId);
-    if (found.isNone()) return;
-    const { email, locale } = found.unwrap();
-    if (!email) return;
+  private async find(guardianId: string): Promise<Pick<NoteReader, 'email' | 'locale'> | null> {
+    return (await this.guardians.findOne(guardianId)).unwrapOr(null as never);
+  }
+
+  private async write(
+    reader: Pick<NoteReader, 'email' | 'locale'> | null,
+    { title, body, url }: Note,
+  ): Promise<void> {
+    if (!reader?.email) return;
+    const { email, locale } = reader;
     const action = this.i18n.for(locale).t('guardian.notes.action');
     await this.mail.send({ to: email, locale, title, body, action, url });
   }

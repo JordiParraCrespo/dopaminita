@@ -89,6 +89,10 @@
       "title": "Your link to {{owner}}’s key",
       "body": "Open it where you want to answer {{owner}}. It works once, for the next 7 days.",
       "action": "Open my page"
+    },
+    "farewell": {
+      "title": "{{owner}} deleted their account",
+      "body": "Nothing is blocked any more, and your key went with it. Thank you for holding it."
     }
   }
 }

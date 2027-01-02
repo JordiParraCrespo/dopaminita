@@ -28,9 +28,6 @@ export class ProfileResponseDto {
   @ApiProperty({ type: String, nullable: true })
   jobTitle!: string | null;
 
-  @ApiProperty({ type: String, nullable: true })
-  avatarUrl!: string | null;
-
   @ApiProperty()
   role!: string;
 

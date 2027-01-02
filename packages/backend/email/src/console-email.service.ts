@@ -26,6 +26,8 @@ export class ConsoleEmailService extends EmailService {
   }
 
   async sendGuardianNote(to: string, params: GuardianNoteEmailParams): Promise<void> {
-    this.logger.log(`[GUARDIAN NOTE] To: ${to} | Locale: ${params.locale} | URL: ${params.url}`);
+    this.logger.log(
+      `[GUARDIAN NOTE] To: ${to} | Locale: ${params.locale} | URL: ${params.url ?? '-'}`,
+    );
   }
 }

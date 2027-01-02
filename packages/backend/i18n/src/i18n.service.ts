@@ -37,12 +37,6 @@ export class LocalizedFormatter {
     });
   }
 
-  /** The compact list-column stamp: `12m`, `2h`, `1d`. */
-  relativeShort(value: Date): string {
-    const { unit, count } = this.formatter.relativeParts(value, this.now());
-    return this.t(`common.relative.${unit}`, { count });
-  }
-
   /** The long form used inside body copy: "2 hours ago". */
   relativeLong(value: Date): string {
     return this.formatter.relative(this.locale, value, this.now());

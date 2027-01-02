@@ -1,7 +1,7 @@
 {
   "nav": {
     "chat": "Chat",
-    "apps": "Apps bloqueadas",
+    "apps": "Apps",
     "guardians": "Guardianes",
     "devices": "Dispositivos",
     "settings": "Ajustes"
@@ -27,9 +27,7 @@
   "chat": {
     "title": "Chat con Dopaminita",
     "loadEarlier": "Ver lo anterior",
-    "failed": "Dopaminita no ha podido cargar tu chat.",
-    "today": "Hoy",
-    "yesterday": "Ayer"
+    "failed": "Dopaminita no ha podido cargar tu chat."
   },
   "story": {
     "request": {
@@ -109,7 +107,6 @@
   },
   "request": {
     "waitingTitle": "Esperando a {{names}}",
-    "waitingAny": "Cualquiera puede abrirlo.",
     "asked": "Avisado",
     "saidYes": "Tiene un PIN para ti",
     "saidNo": "Ha dicho que no",
@@ -129,8 +126,10 @@
     "alone": "Si nadie contesta, se abre solo en {{time}}.",
     "aloneReady": "Ha pasado un día y nadie ha contestado. Puedes abrirlo tú.",
     "aloneButton": "Abrirlo sin PIN",
-    "refused": "{{names}} ha dicho que no. Los demás aún pueden decir que sí.",
-    "sent": "Enviado. Te aviso en cuanto alguien conteste."
+    "waitingAny_one": "Puede abrirlo con un PIN.",
+    "waitingAny_other": "Cualquiera puede abrirlo con un PIN.",
+    "refused_one": "{{names}} ha dicho que no. Los demás aún pueden decir que sí.",
+    "refused_other": "{{names}} han dicho que no. Los demás aún pueden decir que sí."
   },
   "open": {
     "title": "{{things}} está abierto",
@@ -171,7 +170,9 @@
     "removeBody": "A partir de ahora se abrirá sin PIN. Se lo diremos a tus guardianes.",
     "removeBodySetup": "Puedes volver a añadirla cuando quieras.",
     "lockedNote": "Añadir es libre. Para quitar algo hace falta el PIN de un guardián.",
-    "askRules": "Pedir cambiar las reglas"
+    "askRules": "Pedir cambiar las reglas",
+    "addDescription": "Toca lo que quieras tener lejos.",
+    "editDescription": "Su nombre y las webs que abarca."
   },
   "guardians": {
     "title": "Guardianes",
@@ -193,7 +194,7 @@
     "removeTitle": "¿Quitarle la llave a {{name}}?",
     "removeBody": "{{name}} ya no podrá darte un PIN. Se lo diremos a los demás.",
     "removeInvited": "El enlace que enviaste dejará de funcionar.",
-    "lockedNote": "Invitar es libre. Para quitar una llave hace falta un PIN.",
+    "lockedNote": "Mientras tus guardianes tienen las llaves, invitar a alguien, crear un enlace nuevo o quitar una llave necesita un PIN: el siguiente guardián podrías ser tú.",
     "form": {
       "title": "Invitar a un guardián",
       "editTitle": "Cambiar a {{name}}",
@@ -202,7 +203,8 @@
       "character": "Elige su peluche",
       "language": "Su idioma",
       "submit": "Crear el enlace",
-      "save": "Guardar"
+      "save": "Guardar",
+      "editDescription": "Tus otros guardianes también ven este nombre y este peluche."
     },
     "link": {
       "title": "Envíale esto a {{name}}",
@@ -216,7 +218,8 @@
       "message": "Te doy la llave de las apps que quiero dejar de abrir. Cuando te lo pida, tú decides: {{url}}",
       "newMessage": "Tu enlace a mi llave: {{url}}",
       "warning": "No lo abras tú: nadie puede ser su propio guardián.",
-      "done": "Hecho"
+      "done": "Hecho",
+      "renewBody": "Funciona una sola vez, y el enlace de antes deja de funcionar."
     }
   },
   "devices": {
@@ -239,22 +242,28 @@
     "remove": "Olvidarlo",
     "removeTitle": "¿Olvidar {{name}}?",
     "removeBody": "Desaparece de esta lista. Se lo diremos a tus guardianes.",
-    "none": "Aún no está"
+    "none": "Aún no está",
+    "seenNow": "Visto ahora mismo"
   },
   "rules": {
-    "lockedTitle": "Las reglas están cerradas",
     "lockedBody": "Tus guardianes tienen las llaves desde el {{date}}. Para quitar algo necesitas el PIN de alguno.",
-    "openTitle": "Las reglas están abiertas",
-    "openBody": "Cambia lo que necesites. Se cierran solas.",
     "turnOff": "Quitar el candado",
     "turnOffTitle": "¿Quitar el candado?",
-    "turnOffBody": "Se abre todo, en todos los dispositivos, hasta que vuelvas a entregar las llaves. Se lo diremos a tus guardianes."
+    "turnOffBody": "Se abre todo, en todos los dispositivos, hasta que vuelvas a entregar las llaves. Se lo diremos a tus guardianes.",
+    "waiting": "Ver tu petición",
+    "turnOffHint": "Todo se abre hasta que vuelvas a entregar las llaves.",
+    "turnOffShort": "Quitarlo",
+    "finishSetup": "Terminar de prepararlo",
+    "lockedHint": "Para quitarlo hace falta el PIN de un guardián.",
+    "offBody": "Está quitado: no hay nada bloqueado hasta que entregues las llaves."
   },
   "goodbye": {
     "title": "Dopaminita ya no está en este navegador",
     "body": "Aquí ya no se bloquea nada. Se lo hemos dicho a tus guardianes.",
     "again": "¿Has cambiado de idea? Vuelve a añadirla y entra con tu cuenta.",
     "addAgain": "Volver a añadirla",
-    "openApp": "Abrir Dopaminita"
-  }
+    "openApp": "Abrir Dopaminita",
+    "bodyBare": "Aquí ya no se bloquea nada."
+  },
+  "options": "Opciones de {{name}}"
 }

@@ -391,17 +391,23 @@ describe('A lock whose keys friends hold (integration)', () => {
       const open = async (blockIds: string[], minutes: number) => {
         const id = await ask(owner, blockIds, { minutes });
         await owner.call('POST', `/requests/${id}/open`, { pin: await approve(guardians[0], id) });
+        return id;
       };
-      await open([x], 60);
+      const long = await open([x], 60);
       expect((await lockOf(owner)).blocks.map(({ openUntil }) => openUntil !== null)).toEqual([
         true,
         false,
       ]);
       const hour = (await lockOf(owner)).blocks[0].openUntil;
-      await open([x, body.id], 15);
+      const short = await open([x, body.id], 15);
       const [first, second] = (await lockOf(owner)).blocks;
-      expect(first.openUntil).toBe(hour);
-      expect(second.openUntil).not.toBeNull();
+      expect(first).toMatchObject({ openUntil: hour, openRequestId: long });
+      expect(second).toMatchObject({ openRequestId: short });
+      // Each request closes what it opened, and the other one goes on.
+      await owner.call('POST', `/requests/${long}/close`);
+      expect((await lockOf(owner)).blocks[0]).toMatchObject({ openRequestId: short });
+      await owner.call('POST', `/requests/${short}/close`);
+      expect((await lockOf(owner)).blocks[0]).toMatchObject({ openRequestId: null });
     });
 
     it('refuses to ask for what is not on the list', async () => {
@@ -732,6 +738,53 @@ describe('A lock whose keys friends hold (integration)', () => {
       // The browser set up before is still Mum's.
       expect((await mum.call('GET', `/guardian/${mum.id}`)).status).toBe(200);
       expect((await lockOf(owner)).guardians[0].browsers).toHaveLength(2);
+      send.mockRestore();
+    });
+  });
+
+  describe('deleting the account', () => {
+    const password = 'Integration-test-password-1';
+
+    it('needs the password, and takes everything with it once it has it', async () => {
+      const { owner, x, guardians } = await world.locked('Mum');
+      const [mum] = guardians;
+      await ask(owner, [x]);
+      await world.settled();
+      mum.notes.length = 0;
+
+      for (const body of [{}, { password: 'not-it' }]) {
+        const refused = await owner.call<{ code: string }>('DELETE', '/profile', body);
+        expect([refused.status, refused.body.code]).toEqual([400, 'PROFILE_002']);
+      }
+      expect((await lockOf(owner)).lock.isOn).toBe(true);
+
+      expect((await owner.call('DELETE', '/profile', { password })).status).toBe(204);
+      await world.settled();
+      expect(mum.notes).toMatchObject([{ title: 'Some deleted their account' }]);
+      expect(mum.notes[0].url).toBeUndefined();
+
+      expect((await owner.call('GET', '/lock')).status).toBe(401);
+      expect((await mum.call('GET', `/guardian/${mum.id}`)).status).toBe(401);
+      for (const table of ['lock', 'block', 'guardian', 'request', 'activity']) {
+        const [{ left }] = await booted.dataSource.query(
+          `SELECT count(*)::int AS left FROM "${table}" WHERE "ownerId" = $1`,
+          [owner.id],
+        );
+        expect(left, table).toBe(0);
+      }
+    });
+
+    it('writes to a guardian who allowed no notifications', async () => {
+      const owner = await world.owner();
+      const mum = await world.guardian(owner, 'Mum', { locale: 'es', push: false });
+      await mum.call('PATCH', `/guardian/${mum.id}`, { email: 'mum@example.com' });
+      const { EmailService } = await import('@dopaminita/backend-email');
+      const send = vi.spyOn(booted.app.get(EmailService), 'sendGuardianNote');
+      await owner.call('DELETE', '/profile', { password });
+      await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1), 5000);
+      const [to, email] = send.mock.calls[0];
+      expect(to).toBe('mum@example.com');
+      expect(email).toMatchObject({ heading: 'Some ha eliminado su cuenta', url: undefined });
       send.mockRestore();
     });
   });

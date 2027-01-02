@@ -1,5 +1,5 @@
 import { ApiAuthProblemResponses, ApiProblemResponse } from '@dopaminita/backend-core';
-import { Body, Controller, Inject, Patch, UseGuards, Version } from '@nestjs/common';
+import { Body, Controller, Patch, UseGuards, Version } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { ApiBearerAuth, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { NoPolicy } from '../../../auth/decorators/check-policies.decorator';
@@ -7,8 +7,6 @@ import { CurrentUser } from '../../../auth/decorators/current-user.decorator';
 import { RequireScopes } from '../../../auth/decorators/require-scopes.decorator';
 import { ApiAuthGuard } from '../../../auth/guards/api-auth.guard';
 import { ProfileResponseDto } from '../../dtos/profile.response.dto';
-import type { AvatarStoragePort } from '../../infrastructure/avatar-storage.port';
-import { AVATAR_STORAGE } from '../../profile.di-tokens';
 import { ProfileMapper } from '../../profile.mapper';
 import { GetProfileQuery } from '../../queries/get-profile/get-profile.query';
 import { UpdateProfileCommand } from './update-profile.command';
@@ -24,8 +22,6 @@ export class UpdateProfileHttpController {
     private readonly commandBus: CommandBus,
     private readonly queryBus: QueryBus,
     private readonly mapper: ProfileMapper,
-    @Inject(AVATAR_STORAGE)
-    private readonly avatars: AvatarStoragePort,
   ) {}
 
   @Patch()
@@ -45,6 +41,6 @@ export class UpdateProfileHttpController {
   ): Promise<ProfileResponseDto> {
     await this.commandBus.execute(new UpdateProfileCommand({ userId, ...body }));
     const user = await this.queryBus.execute(new GetProfileQuery(userId));
-    return this.mapper.toProfileResponse(user, await this.avatars.resolveUrl(user.avatarUrl));
+    return this.mapper.toProfileResponse(user);
   }
 }

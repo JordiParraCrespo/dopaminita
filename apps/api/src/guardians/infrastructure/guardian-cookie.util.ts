@@ -57,11 +57,13 @@ const MACHINES: readonly [RegExp, string][] = [
   [/Linux|X11|CrOS/, 'Linux'],
 ];
 
-/** `Safari · iPhone`, for the owner to recognise whose browser accepted. */
+/** `Safari (iPhone)`, for the owner to recognise whose browser accepted. */
 export function browserLabel(userAgent: string | undefined): string {
   const find = (names: readonly [RegExp, string][]) =>
     names.find(([pattern]) => pattern.test(userAgent ?? ''))?.[1];
-  return [find(BROWSERS), find(MACHINES)].filter(Boolean).join(' · ');
+  const browser = find(BROWSERS);
+  const machine = find(MACHINES);
+  return browser && machine ? `${browser} (${machine})` : (browser ?? machine ?? '');
 }
 
 /** Whether cookies may only travel over HTTPS, read off the address the API is served at. */

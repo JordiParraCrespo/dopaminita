@@ -32,7 +32,6 @@
     "@dopaminita/backend-email": "workspace:*",
     "@dopaminita/backend-i18n": "workspace:*",
     "@dopaminita/backend-queue": "workspace:*",
-    "@dopaminita/backend-storage": "workspace:*",
     "@dopaminita/env": "workspace:*",
     "@dopaminita/shared": "workspace:*",
     "@dopaminita/translations": "workspace:*",

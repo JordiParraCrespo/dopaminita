@@ -40,6 +40,7 @@ export type {
   CreateRequestRequest,
   CreateRoleRequest,
   DeclineRequestRequest,
+  DeleteAccountRequest,
   DependencyStatusDto,
   DeviceDto,
   EmailNewLinkRequest,

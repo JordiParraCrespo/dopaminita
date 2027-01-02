@@ -16,19 +16,19 @@ export function toLockState(lock: LockEntity, now: Date): LockStateDto {
   return { isOn, lockedAt, changesUntil: lock.changesUntil(now) };
 }
 
-/** Each block with the last minute that any request opened it for. */
+/** Each block with the request that keeps it open the longest, if any does. */
 export function toBlocks(
   blocks: readonly BlockEntity[],
   open: readonly RequestEntity[],
   now: Date,
 ): BlockDto[] {
-  const until = new Map<string, Date>();
+  const longest = new Map<string, { until: Date; requestId: string }>();
   for (const request of open) {
-    const end = request.openUntil(now);
-    if (!end) continue;
+    const until = request.openUntil(now);
+    if (!until) continue;
     for (const { id } of request.blocks) {
-      const known = until.get(id);
-      if (!known || known < end) until.set(id, end);
+      const known = longest.get(id);
+      if (!known || known.until < until) longest.set(id, { until, requestId: request.id });
     }
   }
   return blocks.map(({ id, name, service, domains, onPhone }) => ({
@@ -37,7 +37,8 @@ export function toBlocks(
     service,
     domains: [...domains],
     onPhone,
-    openUntil: until.get(id) ?? null,
+    openUntil: longest.get(id)?.until ?? null,
+    openRequestId: longest.get(id)?.requestId ?? null,
   }));
 }
 

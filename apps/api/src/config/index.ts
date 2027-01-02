@@ -7,7 +7,6 @@ import { pushConfig } from './push.config';
 import { redisConfig } from './redis.config';
 import { resendConfig } from './resend.config';
 import { smtpConfig } from './smtp.config';
-import { storageConfig } from './storage.config';
 
 /**
  * Every config section the API loads, in load order. A section a feature of
@@ -19,7 +18,6 @@ export const configs = [
   redisConfig,
   healthConfig,
   emailConfig,
-  storageConfig,
   adminConfig,
   smtpConfig,
   resendConfig,

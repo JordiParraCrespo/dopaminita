@@ -22,8 +22,8 @@ export interface ActionEmailParams extends EmailFrameParams {
 
 export type PasswordResetEmailParams = ActionEmailParams;
 export type EmailVerificationEmailParams = ActionEmailParams;
-/** Something a guardian has to know, with their page one tap away. */
-export type GuardianNoteEmailParams = ActionEmailParams;
+/** Something a guardian has to know, with their page one tap away while they have one. */
+export type GuardianNoteEmailParams = Omit<ActionEmailParams, 'url'> & { url?: string };
 
 export interface WelcomeEmailParams extends EmailFrameParams {
   eyebrow: string;

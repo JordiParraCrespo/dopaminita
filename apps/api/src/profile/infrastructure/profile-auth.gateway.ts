@@ -49,6 +49,12 @@ export class ProfileAuthGateway implements ProfileAuthPort {
     }
   }
 
+  async confirmPassword(headers: IncomingHttpHeaders, password: string): Promise<void> {
+    await invokeProfileApi(() =>
+      auth.api.verifyPassword({ body: { password }, headers: betterAuthHeaders(headers) }),
+    );
+  }
+
   /**
    * Revoke one session by its token. The token is never accepted from a client
    * — the caller names a session by id and the repository resolves it, after

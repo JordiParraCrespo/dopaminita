@@ -23,9 +23,6 @@ function savedIn(locale: 'en' | 'es'): UserSettingsEntity {
   settings.update({
     theme: 'system',
     locale,
-    density: 'comfortable',
-    weeklyDigest: true,
-    productUpdates: false,
   });
   return settings;
 }

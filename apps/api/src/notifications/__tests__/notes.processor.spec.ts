@@ -35,9 +35,9 @@ function setup(outcomes: PushOutcome[], email: string | null = 'mum@example.com'
     mail,
     new I18nService({ bundles: { en, es }, defaultLocale: 'en' }),
   );
-  const run = (attemptsMade = 0) =>
+  const run = (attemptsMade = 0, reader?: NoteJob['reader']) =>
     processor.process({
-      data: { guardianId: 'mum', note },
+      data: { guardianId: 'mum', note, reader },
       attemptsMade,
       opts: { attempts: 5 },
     } as Job<NoteJob>);
@@ -73,6 +73,20 @@ describe('NotesProcessor', () => {
     await run();
     expect(devices.forgetPush.mock.calls).toEqual([['browser-0'], ['browser-1']]);
     expect(mail.send).toHaveBeenCalledTimes(1);
+  });
+
+  it('reaches a guardian who is gone where the note says, and looks nobody up', async () => {
+    const reader = {
+      locale: 'es' as const,
+      email: 'mum@example.com',
+      targets: [{ deviceId: 'phone', endpoint: '', p256dh: '', auth: '' }],
+    };
+    const { run, send, devices, guardians, mail } = setup(['gone']);
+    await run(0, reader);
+    expect(send).toHaveBeenCalledWith(reader.targets[0], note);
+    expect(mail.send).toHaveBeenCalledWith(expect.objectContaining({ to: reader.email }));
+    expect(devices.findPushTargets).not.toHaveBeenCalled();
+    expect(guardians.findOne).not.toHaveBeenCalled();
   });
 
   it('has nobody to write to without an address, or when the guardian left', async () => {

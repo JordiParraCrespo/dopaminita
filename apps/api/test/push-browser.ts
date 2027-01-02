@@ -3,7 +3,7 @@ import { createDecipheriv, createECDH, createHmac, randomBytes } from 'node:cryp
 export interface ReceivedNote {
   title: string;
   body: string;
-  url: string;
+  url?: string;
   tag: string;
 }
 

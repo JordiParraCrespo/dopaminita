@@ -45,6 +45,11 @@ export function lockStory({ on }: LockTurnedDomainEvent): Story {
   return { tag: 'lock', key: on ? 'lockOn' : 'lockOff', words: {} };
 }
 
+/** The last thing a guardian hears: the account they helped is gone, and their key with it. */
+export function farewellStory(ownerId: string): Story {
+  return { tag: `farewell-${ownerId}`, key: 'farewell', words: {} };
+}
+
 export function blockStory({ aggregateId, change, name }: BlockChangedDomainEvent): Story | null {
   if (change !== 'removed') return null;
   const words = { blocks: [name] };

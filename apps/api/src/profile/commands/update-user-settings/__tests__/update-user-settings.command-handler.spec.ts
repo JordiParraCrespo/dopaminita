@@ -9,9 +9,6 @@ const COMMAND = new UpdateUserSettingsCommand({
   userId: 'user-uuid',
   theme: 'dark',
   locale: 'en',
-  density: 'compact',
-  weeklyDigest: false,
-  productUpdates: true,
 });
 
 describe('UpdateUserSettingsCommandHandler', () => {
@@ -35,9 +32,6 @@ describe('UpdateUserSettingsCommandHandler', () => {
     expect(saved.userId).toBe('user-uuid');
     expect(saved.theme).toBe('dark');
     expect(saved.locale).toBe('en');
-    expect(saved.density).toBe('compact');
-    expect(saved.weeklyDigest).toBe(false);
-    expect(saved.productUpdates).toBe(true);
   });
 
   it('updates the existing record rather than making a second one', async () => {
@@ -50,32 +44,18 @@ describe('UpdateUserSettingsCommandHandler', () => {
     expect(existing.theme).toBe('dark');
   });
 
-  it('replaces every preference, including the ones left at their default', async () => {
+  it('replaces every preference, whatever was saved before', async () => {
     const existing = UserSettingsEntity.create({
       id: 'user-uuid',
-      props: {
-        theme: 'light',
-        locale: 'es',
-        density: 'compact',
-        weeklyDigest: true,
-        productUpdates: true,
-      },
+      props: { theme: 'light', locale: 'es' },
     });
     repo.findOneById = vi.fn().mockResolvedValue(Some(existing));
 
     await service.execute(
-      new UpdateUserSettingsCommand({
-        userId: 'user-uuid',
-        theme: 'system',
-        locale: 'es',
-        density: 'comfortable',
-        weeklyDigest: false,
-        productUpdates: false,
-      }),
+      new UpdateUserSettingsCommand({ userId: 'user-uuid', theme: 'system', locale: 'en' }),
     );
 
-    expect(existing.density).toBe('comfortable');
-    expect(existing.weeklyDigest).toBe(false);
-    expect(existing.productUpdates).toBe(false);
+    expect(existing.theme).toBe('system');
+    expect(existing.locale).toBe('en');
   });
 });

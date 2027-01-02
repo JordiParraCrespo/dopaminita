@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { acceptInvite, approveRequest, assign, cancelRequest, catalog, changePassword, check, checkInDevice, closeRequest, create, createBlock, createRequest, declineRequest, deleteAvatar, deleteBlock, deploymentCapabilities, emailNewLink, findAll, findAll2, findOne, findOne2, findSessions, findUserRoles, forgetPush, getGuardianPage, getLock, getManifest, getProfile, getSettings, handOffSession, handOverKeys, inviteGuardian, listActivity, me, nudgeRequest, openRequest, type Options, permissions, previewInvite, readiness, registerDevice, remove, remove2, removeDevice, removeGuardian, renewInvite, resignGuardian, revokeOtherSessions, revokeSession, savePush, sayGoodbye, turnOffLock, update, update2, updateBlock, updateGuardian, updateOwnGuardian, updatePermissions, updateProfile, updateSettings, uploadAvatar } from '../sdk.gen';
-import type { AcceptInviteData, AcceptInviteError, AcceptInviteResponse, ApproveRequestData, ApproveRequestError, ApproveRequestResponse, AssignData, AssignError, AssignResponse, CancelRequestData, CancelRequestError, CancelRequestResponse, CatalogData, CatalogError, CatalogResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CheckData, CheckInDeviceData, CheckInDeviceError, CheckInDeviceResponse, CheckResponse, CloseRequestData, CloseRequestError, CloseRequestResponse, CreateBlockData, CreateBlockError, CreateBlockResponse, CreateData, CreateError, CreateRequestData, CreateRequestError, CreateRequestResponse, CreateResponse, DeclineRequestData, DeclineRequestError, DeclineRequestResponse, DeleteAvatarData, DeleteAvatarError, DeleteAvatarResponse, DeleteBlockData, DeleteBlockError, DeleteBlockResponse, DeploymentCapabilitiesData, DeploymentCapabilitiesResponse, EmailNewLinkData, FindAll2Data, FindAll2Error, FindAll2Response, FindAllData, FindAllError, FindAllResponse, FindOne2Data, FindOne2Error, FindOne2Response, FindOneData, FindOneError, FindOneResponse, FindSessionsData, FindSessionsError, FindSessionsResponse, FindUserRolesData, FindUserRolesError, FindUserRolesResponse, ForgetPushData, ForgetPushError, ForgetPushResponse, GetGuardianPageData, GetGuardianPageError, GetGuardianPageResponse, GetLockData, GetLockError, GetLockResponse, GetManifestData, GetManifestError, GetManifestResponse, GetProfileData, GetProfileError, GetProfileResponse, GetSettingsData, GetSettingsError, GetSettingsResponse, HandOffSessionData, HandOffSessionError, HandOffSessionResponse, HandOverKeysData, HandOverKeysError, HandOverKeysResponse, InviteGuardianData, InviteGuardianError, InviteGuardianResponse, ListActivityData, ListActivityError, ListActivityResponse, MeData, MeError, MeResponse, NudgeRequestData, NudgeRequestError, NudgeRequestResponse, OpenRequestData, OpenRequestError, OpenRequestResponse, PermissionsData, PermissionsError, PermissionsResponse, PreviewInviteData, PreviewInviteError, PreviewInviteResponse, ReadinessData, ReadinessError, ReadinessResponse, RegisterDeviceData, RegisterDeviceError, RegisterDeviceResponse, Remove2Data, Remove2Error, RemoveData, RemoveDeviceData, RemoveDeviceError, RemoveDeviceResponse, RemoveError, RemoveGuardianData, RemoveGuardianError, RemoveGuardianResponse, RenewInviteData, RenewInviteError, RenewInviteResponse, ResignGuardianData, ResignGuardianError, ResignGuardianResponse, RevokeOtherSessionsData, RevokeOtherSessionsError, RevokeOtherSessionsResponse, RevokeSessionData, RevokeSessionError, RevokeSessionResponse, SavePushData, SavePushError, SavePushResponse, SayGoodbyeData, SayGoodbyeResponse, TurnOffLockData, TurnOffLockError, TurnOffLockResponse, Update2Data, Update2Error, Update2Response, UpdateBlockData, UpdateBlockError, UpdateBlockResponse, UpdateData, UpdateError, UpdateGuardianData, UpdateGuardianError, UpdateGuardianResponse, UpdateOwnGuardianData, UpdateOwnGuardianError, UpdateOwnGuardianResponse, UpdatePermissionsData, UpdatePermissionsError, UpdatePermissionsResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateResponse, UpdateSettingsData, UpdateSettingsError, UpdateSettingsResponse, UploadAvatarData, UploadAvatarError, UploadAvatarResponse } from '../types.gen';
+import { acceptInvite, approveRequest, assign, cancelRequest, catalog, changePassword, check, checkInDevice, closeRequest, create, createBlock, createRequest, declineRequest, deleteAccount, deleteBlock, deploymentCapabilities, emailNewLink, findAll, findAll2, findOne, findOne2, findSessions, findUserRoles, forgetPush, getGuardianPage, getLock, getManifest, getProfile, getSettings, handOffSession, handOverKeys, inviteGuardian, listActivity, me, nudgeRequest, openRequest, type Options, permissions, previewInvite, readiness, registerDevice, remove, remove2, removeDevice, removeGuardian, renewInvite, resignGuardian, revokeOtherSessions, revokeSession, savePush, sayGoodbye, turnOffLock, update, update2, updateBlock, updateGuardian, updateOwnGuardian, updatePermissions, updateProfile, updateSettings } from '../sdk.gen';
+import type { AcceptInviteData, AcceptInviteError, AcceptInviteResponse, ApproveRequestData, ApproveRequestError, ApproveRequestResponse, AssignData, AssignError, AssignResponse, CancelRequestData, CancelRequestError, CancelRequestResponse, CatalogData, CatalogError, CatalogResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CheckData, CheckInDeviceData, CheckInDeviceError, CheckInDeviceResponse, CheckResponse, CloseRequestData, CloseRequestError, CloseRequestResponse, CreateBlockData, CreateBlockError, CreateBlockResponse, CreateData, CreateError, CreateRequestData, CreateRequestError, CreateRequestResponse, CreateResponse, DeclineRequestData, DeclineRequestError, DeclineRequestResponse, DeleteAccountData, DeleteAccountError, DeleteAccountResponse, DeleteBlockData, DeleteBlockError, DeleteBlockResponse, DeploymentCapabilitiesData, DeploymentCapabilitiesResponse, EmailNewLinkData, FindAll2Data, FindAll2Error, FindAll2Response, FindAllData, FindAllError, FindAllResponse, FindOne2Data, FindOne2Error, FindOne2Response, FindOneData, FindOneError, FindOneResponse, FindSessionsData, FindSessionsError, FindSessionsResponse, FindUserRolesData, FindUserRolesError, FindUserRolesResponse, ForgetPushData, ForgetPushError, ForgetPushResponse, GetGuardianPageData, GetGuardianPageError, GetGuardianPageResponse, GetLockData, GetLockError, GetLockResponse, GetManifestData, GetManifestError, GetManifestResponse, GetProfileData, GetProfileError, GetProfileResponse, GetSettingsData, GetSettingsError, GetSettingsResponse, HandOffSessionData, HandOffSessionError, HandOffSessionResponse, HandOverKeysData, HandOverKeysError, HandOverKeysResponse, InviteGuardianData, InviteGuardianError, InviteGuardianResponse, ListActivityData, ListActivityError, ListActivityResponse, MeData, MeError, MeResponse, NudgeRequestData, NudgeRequestError, NudgeRequestResponse, OpenRequestData, OpenRequestError, OpenRequestResponse, PermissionsData, PermissionsError, PermissionsResponse, PreviewInviteData, PreviewInviteError, PreviewInviteResponse, ReadinessData, ReadinessError, ReadinessResponse, RegisterDeviceData, RegisterDeviceError, RegisterDeviceResponse, Remove2Data, Remove2Error, RemoveData, RemoveDeviceData, RemoveDeviceError, RemoveDeviceResponse, RemoveError, RemoveGuardianData, RemoveGuardianError, RemoveGuardianResponse, RenewInviteData, RenewInviteError, RenewInviteResponse, ResignGuardianData, ResignGuardianError, ResignGuardianResponse, RevokeOtherSessionsData, RevokeOtherSessionsError, RevokeOtherSessionsResponse, RevokeSessionData, RevokeSessionError, RevokeSessionResponse, SavePushData, SavePushError, SavePushResponse, SayGoodbyeData, SayGoodbyeResponse, TurnOffLockData, TurnOffLockError, TurnOffLockResponse, Update2Data, Update2Error, Update2Response, UpdateBlockData, UpdateBlockError, UpdateBlockResponse, UpdateData, UpdateError, UpdateGuardianData, UpdateGuardianError, UpdateGuardianResponse, UpdateOwnGuardianData, UpdateOwnGuardianError, UpdateOwnGuardianResponse, UpdatePermissionsData, UpdatePermissionsError, UpdatePermissionsResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateResponse, UpdateSettingsData, UpdateSettingsError, UpdateSettingsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -68,40 +68,6 @@ export const updateSettingsMutation = (options?: Partial<Options<UpdateSettingsD
     const mutationOptions: UseMutationOptions<UpdateSettingsResponse, UpdateSettingsError, Options<UpdateSettingsData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await updateSettings({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Remove the current user’s avatar
- */
-export const deleteAvatarMutation = (options?: Partial<Options<DeleteAvatarData>>): UseMutationOptions<DeleteAvatarResponse, DeleteAvatarError, Options<DeleteAvatarData>> => {
-    const mutationOptions: UseMutationOptions<DeleteAvatarResponse, DeleteAvatarError, Options<DeleteAvatarData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await deleteAvatar({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Upload the current user’s avatar
- */
-export const uploadAvatarMutation = (options?: Partial<Options<UploadAvatarData>>): UseMutationOptions<UploadAvatarResponse, UploadAvatarError, Options<UploadAvatarData>> => {
-    const mutationOptions: UseMutationOptions<UploadAvatarResponse, UploadAvatarError, Options<UploadAvatarData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await uploadAvatar({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -179,6 +145,25 @@ export const changePasswordMutation = (options?: Partial<Options<ChangePasswordD
     const mutationOptions: UseMutationOptions<ChangePasswordResponse, ChangePasswordError, Options<ChangePasswordData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await changePassword({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete the current user’s account
+ *
+ * Everything that belongs to it goes too, at once: the lock, its guardians, what happened. The guardians are told.
+ */
+export const deleteAccountMutation = (options?: Partial<Options<DeleteAccountData>>): UseMutationOptions<DeleteAccountResponse, DeleteAccountError, Options<DeleteAccountData>> => {
+    const mutationOptions: UseMutationOptions<DeleteAccountResponse, DeleteAccountError, Options<DeleteAccountData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteAccount({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

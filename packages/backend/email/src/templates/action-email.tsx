@@ -1,6 +1,6 @@
 import { Button, Heading, Section, Text } from '@react-email/components';
 import type * as React from 'react';
-import type { ActionEmailParams } from '../email.service';
+import type { GuardianNoteEmailParams } from '../email.service';
 import {
   bodyText,
   Divider,
@@ -12,7 +12,8 @@ import {
   primaryButton,
 } from './email-layout';
 
-export function ActionEmail(params: ActionEmailParams) {
+/** The link is the point of it, except in a note that has nowhere left to go. */
+export function ActionEmail(params: GuardianNoteEmailParams) {
   return (
     <EmailLayout
       locale={params.locale}
@@ -20,7 +21,7 @@ export function ActionEmail(params: ActionEmailParams) {
       brandName={params.brandName}
       footer={params.footer}
     >
-      <Section className="email-px" style={introSection}>
+      <Section className="email-px" style={params.url ? introSection : onlySection}>
         <Heading className="email-heading" style={heading}>
           {params.heading}
         </Heading>
@@ -33,27 +34,32 @@ export function ActionEmail(params: ActionEmailParams) {
         </Section>
       ) : null}
 
-      <Section className="email-px" style={buttonSection}>
-        <Button className="email-button" style={primaryButton} href={params.url}>
-          {params.actionLabel}
-        </Button>
-      </Section>
+      {params.url ? (
+        <>
+          <Section className="email-px" style={buttonSection}>
+            <Button className="email-button" style={primaryButton} href={params.url}>
+              {params.actionLabel}
+            </Button>
+          </Section>
 
-      <Section className="email-px" style={helperSection}>
-        <Text style={mutedText}>{params.helperText}</Text>
-      </Section>
+          <Section className="email-px" style={helperSection}>
+            <Text style={mutedText}>{params.helperText}</Text>
+          </Section>
 
-      <Divider />
+          <Divider />
 
-      <Section className="email-px" style={closingSection}>
-        <Text style={closingText}>{params.closingText}</Text>
-        <FallbackLink label={params.fallbackLabel} url={params.url} />
-      </Section>
+          <Section className="email-px" style={closingSection}>
+            <Text style={closingText}>{params.closingText}</Text>
+            <FallbackLink label={params.fallbackLabel} url={params.url} />
+          </Section>
+        </>
+      ) : null}
     </EmailLayout>
   );
 }
 
 const introSection: React.CSSProperties = { padding: '36px 40px 0' };
+const onlySection: React.CSSProperties = { padding: '36px 40px' };
 const emailSection: React.CSSProperties = { padding: '18px 40px 0' };
 const buttonSection: React.CSSProperties = { padding: '24px 40px 0' };
 const helperSection: React.CSSProperties = { padding: '20px 40px 0' };

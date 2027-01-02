@@ -1,7 +1,7 @@
 {
   "nav": {
     "chat": "Chat",
-    "apps": "Blocked apps",
+    "apps": "Apps",
     "guardians": "Guardians",
     "devices": "Devices",
     "settings": "Settings"
@@ -27,9 +27,7 @@
   "chat": {
     "title": "Chat with Dopaminita",
     "loadEarlier": "Show earlier",
-    "failed": "Dopaminita could not load your chat.",
-    "today": "Today",
-    "yesterday": "Yesterday"
+    "failed": "Dopaminita could not load your chat."
   },
   "story": {
     "request": {
@@ -109,7 +107,6 @@
   },
   "request": {
     "waitingTitle": "Waiting for {{names}}",
-    "waitingAny": "Any of them can open it.",
     "asked": "Asked",
     "saidYes": "Has a PIN for you",
     "saidNo": "Said no",
@@ -129,8 +126,10 @@
     "alone": "If nobody answers, it opens by itself in {{time}}.",
     "aloneReady": "A day went by and nobody answered. You can open it yourself.",
     "aloneButton": "Open it without a PIN",
-    "refused": "{{names}} said no. The others can still say yes.",
-    "sent": "Sent. I will tell you as soon as somebody answers."
+    "waitingAny_one": "They can open it with a PIN.",
+    "waitingAny_other": "Any of them can open it with a PIN.",
+    "refused_one": "{{names}} said no. The others can still say yes.",
+    "refused_other": "{{names}} said no. The others can still say yes."
   },
   "open": {
     "title": "{{things}} is open",
@@ -171,7 +170,9 @@
     "removeBody": "It opens without a PIN from now on. Your guardians will be told.",
     "removeBodySetup": "You can add it again whenever you want.",
     "lockedNote": "Adding is free. Taking something away needs a guardian’s PIN.",
-    "askRules": "Ask to change the rules"
+    "askRules": "Ask to change the rules",
+    "addDescription": "Tap what should be out of reach.",
+    "editDescription": "Its name, and the websites it covers."
   },
   "guardians": {
     "title": "Guardians",
@@ -193,7 +194,7 @@
     "removeTitle": "Take the key back from {{name}}?",
     "removeBody": "{{name}} can no longer give you a PIN. The others will be told.",
     "removeInvited": "The link you sent stops working.",
-    "lockedNote": "Inviting is free. Taking a key back needs a PIN.",
+    "lockedNote": "While your guardians hold the keys, inviting somebody, making a new link or taking a key back needs a PIN: the next guardian could be you.",
     "form": {
       "title": "Invite a guardian",
       "editTitle": "Change {{name}}",
@@ -202,7 +203,8 @@
       "character": "Pick their plush",
       "language": "Their language",
       "submit": "Make the link",
-      "save": "Save"
+      "save": "Save",
+      "editDescription": "Your other guardians see this name and this plush too."
     },
     "link": {
       "title": "Send this to {{name}}",
@@ -216,7 +218,8 @@
       "message": "I am giving you the key to the apps I want to stop opening. When I ask, you decide: {{url}}",
       "newMessage": "Your link to my key: {{url}}",
       "warning": "Do not open it yourself: nobody can be their own guardian.",
-      "done": "Done"
+      "done": "Done",
+      "renewBody": "It works once, and the link from before stops working."
     }
   },
   "devices": {
@@ -239,22 +242,28 @@
     "remove": "Forget it",
     "removeTitle": "Forget {{name}}?",
     "removeBody": "It disappears from this list. Your guardians will be told.",
-    "none": "Not there yet"
+    "none": "Not there yet",
+    "seenNow": "Last seen just now"
   },
   "rules": {
-    "lockedTitle": "The rules are locked",
     "lockedBody": "Your guardians hold the keys since {{date}}. To take something away you need a PIN from one of them.",
-    "openTitle": "The rules are open",
-    "openBody": "Change what you need. They lock again by themselves.",
     "turnOff": "Turn the lock off",
     "turnOffTitle": "Turn the lock off?",
-    "turnOffBody": "Everything opens, on every device, until you hand over the keys again. Your guardians will be told."
+    "turnOffBody": "Everything opens, on every device, until you hand over the keys again. Your guardians will be told.",
+    "waiting": "See your request",
+    "turnOffHint": "Everything opens until you hand over the keys again.",
+    "turnOffShort": "Turn it off",
+    "finishSetup": "Finish setting it up",
+    "lockedHint": "Turning it off needs a guardian’s PIN.",
+    "offBody": "It is off: nothing is blocked until you hand over the keys."
   },
   "goodbye": {
     "title": "Dopaminita is gone from this browser",
     "body": "Nothing is blocked here any more. Your guardians have been told.",
     "again": "Changed your mind? Add it again and sign in.",
     "addAgain": "Add it again",
-    "openApp": "Open Dopaminita"
-  }
+    "openApp": "Open Dopaminita",
+    "bodyBare": "Nothing is blocked here any more."
+  },
+  "options": "Options for {{name}}"
 }

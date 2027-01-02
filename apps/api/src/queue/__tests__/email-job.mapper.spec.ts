@@ -93,13 +93,12 @@ describe('EmailJobMapper', () => {
     expect(JSON.stringify(email)).not.toContain('mum@example.com');
   });
 
-  it('refuses a guardian note without a place to go', () => {
-    expect(() =>
-      mapper.toGuardianNote(
-        { to: 'a@example.com', title: 'T', body: 'B', action: 'A' },
-        i18n.for('en'),
-      ),
-    ).toThrow('Email job is missing url');
+  it('takes a guardian note with nothing to open, and refuses one with nothing to say', () => {
+    const note = { to: 'a@example.com', title: 'T', body: 'B', action: 'A' };
+    expect(mapper.toGuardianNote(note, i18n.for('en')).url).toBeUndefined();
+    expect(() => mapper.toGuardianNote({ ...note, body: '' }, i18n.for('en'))).toThrow(
+      'Email job is missing body',
+    );
   });
 
   it('rejects malformed internal jobs instead of sending partial mail', () => {

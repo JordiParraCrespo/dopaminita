@@ -23,7 +23,6 @@ describe('GetUserSettingsQueryHandler', () => {
     expect(settings.userId).toBe('user-uuid');
     expect(settings.theme).toBe(DEFAULT_USER_SETTINGS.theme);
     expect(settings.locale).toBe(DEFAULT_USER_SETTINGS.locale);
-    expect(settings.density).toBe(DEFAULT_USER_SETTINGS.density);
   });
 
   it('does not persist the defaults it hands out', async () => {
@@ -40,9 +39,6 @@ describe('GetUserSettingsQueryHandler', () => {
       props: {
         theme: 'dark',
         locale: 'en',
-        density: 'compact',
-        weeklyDigest: false,
-        productUpdates: true,
       },
     });
     repo.findOneById = vi.fn().mockResolvedValue(Some(saved));

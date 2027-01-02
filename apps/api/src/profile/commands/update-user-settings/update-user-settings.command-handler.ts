@@ -29,9 +29,6 @@ export class UpdateUserSettingsCommandHandler
     settings.update({
       theme: command.theme,
       locale: command.locale,
-      density: command.density,
-      weeklyDigest: command.weeklyDigest,
-      productUpdates: command.productUpdates,
     });
 
     await this.settingsRepository.save(settings);
