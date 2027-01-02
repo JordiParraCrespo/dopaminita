@@ -9,6 +9,7 @@
     private let clip: String
     private let size: CGFloat
     @Environment(\.accessibilityReduceMotion) private var hasLessMotion
+    @Environment(\.isStill) private var isStill
     @Environment(\.displayScale) private var scale
     @State private var shown: Frames?
 
@@ -20,13 +21,15 @@
       (who, clip, self.size) = (plush.rawValue, gives ? "give" : "idle", size)
     }
 
+    private var moves: Bool { !hasLessMotion && !isStill }
+
     private var key: Frames.Key {
       Frames.Key(who: who, clip: clip, pixels: Int((size * scale).rounded()))
     }
 
     public var body: some View {
       Group {
-        if let shown, !hasLessMotion {
+        if let shown, moves {
           TimelineView(.animation(minimumInterval: 1 / Frames.perSecond)) { context in
             Image(decorative: shown.at(context.date), scale: scale).resizable()
           }
@@ -39,7 +42,7 @@
       .accessibilityHidden(true)
       .task(id: key) {
         // The one before stays until this one is ready: nothing blinks.
-        if !hasLessMotion, let frames = await Frames.load(key) { shown = frames }
+        if moves, let frames = await Frames.load(key) { shown = frames }
       }
     }
   }

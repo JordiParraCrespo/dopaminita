@@ -37,13 +37,15 @@ final class AppModel {
   let store: LockStore
   let copy: Copy
   let access: any PhoneAccess
+  let isStill: Bool
 
   var place = Place.chat
   var sheet: Sheet?
   /// What its apps are being chosen for, with the next ones after it.
   var choosing: [Block] = []
 
-  init(store: LockStore, access: any PhoneAccess) {
+  init(store: LockStore, access: any PhoneAccess, isStill: Bool = false) {
+    self.isStill = isStill
     self.store = store
     self.copy = store.copy
     self.access = access

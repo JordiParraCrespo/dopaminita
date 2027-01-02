@@ -6,7 +6,8 @@
 
   /// The app with a made-up lock in it, for the simulator, where nothing can be
   /// blocked: `DEMO` names a `LockScene`. With `DEMO_ANSWERS`, the guardians
-  /// answer by themselves so many seconds after they are asked.
+  /// answer by themselves so many seconds after they are asked, and with
+  /// `DEMO_STILL` no plush breathes.
   @MainActor
   enum Demo {
     static func app() -> AppModel? {
@@ -29,7 +30,9 @@
       let store = LockStore(
         server: server, keeper: keeper, memory: memory, engine: engine, copy: copy, clock: clock
       ) { follower.follow($0) }
-      return AppModel(store: store, access: GrantedAccess(engine: engine))
+      return AppModel(
+        store: store, access: GrantedAccess(engine: engine),
+        isStill: environment["DEMO_STILL"] != nil)
     }
   }
 

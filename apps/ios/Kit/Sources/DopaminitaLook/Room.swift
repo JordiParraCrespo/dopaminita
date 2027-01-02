@@ -41,11 +41,13 @@
   /// The sky of the welcome: slow, and still for who asked for less motion.
   public struct Aurora: View {
     @Environment(\.accessibilityReduceMotion) private var hasLessMotion
+    @Environment(\.isStill) private var isStill
 
     public init() {}
 
     public var body: some View {
-      TimelineView(.animation(minimumInterval: 1 / 30, paused: hasLessMotion)) { context in
+      let isPaused = hasLessMotion || isStill
+      TimelineView(.animation(minimumInterval: 1 / 30, paused: isPaused)) { context in
         let time = context.date.timeIntervalSinceReferenceDate
         MeshGradient(
           width: 3, height: 3, points: points(at: time),

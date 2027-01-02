@@ -1,5 +1,17 @@
 import XCTest
 
+/// Stops at the first thing that is wrong, and keeps a picture of it.
+@MainActor
+class Walk: XCTestCase {
+  override func setUp() async throws { continueAfterFailure = false }
+
+  nonisolated override func record(_ issue: XCTIssue) {
+    let test = name.filter(\.isLetter)
+    MainActor.assumeIsolated { Phone.picture("failed/\(test)") }
+    super.record(issue)
+  }
+}
+
 /// The app with a made-up lock in it: a `LockScene`, by its name.
 @MainActor
 struct Phone {
@@ -8,7 +20,7 @@ struct Phone {
   let app = XCUIApplication()
 
   init(_ scene: String?, language: String = "en", answers: Double? = nil) {
-    if let scene { app.launchEnvironment["DEMO"] = scene }
+    if let scene { app.launchEnvironment = ["DEMO": scene, "DEMO_STILL": "1"] }
     if let answers { app.launchEnvironment["DEMO_ANSWERS"] = String(answers) }
     app.launchArguments = [
       "-AppleLanguages", "(\(language))", "-AppleLocale", language == "es" ? "es_ES" : "en_GB",
@@ -43,6 +55,12 @@ struct Phone {
     self[name].typeText(text)
   }
 
+  /// A password cannot be read back, so what to erase is said.
+  func erase(_ text: String, in name: String) {
+    tap(name)
+    self[name].typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: text.count))
+  }
+
   func sees(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
     let found = app.staticTexts.containing(NSPredicate(format: "label CONTAINS %@", text))
       .firstMatch
@@ -54,7 +72,9 @@ struct Phone {
   func open(tab: Int) { app.tabBars.buttons.element(boundBy: tab).tap() }
 
   /// A picture of the whole screen, in the folder `SHOTS`, once it is still.
-  func picture(_ name: String) {
+  func picture(_ name: String) { Self.picture(name) }
+
+  static func picture(_ name: String) {
     guard let folder = ProcessInfo.processInfo.environment["SHOTS"] else { return }
     Thread.sleep(forTimeInterval: 1.5)
     let file = URL(filePath: folder).appending(path: "\(name).png")

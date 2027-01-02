@@ -3,9 +3,7 @@ import XCTest
 /// What a person does with the app, from end to end, with guardians who answer
 /// by themselves.
 @MainActor
-final class FlowTests: XCTestCase {
-  override func setUp() async throws { continueAfterFailure = false }
-
+final class FlowTests: Walk {
   func testFromNothingToHandingOverTheKeys() {
     let phone = Phone("setup", answers: 1)
     phone.tap("allow-screen-time")
@@ -56,6 +54,17 @@ final class FlowTests: XCTestCase {
     phone.picture("flow/9-opened")
   }
 
+  func testFiveWrongPinsAndThatOneIsWorthNothing() {
+    let phone = Phone("pin")
+    for left in ["4", "3", "2", "1"] {
+      phone.type("1111", in: "pin")
+      phone.sees("\(left) tr")
+    }
+    phone.type("1111", in: "pin")
+    phone.sees("Ask for a new PIN")
+    XCTAssertFalse(phone["pin"].exists)
+  }
+
   func testSigningInAndOut() {
     let phone = Phone("welcome")
     phone.tap("welcome-sign-in")
@@ -63,6 +72,7 @@ final class FlowTests: XCTestCase {
     phone.type("wrong", in: "password")
     phone.tap("sign-in")
     XCTAssertTrue(phone["problem"].waitForExistence(timeout: 10))
+    phone.erase("wrong", in: "password")
     phone.type("correct-horse", in: "password")
     phone.tap("sign-in")
     phone.sees("Ada")
