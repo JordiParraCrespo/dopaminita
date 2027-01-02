@@ -17,11 +17,12 @@ final class LockFollower {
     // One after the other, or two changes at once would start it twice.
     last = Task {
       await before?.value
-      await show(state)
+      await Self.show(state)
     }
   }
 
-  private func show(_ state: LockActivity.ContentState?) async {
+  /// Off the main actor, where the running ones belong to nobody else.
+  private nonisolated static func show(_ state: LockActivity.ContentState?) async {
     let running = Activity<LockActivity>.activities.filter { $0.activityState == .active }
     guard let state else {
       for activity in running { await activity.end(nil, dismissalPolicy: .immediate) }
@@ -36,7 +37,7 @@ final class LockFollower {
   }
 
   /// When it stops being true with nobody there to say so.
-  private func staleDate(of state: LockActivity.ContentState) -> Date {
+  private nonisolated static func staleDate(of state: LockActivity.ContentState) -> Date {
     if case .open(_, _, let until) = state { return until }
     return Date(timeIntervalSinceNow: 4 * 3600)
   }

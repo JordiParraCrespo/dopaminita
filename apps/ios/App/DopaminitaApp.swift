@@ -31,7 +31,7 @@ struct DopaminitaApp: App {
       if phase == .background { AppModel.planLook() }
     }
     .backgroundTask(.appRefresh(AppModel.lookTask)) {
-      await AppModel.planLook()
+      AppModel.planLook()
       await app.store.look()
     }
   }
