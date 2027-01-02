@@ -70,11 +70,7 @@ export function LoginScreen({
       <LoginForm
         defaultEmail={email}
         isPending={isBusy}
-        error={
-          login.error
-            ? resolveError(login.error, t('auth.login.invalidCredentials')).message
-            : undefined
-        }
+        error={login.error ? resolveError(login.error).message : undefined}
         forgotPasswordLink={
           <Link
             to="/forgot-password"

@@ -91,6 +91,19 @@ struct ServerTests {
     await #expect(throws: Failure.unreadable) { try await server(404, "<html>").lock() }
   }
 
+  @Test("too many tries are not a wrong password")
+  func tooOften() async {
+    let server = Server(
+      address: URL(string: "https://dopaminita.example")!,
+      transport: Canned(status: 429, body: #"{"message":"Too many requests."}"#),
+      tokens: MemoryToken())
+    await #expect(throws: Failure.refused(Problem(code: "RATE_001"))) {
+      try await server.signIn(email: "ada@example.com", password: "correct-horse")
+    }
+    let said = Copy(.en).text(for: Failure.refused(Problem(code: "RATE_001")))
+    #expect(said.contains("Wait a minute"))
+  }
+
   @Test("a service this version has never heard of is still a block")
   func newService() async throws {
     let body = """

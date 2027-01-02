@@ -61,7 +61,7 @@
       "ROLE_008": "Cambia a una organización para crear un rol en ella.",
       "AUTHZ_001": "No eres miembro de esa organización.",
       "AUTHZ_002": "Hay un problema de configuración en el servidor. Inténtalo más tarde.",
-      "RATE_001": "Estás enviando solicitudes demasiado rápido. Espera un momento y vuelve a intentarlo.",
+      "RATE_001": "Ha sido mucho en poco tiempo. Espera un minuto y vuelve a intentarlo.",
       "PROFILE_001": "No se ha encontrado tu perfil.",
       "PROFILE_002": "Esa no es tu contraseña.",
       "PROFILE_003": "No se ha encontrado esa sesión.",
@@ -117,7 +117,6 @@
       "forgotPassword": "¿Olvidaste tu contraseña?",
       "noAccount": "¿Es tu primera vez?",
       "signUp": "Crea una cuenta",
-      "invalidCredentials": "Correo electrónico o contraseña inválidos",
       "continueWith": "Continuar con {{provider}}",
       "socialFailed": "No se pudo iniciar el acceso social. Inténtalo de nuevo o inicia sesión con tu correo y contraseña."
     },
@@ -192,8 +191,7 @@
       "verifying": "Verificando...",
       "useBackupCode": "Usar un código de respaldo",
       "useApp": "Usar tu aplicación de autenticación",
-      "back": "Volver",
-      "invalidCode": "Ese código no es correcto."
+      "back": "Volver"
     }
   },
   "nav": {

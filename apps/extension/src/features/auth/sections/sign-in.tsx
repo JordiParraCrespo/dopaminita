@@ -31,11 +31,7 @@ export function SignIn() {
     <>
       <SignInForm
         isPending={login.isPending}
-        error={
-          login.error
-            ? resolveError(login.error, t('auth.login.invalidCredentials')).message
-            : undefined
-        }
+        error={login.error ? resolveError(login.error).message : undefined}
         onForgotPassword={() => void LINKS.forgotPassword()}
         onSubmit={(values) => login.mutate(values)}
       />

@@ -61,7 +61,7 @@
       "ROLE_008": "Switch to an organization to create a role in it.",
       "AUTHZ_001": "You are not a member of that organization.",
       "AUTHZ_002": "Something is misconfigured on the server. Please try again later.",
-      "RATE_001": "You're sending requests too quickly. Wait a moment and try again.",
+      "RATE_001": "That was a lot in a short time. Wait a minute and try again.",
       "PROFILE_001": "Your profile could not be found.",
       "PROFILE_002": "That is not your password.",
       "PROFILE_003": "That session could not be found.",
@@ -117,7 +117,6 @@
       "forgotPassword": "Forgot your password?",
       "noAccount": "New here?",
       "signUp": "Create an account",
-      "invalidCredentials": "Invalid email or password",
       "continueWith": "Continue with {{provider}}",
       "socialFailed": "Could not start social sign-in. Try again, or sign in with your email and password."
     },
@@ -140,7 +139,7 @@
       "successTitle": "Check your email",
       "backToSignIn": "Back to sign in",
       "error": "Something went wrong",
-      "notReceived": "Didn't get it? Check your spam folder, or <retry>try another email</retry>.",
+      "notReceived": "Did not get it? Check your spam folder, or <retry>try another email</retry>.",
       "sentMessage": "If <address>{{email}}</address> has an account, a link is on its way. It works once, for the next hour."
     },
     "resetPassword": {
@@ -172,7 +171,7 @@
     "lastNamePlaceholder": "Your last name",
     "oauth": {
       "accountNotLinked": "That address already has an account with a password. Sign in with your password; once the address is verified, this button works too.",
-      "failed": "That sign-in didn't complete. Try again, or use your email and password.",
+      "failed": "That sign-in did not complete. Try again, or use your email and password.",
       "noAccount": "There is no account for that sign-in yet. Create one below."
     },
     "passwordRules": {
@@ -187,13 +186,12 @@
       "description": "Enter the code from your authenticator app to finish signing in.",
       "code": "Authentication code",
       "backupCode": "Backup code",
-      "trustDevice": "Don't ask again on this device for 30 days",
+      "trustDevice": "Do not ask again on this device for 30 days",
       "verify": "Verify",
       "verifying": "Verifying...",
       "useBackupCode": "Use a backup code",
       "useApp": "Use your authenticator app",
-      "back": "Back",
-      "invalidCode": "That code is not correct."
+      "back": "Back"
     }
   },
   "nav": {
@@ -447,7 +445,7 @@
       "password": "Password",
       "code": "Code from your app",
       "qrLabel": "QR code for your authenticator app",
-      "manualEntry": "Can't scan it? Enter this key instead:",
+      "manualEntry": "Cannot scan it? Enter this key instead:",
       "backupCodesLabel": "Backup codes",
       "copyCodes": "Copy codes",
       "continue": "Continue",

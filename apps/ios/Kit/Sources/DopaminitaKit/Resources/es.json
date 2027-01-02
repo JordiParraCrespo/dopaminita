@@ -60,7 +60,7 @@
   "errors.byCode.PROFILE_006": "Esa nueva contraseña no es lo bastante segura.",
   "errors.byCode.PROFILE_007": "No puedes cerrar la sesión del dispositivo que estás usando ahora.",
   "errors.byCode.PROFILE_008": "El servicio de cuentas no ha respondido. Inténtalo de nuevo.",
-  "errors.byCode.RATE_001": "Estás enviando solicitudes demasiado rápido. Espera un momento y vuelve a intentarlo.",
+  "errors.byCode.RATE_001": "Ha sido mucho en poco tiempo. Espera un minuto y vuelve a intentarlo.",
   "errors.byCode.REQUEST_001": "Esa petición ya no está aquí.",
   "errors.byCode.REQUEST_002": "Ya tienes una petición esperando respuesta.",
   "errors.byCode.REQUEST_003": "Esta petición ya no espera respuesta.",

@@ -33,7 +33,7 @@
     "ROLE_008": "Switch to an organization to create a role in it.",
     "AUTHZ_001": "You are not a member of that organization.",
     "AUTHZ_002": "Something is misconfigured on the server. Please try again later.",
-    "RATE_001": "You're sending requests too quickly. Wait a moment and try again.",
+    "RATE_001": "That was a lot in a short time. Wait a minute and try again.",
     "PROFILE_001": "Your profile could not be found.",
     "PROFILE_002": "That is not your password.",
     "PROFILE_003": "That session could not be found.",

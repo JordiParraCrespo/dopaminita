@@ -105,6 +105,8 @@ public struct Server: Sendable {
       return .signedOut
     }
     if let problem { return .refused(problem) }
+    // Better Auth's own limit names no code.
+    if status == 429 { return .refused(Problem(code: "RATE_001")) }
     // A proxy in front of a server that is starting answers with a page of its own.
     return status >= 500 ? .unreachable : .unreadable
   }

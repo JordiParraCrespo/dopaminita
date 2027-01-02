@@ -60,7 +60,7 @@
   "errors.byCode.PROFILE_006": "That new password is not strong enough.",
   "errors.byCode.PROFILE_007": "You cannot sign out the device you are using right now.",
   "errors.byCode.PROFILE_008": "The account service did not answer. Please try again.",
-  "errors.byCode.RATE_001": "You're sending requests too quickly. Wait a moment and try again.",
+  "errors.byCode.RATE_001": "That was a lot in a short time. Wait a minute and try again.",
   "errors.byCode.REQUEST_001": "That request is no longer here.",
   "errors.byCode.REQUEST_002": "You already have a request waiting for an answer.",
   "errors.byCode.REQUEST_003": "This request is no longer waiting for an answer.",

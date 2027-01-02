@@ -26,11 +26,7 @@ export function TwoFactorChallenge({
       <TwoFactorChallengeForm
         // Until the next page is here: the code is used.
         isPending={verify.isPending || verify.isSuccess}
-        error={
-          verify.error
-            ? resolveError(verify.error, t('auth.twoFactor.invalidCode')).message
-            : undefined
-        }
+        error={verify.error ? resolveError(verify.error).message : undefined}
         onSubmit={(values) => verify.mutate(values)}
         onCancel={onCancel}
       />

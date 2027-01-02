@@ -63,7 +63,7 @@
     "password": "Password",
     "code": "Code from your app",
     "qrLabel": "QR code for your authenticator app",
-    "manualEntry": "Can't scan it? Enter this key instead:",
+    "manualEntry": "Cannot scan it? Enter this key instead:",
     "backupCodesLabel": "Backup codes",
     "copyCodes": "Copy codes",
     "continue": "Continue",

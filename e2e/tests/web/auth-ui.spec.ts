@@ -131,6 +131,25 @@ test('a wrong password gets nobody in', async ({ page }) => {
   await expect(page).toHaveURL(/\/login/);
 });
 
+test('the right password is not called wrong when nobody looked at it', async ({ page }) => {
+  let answer = { status: 502, contentType: 'text/html', body: '<h1>502 Bad Gateway</h1>' };
+  await page.route('**/api/auth/sign-in/email', (route) => route.fulfill(answer));
+  await page.goto('/login');
+  await page.fill('#email', 'ada@example.com');
+  await page.fill('#password', 'correct-horse-battery');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Could not reach the server');
+
+  // What Better Auth says after ten tries in a minute.
+  answer = {
+    status: 429,
+    contentType: 'text/plain',
+    body: JSON.stringify({ message: 'Too many requests. Please try again later.' }),
+  };
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('Wait a minute');
+});
+
 test('what is not an address never reaches the API', async ({ page }) => {
   const asked: string[] = [];
   page.on('request', (request) => asked.push(request.url()));
