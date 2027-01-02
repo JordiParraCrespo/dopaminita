@@ -80,11 +80,38 @@ describe('useCopy', () => {
     expect(result.current.copied).toBe(false);
   });
 
-  describe('when the clipboard is unavailable', () => {
+  describe.each([
+    ['missing, as over plain HTTP', () => vi.stubGlobal('navigator', {})],
+    ['refused', () => writeText.mockRejectedValue(new Error('NotAllowedError'))],
+  ])('when the clipboard is %s', (_, takeAway) => {
+    afterEach(() => Reflect.deleteProperty(document, 'execCommand'));
+
+    it('copies what it selects, and leaves no trace of it', async () => {
+      takeAway();
+      const button = document.body.appendChild(document.createElement('button'));
+      button.focus();
+      let copied = '';
+      document.execCommand = vi.fn(() => {
+        const field = document.activeElement as HTMLTextAreaElement;
+        copied = field.value.slice(field.selectionStart, field.selectionEnd);
+        return true;
+      });
+      const { result } = renderHook(() => useCopy());
+
+      await act(() => result.current.copy('https://example.com/#a'));
+
+      expect(copied).toBe('https://example.com/#a');
+      expect(result.current.copied).toBe(true);
+      expect(toast.success).toHaveBeenCalledWith('toasts.copied');
+      expect(document.querySelector('textarea')).toBeNull();
+      expect(document.activeElement).toBe(button);
+      button.remove();
+    });
+  });
+
+  describe('when there is no way to copy', () => {
     it('stays quiet instead of raising', async () => {
-      // Permission can be refused, and over plain HTTP the API is not there at
-      // all. The value is on screen either way, so an error the reader cannot
-      // act on is worse than silence.
+      // An error the reader cannot act on is worse than silence.
       writeText.mockRejectedValue(new Error('NotAllowedError'));
       const { result } = renderHook(() => useCopy());
 

@@ -6,6 +6,26 @@ import { useTranslation } from 'react-i18next';
 const CONFIRM_MS = 1200;
 
 /**
+ * How pages copied before there was `navigator.clipboard`, which is missing over
+ * plain HTTP, and which some apps refuse to the pages they show inside.
+ */
+function copySelection(value: string): boolean {
+  const before = document.activeElement;
+  const field = document.createElement('textarea');
+  field.value = value;
+  field.readOnly = true;
+  // Safari selects nothing that is not on the page, and nobody has to see it.
+  Object.assign(field.style, { position: 'fixed', top: '0', opacity: '0' });
+  document.body.append(field);
+  field.focus();
+  field.setSelectionRange(0, value.length);
+  const isCopied = document.execCommand?.('copy') ?? false;
+  field.remove();
+  if (before instanceof HTMLElement) before.focus();
+  return isCopied;
+}
+
+/**
  * Copy a value, and say so.
  *
  * A clipboard write is silent, so without confirmation there is no way to tell
@@ -33,10 +53,9 @@ export function useCopy(): {
       try {
         await navigator.clipboard.writeText(value);
       } catch {
-        // Permission can be refused, and over plain HTTP the API is not there
-        // at all. The value is on screen either way, so this stays quiet rather
-        // than raising an error the reader cannot act on.
-        return;
+        // Where neither way works this stays quiet, rather than raising an error
+        // the reader cannot act on.
+        if (!copySelection(value)) return;
       }
 
       setCopied(true);
