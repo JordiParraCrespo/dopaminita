@@ -20,13 +20,7 @@ export type MessageBundles = Readonly<Record<string, MessageBundle>>;
  * fact table needs to show as something other than a raw string.
  */
 export type ValueFormat =
-  | 'text'
-  | 'number'
-  | 'percent'
-  | 'currency'
-  | 'date'
-  | 'datetime'
-  | 'relative';
+  'text' | 'number' | 'percent' | 'currency' | 'date' | 'datetime' | 'relative';
 
 export interface FormatOptions {
   /** ISO 4217 code. Required by `currency`, ignored otherwise. */

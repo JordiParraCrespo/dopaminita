@@ -75,6 +75,9 @@ export const TARGETS = [
 // The Vite plugin's own filter: a file with no component or hook in it is not
 // compiled.
 const CODE_FILTER = /forwardRef|memo|\b(?:[A-Z]|use[A-Z0-9])/;
+// A class that inversify builds reaches the app as `tsc` left it, without the
+// decorators of its constructor, which the compiler takes for a mistake.
+const INJECTED = /^@injectable\(/m;
 const SKIP = /(\.d\.ts|\.spec\.tsx?|\.test\.tsx?|routeTree\.gen\.ts)$|\/__tests__\//;
 
 function* walk(dir) {
@@ -137,7 +140,7 @@ export async function scan(target, compile, root = ROOT) {
   for (const dir of target.sources) {
     for (const file of walk(join(root, dir))) {
       const source = readFileSync(file, 'utf8');
-      if (!CODE_FILTER.test(source)) continue;
+      if (!CODE_FILTER.test(source) || INJECTED.test(source)) continue;
       files += 1;
       for (const found of await compile(file, source)) {
         bailouts.push({ app: target.app, file: relative(root, file), ...found });
