@@ -3,10 +3,10 @@ import { Inject } from '@nestjs/common';
 import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import type { KeyedHashPort } from '../../../locks/infrastructure/keyed-hash.port';
 import { KEYED_HASH } from '../../../locks/locks.di-tokens';
-import { isHandOffFor } from '../../application/hand-off-code.factory';
 import type { GuardianRepositoryPort } from '../../database/guardian.repository.port';
 import type { GuardianDeviceRepositoryPort } from '../../database/guardian-device.repository.port';
 import { GuardianErrors } from '../../domain/guardian.errors';
+import { HAND_OFF } from '../../domain/hand-off.factory';
 import { GUARDIAN_DEVICE_REPOSITORY, GUARDIAN_REPOSITORY } from '../../guardians.di-tokens';
 import { HandOffSessionCommand } from './hand-off-session.command';
 
@@ -23,8 +23,8 @@ export class HandOffSessionCommandHandler implements ICommandHandler<HandOffSess
   ) {}
 
   async execute({ guardianId, code, seat }: HandOffSessionCommand): Promise<void> {
-    const isGood = isHandOffFor(this.hashes, { guardianId, code, now: new Date() });
-    if (!isGood || (await this.guardians.findOne(guardianId)).isNone()) {
+    const signedFor = this.hashes.verify(HAND_OFF, code, new Date());
+    if (signedFor !== guardianId || (await this.guardians.findOne(guardianId)).isNone()) {
       throw new AppError(GuardianErrors.SIGNED_OUT);
     }
     await this.devices.seat(guardianId, seat);

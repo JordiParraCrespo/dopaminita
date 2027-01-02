@@ -6,10 +6,10 @@ import type { KeyedHashPort } from '../../../locks/infrastructure/keyed-hash.por
 import { KEYED_HASH } from '../../../locks/locks.di-tokens';
 import type { UserRepositoryPort } from '../../../users/database/user.repository.port';
 import { USER_REPOSITORY } from '../../../users/user.di-tokens';
-import { isHandOffFor } from '../../application/hand-off-code.factory';
 import type { GuardianRepositoryPort } from '../../database/guardian.repository.port';
 import { GuardianErrors } from '../../domain/guardian.errors';
 import { homeScreenPath } from '../../domain/guardian-link.factory';
+import { HAND_OFF } from '../../domain/hand-off.factory';
 import type { WebAppManifestDto } from '../../dtos/manifest.response.dto';
 import { GUARDIAN_REPOSITORY } from '../../guardians.di-tokens';
 import { GetManifestQuery } from './get-manifest.query';
@@ -29,9 +29,9 @@ export class GetManifestQueryHandler implements IQueryHandler<GetManifestQuery, 
   ) {}
 
   async execute({ guardianId, code }: GetManifestQuery): Promise<WebAppManifestDto> {
-    const guardian = isHandOffFor(this.hashes, { guardianId, code, now: new Date() })
-      ? (await this.guardians.findOne(guardianId)).unwrapOr(null as never)
-      : null;
+    const signedFor = this.hashes.verify(HAND_OFF, code, new Date());
+    if (signedFor !== guardianId) throw new AppError(GuardianErrors.SIGNED_OUT);
+    const guardian = (await this.guardians.findOne(guardianId)).unwrapOr(null as never);
     if (!guardian) throw new AppError(GuardianErrors.SIGNED_OUT);
     const owner = (await this.users.findOneById(guardian.ownerId))
       .map((user) => user.firstName)

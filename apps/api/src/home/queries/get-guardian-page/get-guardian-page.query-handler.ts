@@ -6,9 +6,9 @@ import type { ActivityRepositoryPort } from '../../../activity/database/activity
 import { toActivityDto } from '../../../activity/dtos/activity.response.dto';
 import type { DeviceRepositoryPort } from '../../../devices/database/device.repository.port';
 import { DEVICE_REPOSITORY } from '../../../devices/devices.di-tokens';
-import { signHandOff } from '../../../guardians/application/hand-off-code.factory';
 import type { GuardianRepositoryPort } from '../../../guardians/database/guardian.repository.port';
 import { manifestPath } from '../../../guardians/domain/guardian-link.factory';
+import { HAND_OFF, handOffUntil } from '../../../guardians/domain/hand-off.factory';
 import { GUARDIAN_REPOSITORY } from '../../../guardians/guardians.di-tokens';
 import type { BlockRepositoryPort } from '../../../locks/database/block.repository.port';
 import type { LockRepositoryPort } from '../../../locks/database/lock.repository.port';
@@ -54,6 +54,7 @@ export class GetGuardianPageQueryHandler
       this.activity.findNewest(ownerId, RECENT),
       this.users.findOneById(ownerId),
     ]);
+    const code = this.hashes.sign(HAND_OFF, guardian.id, handOffUntil(now));
     return {
       now,
       guardian: { ...toFace(guardian), locale, email, hasPush: device.hasPush },
@@ -65,7 +66,7 @@ export class GetGuardianPageQueryHandler
       devices: devices.map(toDevice),
       activity: activity.map(toActivityDto),
       pushKey: this.config.get<string>('push.publicKey') ?? null,
-      manifest: manifestPath(guardian.id, signHandOff(this.hashes, guardian.id, now)),
+      manifest: manifestPath(guardian.id, code),
     };
   }
 }
