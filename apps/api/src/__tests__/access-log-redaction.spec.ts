@@ -29,12 +29,12 @@ const NOT_A_CREDENTIAL: Record<string, string> = {};
 
 const SECRET = 'S3CRET-in-the-path';
 
-/** Every app served by nginx: a pruned app has no config, and nothing to check. */
+/** Every app whose nginx passes requests on to the API. */
 function nginxConfs(): string[] {
   const apps = join(REPO, 'apps');
   return readdirSync(apps)
     .map((name) => join(apps, name, 'nginx.conf'))
-    .filter((path) => existsSync(path));
+    .filter((path) => existsSync(path) && readFileSync(path, 'utf8').includes('proxy_pass'));
 }
 
 /** `path` as a request would send it: the credential param a secret, every other param a plain id. */

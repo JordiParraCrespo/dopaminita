@@ -73,7 +73,7 @@ export async function getSession(api: APIRequestContext): Promise<APIResponse> {
 export async function requestPasswordReset(
   api: APIRequestContext,
   email: string,
-  redirectTo = 'http://localhost:3000/reset-password',
+  redirectTo = `${WEB_URL}/reset-password`,
 ): Promise<APIResponse> {
   return api.post('/api/auth/request-password-reset', {
     data: { email, redirectTo },

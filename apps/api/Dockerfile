@@ -31,9 +31,8 @@ RUN pnpm install --frozen-lockfile --filter @dopaminita/api...
 # tree put a test runner and a browser driver on the API's resolution path.
 #
 # Why not `pnpm deploy --prod`: under pnpm 9 it resolves the graph afresh
-# instead of from the lockfile (it picked @better-auth/expo 1.7.6 over the
-# locked 1.6.25), so the image would not run what CI tested. Why not one
-# `--prod` install after the build: see the runner stage.
+# instead of from the lockfile, so the image would not run what CI tested. Why
+# not one `--prod` install after the build: see the runner stage.
 FROM manifests AS prod-deps
 RUN pnpm install --prod --frozen-lockfile --filter @dopaminita/api...
 

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { vendorChunks } from '@dopaminita/tsconfig/vite-chunks.mjs';
 import tailwindcss from '@tailwindcss/vite';
@@ -5,6 +6,12 @@ import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defaultClientConditions, defineConfig } from 'vite';
 import pkg from './package.json' with { type: 'json' };
+
+/** What the server lets a page do, so that a test runs into it before a visitor does. */
+const policy = /Content-Security-Policy "([^"]+)"/.exec(
+  readFileSync(path.resolve(import.meta.dirname, 'nginx.conf'), 'utf8'),
+)?.[1];
+if (!policy) throw new Error('nginx.conf has no Content-Security-Policy');
 
 export default defineConfig({
   // There is one .env, at the monorepo root; a .env placed in apps/web is
@@ -80,4 +87,5 @@ export default defineConfig({
       },
     },
   },
+  preview: { headers: { 'Content-Security-Policy': policy } },
 });

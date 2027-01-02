@@ -31,9 +31,15 @@ const INTERNAL: Record<string, string> = {
 
 /** Who else reads a variable the example lists, and where to find the read. */
 const OTHER_READERS: { pattern: RegExp; reader: string; directory: string }[] = [
-  { pattern: /_IMAGE$/, reader: 'the compose files', directory: 'docker' },
+  {
+    pattern: /_IMAGE$|^(WEB|LANDING)_PORT$|^CLOUDFLARE_/,
+    reader: 'the compose files',
+    directory: 'docker',
+  },
+  { pattern: /^VITE_LANDING_URL$/, reader: 'the landing', directory: 'apps/landing' },
   { pattern: /^VITE_/, reader: 'the web app', directory: 'apps/web' },
   { pattern: /^EXTENSION_PUBLIC_/, reader: 'the Chrome extension', directory: 'apps/extension' },
+  { pattern: /^IOS_/, reader: 'the iPhone app', directory: 'apps/ios' },
 ];
 
 const SKIP_DIRECTORIES = new Set(['node_modules', 'dist', '__tests__', '.turbo']);
@@ -117,7 +123,7 @@ describe('environment coverage', () => {
       if (!owner) return [];
       const files = sourceFiles(
         join(REPO, owner.directory),
-        /\.(tsx?|go|ya?ml)$|^Dockerfile/,
+        /\.(tsx?|mjs|ya?ml)$|^Dockerfile/,
         true,
       );
       const read = files.some((file) => readFileSync(file, 'utf8').includes(name));

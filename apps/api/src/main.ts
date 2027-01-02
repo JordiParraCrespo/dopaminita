@@ -51,7 +51,9 @@ async function bootstrap() {
   const trustProxy = configService.get<number>('app.trustProxy') ?? 0;
   if (trustProxy > 0) app.set('trust proxy', trustProxy);
 
-  app.use(helmet());
+  // HTTPS for this address alone: whether everything below it has it too is not
+  // for one app to promise.
+  app.use(helmet({ strictTransportSecurity: { includeSubDomains: false } }));
   app.enableCors({
     origin: [configService.getOrThrow<string>('app.frontendUrl')],
     credentials: true,

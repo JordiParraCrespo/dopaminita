@@ -39,6 +39,7 @@ src/
 public/
 ├── guardian-sw.js        # shows a guardian's notifications
 ├── theme-init.js         # the theme, before the first paint
+├── zod-init.js           # no code from text, which the server's policy forbids
 └── session-preload.js    # asks who is signed in, before the app has loaded
 ```
 
