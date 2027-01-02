@@ -41,6 +41,8 @@ pnpm --filter @dopaminita/e2e exec playwright install webkit
 E2E_BROWSER=webkit pnpm test:e2e --project=web --project=landing
 ```
 
+`firefox` works the same way. GitHub tries the first two.
+
 ## What to know
 
 - **There is no mail server.** A reset token is read from the `verification`

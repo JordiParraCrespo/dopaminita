@@ -32,13 +32,18 @@ export async function loginThroughUi(page: Page, email: string, password: string
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
 
-/** Signs in through the real form and waits for the home page. */
+/**
+ * Signs in through the real form and waits for the home page, all of it: a test
+ * goes elsewhere at once, Safari's engine drops what is still on its way then,
+ * and the app takes that for a file that got lost and loads the page again.
+ */
 export async function signInAs(
   page: Page,
   user: { email: string; password: string },
 ): Promise<void> {
   await loginThroughUi(page, user.email, user.password);
   await expect(page).toHaveURL(/\/home/, { timeout: 30_000 });
+  await page.waitForLoadState('networkidle');
 }
 
 /** An account made through the API, so a spec spends its time on its own screen. */
@@ -49,8 +54,11 @@ export async function provisionedUser(prefix = 'user') {
 
 /** Somebody else's phone: its own cookies, its own storage, and a small screen. */
 export async function phone(browser: Browser, options: { locale?: string } = {}): Promise<Page> {
-  const model = browser.browserType().name() === 'webkit' ? 'iPhone 15' : 'Pixel 7';
-  const { defaultBrowserType: _, ...device } = devices[model];
+  const engine = browser.browserType().name();
+  const { defaultBrowserType: _, ...model } =
+    devices[engine === 'webkit' ? 'iPhone 15' : 'Pixel 7'];
+  // Playwright's Firefox plays no phones, only a window of that size.
+  const device = engine === 'firefox' ? { viewport: model.viewport, hasTouch: true } : model;
   const context = await browser.newContext({ ...device, ...options });
   return context.newPage();
 }

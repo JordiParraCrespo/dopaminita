@@ -9,7 +9,8 @@ import { defineConfig, devices } from '@playwright/test';
  *   - `landing` drives the page that tells people about it.
  *
  * The browser is Chromium. `E2E_BROWSER=webkit` is the engine of Safari, and of
- * every browser on an iPhone: a guardian's phone may well be one.
+ * every browser on an iPhone: a guardian's phone may well be one. `firefox` is
+ * Firefox.
  *
  * They need what `pnpm build` leaves, and the Postgres and Redis of
  * `pnpm docker:dev`. Whatever of the three apps is not running is started from
@@ -31,10 +32,14 @@ export const API_LOG = process.env.API_LOG ?? '/tmp/api.log';
 
 // Playwright's own Chromium unless this names another one.
 const launchOptions = { executablePath: process.env.CHROME_PATH || undefined };
-const browser =
-  process.env.E2E_BROWSER === 'webkit'
-    ? devices['Desktop Safari']
-    : { ...devices['Desktop Chrome'], launchOptions };
+const ENGINES: Record<string, (typeof devices)[string]> = {
+  webkit: devices['Desktop Safari'],
+  firefox: devices['Desktop Firefox'],
+};
+const browser = ENGINES[process.env.E2E_BROWSER ?? ''] ?? {
+  ...devices['Desktop Chrome'],
+  launchOptions,
+};
 
 export default defineConfig({
   testDir: './tests',
