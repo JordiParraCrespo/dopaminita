@@ -84,7 +84,7 @@ test('without a network the app stays, says so, and goes on when it is back', as
   await register.click();
   const tryAgain = page.getByRole('button', { name: 'Try again' });
   await tryAgain.click();
-  await expect(page.getByText('Could not reach the server.')).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('Could not reach the server');
   await expect(page.getByRole('heading')).toHaveText('I could not open this page');
 
   await context.setOffline(false);
