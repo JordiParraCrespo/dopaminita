@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 /// Stops at the first thing that is wrong, and keeps a picture of it.
@@ -20,6 +21,7 @@ struct Phone {
   let app = XCUIApplication()
   /// Everything around it: the Home Screen, the Dynamic Island, the alerts of iOS.
   let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+  private let screen = CGRect(origin: .zero, size: XCUIScreen.main.screenshot().image.size)
 
   init(_ scene: String?, language: String = "en", answers: Double? = nil) {
     if let scene { app.launchEnvironment = ["DEMO": scene, "DEMO_STILL": "1"] }
@@ -48,14 +50,16 @@ struct Phone {
     XCTAssertTrue(
       element.waitForExistence(timeout: 20), "There is no \(element)", file: file, line: line)
     // What is still moving in is there before it can be tapped, and then the
-    // tap lands on what was under it.
-    _ = element.wait(for: \.isHittable, toEqual: true, timeout: 5)
-    var place = element.frame
-    for _ in 0..<15 {
+    // tap lands on what was under it. Until it is on the screen it must not
+    // even be asked whether it can be tapped: XCTest fails the test for that.
+    var place = CGRect.null
+    for _ in 0..<25 {
+      let now = element.frame
+      if now == place, !now.isEmpty, screen.intersects(now) { break }
+      place = now
       Thread.sleep(forTimeInterval: 0.2)
-      if element.frame == place { break }
-      place = element.frame
     }
+    _ = element.wait(for: \.isHittable, toEqual: true, timeout: 5)
     element.tap()
   }
 
