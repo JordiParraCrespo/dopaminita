@@ -15,12 +15,12 @@ interface Props {
 const { picture, alt, address, sizes, widths, class: className } = Astro.props;
 ---
 
-<div class:list={['overflow-hidden rounded-2xl bg-surface-canvas ring-1 ring-border-default', className]}>
-  <div aria-hidden="true" class="flex h-11 items-center gap-2 bg-surface-sunken px-4">
-    <span class="size-3 rounded-full bg-track-off"></span>
-    <span class="size-3 rounded-full bg-track-off"></span>
-    <span class="size-3 rounded-full bg-track-off"></span>
-    <span class="ml-3 flex h-7 flex-1 items-center gap-2 rounded-full bg-surface-canvas px-3.5 text-sm text-ink-600">
+<div class:list={['overflow-hidden rounded-2xl bg-ink', className]}>
+  <div aria-hidden="true" class="flex h-11 items-center gap-2 px-4">
+    <span class="size-3 rounded-full bg-tomato"></span>
+    <span class="size-3 rounded-full bg-sand"></span>
+    <span class="size-3 rounded-full bg-sky"></span>
+    <span class="ml-3 flex h-7 flex-1 items-center gap-2 rounded-md bg-white px-3 text-sm text-ink">
       <Lock className="size-3" />
       {address}
     </span>

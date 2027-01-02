@@ -40,18 +40,6 @@ test('each language leads to the other', async ({ page }) => {
   await expect(ask(page)).toBeVisible();
 });
 
-test('the theme follows the computer until somebody picks one', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
-  const html = page.locator('html');
-  await expect(html).toHaveClass(/dark/);
-
-  await page.getByRole('switch', { name: 'Dark theme' }).click();
-  await expect(html).not.toHaveClass(/dark/);
-  await page.goto('/es/');
-  await expect(html).not.toHaveClass(/dark/);
-});
-
 test('every link of the page leads somewhere', async ({ page }) => {
   await page.goto('/');
   const hrefs = await page
@@ -69,21 +57,14 @@ test('every link of the page leads somewhere', async ({ page }) => {
   }
 });
 
-test('a part comes up as it enters the window, and is whole halfway', async ({ page }) => {
+test('who is asked changes, and the title is read with one of them', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  const part = page.getByRole('listitem').filter({ hasText: 'Give away the key' });
-  const bringTo = (share: number) =>
-    part.evaluate((element, share) => {
-      const { top } = element.getBoundingClientRect();
-      scrollTo({ top: scrollY + top - innerHeight * share, behavior: 'instant' });
-    }, share);
-
-  await bringTo(0.98);
-  // Firefox ties nothing to the scroll yet: there, every part is whole at once.
-  const comesUp = await page.evaluate(() => CSS.supports('animation-timeline', 'view()'));
-  await expect(part).toHaveCSS('opacity', comesUp ? /^0/ : '1');
-  await bringTo(0.4);
-  await expect(part).toHaveCSS('opacity', '1');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Want Instagram? Ask your mum.');
+  // With less motion, mum stays.
+  const words = page.getByRole('heading', { level: 1 }).locator('[data-word]');
+  await expect(words).toHaveCount(3);
+  for (const word of await words.all()) await expect(word).toHaveCSS('opacity', '0');
 });
 
 test('on a phone the menu leads to a part of the page, and gets out of the way', async ({
@@ -111,7 +92,7 @@ test('nothing sticks out of a small phone', async ({ page }) => {
   for (const path of ['/', '/es/', '/nowhere']) {
     await page.goto(path);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    // The header is fixed, and what leaves it does not widen the page.
+    // The header stands on its own, and what leaves it does not widen the page.
     const bar = page.getByRole('banner').locator('> div');
     expect(await bar.evaluate((div) => div.scrollWidth - div.clientWidth), path).toBe(0);
   }
@@ -131,7 +112,6 @@ test.describe('without scripts', () => {
       await expect(page.getByText(line)).toBeVisible();
     }
     await expect(ask(page)).toBeHidden();
-    await expect(page.getByRole('switch', { name: 'Dark theme' })).toBeHidden();
   });
 });
 
@@ -142,14 +122,11 @@ test('an address that does not exist says so, and leads back', async ({ page }) 
   await expect(ask(page)).toBeVisible();
 });
 
-for (const colorScheme of ['light', 'dark'] as const) {
-  test(`everybody can read and use it, ${colorScheme}`, async ({ page }) => {
-    // With less motion, everything is there from the start.
-    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    for (const path of ['/', '/es/', '/no/such/door']) {
-      await page.goto(path);
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await expectForEverybody(page, path);
-    }
-  });
-}
+test('everybody can read and use it', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of ['/', '/es/', '/no/such/door']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expectForEverybody(page, path);
+  }
+});

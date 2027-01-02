@@ -22,13 +22,5 @@ python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python encode.py dopaminita-guard          # into ../assets
 ```
 
-The landing page's jar, key and the rest are `things.py`, which puts them in
-`apps/landing/src/assets/things`. The jar needs the marks of the services first:
-
-```bash
-node marks.mjs
-.venv/bin/python things.py jar --size 1600 --samples 110 --ship   # about five minutes
-```
-
 `characters.py` says what each one is and wears, `motion.py` how a mood moves,
 `sets.py` what it holds.

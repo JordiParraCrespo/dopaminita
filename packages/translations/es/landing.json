@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Dopaminita: lejos de las redes, cerca de los tuyos",
-    "description": "Dopaminita guarda bajo llave las apps que se comen tu día, en tu iPhone y en Chrome. La llave la tienen tus amigos y tu familia, que te ayudan a mantenerte lejos."
+    "title": "Dopaminita: ¿quieres Instagram? Pídeselo a tu madre",
+    "description": "Dopaminita bloquea las apps que se comen tu día, en tu iPhone y en Chrome. Para abrir una, le pides el PIN a alguien de confianza."
   },
   "nav": {
     "label": "Secciones de esta página",
@@ -13,57 +13,59 @@
     "questions": "Preguntas",
     "signIn": "Iniciar sesión",
     "start": "Crear cuenta",
-    "language": "Idioma",
-    "theme": "Tema oscuro"
+    "language": "Idioma"
   },
   "hero": {
-    "title": "Lejos de las redes, cerca de los tuyos",
-    "body": "Guarda bajo llave las apps que se comen tu día, en tu iPhone y en Chrome. La llave la tienen los tuyos, así que para volver a entrar hay que pasar por ellos.",
-    "try": "Pruébalo aquí",
-    "alt": "Un tarro de cristal lleno de apps de redes sociales, cerrado con un candado dorado",
-    "chat": {
-      "label": "Cómo suena pedirlo",
-      "me": "¿Puedo abrir Instagram 15 minutos?",
-      "mum": "Primero llama a tu abuela.",
-      "friend": "No. ¿Fútbol a las siete?",
-      "partner": "Estoy aquí al lado. Háblame."
-    }
+    "title": {
+      "want": "¿Quieres Instagram?",
+      "ask": "Pídeselo a",
+      "mum": "tu madre.",
+      "others": {
+        "gran": "tu abuela.",
+        "partner": "tu novia.",
+        "friend": "tu hermana."
+      }
+    },
+    "body": "Dopaminita bloquea las apps que se comen tu día. Solo las puede abrir alguien de confianza, con un PIN que nunca te quedas.",
+    "try": "Inténtalo con mamá",
+    "alt": "Cinco personas sentadas en la playa, abrazadas, mirando el mar"
   },
   "people": {
-    "title": "Un no que viene con un plan mejor",
-    "body": "No hace falta que aguantes sin ayuda. Lo pides, y alguien que te quiere te contesta con sus palabras.",
-    "note": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede usarla.",
+    "title": "Dale la llave a quien prefiere verte a ti",
+    "body": "Tú lo pides, y te contestan con sus palabras. Muchas veces, con un plan mejor.",
+    "note": "Tu llave la pueden tener hasta ocho personas, y cualquiera de ellas puede abrir.",
     "items": {
       "mum": {
         "who": "Mamá",
-        "me": "¿Instagram, 15 minutos?",
+        "me": "Quieres Instagram",
         "them": "Mejor llámame. Tengo noticias."
       },
       "friend": {
         "who": "Tu mejor amigo",
-        "me": "¿TikTok? Me aburro.",
-        "them": "Perfecto. Fútbol a las siete, y trae agua."
+        "me": "Quieres TikTok",
+        "them": "Fútbol a las siete. Trae agua."
       },
       "partner": {
-        "who": "Tu pareja",
-        "me": "YouTube, solo media hora.",
-        "them": "La cena está lista. Ven y siéntate conmigo."
+        "who": "Tu novia",
+        "me": "Quieres YouTube",
+        "them": "Oye, que estoy aquí al lado."
       },
-      "brother": {
-        "who": "Tu hermano",
-        "me": "Reddit. Es para trabajar.",
-        "them": "No lo es. ¿Un café a las cinco?"
+      "gran": {
+        "who": "La abuela",
+        "me": "Quieres Reddit",
+        "them": "¿Qué es un Reddit? Ven a comer."
       }
     }
   },
   "demo": {
-    "title": "Venga, pídelo",
-    "body": "Así es abrir una app a partir de ahora. X está dormida, y la llave la tiene tu madre.",
+    "title": "Venga, pídele que abra X",
+    "body": "Ahí te espera un meme. El PIN lo tiene tu madre.",
     "asleep": {
       "title": "X está dormida",
       "body": "Solo la despierta el PIN de tu madre."
     },
     "ask": "Pedir que se abra X",
+    "you": "Tú",
     "request": "¿Puedo abrir X 15 minutos?",
     "reason": "Me han pasado un meme",
     "guardian": "Mamá",
@@ -73,92 +75,79 @@
     "second": "Venga, va. Es 4271. Y luego llamas a tu abuela.",
     "pin": "El PIN de mamá",
     "wrong": "No es ese. Escucha a tu madre.",
-    "open": "X está despierta. La vuelvo a dormir en",
+    "open": "X está despierta. Se vuelve a dormir en",
     "call": "Y llama a tu abuela.",
     "again": "Otra vez",
-    "status": {
-      "asleep": "está de guardia",
-      "waiting": "espera a mamá",
-      "pin": "quiere oír un PIN",
-      "open": "ha dejado X abierta"
+    "alt": {
+      "unsure": "Tu madre, con una ceja levantada",
+      "pleased": "Tu madre, sonriendo"
     }
   },
   "how": {
-    "title": "Deja de estar en tus manos",
+    "title": "Tres cosas, y a la playa",
     "steps": {
       "choose": {
-        "title": "Elige qué se come tu día",
+        "title": "Entierra lo que se come tu día",
         "body": "X, Instagram, TikTok, YouTube o lo que sea. Las apps en tu iPhone, las webs en Chrome."
       },
       "give": {
         "title": "Da la llave",
-        "body": "A un amigo, a tu pareja, a tu madre. Les mandas un enlace, y desde entonces mantenerte lejos es cosa de todos."
+        "body": "Mándale un enlace a un amigo, a tu pareja, a tu madre. Desde entonces, abrir depende de ellos."
       },
       "ask": {
-        "title": "Pídela cuando la necesites",
-        "body": "Di qué quieres abrir, cuánto rato y por qué. Dicen que sí o que no, y te leen el PIN."
+        "title": "Pídelo cuando lo necesites",
+        "body": "Di qué, cuánto rato y por qué. Dicen que sí o que no, y te leen un PIN que sirve una vez."
       }
-    },
-    "link": "Tu enlace a mi llave"
-  },
-  "page": {
-    "title": "Tus guardianes no instalan nada",
-    "body": "Les basta un enlace. Se abre en cualquier navegador, en cualquier móvil.",
-    "facts": {
-      "told": "Se enteran en cuanto lo pides, con una notificación o un correo.",
-      "why": "Ven qué quieres, cuánto rato y por qué.",
-      "no": "Pueden decir que no en dos toques: respira, sal a dar una vuelta, mejor llámame."
-    },
-    "alt": "La página de un guardián en un móvil, con una petición para abrir X y los botones para decir que sí o que no"
+    }
   },
   "places": {
-    "title": "En todas las puertas",
+    "title": "Bloqueado en el móvil. Y en el ordenador",
     "iphone": {
       "title": "En tu iPhone",
-      "body": "Se duermen las apps de verdad. Tocas una, y te encuentras conmigo.",
-      "alt": "La app del iPhone: un chat con Dopaminita, donde un guardián ha dicho que sí y se está escribiendo el PIN",
+      "body": "Las apps de verdad dejan de abrirse. Con un PIN tienes 15, 30 o 60 minutos. Después se vuelven a cerrar solas.",
+      "alt": "La app del iPhone, donde un guardián ha dicho que sí y se está escribiendo el PIN",
       "get": "Instálala en tu iPhone"
     },
     "chrome": {
       "title": "En Chrome",
-      "body": "La misma lista y la misma llave. También en las ventanas de incógnito, si me dejas entrar.",
-      "alt": "Una ventana del navegador con un peluche dormido donde habría una web",
+      "body": "La misma lista y la misma llave. También en las ventanas de incógnito, si ahí le das permiso.",
+      "alt": "Una ventana del navegador que dice que X está dormida, donde estaría la web",
       "get": "Añádela a Chrome"
     },
-    "ask": {
-      "title": "El rato que pediste",
-      "body": "15, 30 o 60 minutos. Después se vuelve a dormir sola, estés donde estés.",
-      "alt": "La app del iPhone, pidiendo abrir una app 15, 30 o 60 minutos"
+    "guardian": {
+      "title": "Los tuyos no instalan nada",
+      "body": "Reciben un enlace que se abre en cualquier móvil. Se enteran cuando pides algo, y pueden decir que no en dos toques.",
+      "alt": "La página de un guardián en un móvil, con una petición para abrir X y los botones para decir que sí o que no"
     }
   },
   "tricks": {
-    "title": "Venga, intenta saltártelo",
+    "title": "Intentarás saltártelo. Ya lo habíamos pensado",
     "items": {
       "signOut": {
-        "me": "¿Y si cierro sesión?",
+        "me": "Cerrar sesión",
         "her": "Todo sigue dormido."
       },
       "delete": {
-        "me": "Pues borro la app.",
-        "her": "Puedes pedirme que no te deje. Y si desaparezco, tus guardianes se enteran."
+        "me": "Borrar la app",
+        "her": "Puedes configurarla para no poder. Y si desaparece, tus guardianes se enteran."
       },
       "rules": {
-        "me": "Pues cambio las reglas.",
+        "me": "Cambiar las reglas",
         "her": "Añadir es gratis. Para quitar algo también hace falta un PIN."
       },
       "self": {
-        "me": "Pues me invito a mí como guardián.",
+        "me": "Ser tu propio guardián",
         "her": "Invitar a alguien también pide un PIN. Buen intento."
       },
       "nobody": {
-        "me": "¿Y si no contesta nadie?",
-        "her": "A las 24 horas lo puedes abrir tú. Soy estricta, no cruel."
+        "me": "Esperar a que no conteste nadie",
+        "her": "A las 24 horas lo puedes abrir tú. Es estricta, no cruel."
       }
     }
   },
   "privacy": {
-    "title": "Lo que nunca llego a saber",
-    "body": "Qué apps eliges en tu iPhone: eso solo lo puede leer ese iPhone. Qué haces en ellas. Qué páginas visitas. Sé qué has bloqueado, quién tiene la llave y qué has pedido. No enseño anuncios ni vendo nada a nadie.",
+    "title": "No mira por encima de tu hombro",
+    "body": "Qué apps eliges en tu iPhone solo lo puede leer ese iPhone. Qué haces en ellas y qué páginas visitas, aquí no lo sabe nadie. Dopaminita sabe qué has bloqueado, quién tiene la llave y qué has pedido. Sin anuncios, y sin vender nada a nadie.",
     "link": "Léelo todo"
   },
   "questions": {
@@ -170,7 +159,7 @@
       },
       "see": {
         "question": "¿Qué ven de mí mis guardianes?",
-        "answer": "Tu nombre, qué bloqueas, qué pides y por qué, y si estoy funcionando en tus dispositivos. No lo que haces en ninguna app."
+        "answer": "Tu nombre, qué bloqueas, qué pides y por qué, y si Dopaminita está funcionando en tus dispositivos. No lo que haces en ninguna app."
       },
       "urgent": {
         "question": "¿Y si necesito algo urgente?",
@@ -191,7 +180,7 @@
     }
   },
   "closing": {
-    "title": "¿A quién le darías la llave?",
+    "title": "¿A quién se lo pedirías?",
     "body": "Ya has pensado en alguien."
   },
   "footer": {
@@ -200,8 +189,8 @@
     "terms": "Condiciones"
   },
   "notFound": {
-    "title": "Detrás de esta puerta no hay nada",
-    "body": "He mirado dos veces.",
+    "title": "En esta playa no hay nadie",
+    "body": "La página que buscabas no está aquí. Eso sí, el mar sigue bonito.",
     "home": "Volver al principio"
   }
 }

@@ -4,7 +4,7 @@ import { wordsOf } from '@/i18n';
 import Image from './Image.astro';
 
 interface Props {
-  /** The first part of its name in `assets/shots`, before the theme and the language. */
+  /** The first part of its name in `assets/shots`, before the language. */
   picture: string;
   alt: string;
   sizes?: string;
@@ -17,23 +17,17 @@ const {
   alt,
   sizes = '(min-width: 64rem) 24rem, 80vw',
   widths = [360, 720, 1080],
+  class: className,
 } = Astro.props;
-const { class: className } = Astro.props;
 const { language } = wordsOf(Astro.currentLocale);
 
 const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/shots/*.webp', {
   eager: true,
 });
-const shot = (theme: 'light' | 'dark') => {
-  const file = `../../assets/shots/${picture}-${theme}-${language}.webp`;
-  const found = shots[file];
-  if (!found) throw new Error(`There is no ${file}`);
-  return found.default;
-};
-const dark = shot('dark');
-const light = shot('light');
-const fitting = (image: ImageMetadata) => widths.filter((width) => width <= image.width);
+const file = `../../assets/shots/${picture}-${language}.webp`;
+const found = shots[file];
+if (!found) throw new Error(`There is no ${file}`);
+const shot = found.default;
 ---
 
-<Image src={dark} alt={alt} widths={fitting(dark)} sizes={sizes} class:list={['not-dark:hidden', className]} />
-<Image src={light} alt={alt} widths={fitting(light)} sizes={sizes} class:list={['dark:hidden', className]} />
+<Image src={shot} alt={alt} widths={widths.filter((width) => width <= shot.width)} sizes={sizes} class={className} />

@@ -4,41 +4,22 @@ import { Lock } from '@dopaminita/design-system-web/icons';
 
 interface Props {
   service: keyof typeof SERVICE_GLYPHS;
-  /** Out of colour, under a padlock. `dozing` goes there and back. */
-  state?: 'awake' | 'asleep' | 'dozing';
+  isAsleep?: boolean;
   class?: string;
-  style?: string;
 }
 
-const { service, state = 'awake', class: className, style } = Astro.props;
+const { service, isAsleep = false, class: className } = Astro.props;
 const { path, tile, ink } = SERVICE_GLYPHS[service];
-/* A black tile has no colour to lose: what goes is its light. */
-const ASLEEP = 'brightness-60 grayscale-85';
 ---
 
-<span aria-hidden="true" class:list={['@container relative inline-block size-16 shrink-0', className]} style={style}>
-  <span
-    data-tile
-    class:list={[
-      'grid size-full place-items-center rounded-[27%] ring-1 ring-white/12 ring-inset transition-[filter] duration-500',
-      state === 'asleep' && ASLEEP,
-      state === 'dozing' &&
-        'motion-safe:animate-doze [animation-delay:inherit] motion-reduce:brightness-60 motion-reduce:grayscale-85',
-    ]}
-    style={`background:${tile}`}
-  >
+<span aria-hidden="true" class:list={['@container relative inline-block size-16 shrink-0', className]}>
+  <span class="grid size-full place-items-center rounded-[25%]" style={`background:${tile}`}>
     <svg viewBox="0 0 24 24" class="size-[56%]" fill={ink}><path d={path}></path></svg>
   </span>
   {
-    state !== 'awake' && (
-      <span
-        data-padlock
-        class:list={[
-          'absolute -right-[9cqw] -bottom-[9cqw] grid size-[44cqw] place-items-center rounded-full bg-accent-gold text-[#111214] transition-[opacity,scale] duration-300',
-          state === 'dozing' && 'motion-safe:animate-doze-lock [animation-delay:inherit]',
-        ]}
-      >
-        <Lock className="size-[54%]" strokeWidth={2.6} />
+    isAsleep && (
+      <span class="absolute -right-[12cqw] -bottom-[12cqw] grid size-[46cqw] place-items-center rounded-full bg-sand text-ink">
+        <Lock className="size-[54%]" strokeWidth={2.8} />
       </span>
     )
   }

@@ -14,7 +14,6 @@ no picture or model taken from anywhere.
 - `src/` names the files for a bundler: `./dopaminita`, `./guardians` and
   `./faces`, apart so a page that shows a face does not load nine plushes.
 - `studio/` is Blender, driven from Python. [`README.md`](README.md) is how to render.
-  `things.py` there makes what is not a plush, for the landing page.
 
 Which picture goes where on a screen is the kit's to say (`Mascot`,
 `GuardianPlush`, `PlushFace`): see

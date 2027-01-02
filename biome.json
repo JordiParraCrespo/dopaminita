@@ -71,6 +71,7 @@
       "!**/*.gen.ts",
       "!pnpm-lock.yaml",
       "!apps/ios/App/Resources",
+      "!apps/landing/src/assets/drawings",
       "!**/packages/frontend/api-client/src/data-access",
       "!**/packages/frontend/design-system/*/src/components"
     ]

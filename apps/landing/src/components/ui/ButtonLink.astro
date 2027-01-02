@@ -1,15 +1,21 @@
 ---
-import { buttonVariants } from '@dopaminita/design-system-web/button';
-import { cn } from '@dopaminita/design-system-web/utils';
-
 interface Props {
   href: string;
-  variant?: 'default' | 'blue' | 'secondary' | 'ghost';
-  size?: 'default' | 'sm' | 'lg';
+  /** `plain` is words with a line under them. */
+  variant?: 'ink' | 'sand' | 'white' | 'plain';
   class?: string;
 }
 
-const { href, variant = 'default', size = 'default', class: className } = Astro.props;
+const { href, variant = 'ink', class: className } = Astro.props;
+const looks = {
+  ink: 'rounded-xl bg-ink px-6 text-white hover:bg-sea',
+  sand: 'rounded-xl bg-sand px-6 text-ink hover:bg-white',
+  white: 'rounded-xl bg-white px-6 text-ink hover:bg-sand',
+  plain: 'underline decoration-2 underline-offset-6 hover:decoration-4',
+};
 ---
 
-<a href={href} class={cn(buttonVariants({ variant, size }), className)}><slot /></a>
+<a
+  href={href}
+  class:list={['inline-flex min-h-13 items-center whitespace-nowrap text-lg font-bold transition-colors', looks[variant], className]}
+><slot /></a>
