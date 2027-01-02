@@ -188,6 +188,7 @@ test('a forgotten password is replaced through the link in the email', async ({ 
   await page.goto(await waitForEmailUrl('PASSWORD RESET', user.email));
   await chooseANewPassword(page);
   await page.getByRole('button', { name: 'Go to sign in' }).click();
+  await expect(page.locator('#email')).toBeVisible();
 
   await loginThroughUi(page, user.email, VALID_PASSWORD);
   await expect(page.getByRole('alert').first()).toContainText('Incorrect email or password.');

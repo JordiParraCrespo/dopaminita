@@ -13,6 +13,6 @@
     "declarationMap": false,
     "types": ["vite/client"]
   },
-  "include": ["src/**/*", "vite.config.ts"],
+  "include": ["src/**/*", "vite.config.ts", "vite-side-by-side.ts"],
   "exclude": ["node_modules"]
 }

@@ -8,6 +8,7 @@ import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defaultClientConditions, defineConfig, loadEnv } from 'vite';
 import pkg from './package.json' with { type: 'json' };
+import { sideBySide } from './vite-side-by-side';
 
 /** What the server lets a page do, so that a test runs into it before a visitor does. */
 const policy = /Content-Security-Policy "([^"]+)"/.exec(
@@ -43,6 +44,7 @@ export default defineConfig({
       compiler: true,
     }),
     tailwindcss(),
+    sideBySide(),
   ],
   resolve: {
     alias: {
@@ -72,6 +74,7 @@ export default defineConfig({
     ],
   },
   build: {
+    modulePreload: { polyfill: false },
     rollupOptions: {
       // One chunk per library instead of one chunk for all of them, so a
       // release invalidates app code and leaves the dependencies cached. See

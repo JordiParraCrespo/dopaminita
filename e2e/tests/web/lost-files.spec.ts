@@ -3,6 +3,7 @@ import { test } from '../../support/web';
 
 /** As it is built, and as `pnpm dev` serves it. */
 const THE_APP = /\/assets\/index-[\w-]+\.js|\/src\/main\.tsx/;
+const ITS_LIBRARY = /\/assets\/vendor-query-[\w-]+\.js|\/deps\/@tanstack_react-query\.js/;
 const THE_PAGE = /\/assets\/join-[\w-]+\.js|\/join\.tsx\?tsr-split/;
 
 /** What is only true after a while, as if that had passed. */
@@ -23,6 +24,16 @@ test('an app that never comes says what to do, after a while', async ({ page }) 
   await late(page);
   await expect(english).toBeVisible();
   await expect(page.getByText('Estoy tardando demasiado.')).toBeVisible();
+});
+
+test('a part of the app that was lost on the way is asked for again', async ({ page }) => {
+  await page.route(ITS_LIBRARY, (route) => route.abort());
+  await page.goto('/g/join#any');
+  await expect(page.getByText('I am taking too long.')).toBeAttached();
+
+  await page.unroute(ITS_LIBRARY);
+  await page.reload();
+  await expect(page.getByRole('heading')).toHaveText('This link is not complete');
 });
 
 test('a server that never answers is not waited for in silence', async ({ page }) => {
