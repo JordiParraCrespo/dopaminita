@@ -43,23 +43,9 @@ describe('EmailJobMapper', () => {
       'emails.welcome.body',
       'emails.welcome.support',
       'emails.welcome.signoff',
-      'emails.invitation.subject',
-      'emails.invitation.preview',
-      'emails.invitation.hero',
-      'emails.invitation.heading',
-      'emails.invitation.body',
-      'emails.invitation.inviterLine',
-      'emails.invitation.roleLine',
-      'emails.invitation.roles.owner',
-      'emails.invitation.roles.admin',
-      'emails.invitation.roles.member',
-      'emails.invitation.benefitsTitle',
-      'emails.invitation.benefitWorkspace',
-      'emails.invitation.benefitCollaboration',
-      'emails.invitation.benefitAccount',
-      'emails.invitation.action',
-      'emails.invitation.helper',
-      'emails.invitation.ignore',
+      'emails.guardianNote.footer',
+      'emails.guardianNote.helper',
+      'emails.guardianNote.closing',
     ];
 
     expect(keys.filter((key) => !i18n.has(locale, key))).toEqual([]);
@@ -78,38 +64,42 @@ describe('EmailJobMapper', () => {
     expect(email.footer).toContain('Este es un correo de seguridad');
   });
 
-  it('localizes invitation copy and the selected organization role', () => {
-    const email = mapper.toInvitation(
+  it('keeps the words a guardian note came with and adds its own in the same language', () => {
+    const email = mapper.toGuardianNote(
       {
-        to: 'ana@example.com',
-        organizationName: 'Acme',
-        inviterName: 'Adri Rodrigo',
-        role: 'member',
-        url: 'https://example.com/invite',
+        to: 'mum@example.com',
+        locale: 'es',
+        title: 'Jordi quiere abrir X',
+        body: 'Durante 30 minutos.',
+        action: 'Responder',
+        url: 'https://example.com/g/1',
       },
       i18n.for('es'),
     );
 
-    expect(email.subject).toBe('Te han invitado a Acme');
-    expect(email.heading).toBe('Únete al espacio Acme');
-    expect(email.roleLine).toBe('Te unirás como Miembro');
-    expect(email.inviterInitials).toBe('AR');
-    expect(email.benefits).toHaveLength(3);
+    expect(email.subject).toBe('Jordi quiere abrir X');
+    expect(email.heading).toBe('Jordi quiere abrir X');
+    expect(email.body).toBe('Durante 30 minutos.');
+    expect(email.actionLabel).toBe('Responder');
+    expect(email.footer).toBe('Recibes esto porque guardas una llave en Dopaminita.');
   });
 
-  it('passes an organization role the bundle does not name through verbatim', () => {
-    const email = mapper.toInvitation(
-      {
-        to: 'ana@example.com',
-        organizationName: 'Acme',
-        inviterName: 'Adri',
-        role: 'editor',
-        url: 'https://example.com/invite',
-      },
+  it('never prints the address of a guardian in their mail, which others may be shown', () => {
+    const email = mapper.toGuardianNote(
+      { to: 'mum@example.com', title: 'T', body: 'B', action: 'A', url: 'https://example.com' },
       i18n.for('en'),
     );
 
-    expect(email.roleLine).toBe('Joining as editor');
+    expect(JSON.stringify(email)).not.toContain('mum@example.com');
+  });
+
+  it('refuses a guardian note without a place to go', () => {
+    expect(() =>
+      mapper.toGuardianNote(
+        { to: 'a@example.com', title: 'T', body: 'B', action: 'A' },
+        i18n.for('en'),
+      ),
+    ).toThrow('Email job is missing url');
   });
 
   it('rejects malformed internal jobs instead of sending partial mail', () => {

@@ -3,8 +3,8 @@
 import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { assign, catalog, changePassword, check, create, deleteAvatar, deploymentCapabilities, findAll, findAll2, findOne, findOne2, findSessions, findUserRoles, getProfile, getSettings, me, type Options, permissions, readiness, remove, remove2, revokeOtherSessions, revokeSession, update, update2, updatePermissions, updateProfile, updateSettings, uploadAvatar } from '../sdk.gen';
-import type { AssignData, AssignError, AssignResponse, CatalogData, CatalogError, CatalogResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CheckData, CheckResponse, CreateData, CreateError, CreateResponse, DeleteAvatarData, DeleteAvatarError, DeleteAvatarResponse, DeploymentCapabilitiesData, DeploymentCapabilitiesResponse, FindAll2Data, FindAll2Error, FindAll2Response, FindAllData, FindAllError, FindAllResponse, FindOne2Data, FindOne2Error, FindOne2Response, FindOneData, FindOneError, FindOneResponse, FindSessionsData, FindSessionsError, FindSessionsResponse, FindUserRolesData, FindUserRolesError, FindUserRolesResponse, GetProfileData, GetProfileError, GetProfileResponse, GetSettingsData, GetSettingsError, GetSettingsResponse, MeData, MeError, MeResponse, PermissionsData, PermissionsError, PermissionsResponse, ReadinessData, ReadinessError, ReadinessResponse, Remove2Data, Remove2Error, RemoveData, RemoveError, RevokeOtherSessionsData, RevokeOtherSessionsError, RevokeOtherSessionsResponse, RevokeSessionData, RevokeSessionError, RevokeSessionResponse, Update2Data, Update2Error, Update2Response, UpdateData, UpdateError, UpdatePermissionsData, UpdatePermissionsError, UpdatePermissionsResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateResponse, UpdateSettingsData, UpdateSettingsError, UpdateSettingsResponse, UploadAvatarData, UploadAvatarError, UploadAvatarResponse } from '../types.gen';
+import { acceptInvite, approveRequest, assign, cancelRequest, catalog, changePassword, check, checkInDevice, closeRequest, create, createBlock, createRequest, declineRequest, deleteAvatar, deleteBlock, deploymentCapabilities, emailNewLink, findAll, findAll2, findOne, findOne2, findSessions, findUserRoles, forgetPush, getGuardianPage, getLock, getManifest, getProfile, getSettings, handOffSession, handOverKeys, inviteGuardian, listActivity, me, nudgeRequest, openRequest, type Options, permissions, previewInvite, readiness, registerDevice, remove, remove2, removeDevice, removeGuardian, renewInvite, resignGuardian, revokeOtherSessions, revokeSession, savePush, sayGoodbye, turnOffLock, update, update2, updateBlock, updateGuardian, updateOwnGuardian, updatePermissions, updateProfile, updateSettings, uploadAvatar } from '../sdk.gen';
+import type { AcceptInviteData, AcceptInviteError, AcceptInviteResponse, ApproveRequestData, ApproveRequestError, ApproveRequestResponse, AssignData, AssignError, AssignResponse, CancelRequestData, CancelRequestError, CancelRequestResponse, CatalogData, CatalogError, CatalogResponse, ChangePasswordData, ChangePasswordError, ChangePasswordResponse, CheckData, CheckInDeviceData, CheckInDeviceError, CheckInDeviceResponse, CheckResponse, CloseRequestData, CloseRequestError, CloseRequestResponse, CreateBlockData, CreateBlockError, CreateBlockResponse, CreateData, CreateError, CreateRequestData, CreateRequestError, CreateRequestResponse, CreateResponse, DeclineRequestData, DeclineRequestError, DeclineRequestResponse, DeleteAvatarData, DeleteAvatarError, DeleteAvatarResponse, DeleteBlockData, DeleteBlockError, DeleteBlockResponse, DeploymentCapabilitiesData, DeploymentCapabilitiesResponse, EmailNewLinkData, FindAll2Data, FindAll2Error, FindAll2Response, FindAllData, FindAllError, FindAllResponse, FindOne2Data, FindOne2Error, FindOne2Response, FindOneData, FindOneError, FindOneResponse, FindSessionsData, FindSessionsError, FindSessionsResponse, FindUserRolesData, FindUserRolesError, FindUserRolesResponse, ForgetPushData, ForgetPushError, ForgetPushResponse, GetGuardianPageData, GetGuardianPageError, GetGuardianPageResponse, GetLockData, GetLockError, GetLockResponse, GetManifestData, GetManifestError, GetManifestResponse, GetProfileData, GetProfileError, GetProfileResponse, GetSettingsData, GetSettingsError, GetSettingsResponse, HandOffSessionData, HandOffSessionError, HandOffSessionResponse, HandOverKeysData, HandOverKeysError, HandOverKeysResponse, InviteGuardianData, InviteGuardianError, InviteGuardianResponse, ListActivityData, ListActivityError, ListActivityResponse, MeData, MeError, MeResponse, NudgeRequestData, NudgeRequestError, NudgeRequestResponse, OpenRequestData, OpenRequestError, OpenRequestResponse, PermissionsData, PermissionsError, PermissionsResponse, PreviewInviteData, PreviewInviteError, PreviewInviteResponse, ReadinessData, ReadinessError, ReadinessResponse, RegisterDeviceData, RegisterDeviceError, RegisterDeviceResponse, Remove2Data, Remove2Error, RemoveData, RemoveDeviceData, RemoveDeviceError, RemoveDeviceResponse, RemoveError, RemoveGuardianData, RemoveGuardianError, RemoveGuardianResponse, RenewInviteData, RenewInviteError, RenewInviteResponse, ResignGuardianData, ResignGuardianError, ResignGuardianResponse, RevokeOtherSessionsData, RevokeOtherSessionsError, RevokeOtherSessionsResponse, RevokeSessionData, RevokeSessionError, RevokeSessionResponse, SavePushData, SavePushError, SavePushResponse, SayGoodbyeData, SayGoodbyeResponse, TurnOffLockData, TurnOffLockError, TurnOffLockResponse, Update2Data, Update2Error, Update2Response, UpdateBlockData, UpdateBlockError, UpdateBlockResponse, UpdateData, UpdateError, UpdateGuardianData, UpdateGuardianError, UpdateGuardianResponse, UpdateOwnGuardianData, UpdateOwnGuardianError, UpdateOwnGuardianResponse, UpdatePermissionsData, UpdatePermissionsError, UpdatePermissionsResponse, UpdateProfileData, UpdateProfileError, UpdateProfileResponse, UpdateResponse, UpdateSettingsData, UpdateSettingsError, UpdateSettingsResponse, UploadAvatarData, UploadAvatarError, UploadAvatarResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -643,3 +643,619 @@ export const readinessOptions = (options?: Options<ReadinessData>) => queryOptio
     },
     queryKey: readinessQueryKey(options)
 });
+
+/**
+ * Block an app or a site
+ */
+export const createBlockMutation = (options?: Partial<Options<CreateBlockData>>): UseMutationOptions<CreateBlockResponse, CreateBlockError, Options<CreateBlockData>> => {
+    const mutationOptions: UseMutationOptions<CreateBlockResponse, CreateBlockError, Options<CreateBlockData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createBlock({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Stop blocking something
+ *
+ * Needs an open change window while the guardians hold the keys.
+ */
+export const deleteBlockMutation = (options?: Partial<Options<DeleteBlockData>>): UseMutationOptions<DeleteBlockResponse, DeleteBlockError, Options<DeleteBlockData>> => {
+    const mutationOptions: UseMutationOptions<DeleteBlockResponse, DeleteBlockError, Options<DeleteBlockData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteBlock({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Rename a block or change its sites
+ *
+ * Taking a site out needs an open change window while the guardians hold the keys.
+ */
+export const updateBlockMutation = (options?: Partial<Options<UpdateBlockData>>): UseMutationOptions<UpdateBlockResponse, UpdateBlockError, Options<UpdateBlockData>> => {
+    const mutationOptions: UseMutationOptions<UpdateBlockResponse, UpdateBlockError, Options<UpdateBlockData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateBlock({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Take the keys back from the guardians
+ *
+ * Needs an open change window.
+ */
+export const turnOffLockMutation = (options?: Partial<Options<TurnOffLockData>>): UseMutationOptions<TurnOffLockResponse, TurnOffLockError, Options<TurnOffLockData>> => {
+    const mutationOptions: UseMutationOptions<TurnOffLockResponse, TurnOffLockError, Options<TurnOffLockData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await turnOffLock({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getLockQueryKey = (options?: Options<GetLockData>) => createQueryKey('getLock', options);
+
+/**
+ * The lock with everything around it, as the owner sees it
+ */
+export const getLockOptions = (options?: Options<GetLockData>) => queryOptions<GetLockResponse, GetLockError, GetLockResponse, ReturnType<typeof getLockQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getLock({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getLockQueryKey(options)
+});
+
+/**
+ * Ask someone to be a guardian
+ *
+ * Needs an open change window while the guardians hold the keys.
+ */
+export const inviteGuardianMutation = (options?: Partial<Options<InviteGuardianData>>): UseMutationOptions<InviteGuardianResponse, InviteGuardianError, Options<InviteGuardianData>> => {
+    const mutationOptions: UseMutationOptions<InviteGuardianResponse, InviteGuardianError, Options<InviteGuardianData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await inviteGuardian({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Make a new link for a guardian
+ *
+ * The link sent before stops working. Needs an open change window while the guardians hold the keys.
+ */
+export const renewInviteMutation = (options?: Partial<Options<RenewInviteData>>): UseMutationOptions<RenewInviteResponse, RenewInviteError, Options<RenewInviteData>> => {
+    const mutationOptions: UseMutationOptions<RenewInviteResponse, RenewInviteError, Options<RenewInviteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await renewInvite({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Take a guardian’s key away
+ *
+ * Needs an open change window while the guardians hold the keys, unless they never accepted.
+ */
+export const removeGuardianMutation = (options?: Partial<Options<RemoveGuardianData>>): UseMutationOptions<RemoveGuardianResponse, RemoveGuardianError, Options<RemoveGuardianData>> => {
+    const mutationOptions: UseMutationOptions<RemoveGuardianResponse, RemoveGuardianError, Options<RemoveGuardianData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await removeGuardian({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Change a guardian’s name or character
+ */
+export const updateGuardianMutation = (options?: Partial<Options<UpdateGuardianData>>): UseMutationOptions<UpdateGuardianResponse, UpdateGuardianError, Options<UpdateGuardianData>> => {
+    const mutationOptions: UseMutationOptions<UpdateGuardianResponse, UpdateGuardianError, Options<UpdateGuardianData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateGuardian({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Hand the keys to the guardians
+ *
+ * Also ends an open change window early.
+ */
+export const handOverKeysMutation = (options?: Partial<Options<HandOverKeysData>>): UseMutationOptions<HandOverKeysResponse, HandOverKeysError, Options<HandOverKeysData>> => {
+    const mutationOptions: UseMutationOptions<HandOverKeysResponse, HandOverKeysError, Options<HandOverKeysData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await handOverKeys({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * See who an invitation is from, without using it
+ */
+export const previewInviteMutation = (options?: Partial<Options<PreviewInviteData>>): UseMutationOptions<PreviewInviteResponse, PreviewInviteError, Options<PreviewInviteData>> => {
+    const mutationOptions: UseMutationOptions<PreviewInviteResponse, PreviewInviteError, Options<PreviewInviteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await previewInvite({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Become a guardian
+ *
+ * Uses the link up and sets up this browser as the guardian, with a cookie.
+ */
+export const acceptInviteMutation = (options?: Partial<Options<AcceptInviteData>>): UseMutationOptions<AcceptInviteResponse, AcceptInviteError, Options<AcceptInviteData>> => {
+    const mutationOptions: UseMutationOptions<AcceptInviteResponse, AcceptInviteError, Options<AcceptInviteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await acceptInvite({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Email a guardian a new link
+ *
+ * Always answers the same, so it tells nobody whether a guardian left an address.
+ */
+export const emailNewLinkMutation = (options?: Partial<Options<EmailNewLinkData>>): UseMutationOptions<unknown, DefaultError, Options<EmailNewLinkData>> => {
+    const mutationOptions: UseMutationOptions<unknown, DefaultError, Options<EmailNewLinkData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await emailNewLink({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getManifestQueryKey = (options: Options<GetManifestData>) => createQueryKey('getManifest', options);
+
+/**
+ * The manifest that puts a guardian’s page on their Home Screen
+ */
+export const getManifestOptions = (options: Options<GetManifestData>) => queryOptions<GetManifestResponse, GetManifestError, GetManifestResponse, ReturnType<typeof getManifestQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getManifest({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getManifestQueryKey(options)
+});
+
+/**
+ * Set up the guardian’s Home Screen app with the code it opened with
+ */
+export const handOffSessionMutation = (options?: Partial<Options<HandOffSessionData>>): UseMutationOptions<HandOffSessionResponse, HandOffSessionError, Options<HandOffSessionData>> => {
+    const mutationOptions: UseMutationOptions<HandOffSessionResponse, HandOffSessionError, Options<HandOffSessionData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await handOffSession({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Stop sending this browser notifications
+ */
+export const forgetPushMutation = (options?: Partial<Options<ForgetPushData>>): UseMutationOptions<ForgetPushResponse, ForgetPushError, Options<ForgetPushData>> => {
+    const mutationOptions: UseMutationOptions<ForgetPushResponse, ForgetPushError, Options<ForgetPushData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await forgetPush({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Send this browser a notification when the owner asks for something
+ */
+export const savePushMutation = (options?: Partial<Options<SavePushData>>): UseMutationOptions<SavePushResponse, SavePushError, Options<SavePushData>> => {
+    const mutationOptions: UseMutationOptions<SavePushResponse, SavePushError, Options<SavePushData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await savePush({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Stop being a guardian
+ */
+export const resignGuardianMutation = (options?: Partial<Options<ResignGuardianData>>): UseMutationOptions<ResignGuardianResponse, ResignGuardianError, Options<ResignGuardianData>> => {
+    const mutationOptions: UseMutationOptions<ResignGuardianResponse, ResignGuardianError, Options<ResignGuardianData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await resignGuardian({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getGuardianPageQueryKey = (options: Options<GetGuardianPageData>) => createQueryKey('getGuardianPage', options);
+
+/**
+ * The lock with everything around it, as a guardian sees it
+ */
+export const getGuardianPageOptions = (options: Options<GetGuardianPageData>) => queryOptions<GetGuardianPageResponse, GetGuardianPageError, GetGuardianPageResponse, ReturnType<typeof getGuardianPageQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getGuardianPage({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getGuardianPageQueryKey(options)
+});
+
+/**
+ * Change a guardian’s own language or email address
+ */
+export const updateOwnGuardianMutation = (options?: Partial<Options<UpdateOwnGuardianData>>): UseMutationOptions<UpdateOwnGuardianResponse, UpdateOwnGuardianError, Options<UpdateOwnGuardianData>> => {
+    const mutationOptions: UseMutationOptions<UpdateOwnGuardianResponse, UpdateOwnGuardianError, Options<UpdateOwnGuardianData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await updateOwnGuardian({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Ask the guardians for a PIN
+ *
+ * To open blocked things for a while, or to change the rules. One request waits at a time.
+ */
+export const createRequestMutation = (options?: Partial<Options<CreateRequestData>>): UseMutationOptions<CreateRequestResponse, CreateRequestError, Options<CreateRequestData>> => {
+    const mutationOptions: UseMutationOptions<CreateRequestResponse, CreateRequestError, Options<CreateRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Open with a guardian’s PIN
+ *
+ * Without a PIN it opens only a request nobody answered for a day. A wrong PIN answers with `attemptsLeft`; at none left, every PIN of the request stops working and a guardian has to give a new one.
+ */
+export const openRequestMutation = (options?: Partial<Options<OpenRequestData>>): UseMutationOptions<OpenRequestResponse, OpenRequestError, Options<OpenRequestData>> => {
+    const mutationOptions: UseMutationOptions<OpenRequestResponse, OpenRequestError, Options<OpenRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await openRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Remind the guardians
+ *
+ * At most once every 10 minutes.
+ */
+export const nudgeRequestMutation = (options?: Partial<Options<NudgeRequestData>>): UseMutationOptions<NudgeRequestResponse, NudgeRequestError, Options<NudgeRequestData>> => {
+    const mutationOptions: UseMutationOptions<NudgeRequestResponse, NudgeRequestError, Options<NudgeRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await nudgeRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Take a request back
+ */
+export const cancelRequestMutation = (options?: Partial<Options<CancelRequestData>>): UseMutationOptions<CancelRequestResponse, CancelRequestError, Options<CancelRequestData>> => {
+    const mutationOptions: UseMutationOptions<CancelRequestResponse, CancelRequestError, Options<CancelRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await cancelRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Lock again before the time is up
+ *
+ * Ends what the request opened. Does nothing when it is over already.
+ */
+export const closeRequestMutation = (options?: Partial<Options<CloseRequestData>>): UseMutationOptions<CloseRequestResponse, CloseRequestError, Options<CloseRequestData>> => {
+    const mutationOptions: UseMutationOptions<CloseRequestResponse, CloseRequestError, Options<CloseRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await closeRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Say yes and get the PIN to read out
+ *
+ * The PIN is shown this once. Asking again gives a new one and ends the last.
+ */
+export const approveRequestMutation = (options?: Partial<Options<ApproveRequestData>>): UseMutationOptions<ApproveRequestResponse, ApproveRequestError, Options<ApproveRequestData>> => {
+    const mutationOptions: UseMutationOptions<ApproveRequestResponse, ApproveRequestError, Options<ApproveRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await approveRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Say no
+ *
+ * The request ends once every guardian has said no.
+ */
+export const declineRequestMutation = (options?: Partial<Options<DeclineRequestData>>): UseMutationOptions<DeclineRequestResponse, DeclineRequestError, Options<DeclineRequestData>> => {
+    const mutationOptions: UseMutationOptions<DeclineRequestResponse, DeclineRequestError, Options<DeclineRequestData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await declineRequest({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Add the iPhone or the Chrome that does the blocking
+ *
+ * The same `installId` twice is one device, with a new goodbye token.
+ */
+export const registerDeviceMutation = (options?: Partial<Options<RegisterDeviceData>>): UseMutationOptions<RegisterDeviceResponse, RegisterDeviceError, Options<RegisterDeviceData>> => {
+    const mutationOptions: UseMutationOptions<RegisterDeviceResponse, RegisterDeviceError, Options<RegisterDeviceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await registerDevice({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Tell the guardians that the app was uninstalled
+ *
+ * Called by the page the browser opens once the extension is gone.
+ */
+export const sayGoodbyeMutation = (options?: Partial<Options<SayGoodbyeData>>): UseMutationOptions<SayGoodbyeResponse, DefaultError, Options<SayGoodbyeData>> => {
+    const mutationOptions: UseMutationOptions<SayGoodbyeResponse, DefaultError, Options<SayGoodbyeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await sayGoodbye({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Say that the device is there, and whether it can block
+ *
+ * A device that says nothing for two days is reported to the guardians.
+ */
+export const checkInDeviceMutation = (options?: Partial<Options<CheckInDeviceData>>): UseMutationOptions<CheckInDeviceResponse, CheckInDeviceError, Options<CheckInDeviceData>> => {
+    const mutationOptions: UseMutationOptions<CheckInDeviceResponse, CheckInDeviceError, Options<CheckInDeviceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await checkInDevice({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Take a device off the list
+ *
+ * Needs an open change window while the guardians hold the keys, unless it was uninstalled.
+ */
+export const removeDeviceMutation = (options?: Partial<Options<RemoveDeviceData>>): UseMutationOptions<RemoveDeviceResponse, RemoveDeviceError, Options<RemoveDeviceData>> => {
+    const mutationOptions: UseMutationOptions<RemoveDeviceResponse, RemoveDeviceError, Options<RemoveDeviceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await removeDevice({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listActivityQueryKey = (options?: Options<ListActivityData>) => createQueryKey('listActivity', options);
+
+/**
+ * What happened to the lock, newest first
+ */
+export const listActivityOptions = (options?: Options<ListActivityData>) => queryOptions<ListActivityResponse, ListActivityError, ListActivityResponse, ReturnType<typeof listActivityQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listActivity({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listActivityQueryKey(options)
+});
+
+export const listActivityInfiniteQueryKey = (options?: Options<ListActivityData>): QueryKey<Options<ListActivityData>> => createQueryKey('listActivity', options, true);
+
+/**
+ * What happened to the lock, newest first
+ */
+export const listActivityInfiniteOptions = (options?: Options<ListActivityData>) => {
+    const opts = infiniteQueryOptions<ListActivityResponse, ListActivityError, InfiniteData<ListActivityResponse>, QueryKey<Options<ListActivityData>>, string | Pick<QueryKey<Options<ListActivityData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+    // @ts-ignore
+    {
+        queryFn: async ({ pageParam, queryKey, signal }) => {
+            // @ts-ignore
+            const page: Pick<QueryKey<Options<ListActivityData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+                query: {
+                    before: pageParam
+                }
+            };
+            const params = createInfiniteParams(queryKey, page);
+            const { data } = await listActivity({
+                ...options,
+                ...params,
+                signal,
+                throwOnError: true
+            });
+            return data;
+        },
+        queryKey: listActivityInfiniteQueryKey(options)
+    });
+    return opts as Omit<typeof opts, 'initialData'>;
+};

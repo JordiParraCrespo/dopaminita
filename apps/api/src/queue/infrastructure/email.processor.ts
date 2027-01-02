@@ -56,10 +56,11 @@ export class EmailProcessor extends WorkerHost {
         await this.emailService.sendWelcome(target.to, this.mapper.toWelcome(job.data, t));
         break;
       }
-      case 'invitation': {
-        const target = this.mapper.toLocaleTarget(job.data);
-        const t = await this.formatter(target);
-        await this.emailService.sendInvitation(target.to, this.mapper.toInvitation(job.data, t));
+      case 'guardian-note': {
+        // A guardian has no account here: the job says what they read.
+        const t = this.i18n.for(this.i18n.negotiate(this.mapper.toLocale(job.data)));
+        const { to } = this.mapper.toLocaleTarget(job.data);
+        await this.emailService.sendGuardianNote(to, this.mapper.toGuardianNote(job.data, t));
         break;
       }
       default:
@@ -81,7 +82,7 @@ export class EmailProcessor extends WorkerHost {
 
   /**
    * The language to write in. A job that names the recipient's user id reads
-   * their saved preference; one that only has an address (an invitation) is
+   * their saved preference; one that only has an address is
    * matched to an account by that address, and a stranger gets the default.
    */
   private async formatter(target: EmailLocaleTarget): Promise<LocalizedFormatter> {

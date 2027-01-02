@@ -1671,6 +1671,1866 @@
         "summary": "Readiness check",
         "tags": ["Health"]
       }
+    },
+    "/api/v1/blocks": {
+      "post": {
+        "operationId": "createBlock",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBlockRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "LOCK_004 — The list is full\n\nLOCK_003 — Already blocked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Block an app or a site",
+        "tags": ["Lock"]
+      }
+    },
+    "/api/v1/blocks/{id}": {
+      "patch": {
+        "description": "Taking a site out needs an open change window while the guardians hold the keys.",
+        "operationId": "updateBlock",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateBlockRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Changed"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCK_002 — No such block",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Rename a block or change its sites",
+        "tags": ["Lock"]
+      },
+      "delete": {
+        "description": "Needs an open change window while the guardians hold the keys.",
+        "operationId": "deleteBlock",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No longer blocked"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCK_002 — No such block",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Stop blocking something",
+        "tags": ["Lock"]
+      }
+    },
+    "/api/v1/lock": {
+      "delete": {
+        "description": "Needs an open change window.",
+        "operationId": "turnOffLock",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "The rules are the caller’s to change again"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take the keys back from the guardians",
+        "tags": ["Lock"]
+      },
+      "get": {
+        "operationId": "getLock",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LockResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "The lock with everything around it, as the owner sees it",
+        "tags": ["Lock"]
+      }
+    },
+    "/api/v1/guardians": {
+      "post": {
+        "description": "Needs an open change window while the guardians hold the keys.",
+        "operationId": "inviteGuardian",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteGuardianRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteLinkResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "GUARDIAN_002 — No room for more",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask someone to be a guardian",
+        "tags": ["Guardians"]
+      }
+    },
+    "/api/v1/guardians/{id}/invite": {
+      "post": {
+        "description": "The link sent before stops working. Needs an open change window while the guardians hold the keys.",
+        "operationId": "renewInvite",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteLinkResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Make a new link for a guardian",
+        "tags": ["Guardians"]
+      }
+    },
+    "/api/v1/guardians/{id}": {
+      "patch": {
+        "operationId": "updateGuardian",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGuardianRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Changed"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Change a guardian’s name or character",
+        "tags": ["Guardians"]
+      },
+      "delete": {
+        "description": "Needs an open change window while the guardians hold the keys, unless they never accepted.",
+        "operationId": "removeGuardian",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No longer a guardian"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take a guardian’s key away",
+        "tags": ["Guardians"]
+      }
+    },
+    "/api/v1/lock/hand-over": {
+      "post": {
+        "description": "Also ends an open change window early.",
+        "operationId": "handOverKeys",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "The guardians hold the keys"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "LOCK_005 — Nothing is blocked yet, or no guardian has accepted",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Hand the keys to the guardians",
+        "tags": ["Lock"]
+      }
+    },
+    "/api/v1/invites/preview": {
+      "post": {
+        "operationId": "previewInvite",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreviewInviteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitePreviewResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_003 — Used or unknown",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "GUARDIAN_004 — Expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "See who an invitation is from, without using it",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/invites/accept": {
+      "post": {
+        "description": "Uses the link up and sets up this browser as the guardian, with a cookie.",
+        "operationId": "acceptInvite",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptInviteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AcceptedInviteResponseDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "GUARDIAN_005 — It is your own lock",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_003 — Used or unknown",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "GUARDIAN_004 — Expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Become a guardian",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/invites/lost": {
+      "post": {
+        "description": "Always answers the same, so it tells nobody whether a guardian left an address.",
+        "operationId": "emailNewLink",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailNewLinkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Sent, if that guardian left an address"
+          }
+        },
+        "summary": "Email a guardian a new link",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/guardian/{guardianId}/manifest.webmanifest": {
+      "get": {
+        "operationId": "getManifest",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebAppManifestDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The manifest that puts a guardian’s page on their Home Screen",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/guardian/{guardianId}/hand-off": {
+      "post": {
+        "operationId": "handOffSession",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandOffSessionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "This app is set up as the guardian"
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not a good code",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Set up the guardian’s Home Screen app with the code it opened with",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/guardian/{guardianId}/push": {
+      "put": {
+        "operationId": "savePush",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePushRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Notifications are on here"
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Send this browser a notification when the owner asks for something",
+        "tags": ["Guardian pages"]
+      },
+      "delete": {
+        "operationId": "forgetPush",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Notifications are off here"
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Stop sending this browser notifications",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/guardian/{guardianId}": {
+      "patch": {
+        "operationId": "updateOwnGuardian",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOwnGuardianRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Changed"
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Change a guardian’s own language or email address",
+        "tags": ["Guardian pages"]
+      },
+      "delete": {
+        "operationId": "resignGuardian",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No longer a guardian"
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "GUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Stop being a guardian",
+        "tags": ["Guardian pages"]
+      },
+      "get": {
+        "operationId": "getGuardianPage",
+        "parameters": [
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardianPageResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "The lock with everything around it, as a guardian sees it",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/requests": {
+      "post": {
+        "description": "To open blocked things for a while, or to change the rules. One request waits at a time.",
+        "operationId": "createRequest",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRequestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_009 — Something is not blocked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_008 — Nothing is locked\n\nREQUEST_002 — One is waiting already",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ask the guardians for a PIN",
+        "tags": ["Requests"]
+      }
+    },
+    "/api/v1/requests/{id}/open": {
+      "post": {
+        "description": "Without a PIN it opens only a request nobody answered for a day. A wrong PIN answers with `attemptsLeft`; at none left, every PIN of the request stops working and a guardian has to give a new one.",
+        "operationId": "openRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenRequestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Open"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "REQUEST_006 — Only a PIN opens it now\n\nREQUEST_004 — Not the PIN\n\nAUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_001 — No such request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_005 — No PIN is good\n\nREQUEST_003 — No longer waiting",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Open with a guardian’s PIN",
+        "tags": ["Requests"]
+      }
+    },
+    "/api/v1/requests/{id}/nudge": {
+      "post": {
+        "description": "At most once every 10 minutes.",
+        "operationId": "nudgeRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Reminded"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_001 — No such request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_003 — No longer waiting",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "REQUEST_007 — Reminded a moment ago",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Remind the guardians",
+        "tags": ["Requests"]
+      }
+    },
+    "/api/v1/requests/{id}/cancel": {
+      "post": {
+        "operationId": "cancelRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "The guardians are no longer asked"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_001 — No such request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_003 — No longer waiting",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take a request back",
+        "tags": ["Requests"]
+      }
+    },
+    "/api/v1/requests/{id}/close": {
+      "post": {
+        "description": "Ends what the request opened. Does nothing when it is over already.",
+        "operationId": "closeRequest",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Locked"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_001 — No such request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Lock again before the time is up",
+        "tags": ["Requests"]
+      }
+    },
+    "/api/v1/guardian/{guardianId}/requests/{requestId}/approve": {
+      "post": {
+        "description": "The PIN is shown this once. Asking again gives a new one and ends the last.",
+        "operationId": "approveRequest",
+        "parameters": [
+          {
+            "name": "requestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GivenPinResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_001 — No such request\n\nGUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_003 — No longer waiting",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Say yes and get the PIN to read out",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/guardian/{guardianId}/requests/{requestId}/decline": {
+      "post": {
+        "description": "The request ends once every guardian has said no.",
+        "operationId": "declineRequest",
+        "parameters": [
+          {
+            "name": "requestId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "guardianId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeclineRequestRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Said no"
+          },
+          "401": {
+            "description": "GUARDIAN_006 — Not set up here",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "REQUEST_001 — No such request\n\nGUARDIAN_001 — No such guardian",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "REQUEST_003 — No longer waiting",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Say no",
+        "tags": ["Guardian pages"]
+      }
+    },
+    "/api/v1/devices": {
+      "post": {
+        "description": "The same `installId` twice is one device, with a new goodbye token.",
+        "operationId": "registerDevice",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisteredDeviceResponseDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Add the iPhone or the Chrome that does the blocking",
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/goodbye": {
+      "post": {
+        "description": "Called by the page the browser opens once the extension is gone.",
+        "operationId": "sayGoodbye",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SayGoodbyeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Noted, whether or not the token was known"
+          }
+        },
+        "summary": "Tell the guardians that the app was uninstalled",
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/{id}/check-in": {
+      "post": {
+        "description": "A device that says nothing for two days is reported to the guardians.",
+        "operationId": "checkInDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckInDeviceRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Noted"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DEVICE_001 — No such device",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Say that the device is there, and whether it can block",
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/devices/{id}": {
+      "delete": {
+        "description": "Needs an open change window while the guardians hold the keys, unless it was uninstalled.",
+        "operationId": "removeDevice",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No longer on the list"
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "DEVICE_001 — No such device",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "LOCK_001 — The rules are locked",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Take a device off the list",
+        "tags": ["Devices"]
+      }
+    },
+    "/api/v1/activity": {
+      "get": {
+        "operationId": "listActivity",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 30,
+              "type": "integer"
+            }
+          },
+          {
+            "name": "before",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActivityPageDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetailsDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "What happened to the lock, newest first",
+        "tags": ["Activity"]
+      }
     }
   },
   "info": {
@@ -2495,6 +4355,1009 @@
           }
         },
         "required": ["status", "checks"]
+      },
+      "CreateBlockRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "x",
+              "instagram",
+              "tiktok",
+              "youtube",
+              "reddit",
+              "facebook",
+              "threads",
+              "snapchat",
+              "twitch",
+              "netflix",
+              "linkedin",
+              "pinterest",
+              "custom"
+            ]
+          },
+          "domains": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["name", "service"]
+      },
+      "CreatedResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": ["id"]
+      },
+      "UpdateBlockRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "domains": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onPhone": {
+            "type": "boolean"
+          }
+        }
+      },
+      "InviteGuardianRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"]
+          },
+          "locale": {
+            "default": "en",
+            "type": "string",
+            "enum": ["en", "es"]
+          }
+        },
+        "required": ["name", "character"]
+      },
+      "InviteLinkResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string",
+            "description": "The link to send. It works once."
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["id", "url", "expiresAt"]
+      },
+      "UpdateGuardianRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"]
+          }
+        }
+      },
+      "PreviewInviteRequest": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 200
+          }
+        },
+        "required": ["token"]
+      },
+      "InvitePreviewResponseDto": {
+        "type": "object",
+        "properties": {
+          "ownerName": {
+            "type": "string",
+            "description": "The first name of whoever asks"
+          },
+          "name": {
+            "type": "string",
+            "description": "What the owner calls the guardian"
+          },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"]
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["ownerName", "name", "character", "expiresAt"]
+      },
+      "AcceptInviteRequest": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 200
+          },
+          "locale": {
+            "type": "string",
+            "enum": ["en", "es"]
+          }
+        },
+        "required": ["token", "locale"]
+      },
+      "AcceptedInviteResponseDto": {
+        "type": "object",
+        "properties": {
+          "guardianId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The guardian this browser is set up as"
+          }
+        },
+        "required": ["guardianId"]
+      },
+      "EmailNewLinkRequest": {
+        "type": "object",
+        "properties": {
+          "guardianId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": ["guardianId"]
+      },
+      "WebAppManifestIconDto": {
+        "type": "object",
+        "properties": {
+          "src": {
+            "type": "string"
+          },
+          "sizes": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "purpose": {
+            "type": "string"
+          }
+        },
+        "required": ["src", "sizes", "type", "purpose"]
+      },
+      "WebAppManifestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "short_name": {
+            "type": "string"
+          },
+          "start_url": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "display": {
+            "type": "string"
+          },
+          "background_color": {
+            "type": "string"
+          },
+          "theme_color": {
+            "type": "string"
+          },
+          "icons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebAppManifestIconDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "short_name",
+          "start_url",
+          "scope",
+          "display",
+          "background_color",
+          "theme_color",
+          "icons"
+        ]
+      },
+      "HandOffSessionRequest": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 400
+          }
+        },
+        "required": ["code"]
+      },
+      "SavePushRequest": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri"
+          },
+          "keys": {
+            "type": "object",
+            "properties": {
+              "p256dh": {
+                "type": "string",
+                "minLength": 20,
+                "maxLength": 200
+              },
+              "auth": {
+                "type": "string",
+                "minLength": 10,
+                "maxLength": 100
+              }
+            },
+            "required": ["p256dh", "auth"]
+          }
+        },
+        "required": ["endpoint", "keys"]
+      },
+      "UpdateOwnGuardianRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": "string",
+            "enum": ["en", "es"]
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+            "nullable": true
+          }
+        }
+      },
+      "CreateRequestRequest": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["open", "change"]
+          },
+          "blockIds": {
+            "default": [],
+            "maxItems": 30,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "minutes": {
+            "default": 15,
+            "type": "number",
+            "enum": [15, 30, 60]
+          },
+          "reason": {
+            "default": "",
+            "type": "string",
+            "maxLength": 280
+          },
+          "source": {
+            "type": "string",
+            "enum": ["iphone", "chrome", "web"]
+          }
+        },
+        "required": ["kind", "source"]
+      },
+      "OpenRequestRequest": {
+        "type": "object",
+        "properties": {
+          "pin": {
+            "type": "string",
+            "pattern": "^\\d{4}$"
+          }
+        }
+      },
+      "GivenPinResponseDto": {
+        "type": "object",
+        "properties": {
+          "pin": {
+            "type": "string",
+            "example": "4821"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["pin", "expiresAt"]
+      },
+      "DeclineRequestRequest": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "default": "",
+            "type": "string",
+            "maxLength": 140
+          }
+        }
+      },
+      "RegisterDeviceRequest": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["iphone", "chrome"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "installId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "protection": {
+            "type": "string",
+            "enum": ["on", "off"]
+          },
+          "version": {
+            "default": "",
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": ["kind", "name", "installId", "protection"]
+      },
+      "RegisteredDeviceResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "goodbyeToken": {
+            "type": "string",
+            "description": "What the page that opens when the app is uninstalled says goodbye with"
+          }
+        },
+        "required": ["id", "goodbyeToken"]
+      },
+      "SayGoodbyeRequest": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 200
+          }
+        },
+        "required": ["token"]
+      },
+      "CheckInDeviceRequest": {
+        "type": "object",
+        "properties": {
+          "protection": {
+            "type": "string",
+            "enum": ["on", "off"]
+          },
+          "version": {
+            "default": "",
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "required": ["protection"]
+      },
+      "ActivityDataDto": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["open", "change"]
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string",
+            "description": "What the person wrote when they asked"
+          },
+          "guardian": {
+            "type": "string",
+            "description": "The name of the guardian it is about"
+          },
+          "message": {
+            "type": "string",
+            "description": "What the guardian wrote when they said no"
+          },
+          "device": {
+            "type": "string",
+            "description": "The name of the device it is about"
+          }
+        }
+      },
+      "ActivityDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "request.created",
+              "request.nudged",
+              "request.approved",
+              "request.declined",
+              "request.opened",
+              "request.opened-alone",
+              "request.closed",
+              "request.cancelled",
+              "lock.on",
+              "lock.off",
+              "block.added",
+              "block.changed",
+              "block.removed",
+              "guardian.invited",
+              "guardian.joined",
+              "guardian.left",
+              "guardian.removed",
+              "device.added",
+              "device.on",
+              "device.off",
+              "device.quiet",
+              "device.gone"
+            ]
+          },
+          "data": {
+            "$ref": "#/components/schemas/ActivityDataDto"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["id", "type", "data", "createdAt"]
+      },
+      "ActivityPageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "Newest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityDto"
+            }
+          },
+          "before": {
+            "type": "string",
+            "nullable": true,
+            "description": "Send it back as `before` for more"
+          }
+        },
+        "required": ["items", "before"]
+      },
+      "LockStateDto": {
+        "type": "object",
+        "properties": {
+          "isOn": {
+            "type": "boolean",
+            "description": "Whether the guardians hold the keys; nothing is blocked before"
+          },
+          "lockedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "changesUntil": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Until when the rules may be loosened with the lock on; null when they may not"
+          }
+        },
+        "required": ["isOn", "lockedAt", "changesUntil"]
+      },
+      "BlockDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "x",
+              "instagram",
+              "tiktok",
+              "youtube",
+              "reddit",
+              "facebook",
+              "threads",
+              "snapchat",
+              "twitch",
+              "netflix",
+              "linkedin",
+              "pinterest",
+              "custom"
+            ]
+          },
+          "domains": {
+            "description": "Each covers its subdomains",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onPhone": {
+            "type": "boolean",
+            "description": "Whether apps were chosen for it on the iPhone"
+          },
+          "openUntil": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Open until then; null while locked"
+          }
+        },
+        "required": ["id", "name", "service", "domains", "onPhone", "openUntil"]
+      },
+      "GuardianBrowserDto": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "example": "Safari on iPhone"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["label", "lastSeenAt"]
+      },
+      "GuardianDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"]
+          },
+          "joinedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Null while they have not accepted"
+          },
+          "inviteExpiresAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Until when the link that is out works"
+          },
+          "reach": {
+            "type": "string",
+            "enum": ["push", "email"],
+            "nullable": true,
+            "description": "How requests reach them"
+          },
+          "browsers": {
+            "description": "Where they are set up",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuardianBrowserDto"
+            }
+          }
+        },
+        "required": ["id", "name", "character", "joinedAt", "inviteExpiresAt", "reach", "browsers"]
+      },
+      "RequestedBlockDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "x",
+              "instagram",
+              "tiktok",
+              "youtube",
+              "reddit",
+              "facebook",
+              "threads",
+              "snapchat",
+              "twitch",
+              "netflix",
+              "linkedin",
+              "pinterest",
+              "custom"
+            ]
+          }
+        },
+        "required": ["id", "name", "service"]
+      },
+      "AnswerDto": {
+        "type": "object",
+        "properties": {
+          "guardianId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "answer": {
+            "type": "string",
+            "enum": ["yes", "no"]
+          },
+          "message": {
+            "type": "string",
+            "description": "What they wrote when they said no; may be empty"
+          },
+          "answeredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pinUntil": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Until when the PIN they gave is good; null when they have none to read out"
+          }
+        },
+        "required": ["guardianId", "answer", "message", "answeredAt", "pinUntil"]
+      },
+      "RequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["open", "change"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["waiting", "opened", "declined", "cancelled"]
+          },
+          "blocks": {
+            "description": "Empty for a change of the rules",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RequestedBlockDto"
+            }
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "reason": {
+            "type": "string",
+            "description": "May be empty"
+          },
+          "source": {
+            "type": "string",
+            "enum": ["iphone", "chrome", "web"]
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "answers": {
+            "description": "One per guardian who answered",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnswerDto"
+            }
+          },
+          "aloneAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "When it opens without a PIN; null once somebody said no, or it is over"
+          },
+          "nextNudgeAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "When the guardians may be reminded; null when they may be now"
+          },
+          "openedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "openedBy": {
+            "type": "string",
+            "enum": ["pin", "wait"],
+            "nullable": true
+          },
+          "openUntil": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "Open until then; null while it is not"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "blocks",
+          "minutes",
+          "reason",
+          "source",
+          "createdAt",
+          "answers",
+          "aloneAt",
+          "nextNudgeAt",
+          "openedAt",
+          "openedBy",
+          "openUntil"
+        ]
+      },
+      "DeviceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["iphone", "chrome"]
+          },
+          "name": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["on", "off", "quiet", "gone"],
+            "description": "`off` cannot block, `quiet` has not been heard of for two days"
+          },
+          "lastSeenAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["id", "kind", "name", "state", "lastSeenAt"]
+      },
+      "LockResponseDto": {
+        "type": "object",
+        "properties": {
+          "now": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The server’s clock, for countdowns that do not trust the device’s"
+          },
+          "lock": {
+            "$ref": "#/components/schemas/LockStateDto"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BlockDto"
+            }
+          },
+          "guardians": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuardianDto"
+            }
+          },
+          "request": {
+            "nullable": true,
+            "description": "The last one made",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RequestDto"
+              }
+            ]
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceDto"
+            }
+          }
+        },
+        "required": ["now", "lock", "blocks", "guardians", "request", "devices"]
+      },
+      "OwnGuardianDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"]
+          },
+          "locale": {
+            "type": "string",
+            "enum": ["en", "es"]
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "hasPush": {
+            "type": "boolean",
+            "description": "Whether this browser gets notifications"
+          }
+        },
+        "required": ["id", "name", "character", "locale", "email", "hasPush"]
+      },
+      "GuardianFaceDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"]
+          }
+        },
+        "required": ["id", "name", "character"]
+      },
+      "GuardianPageResponseDto": {
+        "type": "object",
+        "properties": {
+          "now": {
+            "format": "date-time",
+            "type": "string",
+            "description": "The server’s clock, for countdowns that do not trust the device’s"
+          },
+          "guardian": {
+            "$ref": "#/components/schemas/OwnGuardianDto"
+          },
+          "ownerName": {
+            "type": "string",
+            "description": "The first name of whoever they guard"
+          },
+          "lock": {
+            "$ref": "#/components/schemas/LockStateDto"
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BlockDto"
+            }
+          },
+          "request": {
+            "nullable": true,
+            "description": "The last one made",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RequestDto"
+              }
+            ]
+          },
+          "guardians": {
+            "description": "Everyone who holds a key, them included",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GuardianFaceDto"
+            }
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeviceDto"
+            }
+          },
+          "activity": {
+            "description": "The newest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActivityDto"
+            }
+          },
+          "pushKey": {
+            "type": "string",
+            "nullable": true,
+            "description": "The key a browser subscribes to notifications with; null when they are off"
+          }
+        },
+        "required": [
+          "now",
+          "guardian",
+          "ownerName",
+          "lock",
+          "blocks",
+          "request",
+          "guardians",
+          "devices",
+          "activity",
+          "pushKey"
+        ]
       }
     }
   }

@@ -3,6 +3,7 @@ import { appConfig } from './app.config';
 import { databaseConfig } from './database.config';
 import { emailConfig } from './email.config';
 import { healthConfig } from './health.config';
+import { pushConfig } from './push.config';
 import { redisConfig } from './redis.config';
 import { resendConfig } from './resend.config';
 import { smtpConfig } from './smtp.config';
@@ -22,4 +23,5 @@ export const configs = [
   adminConfig,
   smtpConfig,
   resendConfig,
+  pushConfig,
 ];

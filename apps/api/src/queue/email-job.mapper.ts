@@ -1,6 +1,6 @@
 import type {
   EmailVerificationEmailParams,
-  InvitationEmailParams,
+  GuardianNoteEmailParams,
   PasswordResetEmailParams,
   WelcomeEmailParams,
 } from '@dopaminita/backend-email';
@@ -70,41 +70,31 @@ export class EmailJobMapper {
     };
   }
 
-  toInvitation(input: unknown, t: LocalizedFormatter): InvitationEmailParams {
+  toGuardianNote(input: unknown, t: LocalizedFormatter): GuardianNoteEmailParams {
     const data = this.record(input);
-    const organizationName = this.required(data, 'organizationName');
-    const inviterName = this.required(data, 'inviterName');
-    const role = this.required(data, 'role');
-    const vars = { organizationName, inviterName };
-    const localizedRole = t.optional(`emails.invitation.roles.${role}`) ?? role;
-
+    const title = this.required(data, 'title');
     return {
-      ...this.frame(t, 'invitation', vars),
-      heroLabel: t.t('emails.invitation.hero'),
-      heading: t.t('emails.invitation.heading', vars),
-      body: t.t('emails.invitation.body'),
-      inviterInitials: this.initials(inviterName),
-      inviterLine: t.t('emails.invitation.inviterLine', vars),
-      roleLine: t.t('emails.invitation.roleLine', { role: localizedRole }),
-      benefitsTitle: t.t('emails.invitation.benefitsTitle'),
-      benefits: [
-        t.t('emails.invitation.benefitWorkspace'),
-        t.t('emails.invitation.benefitCollaboration'),
-        t.t('emails.invitation.benefitAccount'),
-      ],
-      actionLabel: t.t('emails.invitation.action'),
+      locale: t.locale,
+      subject: title,
+      preview: this.required(data, 'body'),
+      brandName: t.t('emails.common.brandName'),
+      footer: t.t('emails.guardianNote.footer'),
+      heading: title,
+      body: this.required(data, 'body'),
+      actionLabel: this.required(data, 'action'),
       url: this.required(data, 'url'),
-      expiryText: t.t('emails.invitation.helper', vars),
+      helperText: t.t('emails.guardianNote.helper'),
       fallbackLabel: t.t('emails.common.pasteLink'),
-      ignoreText: t.t('emails.invitation.ignore'),
+      closingText: t.t('emails.guardianNote.closing'),
     };
   }
 
-  private frame(
-    t: LocalizedFormatter,
-    template: 'welcome' | 'invitation',
-    vars: Record<string, string> = {},
-  ) {
+  /** The language a job asks for itself, when its recipient has no account to ask. */
+  toLocale(input: unknown): string | null {
+    return this.optional(this.record(input), 'locale');
+  }
+
+  private frame(t: LocalizedFormatter, template: 'welcome', vars: Record<string, string> = {}) {
     return {
       locale: t.locale,
       subject: t.t(`emails.${template}.subject`, vars),
@@ -122,15 +112,6 @@ export class EmailJobMapper {
       brandName: t.t('emails.common.brandName'),
       footer: `${t.t('emails.common.footer')}\n${t.t(`emails.${template}.footerNote`)}`,
     };
-  }
-
-  private initials(name: string): string {
-    return name
-      .trim()
-      .split(/\s+/)
-      .slice(0, 2)
-      .map((part) => part.charAt(0).toUpperCase())
-      .join('');
   }
 
   private record(input: unknown): Record<string, unknown> {

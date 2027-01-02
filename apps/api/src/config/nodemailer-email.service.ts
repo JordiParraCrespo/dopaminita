@@ -1,10 +1,10 @@
 import {
   EmailService,
   type EmailVerificationEmailParams,
-  type InvitationEmailParams,
+  type GuardianNoteEmailParams,
   type PasswordResetEmailParams,
   renderEmailVerificationEmail,
-  renderInvitationEmail,
+  renderGuardianNoteEmail,
   renderPasswordResetEmail,
   renderWelcomeEmail,
   type WelcomeEmailParams,
@@ -64,8 +64,8 @@ export class NodemailerEmailService extends EmailService {
     });
   }
 
-  async sendInvitation(to: string, params: InvitationEmailParams): Promise<void> {
-    const html = await renderInvitationEmail(params);
+  async sendGuardianNote(to: string, params: GuardianNoteEmailParams): Promise<void> {
+    const html = await renderGuardianNoteEmail(params);
     await this.transporter.sendMail({
       from: this.configService.get('email.from'),
       to,

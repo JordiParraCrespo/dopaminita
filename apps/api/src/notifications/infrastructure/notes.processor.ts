@@ -1,0 +1,61 @@
+import { I18nService } from '@dopaminita/backend-i18n';
+import { QUEUE_NAMES } from '@dopaminita/shared';
+import { Processor, WorkerHost } from '@nestjs/bullmq';
+import { Inject } from '@nestjs/common';
+import type { Job } from 'bullmq';
+import type { GuardianRepositoryPort } from '../../guardians/database/guardian.repository.port';
+import type { GuardianDeviceRepositoryPort } from '../../guardians/database/guardian-device.repository.port';
+import type { PushTarget } from '../../guardians/domain/guardian-device.types';
+import {
+  GUARDIAN_DEVICE_REPOSITORY,
+  GUARDIAN_MAIL,
+  GUARDIAN_REPOSITORY,
+} from '../../guardians/guardians.di-tokens';
+import type { GuardianMailPort } from '../../guardians/infrastructure/guardian-mail.port';
+import type { PushOutcome, PushSenderPort } from '../application/push-sender.port';
+import type { Note } from '../domain/note.types';
+import { PUSH_SENDER } from '../notifications.di-tokens';
+import type { NoteJob } from './note-queue.adapter';
+
+/**
+ * Delivers a note to every browser of a guardian that allows notifications,
+ * and by email when none does. It tries again only while no browser took it,
+ * so a slow phone never makes the laptop ring twice.
+ */
+@Processor(QUEUE_NAMES.NOTES, { concurrency: 10 })
+export class NotesProcessor extends WorkerHost {
+  constructor(
+    @Inject(PUSH_SENDER) private readonly push: PushSenderPort,
+    @Inject(GUARDIAN_DEVICE_REPOSITORY) private readonly devices: GuardianDeviceRepositoryPort,
+    @Inject(GUARDIAN_REPOSITORY) private readonly guardians: GuardianRepositoryPort,
+    @Inject(GUARDIAN_MAIL) private readonly mail: GuardianMailPort,
+    private readonly i18n: I18nService,
+  ) {
+    super();
+  }
+
+  async process(job: Job<NoteJob>): Promise<void> {
+    const { guardianId, note } = job.data;
+    const targets = await this.devices.findPushTargets(guardianId);
+    const outcomes = await Promise.all(targets.map((target) => this.deliver(target, note)));
+    if (outcomes.includes('sent')) return;
+    const isLastTry = job.attemptsMade + 1 >= (job.opts.attempts ?? 1);
+    if (outcomes.includes('failed') && !isLastTry) throw new Error('No browser took the note');
+    await this.write(guardianId, note);
+  }
+
+  private async deliver(target: PushTarget, note: Note): Promise<PushOutcome> {
+    const outcome = await this.push.send(target, note);
+    if (outcome === 'gone') await this.devices.forgetPush(target.deviceId);
+    return outcome;
+  }
+
+  private async write(guardianId: string, { title, body, url }: Note): Promise<void> {
+    const found = await this.guardians.findOne(guardianId);
+    if (found.isNone()) return;
+    const { email, locale } = found.unwrap();
+    if (!email) return;
+    const action = this.i18n.for(locale).t('guardian.notes.action');
+    await this.mail.send({ to: email, locale, title, body, action, url });
+  }
+}

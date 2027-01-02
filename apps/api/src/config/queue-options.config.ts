@@ -19,3 +19,15 @@ export const EMAIL_JOB_OPTIONS = {
   removeOnComplete: { age: 60 * 60, count: 1_000 },
   removeOnFail: { age: 7 * 24 * 60 * 60 },
 } as const satisfies DefaultJobOptions;
+
+/**
+ * The options every note to a guardian is queued with. Someone is waiting for
+ * the answer, so the five attempts fit in about a minute; after that an email
+ * is the better bet. A job is kept an hour so that its id still stops a copy.
+ */
+export const NOTE_JOB_OPTIONS = {
+  attempts: 5,
+  backoff: { type: 'exponential', delay: 4_000 },
+  removeOnComplete: { age: 60 * 60, count: 1_000 },
+  removeOnFail: { age: 24 * 60 * 60 },
+} as const satisfies DefaultJobOptions;

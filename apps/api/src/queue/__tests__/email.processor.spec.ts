@@ -14,7 +14,7 @@ function setup() {
     sendPasswordReset: vi.fn(),
     sendEmailVerification: vi.fn(),
     sendWelcome: vi.fn(),
-    sendInvitation: vi.fn(),
+    sendGuardianNote: vi.fn(),
   };
   const locales = {
     resolveForRecipient: vi.fn().mockResolvedValue({ locale: 'es', timeZone: 'UTC' }),
@@ -52,26 +52,27 @@ describe('EmailProcessor', () => {
     );
   });
 
-  it('resolves an invitation by its address, since the invitee may have no account', async () => {
+  it('writes to a guardian in the language of the job, since they have no account', async () => {
     const { email, locales, processor } = setup();
 
     await processor.process({
       id: 'job-2',
-      name: 'invitation',
+      name: 'guardian-note',
       data: {
-        to: 'new@example.com',
-        organizationName: 'Acme',
-        inviterName: 'Adri',
-        role: 'member',
-        url: 'https://example.com/invite',
+        to: 'mum@example.com',
+        locale: 'es',
+        title: 'Jordi quiere abrir X',
+        body: 'Durante 30 minutos.',
+        action: 'Responder',
+        url: 'https://example.com/g/1',
       },
     } as Job);
 
-    expect(locales.resolveForEmailRecipient).toHaveBeenCalledWith('new@example.com');
+    expect(locales.resolveForEmailRecipient).not.toHaveBeenCalled();
     expect(locales.resolveForRecipient).not.toHaveBeenCalled();
-    expect(email.sendInvitation).toHaveBeenCalledWith(
-      'new@example.com',
-      expect.objectContaining({ locale: 'en', subject: "You're invited to Acme" }),
+    expect(email.sendGuardianNote).toHaveBeenCalledWith(
+      'mum@example.com',
+      expect.objectContaining({ locale: 'es', subject: 'Jordi quiere abrir X' }),
     );
   });
 

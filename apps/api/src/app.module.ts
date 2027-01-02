@@ -22,6 +22,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
+import { ActivityModule } from './activity/activity.module';
 import { AuthModule } from './auth/auth.module';
 import { ScopesGuard } from './auth/guards/scopes.guard';
 import { withAuthClientIp } from './auth/infrastructure/auth-client-ip.util';
@@ -35,10 +36,16 @@ import { resolveLogFile } from './config/app.config';
 import { emailDrivers } from './config/email.config';
 import { storageDrivers } from './config/storage.config';
 import { TypeOrmQueryLogger } from './config/typeorm-query.logger';
+import { DevicesModule } from './devices/devices.module';
+import { GuardiansModule } from './guardians/guardians.module';
 import { HealthModule } from './health/health.module';
+import { HomeModule } from './home/home.module';
+import { LocksModule } from './locks/locks.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { OutboxModule } from './outbox/outbox.module';
 import { ProfileModule } from './profile/profile.module';
 import { QueueModule } from './queue/queue.module';
+import { RequestsModule } from './requests/requests.module';
 import { RolesModule } from './roles/roles.module';
 import { CredentialThrottlerGuard } from './throttling/guards/credential-throttler.guard';
 import { RedisThrottlerStorage } from './throttling/infrastructure/redis-throttler.adapter';
@@ -186,6 +193,13 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     RolesModule,
     HealthModule,
     QueueModule,
+    LocksModule,
+    GuardiansModule,
+    RequestsModule,
+    DevicesModule,
+    ActivityModule,
+    NotificationsModule,
+    HomeModule,
   ],
   providers: [
     // Keyed on the calling credential, not the source IP — see the guard.
