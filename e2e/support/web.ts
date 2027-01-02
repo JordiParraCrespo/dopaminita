@@ -19,7 +19,7 @@ export async function loginThroughUi(page: Page, email: string, password: string
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
 
-/** Signs in through the real form and waits for the chat. */
+/** Signs in through the real form and waits for the home page. */
 export async function signInAs(
   page: Page,
   user: { email: string; password: string },

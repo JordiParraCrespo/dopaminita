@@ -12,7 +12,7 @@ import { defineConfig, devices } from '@playwright/test';
  * `pnpm docker:up`. Whatever of the three apps is not running is started from
  * its build; one that is, `pnpm dev` included, is used as it is.
  *
- * The extension has its own suite, in `apps/extension/e2e`, because it needs a
+ * The extension has its own suite, in `apps/extension/playwright`, because it needs a
  * Chrome with the extension in it.
  */
 export const API_URL = process.env.API_URL ?? 'http://localhost:3001';
@@ -48,7 +48,7 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   // The rate-limit test deliberately trips the per-IP throttle, which would
   // then refuse every other test sharing that IP. Run it on its own with
-  // `pnpm test:ratelimit`.
+  // `pnpm --filter @dopaminita/e2e e2e:ratelimit`.
   grepInvert: process.env.RUN_RATE_LIMIT ? undefined : /@ratelimit/,
   use: {
     trace: 'retain-on-failure',

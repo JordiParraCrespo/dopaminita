@@ -19,7 +19,7 @@ async function chooseANewPassword(page: Page) {
   await page.getByRole('button', { name: 'Reset password' }).click();
 }
 
-test('somebody new signs up and lands in the chat', async ({ page }) => {
+test('somebody new signs up and lands on the home page', async ({ page }) => {
   const user = newUser('uireg');
   await registerThroughUi(page, user);
 

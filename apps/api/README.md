@@ -9,7 +9,7 @@ from which `@dopaminita/api-client` is generated.
 
 ```bash
 pnpm docker:dev                       # Postgres + Redis
-pnpm --filter @dopaminita/api dev          # http://localhost:3001, Swagger at /docs
+pnpm --filter @dopaminita/api dev          # http://localhost:3001, Swagger at /api/docs
 pnpm --filter @dopaminita/api test
 pnpm --filter @dopaminita/api test:integration
 pnpm --filter @dopaminita/api arch         # dependency-cruiser boundaries

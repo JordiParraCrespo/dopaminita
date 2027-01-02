@@ -9,7 +9,7 @@ account, so they run side by side and leave nothing to put back.
 | `web` | `apps/web` in Chrome: the owner in one window, and every guardian on a phone of their own |
 | `landing` | `apps/landing`, with scripts and without |
 
-The extension is tested in `apps/extension/e2e`, because it needs a Chrome with
+The extension is tested in `apps/extension/playwright`, because it needs a Chrome with
 the extension in it. The iPhone app is walked through in `apps/ios/UITests`.
 
 ## Running it

@@ -88,7 +88,7 @@ stops being used, delete it from every language in the same change.
 ## Every product surface gets an end-to-end spec
 
 A screen wired to the API has a spec in `e2e/tests/web/`, or in
-`apps/extension/e2e/`. See [`e2e/README.md`](../../e2e/README.md).
+`apps/extension/playwright/`. See [`e2e/README.md`](../../e2e/README.md).
 
 ## Dead code
 

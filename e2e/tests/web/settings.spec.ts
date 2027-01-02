@@ -99,10 +99,12 @@ test('two-step sign-in asks for a code, and a backup code works once', async ({
   const secret = ((await dialog.locator('code').first().textContent()) ?? '').replaceAll(/\s/g, '');
   await dialog.getByLabel('Code from your app').fill(totpCode(secret));
   await dialog.getByRole('button', { name: 'Turn on' }).click();
-  const [backup] = await dialog
-    .getByRole('list', { name: 'Backup codes' })
-    .getByRole('listitem')
-    .allInnerTexts();
+  const backup =
+    (await dialog
+      .getByRole('list', { name: 'Backup codes' })
+      .getByRole('listitem')
+      .first()
+      .textContent()) ?? '';
   await dialog.getByRole('button', { name: 'Done' }).click();
   await expect(page.getByRole('switch', { name: 'Two-step sign-in' })).toBeChecked();
 
