@@ -6,7 +6,7 @@ account, so they run side by side and leave nothing to put back.
 | Project | What it drives |
 | --- | --- |
 | `api` | Signing up, in and out, resets, verification, two steps, sessions and permissions, with requests only |
-| `web` | `apps/web` in Chrome: the owner in one window, and every guardian on a phone of their own |
+| `web` | `apps/web`: the owner in one window, and every guardian on a phone of their own |
 | `landing` | `apps/landing`, with scripts and without |
 
 The extension is tested in `apps/extension/playwright`, because it needs a Chrome with
@@ -32,6 +32,14 @@ pnpm --filter @dopaminita/api start > /tmp/api.log 2>&1
 
 `API_URL`, `WEB_URL`, `LANDING_URL` and `API_LOG` point it elsewhere, and
 `CHROME_PATH` names a Chrome when Playwright's own is not installed.
+
+Chrome is what it runs in. `E2E_BROWSER=webkit` is Safari's engine, which every
+browser on an iPhone has, and a guardian opens the link on the phone they have:
+
+```bash
+pnpm --filter @dopaminita/e2e exec playwright install webkit
+E2E_BROWSER=webkit pnpm test:e2e --project=web --project=landing
+```
 
 ## What to know
 

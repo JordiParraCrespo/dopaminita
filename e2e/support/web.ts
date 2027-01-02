@@ -36,8 +36,9 @@ export async function provisionedUser(prefix = 'user') {
 
 /** Somebody else's phone: its own cookies, its own storage, and a small screen. */
 export async function phone(browser: Browser, options: { locale?: string } = {}): Promise<Page> {
-  const { defaultBrowserType: _, ...pixel } = devices['Pixel 7'];
-  const context = await browser.newContext({ ...pixel, ...options });
+  const model = browser.browserType().name() === 'webkit' ? 'iPhone 15' : 'Pixel 7';
+  const { defaultBrowserType: _, ...device } = devices[model];
+  const context = await browser.newContext({ ...device, ...options });
   return context.newPage();
 }
 

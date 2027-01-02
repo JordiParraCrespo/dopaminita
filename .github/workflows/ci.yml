@@ -85,9 +85,16 @@ jobs:
       - run: pnpm --filter @dopaminita/extension e2e
 
   product:
-    name: The product in Chrome
+    name: The product in ${{ matrix.browser }}
     runs-on: ubuntu-latest
     needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { browser: Chrome, engine: chromium }
+          # A guardian opens the link on whatever phone they have.
+          - { browser: Safari, engine: webkit, only: --project=web --project=landing }
     steps:
       - *checkout
       - *pnpm
@@ -96,12 +103,14 @@ jobs:
       - run: cp .env.example .env
       - run: pnpm docker:dev
       - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
-      - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
+      - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps ${{ matrix.engine }}
+      - run: pnpm test:e2e ${{ matrix.only }}
+        env:
+          E2E_BROWSER: ${{ matrix.engine }}
       - if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: what-went-wrong
+          name: what-went-wrong-${{ matrix.engine }}
           path: |
             e2e/playwright-report
             e2e/test-results

@@ -4,9 +4,12 @@ import { defineConfig, devices } from '@playwright/test';
  * The product from the outside, in three projects:
  *   - `api` drives the sign-in endpoints and the REST routes behind them with
  *     `request` only, so it needs no browser.
- *   - `web` drives `apps/web` in Chromium: the owner in one window and the
- *     guardians, on their phones, in others.
+ *   - `web` drives `apps/web`: the owner in one window and the guardians, on
+ *     their phones, in others.
  *   - `landing` drives the page that tells people about it.
+ *
+ * The browser is Chromium. `E2E_BROWSER=webkit` is the engine of Safari, and of
+ * every browser on an iPhone: a guardian's phone may well be one.
  *
  * They need what `pnpm build` leaves, and the Postgres and Redis of
  * `pnpm docker:dev`. Whatever of the three apps is not running is started from
@@ -28,6 +31,10 @@ export const API_LOG = process.env.API_LOG ?? '/tmp/api.log';
 
 // Playwright's own Chromium unless this names another one.
 const launchOptions = { executablePath: process.env.CHROME_PATH || undefined };
+const browser =
+  process.env.E2E_BROWSER === 'webkit'
+    ? devices['Desktop Safari']
+    : { ...devices['Desktop Chrome'], launchOptions };
 
 export default defineConfig({
   testDir: './tests',
@@ -85,12 +92,12 @@ export default defineConfig({
     {
       name: 'web',
       testDir: './tests/web',
-      use: { ...devices['Desktop Chrome'], baseURL: WEB_URL, launchOptions },
+      use: { ...browser, baseURL: WEB_URL },
     },
     {
       name: 'landing',
       testDir: './tests/landing',
-      use: { ...devices['Desktop Chrome'], baseURL: LANDING_URL, launchOptions },
+      use: { ...browser, baseURL: LANDING_URL },
     },
   ],
 });
