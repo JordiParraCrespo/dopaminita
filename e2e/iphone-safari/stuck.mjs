@@ -48,6 +48,29 @@ async function walk(id, how, file, count) {
   else await say('/done');
 }
 
+/**
+ * How often a file is fetched that is asked for ahead, and then imported by
+ * another while it is still on its way: `max-age` or asked about every time.
+ */
+const KEPT = { kept: 'public, max-age=31536000, immutable', asked: 'no-cache' };
+const pairs = Object.keys(PRELOADS).flatMap((ahead) =>
+  Object.keys(KEPT).map((kept) => ({ ahead, kept })),
+);
+const fetched = pairs.map(() => 0);
+
+/** Runs in the page, once for each pair, and goes on to what is lost. */
+async function twice(at, ahead, count) {
+  const file = `/slow/${at}.js`;
+  const add = (tag, more) => document.head.append(Object.assign(document.createElement(tag), more));
+  if (ahead === 'an import') import(file).catch(() => {});
+  if (ahead === 'a script') add('script', { type: 'module', crossOrigin: '', src: file });
+  if (ahead.endsWith('preload'))
+    add('link', { rel: ahead, as: 'script', crossOrigin: '', href: file });
+  await import(`/chunk/${at}.js`);
+  await new Promise((done) => setTimeout(done, 600));
+  location.href = at + 1 < count ? `/twice/${at + 1}` : '/scene/0';
+}
+
 createServer((request, response) => {
   const [, what, which, value] = new URL(request.url, 'http://localhost').pathname.split('/');
   const id = Number.parseInt(which ?? '0', 10);
@@ -55,6 +78,28 @@ createServer((request, response) => {
   const now = state[id];
   const send = (body, type = 'text/plain') =>
     response.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }).end(body);
+  if (what === 'twice') {
+    const { ahead } = pairs[id];
+    return send(
+      `<!doctype html><title>twice ${id}</title><body><script>(${twice})(${id}, ${JSON.stringify(ahead)}, ${pairs.length})</script>`,
+      'text/html',
+    );
+  }
+  if (what === 'chunk')
+    return setTimeout(
+      () => send(`import '/slow/${id}.js'; export default 1;`, 'text/javascript'),
+      80,
+    );
+  if (what === 'slow') {
+    fetched[id]++;
+    response.setHeader('cache-control', KEPT[pairs[id].kept]);
+    response.setHeader('etag', '"1"');
+    if (request.headers['if-none-match']) return response.writeHead(304).end();
+    return setTimeout(
+      () => response.writeHead(200, { 'content-type': 'text/javascript' }).end('export default 1;'),
+      400,
+    );
+  }
   if (what === 'file') {
     now.asked[now.isBack ? now.phase : 0]++;
     if (!now.isBack && scene.loss === 'cut') return request.socket.destroy();
@@ -81,6 +126,8 @@ createServer((request, response) => {
   }
   if (what === 'done') {
     console.log(`STUCK ${request.headers['user-agent']}`);
+    for (const [at, { ahead, kept }] of pairs.entries())
+      console.log(`STUCK fetched ${fetched[at]}x | ${ahead.padEnd(13)} | ${kept}`);
     for (const [at, { preload, how, loss }] of scenes.entries()) {
       const { said, asked } = state[at];
       console.log(
@@ -90,7 +137,8 @@ createServer((request, response) => {
     send('ok');
     return setTimeout(() => process.exit(0), 500);
   }
-  if (what === 'scene' || what === '') {
+  if (what === '') return response.writeHead(302, { location: '/twice/0' }).end();
+  if (what === 'scene') {
     const file = `/file/${id}.js`;
     return send(
       `<!doctype html><title>${id}</title>${PRELOADS[scene.preload].replace('FILE', file)}<body>${id}<script>(${walk})(${id}, ${JSON.stringify(scene.how)}, ${JSON.stringify(file)}, ${scenes.length})</script>`,
