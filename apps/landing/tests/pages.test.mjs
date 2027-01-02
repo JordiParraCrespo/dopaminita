@@ -172,7 +172,7 @@ test('the page waits for nothing heavy: what moves comes later', () => {
   for (const page of HOMES) {
     const html = read(page);
     const eager = all(html, /(<img[^>]*>)/g).filter((tag) => !tag.includes('loading="lazy"'));
-    assert.equal(eager.length, 1, 'only the beach at the top is asked for at once');
+    assert.equal(eager.length, 1, 'only the sunset at the top is asked for at once');
     assert.match(eager[0], /fetchpriority="high"/);
   }
 });

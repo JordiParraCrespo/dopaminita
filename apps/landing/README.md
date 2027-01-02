@@ -24,8 +24,9 @@ served), `FRONTEND_URL` (where its buttons lead), and `VITE_IPHONE_APP_URL` and
 | `src/lib/jsonld` | What a search reads about the page |
 | `src/pages/*.ts` | `robots.txt`, `llms.txt` and the manifest |
 | `src/lib/demo.ts` | The chat where you ask for a PIN and type it |
-| `src/assets/shots` | Pictures of the apps, by language |
-| `src/assets/drawings` | The beach and the people on it, written by `studio/draw.mjs` |
+| `src/assets/shots` | Pictures of the apps, by theme and language |
+| `src/assets/drawings` | The people, written by `studio/draw.mjs` |
 | `public/og-*.jpg` | What a chat shows when somebody shares the link |
 
-The words are in `packages/translations/{en,es}/landing.json`.
+The words are in `packages/translations/{en,es}/landing.json`, and the plushes
+in `packages/mascots`.

@@ -1,7 +1,8 @@
 ---
-import beach from '@/assets/drawings/beach-night.svg';
-import people from '@/assets/drawings/people-behind-night.svg';
-import phone from '@/assets/drawings/phone-resting-night.svg';
+import friend from '@/assets/drawings/friend-face.svg';
+import gran from '@/assets/drawings/gran-face.svg';
+import mum from '@/assets/drawings/mum-pleased-face.svg';
+import partner from '@/assets/drawings/partner-face.svg';
 import Drawing from '@/components/image/Drawing.astro';
 import ButtonLink from '@/components/ui/ButtonLink.astro';
 import { links } from '@/config/links';
@@ -10,16 +11,21 @@ import { wordsOf } from '@/i18n';
 const { copy } = wordsOf(Astro.currentLocale);
 ---
 
-<!-- The same beach, at the end of the day. -->
-<section class="relative isolate flex min-h-[46rem] flex-col overflow-clip bg-night text-white lg:min-h-[52rem]">
-  <Drawing src={beach} class="absolute inset-0 -z-10 size-full object-cover object-[42%_100%] sm:object-bottom" />
-  <div class="wide pt-20 sm:pt-28">
-    <h2 class="loud max-w-5xl text-poster">{copy.closing.title}</h2>
-    <p class="mt-5 text-2xl font-semibold">{copy.closing.body}</p>
-    <ButtonLink href={links.start} variant="sand" class="mt-7">{copy.nav.start}</ButtonLink>
+<section class="relative isolate overflow-x-clip px-5 pt-16 pb-24 text-center sm:pt-24 sm:pb-36">
+  <div class="reveal relative flex justify-center -space-x-5 sm:-space-x-7">
+    <span aria-hidden="true" class="glow absolute -inset-x-[4%] -inset-y-[70%] -z-10 opacity-70"></span>
+    {
+      [gran, mum, friend, partner].map((face) => (
+        <Drawing
+          src={face}
+          class="size-[max(5.5rem,min(25vw,10rem))] rounded-full border-4 border-surface-canvas"
+        />
+      ))
+    }
   </div>
-  <div class="mt-auto flex items-end justify-between gap-6 pt-12 max-sm:justify-center lg:px-[3vw]">
-    <Drawing src={people} class="h-auto w-[118vw] max-w-none shrink-0 sm:w-[62vw] lg:w-[50vw] lg:max-w-4xl" />
-    <Drawing src={phone} class="h-auto w-[19vw] max-w-64 max-sm:hidden" />
-  </div>
+  <h2 class="reveal mx-auto mt-10 max-w-4xl text-loud font-bold tracking-[-0.045em] text-balance">
+    {copy.closing.title}
+  </h2>
+  <p class="reveal mt-6 text-xl text-ink-600 sm:text-2xl">{copy.closing.body}</p>
+  <ButtonLink href={links.start} size="lg" class="mt-9">{copy.nav.start}</ButtonLink>
 </section>

@@ -20,7 +20,6 @@
     "@dopaminita/design-system-web": "workspace:^",
     "@dopaminita/mascots": "workspace:^",
     "@dopaminita/translations": "workspace:^",
-    "@fontsource-variable/mona-sans": "^6.0.2",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "7.5.8",
     "react": "19.3.1",

@@ -9,7 +9,7 @@ export const siteConfig = {
   ogLocale: { en: 'en_US', es: 'es_ES' },
   ogImage: { en: '/og-en.jpg', es: '/og-es.jpg' },
   icon: '/icon-192.png',
-  themeColor: '#58b9ff',
+  themeColor: { light: '#ffffff', dark: '#181819' },
 } as const;
 
 export type Locale = (typeof siteConfig.locales)[number];

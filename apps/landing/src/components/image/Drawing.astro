@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-interface Props extends Pick<HTMLAttributes<'img'>, 'class' | 'style'> {
+interface Props extends Pick<HTMLAttributes<'img'>, 'class'> {
   /** One of `assets/drawings`, which `studio/draw.mjs` makes. */
   src: { src: string; width: number; height: number };
   /** Empty for what only decorates. */
@@ -10,7 +10,7 @@ interface Props extends Pick<HTMLAttributes<'img'>, 'class' | 'style'> {
   isFirst?: boolean;
 }
 
-const { src, alt = '', isFirst = false, ...rest } = Astro.props;
+const { src, alt = '', isFirst = false, class: className } = Astro.props;
 ---
 
 <img
@@ -22,5 +22,5 @@ const { src, alt = '', isFirst = false, ...rest } = Astro.props;
   fetchpriority={isFirst ? 'high' : undefined}
   decoding="async"
   draggable="false"
-  {...rest}
+  class={className}
 />

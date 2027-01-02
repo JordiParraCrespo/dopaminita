@@ -1,18 +1,33 @@
 ---
+import { bubbleVariants } from '@dopaminita/design-system-web/bubble';
+import { cn } from '@dopaminita/design-system-web/utils';
+import no from '@dopaminita/mascots/assets/dopaminita/no.webp';
+import noStill from '@dopaminita/mascots/assets/dopaminita/no-still.webp';
+import Plush from '@/components/image/Plush.astro';
+import Heading from '@/components/ui/Heading.astro';
 import { wordsOf } from '@/i18n';
 
-const { tricks } = wordsOf(Astro.currentLocale).copy;
+const { copy } = wordsOf(Astro.currentLocale);
+const loud = 'px-6 py-4 text-xl sm:text-2xl';
 ---
 
-<section id="tricks" class="bg-sea py-20 text-white sm:py-28">
-  <div class="wide">
-    <h2 class="loud max-w-5xl text-title">{tricks.title}</h2>
-    <dl class="mt-12 sm:mt-16">
+<section id="tricks" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+  <div class="grid gap-x-12 lg:grid-cols-[21rem_1fr]">
+    <div class="lg:sticky lg:top-28 lg:self-start">
+      <Heading title={copy.tricks.title} class="reveal max-lg:text-center" />
+      <div class="relative mx-auto mt-8 w-28 lg:mx-0 lg:w-32">
+        <span aria-hidden="true" class="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-surface-stage"></span>
+        <div class="stand relative aspect-[1/1.12]">
+          <Plush clip={no} still={noStill} class="absolute bottom-[1%] left-1/2 w-[112%] max-w-none -translate-x-1/2" />
+        </div>
+      </div>
+    </div>
+    <dl class="mt-12 flex flex-col gap-3 lg:mt-4">
       {
-        Object.values(tricks.items).map(({ me, her }) => (
-          <div class="grid gap-x-10 gap-y-2 border-t-2 border-white py-6 md:grid-cols-2 md:items-baseline sm:py-8">
-            <dt class="loud text-said">{me}</dt>
-            <dd class="max-w-lg text-xl leading-snug font-medium text-pretty">{her}</dd>
+        Object.values(copy.tricks.items).map(({ me, her }) => (
+          <div class="flex flex-col gap-3">
+            <dt class={cn(bubbleVariants({ side: 'me' }), loud, 'reveal')}>{me}</dt>
+            <dd class={cn(bubbleVariants({ side: 'them' }), loud, 'reveal')}>{her}</dd>
           </div>
         ))
       }

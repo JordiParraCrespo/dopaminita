@@ -3,10 +3,12 @@ import { wordsOf } from '@/i18n';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { landingSchemas } from '@/lib/jsonld';
 import Closing from './Closing.astro';
+import GuardianPage from './GuardianPage.astro';
 import Hero from './Hero.astro';
 import How from './How.astro';
 import People from './People.astro';
 import Places from './Places.astro';
+import Privacy from './Privacy.astro';
 import Questions from './Questions.astro';
 import Tricks from './Tricks.astro';
 import Try from './Try.astro';
@@ -19,8 +21,10 @@ const { language } = wordsOf(Astro.currentLocale);
   <People />
   <Try />
   <How />
+  <GuardianPage />
   <Places />
   <Tricks />
+  <Privacy />
   <Questions />
   <Closing />
 </BaseLayout>

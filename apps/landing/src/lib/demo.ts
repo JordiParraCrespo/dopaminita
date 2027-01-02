@@ -29,6 +29,9 @@ export function play(demo: HTMLElement) {
   };
   const turn = (state: string) => {
     demo.dataset.state = state;
+    for (const part of demo.querySelectorAll<HTMLElement>('[data-mood]')) {
+      part.classList.toggle('hidden', part.dataset.mood !== state);
+    }
   };
   const write = (digits: string) => {
     pin.value = digits;
@@ -42,7 +45,8 @@ export function play(demo: HTMLElement) {
     const mine = ++run;
     const steps: [number, () => void][] = [
       [0, () => turn('waiting')],
-      [300, () => say('request')],
+      [0, () => say('asleep')],
+      [500, () => say('request')],
       [700, () => say('reason')],
       [900, () => say('typing')],
       [1900, () => unsay('typing')],

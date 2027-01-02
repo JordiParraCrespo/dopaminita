@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Dopaminita: want Instagram? Ask your mum",
-    "description": "Dopaminita blocks the apps that eat your day, on your iPhone and in Chrome. To open one, you ask somebody you trust for the PIN."
+    "title": "Dopaminita: stop wasting your time on social media",
+    "description": "Dopaminita locks the apps that waste your time, on your iPhone and in Chrome. Your friends and family hold the key, and help you stay away."
   },
   "nav": {
     "label": "Sections of this page",
@@ -13,59 +13,57 @@
     "questions": "Questions",
     "signIn": "Sign in",
     "start": "Get started",
-    "language": "Language"
+    "language": "Language",
+    "theme": "Dark theme"
   },
   "hero": {
-    "title": {
-      "want": "Want Instagram?",
-      "ask": "Ask",
-      "mum": "your mum.",
-      "others": {
-        "gran": "your gran.",
-        "partner": "your girlfriend.",
-        "friend": "your best friend."
-      }
-    },
-    "body": "Dopaminita blocks the apps that eat your day. Only somebody you trust can open them, with a PIN you never get to keep.",
-    "try": "Try it with mum",
-    "alt": "Five people sitting on a beach with their arms around each other, looking at the sea"
+    "title": "Stop wasting your time on social media",
+    "body": "Lock the apps that eat your day, on your iPhone and in Chrome. Your people hold the key, so the way back in goes through them.",
+    "try": "Try it here",
+    "alt": "Five people sitting with their arms around each other, watching the sun go down",
+    "chat": {
+      "label": "What asking sounds like",
+      "me": "Can I open Instagram for 15 minutes?",
+      "mum": "Call your gran first.",
+      "friend": "No. Football at seven?",
+      "partner": "I am right here. Talk to me."
+    }
   },
   "people": {
-    "title": "Give the key to people who would rather see you",
-    "body": "You ask, and they answer in their own words. Quite often, with a better plan.",
-    "note": "Up to eight people can hold your key, and any one of them can open up.",
+    "title": "Your people have better plans",
+    "body": "You ask for another scroll. Somebody who likes you answers in their own words.",
+    "note": "Up to eight people can hold your key, and any one of them can use it.",
     "items": {
       "mum": {
         "who": "Mum",
-        "me": "You want Instagram",
+        "me": "Instagram, 15 minutes?",
         "them": "Call me instead. I have news."
       },
       "friend": {
         "who": "Your best friend",
-        "me": "You want TikTok",
-        "them": "Football at seven. Bring water."
+        "me": "TikTok? I am bored.",
+        "them": "Perfect. Football at seven, and bring water."
       },
       "partner": {
         "who": "Your girlfriend",
-        "me": "You want YouTube",
-        "them": "I am right here, you know."
+        "me": "YouTube, just half an hour.",
+        "them": "I am right here. Dinner is ready."
       },
       "gran": {
         "who": "Gran",
-        "me": "You want Reddit",
+        "me": "Reddit, 15 minutes?",
         "them": "What is a Reddit? Come and eat."
       }
     }
   },
   "demo": {
-    "title": "Go on, ask her for X",
-    "body": "A meme is waiting for you there. Your mum holds the PIN.",
+    "title": "Try to waste 15 minutes",
+    "body": "X is asleep, and your mum holds the key. Good luck.",
     "asleep": {
       "title": "X is asleep",
       "body": "Only your mum’s PIN wakes it up."
     },
     "ask": "Ask to open X",
-    "you": "You",
     "request": "Can I open X for 15 minutes?",
     "reason": "Somebody sent me a meme",
     "guardian": "Mum",
@@ -78,76 +76,89 @@
     "open": "X is awake. It goes back to sleep in",
     "call": "And call your gran.",
     "again": "Do it again",
-    "alt": {
-      "unsure": "Your mum, with one eyebrow up",
-      "pleased": "Your mum, smiling"
+    "status": {
+      "asleep": "holds the key",
+      "waiting": "is thinking about it",
+      "pin": "is on the phone",
+      "open": "let you in"
     }
   },
   "how": {
-    "title": "Three things, and then the beach",
+    "title": "Three steps to get your time back",
     "steps": {
       "choose": {
-        "title": "Bury what eats your day",
+        "title": "Choose what wastes your time",
         "body": "X, Instagram, TikTok, YouTube, or anything else. Apps on your iPhone, websites in Chrome."
       },
       "give": {
         "title": "Give away the key",
-        "body": "Send a link to a friend, your partner, your mum. From then on, they are the ones who can open."
+        "body": "A friend, your partner, your mum. Send them a link, and from then on staying away is something you do together."
       },
       "ask": {
         "title": "Ask when you need it",
-        "body": "Say what, for how long and why. They say yes or no, and read you a PIN that works once."
+        "body": "Say what you want to open, for how long and why. They say yes or no, and read you the PIN."
       }
-    }
+    },
+    "link": "Your link to my key"
+  },
+  "page": {
+    "title": "They install nothing",
+    "body": "A link is all they need. It opens in any browser, on any phone.",
+    "facts": {
+      "told": "They hear about it the moment you ask, by notification or by email.",
+      "why": "They see what you want, for how long and why.",
+      "no": "They can say no in two taps: take a breath, go for a walk, call me instead."
+    },
+    "alt": "A guardian’s page on a phone, with a request to open X and the buttons to say yes or no"
   },
   "places": {
-    "title": "Blocked on your phone. And on your computer",
+    "title": "Out of reach, on your phone and your computer",
     "iphone": {
       "title": "On your iPhone",
-      "body": "The apps themselves stop opening. Get a PIN, and you have 15, 30 or 60 minutes. Then they lock again by themselves.",
-      "alt": "The iPhone app, where a guardian said yes and the PIN is being typed",
+      "body": "The apps themselves fall asleep. Tap one, and you meet me instead.",
+      "alt": "The iPhone app: a chat with Dopaminita, where a guardian said yes and the PIN is being typed",
       "get": "Get it for your iPhone"
     },
     "chrome": {
       "title": "In Chrome",
-      "body": "The same list and the same key. In private windows too, if you allow it there.",
-      "alt": "A browser window that says that X is asleep, where the website would be",
+      "body": "The same list and the same key. In private windows too, if you let me in.",
+      "alt": "A browser window with a sleeping plush where a website would be",
       "get": "Add it to Chrome"
     },
-    "guardian": {
-      "title": "Your people install nothing",
-      "body": "They get a link that opens on any phone. They hear about it when you ask, and can say no in two taps.",
-      "alt": "A guardian’s page on a phone, with a request to open X and the buttons to say yes or no"
+    "ask": {
+      "title": "For as long as you asked",
+      "body": "15, 30 or 60 minutes. Then it goes back to sleep by itself, wherever you are.",
+      "alt": "The iPhone app, asking to open an app for 15, 30 or 60 minutes"
     }
   },
   "tricks": {
-    "title": "You will try to get around it. We thought of that",
+    "title": "Go on, try to get around me",
     "items": {
       "signOut": {
-        "me": "Sign out",
+        "me": "What if I sign out?",
         "her": "Everything stays asleep."
       },
       "delete": {
-        "me": "Delete the app",
-        "her": "You can set it so that you cannot. And if it goes missing, your guardians hear about it."
+        "me": "Then I delete the app.",
+        "her": "You can tell me not to let you. And if I go missing, your guardians hear about it."
       },
       "rules": {
-        "me": "Change the rules",
+        "me": "Then I change the rules.",
         "her": "Adding is free. Taking something away needs a PIN too."
       },
       "self": {
-        "me": "Be your own guardian",
+        "me": "Then I invite myself as a guardian.",
         "her": "Inviting somebody needs a PIN as well. Nice try."
       },
       "nobody": {
-        "me": "Wait until nobody answers",
-        "her": "After 24 hours you can open it yourself. It is strict, not cruel."
+        "me": "And if nobody answers?",
+        "her": "After 24 hours you can open it yourself. I am strict, not cruel."
       }
     }
   },
   "privacy": {
-    "title": "It does not look over your shoulder",
-    "body": "Which apps you pick on your iPhone, only that iPhone can read. What you do in them and which pages you visit, nobody here ever finds out. Dopaminita knows what you blocked, who holds the key and what you asked for. No ads, and nothing sold to anybody.",
+    "title": "What I never find out",
+    "body": "Which apps you pick on your iPhone: only that iPhone can read it. What you do in them. Which pages you visit. I know what you blocked, who holds the key and what you asked for. I show no ads, and I sell nothing to anybody.",
     "link": "Read all of it"
   },
   "questions": {
@@ -159,7 +170,7 @@
       },
       "see": {
         "question": "What do my guardians see about me?",
-        "answer": "Your first name, what you block, what you ask for and why, and whether Dopaminita is working on your devices. Not what you do in any app."
+        "answer": "Your first name, what you block, what you ask for and why, and whether I am working on your devices. Not what you do in any app."
       },
       "urgent": {
         "question": "What if I need something urgently?",
@@ -180,8 +191,8 @@
     }
   },
   "closing": {
-    "title": "Who would you ask?",
-    "body": "You already thought of somebody."
+    "title": "What would you do with all that time?",
+    "body": "Your people already have ideas."
   },
   "footer": {
     "label": "More about Dopaminita",
@@ -189,8 +200,8 @@
     "terms": "Terms"
   },
   "notFound": {
-    "title": "Nobody on this beach",
-    "body": "The page you wanted is not here. The sea is still nice, though.",
+    "title": "There is nothing behind this door",
+    "body": "I looked twice.",
     "home": "Back to the start"
   }
 }

@@ -13,8 +13,8 @@ export const GET: APIRoute = () =>
       start_url: '/',
       scope: '/',
       display: 'browser',
-      theme_color: siteConfig.themeColor,
-      background_color: siteConfig.themeColor,
+      theme_color: siteConfig.themeColor.dark,
+      background_color: siteConfig.themeColor.dark,
       icons: [
         { src: siteConfig.icon, sizes: '192x192', type: 'image/png' },
         { src: large.src, sizes: '512x512', type: 'image/png' },

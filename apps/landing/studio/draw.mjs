@@ -1,6 +1,6 @@
-// Draws the landing's pictures: the beach by day and by night, the people on
-// it, and what each step is about. `pnpm --filter @dopaminita/landing draw`
-// writes them to `src/assets/drawings`. Change them here, never there.
+// Draws the people of the landing, from behind and face to face.
+// `pnpm --filter @dopaminita/landing draw` writes them to `src/assets/drawings`.
+// Change them here, never there.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const OUT = new URL('../src/assets/drawings/', import.meta.url);
@@ -63,7 +63,7 @@ function back(who, { cloth, pattern = '', hair, bare = '', lean = 0 }) {
     ? `<g transform="scale(${lean} 1)">${line(LEAN, shade, 34)}${line('M-84 110C-100 130-110 160-116 190', cloth, 42)}${oval(-156, 322, 26, 13, shade)}</g>`
     : '';
   return [
-    oval(30, 334, 150, 17, '#d99a1c', 'opacity=".55"'),
+    oval(30, 334, 150, 17, INK, 'opacity=".28"'),
     arm,
     path(BACK, bare || cloth),
     inside(
@@ -154,257 +154,35 @@ function peopleFromBehind() {
       back(who, { ...look, hair: hair(who) }),
       `scale(1 ${(420 - y[who]) / 420 + 0.0})`,
     );
-  return svg(
-    1180,
-    460,
-    [
-      // One long towel for all of them.
-      path('M40 398L1130 398L1176 452L4 452Z', PINK),
-      path('M40 398L1130 398L1136 405L34 405Z', WHITE),
-      ...[150, 330, 510, 690, 870, 1040].map((left) =>
-        path(`M${left} 405l60 0l${(left - 560) / 14 + 2} 47l-66 0z`, WHITE, 'opacity=".75"'),
-      ),
-      sit('gran', { cloth: TOMATO, pattern: dots(WHITE), lean: 1 }),
-      sit('mum', { cloth: WHITE, pattern: stripes(100, 340, SEA) }),
-      sit('you', { cloth: '#8fd0ff' }),
-      sit('friend', {
-        cloth: SEA,
-        pattern:
-          line('M-20 138L20 138L-4 214', WHITE, 17) +
-          line('M-70 112L-60 330M70 112L60 330', WHITE, 5, 'opacity=".5"'),
-      }),
-      sit('partner', {
-        cloth: PEOPLE.partner.skin,
-        bare: PEOPLE.partner.skin,
-        pattern:
-          path('M-110 190C-40 206 40 206 110 190L110 340L-110 340Z', '#0f9f8f') +
-          line('M-58 90L-50 200M58 90L50 200', '#0f9f8f', 13),
-        lean: -1,
-      }),
-      hug(310, 262, 250, 290, WHITE, PEOPLE.mum.skin, SEA),
-      hug(438, 262, 506, 236, WHITE, PEOPLE.mum.skin, SEA),
-      hug(694, 222, 628, 234, SEA, PEOPLE.friend.skin),
-      hug(826, 222, 896, 258, SEA, PEOPLE.friend.skin),
-    ].join(''),
-  );
-}
-
-// The beach
-
-const DAY = {
-  sky: ['#4db4ff', '#c4ebff'],
-  sun: '#fff3b0',
-  glow: '#ffffff',
-  cloud: WHITE,
-  far: '#8dbdf3',
-  hill: '#3f7fd8',
-  sea: ['#1747d6', '#2f86ff'],
-  glint: '#ffffff',
-  foam: '#ffffff',
-  wet: '#eeb02f',
-  sand: SAND,
-  dune: '#ffc22e',
-  wall: WHITE,
-  side: '#cfe0fb',
-  roof: TOMATO,
-  window: '#2b5fc4',
-  sail: WHITE,
-  hull: TOMATO,
-};
-const NIGHT = {
-  sky: ['#0b1038', '#2b3a9c'],
-  sun: '#fff6d2',
-  glow: '#8fa2ff',
-  cloud: '#26348a',
-  far: '#1c2870',
-  hill: '#141d56',
-  sea: ['#0e1650', '#22369c'],
-  glint: '#ffe9a0',
-  foam: '#8ea3ff',
-  wet: '#28317c',
-  sand: '#3a4496',
-  dune: '#313a88',
-  wall: '#5261b8',
-  side: '#3b4898',
-  roof: '#2a3580',
-  window: '#ffd34f',
-  sail: '#8c9bea',
-  hull: '#1a2260',
-};
-
-const house = (x, y, w, h, c) =>
-  box(x, y - h, w, h, 0, c.wall) +
-  box(x + w * 0.68, y - h, w * 0.32, h, 0, c.side) +
-  path(`M${x - 4} ${y - h}l${w / 2 + 4}-${w * 0.26}l${w / 2 + 4} ${w * 0.26}z`, c.roof) +
-  box(x + w * 0.16, y - h * 0.72, w * 0.15, h * 0.24, 2, c.window) +
-  box(x + w * 0.42, y - h * 0.72, w * 0.15, h * 0.24, 2, c.window);
-
-function beach(c, isNight) {
-  const gradient = (id, [from, to]) =>
-    `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient>`;
-  const H = 620;
-  const cloud = (x, y, s) =>
-    at(
-      x,
-      y,
-      path(
-        'M0 40C-34 40-38 4-6 2C0-34 52-42 70-12C96-34 138-16 130 12C164 12 162 40 138 40Z',
-        c.cloud,
-      ),
-      `scale(${s})`,
-    );
-  const stars = isNight
-    ? Array.from({ length: 70 }, (_, i) =>
-        circle(
-          (i * 397) % 1600,
-          (i * 211) % 520,
-          [1.6, 2.4, 3.2][i % 3],
-          WHITE,
-          `opacity="${0.5 + (i % 4) * 0.15}"`,
-        ),
-      ).join('')
-    : '';
-  const shine = Array.from({ length: 13 }, (_, i) => {
-    const w = 30 + ((i * 53) % 90) + i * 7;
-    return box(
-      1290 - w / 2 + ((i * 37) % 50) - 25,
-      H + 9 + i * 12,
-      w,
-      5,
-      2.5,
-      c.glint,
-      `opacity="${0.85 - i * 0.045}"`,
-    );
-  }).join('');
-  const waves = [
-    [90, 668, 120],
-    [330, 700, 84],
-    [640, 660, 90],
-    [760, 724, 130],
-    [520, 752, 80],
-    [1420, 690, 110],
-    [60, 742, 90],
-  ]
-    .map(([x, y, w]) => box(x, y, w, 5, 2.5, c.glint, 'opacity=".45"'))
-    .join('');
-  const headland =
-    'M-10 620L-10 520C40 496 96 500 140 524C190 486 262 494 300 540C348 560 392 590 430 620Z';
-  return svg(
-    1600,
-    1000,
-    [
-      // A picture on its own asks for less motion by itself.
-      '<style>@media (prefers-reduced-motion:no-preference){.boat{animation:tack 90s ease-in-out infinite alternate}.cloud{animation:sail 140s ease-in-out infinite alternate}}@keyframes sail{to{transform:translateX(170px)}}@keyframes tack{to{transform:translateX(-130px)}}</style>',
-      `<defs>${gradient('sky', c.sky)}${gradient('sea', c.sea)}</defs>`,
-      box(0, 0, 1600, H + 4, 0, 'url(#sky)'),
-      stars,
-      circle(1290, 320, 118, c.glow, 'opacity=".22"'),
-      circle(1290, 320, 88, c.glow, 'opacity=".3"'),
-      circle(1290, 320, 62, c.sun),
-      `<g class="cloud">${cloud(1400, 190, 1)}${cloud(1010, 110, 0.8)}</g>`,
-      path(
-        'M-10 620L-10 590C60 572 130 570 210 590C290 566 360 574 430 596C500 590 560 606 610 620Z',
-        c.far,
-      ),
-      box(0, H, 1600, 240, 0, 'url(#sea)'),
-      // To the right, where no words are.
-      '<g transform="translate(1600 0) scale(-1 1)">',
-      path(headland, c.hill),
-      inside(
-        headland,
-        path('M140 524C170 560 180 590 230 620L430 620L430 480L300 470Z', INK, 'opacity=".18"'),
-      ),
-      house(20, 540, 44, 46, c),
-      house(70, 536, 36, 58, c),
-      house(112, 548, 46, 40, c),
-      house(178, 530, 38, 52, c),
-      house(222, 536, 50, 44, c),
-      house(284, 566, 36, 36, c),
-      box(80, 424, 18, 56, 0, c.wall),
-      path('M74 424l15-24l15 24z', c.roof),
-      '</g>',
-      shine,
-      waves,
-      // A boat, on its way.
-      '<g class="boat">',
-      at(
-        800,
-        560,
-        path('M0 74L96 74C90 92 80 98 66 98L26 98C14 98 4 90 0 74Z', c.hull) +
-          path('M46 66L46-34C80-8 92 32 92 66Z', c.sail) +
-          path('M38 66L38-14C18 10 6 40 4 66Z', c.sail, 'opacity=".8"') +
-          line('M42 74L42-40', INK, 4),
-      ),
-      '</g>',
-      path(
-        'M0 812C220 776 420 800 640 786C900 768 1120 800 1330 778C1450 766 1540 772 1600 780L1600 850L0 850Z',
-        c.foam,
-      ),
-      path(
-        'M0 826C220 790 420 816 640 802C900 784 1120 816 1330 794C1450 782 1540 788 1600 796L1600 900L0 900Z',
-        c.wet,
-      ),
-      path(
-        'M0 848C240 812 430 842 660 824C900 806 1140 838 1340 816C1460 804 1540 810 1600 818L1600 1000L0 1000Z',
-        c.sand,
-      ),
-      path(
-        'M0 930C260 890 420 940 700 926C980 912 1260 950 1600 908L1600 1000L0 1000Z',
-        c.dune,
-        'opacity=".55"',
-      ),
-      ...[
-        [150, 890],
-        [480, 880],
-        [700, 960],
-        [1050, 880],
-        [1500, 880],
-        [320, 968],
-        [1240, 972],
-      ].map(([x, y]) => oval(x, y, 7, 3, c.wet, 'opacity=".8"')),
-    ].join(''),
-  );
-}
-
-/** The telephone has a holiday of its own. */
-function phone() {
-  const canopy =
-    'M20 190C40 70 150 20 250 40C350 60 420 150 404 262C370 230 330 222 300 236C268 200 222 190 184 206C146 168 70 160 20 190Z';
-  return svg(
-    470,
-    470,
-    [
-      oval(256, 440, 200, 17, '#d99a1c', 'opacity=".5"'),
-      line('M236 130L176 436', WHITE, 12),
-      line('M239 130L179 436', '#cfe0fb', 4),
-      path('M130 384L384 384L424 446L96 446Z', SEA),
-      path('M178 384l34 0l-6 62l-50 0zM262 384l34 0l20 62l-50 0zM340 384l30 0l36 62l-44 0z', WHITE),
-      at(
-        238,
-        352,
-        box(-4, 4, 150, 78, 15, '#0b1340') +
-          box(0, 0, 150, 76, 15, INK) +
-          box(7, 7, 136, 62, 9, '#2c3c96') +
-          // Asleep.
-          line('M40 36q10 10 20 0M84 36q10 10 20 0', WHITE, 5) +
-          line('M64 50q8 6 16 0', WHITE, 4),
-        'rotate(-4) skewX(-10)',
-      ),
-      path(canopy, TOMATO),
-      inside(
-        canopy,
-        path(
-          'M250 40C190 80 176 140 184 206C222 190 268 200 300 236C312 160 296 90 250 40Z',
-          WHITE,
-        ) +
-          path('M250 40C130 30 60 100 20 190C50 174 76 168 100 170C120 100 180 50 250 40Z', WHITE) +
-          path('M250 40C340 90 372 160 356 226L420 290L440 60Z', WHITE) +
-          path('M250 40C330 80 350 180 300 236L440 300L440 40Z', INK, 'opacity=".12"'),
-      ),
-      line('M252 38L256 18', WHITE, 11),
-      line('M332 322h20l-20 22h20M372 282h28l-28 30h28', INK, 8),
-    ].join(''),
-  );
+  return [
+    // One long towel for all of them.
+    path('M40 398L1130 398L1176 452L4 452Z', PINK),
+    path('M40 398L1130 398L1136 405L34 405Z', WHITE),
+    ...[150, 330, 510, 690, 870, 1040].map((left) =>
+      path(`M${left} 405l60 0l${(left - 560) / 14 + 2} 47l-66 0z`, WHITE, 'opacity=".75"'),
+    ),
+    sit('gran', { cloth: TOMATO, pattern: dots(WHITE), lean: 1 }),
+    sit('mum', { cloth: WHITE, pattern: stripes(100, 340, SEA) }),
+    sit('you', { cloth: '#8fd0ff' }),
+    sit('friend', {
+      cloth: SEA,
+      pattern:
+        line('M-20 138L20 138L-4 214', WHITE, 17) +
+        line('M-70 112L-60 330M70 112L60 330', WHITE, 5, 'opacity=".5"'),
+    }),
+    sit('partner', {
+      cloth: PEOPLE.partner.skin,
+      bare: PEOPLE.partner.skin,
+      pattern:
+        path('M-110 190C-40 206 40 206 110 190L110 340L-110 340Z', '#0f9f8f') +
+        line('M-58 90L-50 200M58 90L50 200', '#0f9f8f', 13),
+      lean: -1,
+    }),
+    hug(310, 262, 250, 290, WHITE, PEOPLE.mum.skin, SEA),
+    hug(438, 262, 506, 236, WHITE, PEOPLE.mum.skin, SEA),
+    hug(694, 222, 628, 234, SEA, PEOPLE.friend.skin),
+    hug(826, 222, 896, 258, SEA, PEOPLE.friend.skin),
+  ].join('');
 }
 
 // Face to face
@@ -599,77 +377,59 @@ const gran = () =>
       line('M160 292q6 10 0 18M320 292q-6 10 0 18', PEOPLE.gran.shade, 4),
   });
 
-// What each step is about
-
-/** A key on its ring, with an address label: whoever it goes to. */
-function postcard() {
+/** The sun goes down in front of them, and nobody is taking a picture of it. */
+function sunset() {
+  const people = peopleFromBehind();
   return svg(
-    480,
-    360,
-    at(
-      240,
-      184,
-      box(-186, -112, 380, 250, 8, INK, 'opacity=".16"') +
-        box(-194, -124, 388, 250, 8, WHITE) +
-        line('M0-96L0 98', '#c8d6f2', 4) +
-        // The stamp: the same sea.
-        box(112, -106, 64, 76, 3, SEA) +
-        box(118, -100, 52, 64, 0, '#8fd0ff') +
-        path('M118-66q13-9 26 0t26 0L170-36L118-36Z', SEA) +
-        circle(150, -84, 8, SAND) +
-        line(
-          'M60-94a30 30 0 1 0 1 0M48-74h24M48-60h24M96-82q12-8 24 0t24 0M96-66q12-8 24 0t24 0',
-          TOMATO,
-          4,
-          'opacity=".85"',
-        ) +
-        line('M26 6L168 6M26 42L168 42M26 78L120 78', '#9fb4de', 5) +
-        // The key goes with it.
-        at(
-          -98,
-          -6,
-          circle(0, -46, 40, SAND) +
-            circle(0, -46, 17, WHITE) +
-            box(-10, -12, 20, 106, 4, SAND) +
-            box(6, 48, 30, 17, 3, SAND) +
-            box(6, 74, 22, 17, 3, SAND) +
-            path('M0-86A40 40 0 0 1 0-6L0-29A17 17 0 0 0 0-63Z', '#eeb02f') +
-            box(0, -8, 10, 102, 3, '#eeb02f'),
-          'rotate(24)',
-        ),
-      'rotate(-6)',
-    ),
+    1180,
+    620,
+    [
+      '<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd76a"/><stop offset=".55" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ff5f9e"/></linearGradient></defs>',
+      path('M210 560A380 380 0 0 1 970 560Z', 'url(#sun)'),
+      at(0, 160, people),
+    ].join(''),
   );
 }
 
-/** The same picture once the sun is gone. */
-const atNight = (picture) =>
-  picture.replace(/#[0-9a-f]{6}/g, (color) => {
-    const [from, to] = [color, '#1b2568'].map((hex) =>
-      [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)),
-    );
-    return `#${from
-      .map((part, i) =>
-        Math.round(part * 0.56 + to[i] * 0.44)
-          .toString(16)
-          .padStart(2, '0'),
-      )
-      .join('')}`;
-  });
+/** What is given away. */
+const key = () =>
+  svg(
+    200,
+    320,
+    at(
+      100,
+      88,
+      circle(0, 0, 72, SAND) +
+        path('M0-72A72 72 0 0 1 0 72Z', '#f0b02c') +
+        box(-15, 60, 30, 156, 7, SAND) +
+        box(0, 60, 15, 156, 5, '#f0b02c') +
+        box(10, 138, 46, 24, 5, '#f0b02c') +
+        box(10, 180, 34, 24, 5, '#f0b02c') +
+        circle(0, 0, 32, '#1e1e20'),
+      'rotate(0)',
+    ),
+  );
+
+/** The head alone, for the circle beside what somebody says. */
+const face = (bust, ground) =>
+  bust.replace(
+    /viewBox="[^"]+" width="\d+" height="\d+">/,
+    `viewBox="60 20 360 360" width="360" height="360"><path d="M60 20h360v360h-360z" fill="${ground}"/>`,
+  );
 
 const pictures = {
-  'beach-day': beach(DAY, false),
-  'beach-night': beach(NIGHT, true),
-  'people-behind': peopleFromBehind(),
-  'people-behind-night': atNight(peopleFromBehind()),
-  'phone-resting': phone(),
-  'phone-resting-night': atNight(phone()),
+  sunset: sunset(),
+  key: key(),
   'mum-unsure': mum('unsure'),
   'mum-pleased': mum('pleased'),
   friend: friend(),
   partner: partner(),
   gran: gran(),
-  postcard: postcard(),
+  'mum-face': face(mum('unsure'), '#ffd34f'),
+  'mum-pleased-face': face(mum('pleased'), '#ffd34f'),
+  'gran-face': face(gran(), '#ff9ec4'),
+  'friend-face': face(friend(), '#ff8f6b'),
+  'partner-face': face(partner(), '#8fd0ff'),
 };
 mkdirSync(OUT, { recursive: true });
 for (const [name, picture] of Object.entries(pictures))

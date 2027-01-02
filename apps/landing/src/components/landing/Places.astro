@@ -1,50 +1,59 @@
 ---
 import ButtonLink from '@/components/ui/ButtonLink.astro';
+import Heading from '@/components/ui/Heading.astro';
 import Phone from '@/components/ui/Phone.astro';
 import Window from '@/components/ui/Window.astro';
 import { links } from '@/config/links';
 import { wordsOf } from '@/i18n';
 
-const { places } = wordsOf(Astro.currentLocale).copy;
-const { iphone, chrome, guardian } = places;
-const panel = 'flex flex-col overflow-hidden rounded-3xl';
-const title = 'loud text-3xl sm:text-4xl';
-const body = 'mt-3 max-w-md text-lg leading-snug text-pretty';
+const { copy } = wordsOf(Astro.currentLocale);
+const { iphone, chrome, ask } = copy.places;
+const card = 'reveal relative flex flex-col overflow-hidden rounded-4xl bg-surface-card';
+const title = 'text-3xl font-semibold tracking-tight text-balance';
+const body = 'mt-3 max-w-md text-lg leading-snug text-pretty text-ink-600';
 ---
 
-<section class="bg-sky py-20 sm:py-28">
-  <div class="wide">
-    <h2 class="loud max-w-5xl text-title">{places.title}</h2>
-    <div class="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-2">
-      <div class:list={[panel, 'bg-tomato']}>
-        <div class="p-7 pb-9 sm:p-10">
-          <h3 class={title}>{iphone.title}</h3>
-          <p class={body}>{iphone.body}</p>
-          {links.iphone && <ButtonLink href={links.iphone} class="mt-6">{iphone.get}</ButtonLink>}
-        </div>
-        <Phone picture="iphone-pin" alt={iphone.alt} class="mx-auto mt-auto -mb-[38%] w-[min(23rem,80%)]" />
+<section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+  <Heading title={copy.places.title} class="reveal mx-auto max-w-3xl text-center" />
+  <div class="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-2">
+    <div class={`${card} lg:row-span-2`}>
+      <div class="p-7 pb-9 sm:p-9">
+        <h3 class={title}>{iphone.title}</h3>
+        <p class={body}>{iphone.body}</p>
+        {links.iphone && <ButtonLink href={links.iphone} class="mt-6">{iphone.get}</ButtonLink>}
       </div>
-      <div class:list={[panel, 'bg-white']}>
-        <div class="p-7 pb-9 sm:p-10">
-          <h3 class={title}>{guardian.title}</h3>
-          <p class={body}>{guardian.body}</p>
-        </div>
-        <Phone picture="guardian" alt={guardian.alt} class="mx-auto mt-auto -mb-[38%] w-[min(23rem,80%)]" />
-      </div>
-      <div class:list={[panel, 'bg-sand lg:col-span-2 lg:flex-row']}>
-        <div class="p-7 pb-9 sm:p-10 lg:w-[38%] lg:shrink-0">
-          <h3 class={title}>{chrome.title}</h3>
-          <p class={body}>{chrome.body}</p>
-          {links.chrome && <ButtonLink href={links.chrome} class="mt-6">{chrome.get}</ButtonLink>}
-        </div>
-        <Window
-          picture="chrome"
-          alt={chrome.alt}
-          address="x.com"
-          widths={[640, 1120, 1720]}
-          sizes="(min-width: 64rem) 46rem, 94vw"
-          class="ml-7 min-w-0 flex-1 rounded-r-none rounded-bl-none sm:ml-10 lg:mt-10 lg:ml-0 lg:-mb-[16%]"
+      <div class="mt-auto flex justify-center">
+        <Phone
+          picture="iphone-pin"
+          alt={iphone.alt}
+          island
+          sizes="(min-width: 64rem) 27rem, 80vw"
+          class="w-[min(22rem,80vw)] -mb-[22%] lg:w-[27rem]"
         />
+      </div>
+    </div>
+    <div class={card}>
+      <div class="p-7 pb-8 sm:p-9">
+        <h3 class={title}>{chrome.title}</h3>
+        <p class={body}>{chrome.body}</p>
+        {links.chrome && <ButtonLink href={links.chrome} class="mt-6">{chrome.get}</ButtonLink>}
+      </div>
+      <Window
+        picture="chrome"
+        alt={chrome.alt}
+        address="x.com"
+        widths={[640, 1120, 1720]}
+        sizes="(min-width: 64rem) 34rem, 94vw"
+        class="mt-auto mr-[-1px] mb-[-1px] ml-7 rounded-r-none rounded-bl-none sm:ml-9"
+      />
+    </div>
+    <div class={card}>
+      <div class="p-7 pb-8 sm:p-9">
+        <h3 class={title}>{ask.title}</h3>
+        <p class={body}>{ask.body}</p>
+      </div>
+      <div class="mt-auto flex justify-center">
+        <Phone picture="iphone-ask" alt={ask.alt} island class="w-[min(20rem,74vw)] -mb-[62%]" />
       </div>
     </div>
   </div>
