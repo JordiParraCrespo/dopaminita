@@ -1,5 +1,6 @@
 'use client';
 
+import type { AppError } from '@dopaminita/frontend-core';
 import {
   type EntityQueryOptions,
   type HookMutationOptions,
@@ -23,6 +24,19 @@ export const guardianshipKeys = {
 
 /** A guardian's page is read more often while somebody waits for their answer. */
 export const GUARDIANSHIP_POLL = { waiting: 5_000, quiet: 30_000 } as const;
+
+/**
+ * Never in a browser that holds no key, which stays so by itself. Any other
+ * failure is a moment without an answer, and the page has to be there for the
+ * next request.
+ */
+export function guardianshipPollInterval(
+  page: GuardianshipEntity | undefined,
+  error: Error | null,
+): number | false {
+  if ((error as AppError | null)?.code === 'GUARDIAN_006') return false;
+  return page?.waiting ? GUARDIANSHIP_POLL.waiting : GUARDIANSHIP_POLL.quiet;
+}
 
 /** What an invitation says. `null` while the address has no token in it. */
 export function useInvitePreview(token: string | null) {
@@ -80,10 +94,7 @@ export function useGuardianship(
         return app.guardianship.get(guardianId);
       }
     },
-    refetchInterval: (query) => {
-      if (query.state.status === 'error') return false;
-      return query.state.data?.waiting ? GUARDIANSHIP_POLL.waiting : GUARDIANSHIP_POLL.quiet;
-    },
+    refetchInterval: (query) => guardianshipPollInterval(query.state.data, query.state.error),
     staleTime: 0,
     retry: false,
     ...options,

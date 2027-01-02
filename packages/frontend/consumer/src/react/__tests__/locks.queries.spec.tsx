@@ -93,6 +93,40 @@ describe('useLockActivity', () => {
     expect(result.current.hasNextPage).toBe(false);
   });
 
+  it('asks for no more in a minute with every page open than with one', async () => {
+    vi.useFakeTimers();
+    try {
+      const listActivity = vi.fn(async (before: string | null) => {
+        const id = before === null ? 9 : Number(before) - 1;
+        return { items: [line(String(id))], before: id > 0 ? String(id) : null };
+      });
+      const { wrapper } = setup({ listActivity });
+      const { result } = renderHook(
+        () => {
+          const { data, fetchNextPage } = useLockActivity();
+          return { data, fetchNextPage };
+        },
+        { wrapper },
+      );
+      const perInterval = async (intervals: number) => {
+        const calls = listActivity.mock.calls.length;
+        await act(() => vi.advanceTimersByTimeAsync(LOCK_POLL.quiet * intervals));
+        return (listActivity.mock.calls.length - calls) / intervals;
+      };
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(await perInterval(4)).toBe(1);
+
+      for (let page = 1; page < 5; page++) {
+        await act(() => result.current.fetchNextPage());
+      }
+      await act(() => vi.advanceTimersByTimeAsync(0));
+      expect(result.current.data).toHaveLength(5);
+      expect(await perInterval(10)).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('is an empty story when nothing happened yet', async () => {
     const { wrapper } = setup({ listActivity: async () => ({ items: [], before: null }) });
     const { result } = renderHook(() => useLockActivity(), { wrapper });

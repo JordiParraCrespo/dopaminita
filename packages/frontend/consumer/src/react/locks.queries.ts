@@ -61,9 +61,12 @@ export function useLockActivity() {
     queryFn: ({ pageParam }) => app.locks.listActivity(pageParam),
     initialPageParam: null as string | null,
     getNextPageParam: (page) => page.before,
-    // What a guardian answers is a line of it, so it keeps the lock's pace.
-    refetchInterval: () =>
-      lockPollInterval(queryClient.getQueryData<LockEntity>(locksKeys.current())),
+    // What a guardian answers is a line of it, so it keeps the lock's pace. Every
+    // page is asked for again, so the more there are, the less often: the API
+    // only answers so many a minute.
+    refetchInterval: (query) =>
+      lockPollInterval(queryClient.getQueryData<LockEntity>(locksKeys.current())) *
+      (query.state.data?.pages.length ?? 1),
     structuralSharing: shareEntities,
     staleTime: 0,
     select: ({ pages }) => storyOf(pages),

@@ -2,9 +2,10 @@ import { DopaminitaProvider } from '@dopaminita/frontend-core/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { TOKENS } from '../../di/tokens';
 import {
+  GUARDIANSHIP_POLL,
   guardianshipKeys,
   useGivePin,
   useGuardianship,
@@ -58,6 +59,54 @@ describe('useGuardianship', () => {
     await waitFor(() => expect(none.current.error?.message).toBe('who?'));
     const spent = renderHook(() => useGuardianship('nil', 'code'), { wrapper }).result;
     await waitFor(() => expect(spent.current.error?.message).toBe('spent'));
+  });
+});
+
+describe('a page that stays open', () => {
+  afterEach(() => vi.useRealTimers());
+
+  /** Open for as long as it takes to ask again, `times` times, and to show the answer. */
+  async function wait(times: number) {
+    await act(() => vi.advanceTimersByTimeAsync(GUARDIANSHIP_POLL.quiet * times + 10));
+  }
+
+  it('hears of the next request after a moment without a network', async () => {
+    vi.useFakeTimers();
+    const asked = { ...PAGE, waiting: { id: 'request' } };
+    const get = vi
+      .fn()
+      .mockResolvedValueOnce(PAGE)
+      .mockRejectedValueOnce(new Error('no network'))
+      .mockResolvedValue(asked);
+    const { wrapper } = setup({ get });
+    const { result } = renderHook(
+      () => {
+        const { data, error } = useGuardianship('mum');
+        return { data, error };
+      },
+      { wrapper },
+    );
+    await wait(1);
+    expect(result.current.error?.message).toBe('no network');
+    expect(result.current.data).toEqual(PAGE);
+
+    await wait(1);
+    expect(result.current.data).toEqual(asked);
+
+    // Somebody waits for the answer now.
+    const calls = get.mock.calls.length;
+    await wait(1);
+    expect(get.mock.calls.length - calls).toBeGreaterThan(4);
+  });
+
+  it('stops asking once this browser holds no key any more', async () => {
+    vi.useFakeTimers();
+    const unknown = Object.assign(new Error('who?'), { code: 'GUARDIAN_006' });
+    const get = vi.fn().mockResolvedValueOnce(PAGE).mockRejectedValue(unknown);
+    const { wrapper } = setup({ get });
+    renderHook(() => useGuardianship('mum'), { wrapper });
+    await wait(4);
+    expect(get).toHaveBeenCalledTimes(2);
   });
 });
 
