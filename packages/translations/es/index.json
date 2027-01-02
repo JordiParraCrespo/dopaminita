@@ -177,6 +177,7 @@
     "passwordRules": {
       "case": "Mayúsculas y minúsculas",
       "length": "Al menos 8 caracteres",
+      "needs": "Tu contraseña necesita al menos 8 caracteres.",
       "match": "Las dos contraseñas coinciden",
       "number": "Al menos un número"
     },

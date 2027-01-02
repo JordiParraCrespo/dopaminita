@@ -127,15 +127,15 @@ public final class LockStore {
   }
 
   /// Keeps looking for as long as it is on the screen: often while a guardian
-  /// may answer.
+  /// may answer, and after a look that got no answer.
   public func keepLooking() async {
     while !Task.isCancelled {
       await look()
       let pause: Duration =
         switch (phase, snapshot?.lock.request?.isWaiting) {
-        case (.ready, true?): .seconds(4)
         case (.starting, _): .seconds(3)
-        default: .seconds(20)
+        case (.ready, true?): .seconds(4)
+        default: .seconds(isAway ? 4 : 20)
         }
       try? await Task.sleep(for: pause)
     }

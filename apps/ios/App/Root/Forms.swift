@@ -74,6 +74,8 @@ struct SubmitButton: View {
     .controlSize(.extraLarge)
     .allowsHitTesting(!isRunning)
     .padding(.horizontal, 20)
+    // The field one types in stops right above this. This much shows all of its row.
+    .padding(.top, 14)
     .padding(.bottom, 8)
   }
 }

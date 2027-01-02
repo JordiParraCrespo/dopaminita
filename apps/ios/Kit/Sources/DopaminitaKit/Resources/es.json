@@ -6,7 +6,7 @@
   "auth.login.submit": "Iniciar sesión",
   "auth.login.title": "Hola de nuevo",
   "auth.password": "Contraseña",
-  "auth.passwordRules.length": "Al menos 8 caracteres",
+  "auth.passwordRules.needs": "Tu contraseña necesita al menos 8 caracteres.",
   "auth.register.description": "Crea una cuenta, elige las apps que quieres cerrar y da las llaves a tus amigos.",
   "auth.register.passwordPlaceholder": "Crea una contraseña",
   "auth.register.submit": "Crear cuenta",

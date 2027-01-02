@@ -22,14 +22,20 @@ private struct PasswordForm: View {
   @State private var email = ""
   @State private var password = ""
   @State private var attempt = Attempt()
+  @FocusState private var isAtPassword: Bool
+
+  private var isWhole: Bool { !email.isEmpty && !password.isEmpty }
 
   var body: some View {
     FormSheet(title: copy("auth.login.title")) {
       Section {
         EmailField(email: $email)
+          .submitLabel(.next)
+          .onSubmit { isAtPassword = true }
           .accessibilityIdentifier("email")
         SecureField(copy("auth.password"), text: $password)
           .textContentType(.password)
+          .focused($isAtPassword)
           .submitLabel(.go)
           .onSubmit(signIn)
           .accessibilityIdentifier("password")
@@ -43,12 +49,13 @@ private struct PasswordForm: View {
       ProblemRow(attempt.problem)
     } submit: {
       SubmitButton(copy("auth.login.submit"), isRunning: attempt.isRunning, action: signIn)
-        .disabled(email.isEmpty || password.isEmpty)
+        .disabled(!isWhole)
         .accessibilityIdentifier("sign-in")
     }
   }
 
   private func signIn() {
+    guard isWhole else { return }
     Task {
       await attempt.run(copy) {
         switch try await store.server.signIn(email: email, password: password) {

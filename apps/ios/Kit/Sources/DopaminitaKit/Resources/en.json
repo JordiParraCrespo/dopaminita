@@ -6,7 +6,7 @@
   "auth.login.submit": "Sign in",
   "auth.login.title": "Welcome back",
   "auth.password": "Password",
-  "auth.passwordRules.length": "At least 8 characters",
+  "auth.passwordRules.needs": "Your password needs at least 8 characters.",
   "auth.register.description": "Make an account, pick the apps to lock, and give the keys to your friends.",
   "auth.register.passwordPlaceholder": "Create a password",
   "auth.register.submit": "Create account",
