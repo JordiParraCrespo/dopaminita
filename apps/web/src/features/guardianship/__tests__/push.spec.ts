@@ -6,21 +6,27 @@ const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15';
 
 const browser = (
   userAgent: string,
-  { canPush = true, permission = 'default', maxTouchPoints = 0 } = {},
+  { canPush = true, isInstalled = false, permission = 'default', maxTouchPoints = 0 } = {},
 ) =>
   ({
     navigator: { userAgent, maxTouchPoints, ...(canPush ? { serviceWorker: {} } : {}) },
     ...(canPush ? { PushManager: class {}, Notification: { permission } } : {}),
+    matchMedia: () => ({ matches: isInstalled }),
   }) as unknown as Window & typeof globalThis;
 
 describe('pushReadiness', () => {
   it.each([
     ['a browser that can', browser(MAC), 'ready'],
-    ['a page on the Home Screen', browser(IPHONE), 'ready'],
+    ['a page on the Home Screen', browser(IPHONE, { isInstalled: true }), 'ready'],
     ['one that was told no', browser(MAC, { permission: 'denied' }), 'blocked'],
     ['a Home Screen told no', browser(IPHONE, { permission: 'denied' }), 'blockedOnIos'],
     ['Safari on an iPhone', browser(IPHONE, { canPush: false }), 'install'],
     ['an iPad', browser(MAC, { canPush: false, maxTouchPoints: 5 }), 'install'],
+    [
+      'the Home Screen of an old iPhone',
+      browser(IPHONE, { canPush: false, isInstalled: true }),
+      'unsupported',
+    ],
     ['a private window on a Mac', browser(MAC, { canPush: false }), 'unsupported'],
   ])('knows what %s needs', (_, scope, readiness) => {
     expect(pushReadiness(scope)).toBe(readiness);

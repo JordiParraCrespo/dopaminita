@@ -4,7 +4,8 @@ import type { PushSubscriptionInput } from '@dopaminita/shared/schemas/guardian'
  * What stands between this browser and a notification.
  *
  * - `install`: an iPhone gives them only to pages on its Home Screen.
- * - `unsupported`: it has no such thing, as in a private window.
+ * - `unsupported`: it has no such thing, as in a private window, or on the Home
+ *   Screen of an iPhone from before iOS 16.4.
  * - `blocked`: the reader said no to the browser, and only they can undo it.
  * - `blockedOnIos`: the same, where there is no browser around the page to undo it in.
  */
@@ -22,7 +23,8 @@ export function pushReadiness(scope: Window & typeof globalThis = window): PushR
   const canPush =
     'serviceWorker' in scope.navigator && 'PushManager' in scope && 'Notification' in scope;
   const ios = isIos(scope.navigator);
-  if (!canPush) return ios ? 'install' : 'unsupported';
+  const isInstalled = scope.matchMedia('(display-mode: standalone)').matches;
+  if (!canPush) return ios && !isInstalled ? 'install' : 'unsupported';
   if (scope.Notification.permission !== 'denied') return 'ready';
   return ios ? 'blockedOnIos' : 'blocked';
 }
