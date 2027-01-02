@@ -44,6 +44,16 @@ describe('a request that gets no answer', () => {
     expect(ended).toHaveBeenCalledWith(expect.objectContaining({ name: 'TimeoutError' }));
   });
 
+  it('ends on an old iPhone, whose Safari has no `AbortSignal.timeout`', async () => {
+    Reflect.set(AbortSignal, 'timeout', undefined);
+    const ended = vi.fn();
+    void heyApiSdk.getLock({ throwOnError: true }).catch(ended);
+    await vi.advanceTimersByTimeAsync(PATIENCE - 1);
+    expect(ended).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(ended).toHaveBeenCalledWith(expect.objectContaining({ name: 'TimeoutError' }));
+  });
+
   it('still ends when whoever asked no longer wants it', async () => {
     const ended = vi.fn();
     const caller = new AbortController();

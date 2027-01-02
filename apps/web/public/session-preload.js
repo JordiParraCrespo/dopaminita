@@ -13,10 +13,15 @@
 // Resolving to `undefined` means "no usable answer" — the app then asks the
 // auth client normally, so the worst case is one wasted request, never a
 // reader wrongly treated as signed out.
-window.__DOPAMINITA_SESSION_PRELOAD__ = fetch('/api/auth/get-session', {
-  credentials: 'same-origin',
-  headers: { accept: 'application/json' },
-  signal: AbortSignal.timeout(15000),
-})
-  .then((response) => (response.ok ? response.json() : undefined))
-  .catch(() => undefined);
+//
+// Where a request cannot be given an end (Safari before 16), it is not made: one
+// that hangs would hold the app for ever.
+if ('timeout' in AbortSignal) {
+  window.__DOPAMINITA_SESSION_PRELOAD__ = fetch('/api/auth/get-session', {
+    credentials: 'same-origin',
+    headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(15000),
+  })
+    .then((response) => (response.ok ? response.json() : undefined))
+    .catch(() => undefined);
+}
