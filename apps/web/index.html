@@ -23,7 +23,15 @@
     <script src="/session-preload.js"></script>
   </head>
   <body class="min-h-svh antialiased">
-    <div id="root"></div>
+    <!-- What `SessionGate` draws while it waits, until the app is here to draw it:
+         on a slow phone that takes seconds. -->
+    <div id="root">
+      <div aria-hidden="true" class="flex min-h-svh items-center justify-center">
+        <div
+          class="size-8 animate-spin rounded-full border-2 border-border-subtle border-t-surface-inverse"
+        ></div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
