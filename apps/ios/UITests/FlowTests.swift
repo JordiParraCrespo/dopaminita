@@ -51,6 +51,8 @@ final class FlowTests: Walk {
     phone.picture("flow/8-wrong-pin")
     phone.type(Phone.pin, in: "pin")
     XCTAssertTrue(phone["opened-done"].waitForExistence(timeout: 10))
+    // It lies where the buttons of the sheet are.
+    XCTAssertTrue(phone.app.keyboards.firstMatch.waitForNonExistence(timeout: 10))
     phone.picture("flow/9-opened")
   }
 

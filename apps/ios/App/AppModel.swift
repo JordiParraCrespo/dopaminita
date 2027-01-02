@@ -66,6 +66,8 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
         follower.follow(snapshot)
       })
+    // What the Lock Screen shows is from the last time, and may be over since.
+    follower.follow(store.snapshot)
     return AppModel(store: store, access: SystemAccess())
   }
 

@@ -221,7 +221,6 @@
   "lock.apps.sitesHint": "One per line. Each also covers its subdomains.",
   "lock.apps.sitesInvalid": "{{site}} is not a website.",
   "lock.apps.sitesPlaceholder": "marca.com",
-  "lock.apps.title": "Blocked apps",
   "lock.ask.button": "Ask to open something",
   "lock.ask.minutes": "For how long?",
   "lock.ask.minutesShort": "{{count}} min",

@@ -59,7 +59,7 @@
     "pin": "Escribe el PIN de {{names}}",
     "alone": "Ábrelo sin PIN",
     "open": "{{things}} abierto",
-    "rules": "Las reglas están abiertas"
+    "rules": "Reglas abiertas"
   },
   "opened": {
     "title_one": "{{things}} está despierto",

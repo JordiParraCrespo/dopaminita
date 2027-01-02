@@ -35,7 +35,7 @@ struct AppsScreen: View {
         .padding(.bottom, 24)
       }
       .background { Room(store.state.mood) }
-      .navigationTitle(copy("lock.apps.title"))
+      .navigationTitle(copy("lock.nav.apps"))
       .toolbar {
         ToolbarItem(placement: .primaryAction) {
           Button {
