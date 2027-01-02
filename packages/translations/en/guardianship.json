@@ -8,6 +8,8 @@
       "nothing": "You install nothing and need no account."
     },
     "youAre": "You are “{{name}}”",
+    "insideTitle": "Open this in your browser first",
+    "insideBody": "You are still inside another app, and I cannot send you notifications there. Find “Open in browser” in its menu, or copy the link and paste it in your browser.",
     "accept": "I will hold the key",
     "expires": "This invitation works until {{date}}.",
     "loading": "Opening your invitation",

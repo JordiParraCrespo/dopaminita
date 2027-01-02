@@ -13,7 +13,10 @@ import {
   useLockWords,
 } from '@dopaminita/frontend-web';
 import { LOCALES } from '@dopaminita/shared/schemas/profile';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { InsideAppNote } from '@/features/guardianship/components/inside-app-note';
+import { isInsideAnApp } from '@/features/guardianship/lib/push';
 
 const HOW = [
   { icon: MessageCircle, text: 'guardianship.join.how.ask' },
@@ -36,6 +39,7 @@ export function JoinScreen({
   const ownLocale = useLocale();
   const invite = useInvitePreview(token || null);
   const accept = useAcceptInvite();
+  const [isInside] = useState(() => isInsideAnApp());
 
   const failure = (accept.error ?? invite.error) as AppError | null;
   // A chat can cut a long link short, and what is left of it is no token.
@@ -108,6 +112,7 @@ export function JoinScreen({
       </ul>
 
       <div className="flex w-full flex-col items-center gap-3.5">
+        {isInside ? <InsideAppNote /> : null}
         {accept.error ? (
           <Alert variant="destructive">
             <AlertDescription>

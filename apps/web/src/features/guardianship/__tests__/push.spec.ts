@@ -1,8 +1,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isIos, keyBytes, pushReadiness, subscribeToPush } from '@/features/guardianship/lib/push';
+import {
+  isInsideAnApp,
+  isIos,
+  keyBytes,
+  pushReadiness,
+  subscribeToPush,
+} from '@/features/guardianship/lib/push';
 
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_2 like Mac OS X) Safari/604.1';
 const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15';
+// What an app on an iPhone that shows a page says, and a page on the Home Screen too.
+const VIEW =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 26_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
+const ANDROID = (view: string) =>
+  `Mozilla/5.0 (Linux; Android 16; Pixel 9${view}) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/141.0.0.0 Mobile Safari/537.36`;
 
 const browser = (
   userAgent: string,
@@ -28,12 +39,28 @@ describe('pushReadiness', () => {
       'unsupported',
     ],
     ['a private window on a Mac', browser(MAC, { canPush: false }), 'unsupported'],
+    ['another app on an iPhone', browser(VIEW, { canPush: false }), 'unsupported'],
   ])('knows what %s needs', (_, scope, readiness) => {
     expect(pushReadiness(scope)).toBe(readiness);
   });
 
   it('does not take a Mac for an iPad', () => {
     expect(isIos({ userAgent: MAC, maxTouchPoints: 0 })).toBe(false);
+  });
+});
+
+describe('isInsideAnApp', () => {
+  it.each([
+    ['an app on an iPhone', browser(VIEW), true],
+    ['one that says its name', browser(`${VIEW} Instagram 390.0.0.28.85`), true],
+    ['an app on Android', browser(ANDROID('; wv')), true],
+    ['Safari on an iPhone', browser(IPHONE), false],
+    ['Chrome on an iPhone', browser(`${VIEW} CriOS/141.0.7390.41 Safari/604.1`), false],
+    ['the Home Screen of an iPhone', browser(VIEW, { isInstalled: true }), false],
+    ['Chrome on Android', browser(ANDROID('')), false],
+    ['a Mac', browser(MAC), false],
+  ])('tells %s', (_, scope, isInside) => {
+    expect(isInsideAnApp(scope)).toBe(isInside);
   });
 });
 

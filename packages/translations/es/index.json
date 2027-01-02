@@ -889,6 +889,8 @@
         "nothing": "No instalas nada ni necesitas cuenta."
       },
       "youAre": "Eres «{{name}}»",
+      "insideTitle": "Ábrelo antes en tu navegador",
+      "insideBody": "Sigues dentro de otra app, y ahí no te puedo enviar notificaciones. Busca «Abrir en el navegador» en su menú, o copia el enlace y pégalo en tu navegador.",
       "accept": "Guardaré la llave",
       "expires": "Esta invitación sirve hasta el {{date}}.",
       "loading": "Abriendo tu invitación",

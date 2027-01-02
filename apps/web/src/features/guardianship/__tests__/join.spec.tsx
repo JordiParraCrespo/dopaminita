@@ -7,7 +7,10 @@ import { afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { JoinScreen } from '@/features/guardianship/screens/join';
 
 beforeAll(() => i18nReady);
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
 
 const invite = {
   ownerName: 'Alex',
@@ -83,4 +86,24 @@ it('can be tried again when it was the connection that failed', async () => {
   show({ previewInvite });
   fireEvent.click(await screen.findByRole('button', { name: 'Try again' }));
   expect(await title('Alex trusts you with the key')).toBeTruthy();
+});
+
+it('asks to open it in a browser first when another app shows it, and takes a yes all the same', async () => {
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Linux; Android 16; wv)');
+  const writeText = vi.fn(async () => {});
+  Object.assign(navigator, { clipboard: { writeText } });
+  const { onJoined } = show();
+
+  expect(await screen.findByText('Open this in your browser first')).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Copy the link' }));
+  expect(writeText).toHaveBeenCalledExactlyOnceWith(window.location.href);
+
+  fireEvent.click(screen.getByRole('button', { name: 'I will hold the key' }));
+  await waitFor(() => expect(onJoined).toHaveBeenCalledOnce());
+});
+
+it('says nothing of another app in a browser', async () => {
+  show();
+  expect(await title('Alex trusts you with the key')).toBeTruthy();
+  expect(screen.queryByText('Open this in your browser first')).toBeNull();
 });
