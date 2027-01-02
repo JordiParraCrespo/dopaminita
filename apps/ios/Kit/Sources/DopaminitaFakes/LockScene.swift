@@ -101,9 +101,10 @@ public enum LockScene: String, CaseIterable, Sendable {
     await fake.accept(mum)
     if self == .ready { return }
     await fake.accept(bruna)
-    await fake.change { [now = clock.now] lock in
+    // It has looked in ever since, so it was last seen a moment ago.
+    await fake.change { [seen = clock.now.addingTimeInterval(3 * day * 60)] lock in
       lock.devices.append(
-        Device(id: UUID().uuidString, kind: .chrome, name: "Chrome", state: .on, lastSeenAt: now))
+        Device(id: UUID().uuidString, kind: .chrome, name: "Chrome", state: .on, lastSeenAt: seen))
     }
     clock.go(back: 3 * day + 10)
     try await phone.handOver()
