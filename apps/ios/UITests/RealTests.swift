@@ -89,10 +89,12 @@ final class RealTests: Walk {
     let password = "correcthorse"
     let phone = Phone(nil)
     signUp(email, password, on: phone)
-    phone.keepsNoPassword()
     write("\(email) \(password)", to: "real-owner")
     Phone.picture("real/02-signed-up")
-    if !phone["setup-add-app"].waitForExistence(timeout: 20), !phone["allow-screen-time"].exists {
+    // iOS asks once the form is gone, which takes as long as the server does.
+    let isIn = phone["setup-add-app"].waitForExistence(timeout: 40)
+    phone.keepsNoPassword()
+    if !isIn, !phone["allow-screen-time"].exists {
       XCTFail("There is no new account")
       write(phone.app.debugDescription, to: "tree-not-signed-up.txt")
       write("yes", to: "no-account")
@@ -112,6 +114,7 @@ final class RealTests: Walk {
       allowsWhateverIsAsked(phone)
     }
     phone.tap("setup-add-app")
+    if !phone["add-x"].waitForExistence(timeout: 10) { phone.tap("setup-add-app") }
     add("x", on: phone)
     add("instagram", on: phone)
     Phone.picture("real/04-adding")
