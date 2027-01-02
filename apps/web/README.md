@@ -11,9 +11,8 @@ Two things in one single-page app:
 ## Run it
 
 ```bash
-pnpm docker:dev                        # Postgres and Redis
-pnpm --filter @dopaminita/api dev
-pnpm --filter @dopaminita/web dev      # http://localhost:3000
+pnpm docker:dev    # Postgres and Redis
+pnpm dev           # http://localhost:3000, with the API it talks to
 ```
 
 Settings come from the root `.env`. Both the development server and `preview` pass

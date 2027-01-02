@@ -94,7 +94,7 @@ jobs:
       - *node
       - *install
       - run: cp .env.example .env
-      - run: pnpm docker:up --wait
+      - run: pnpm docker:dev
       - run: pnpm exec turbo run build --filter=@dopaminita/api... --filter=@dopaminita/web... --filter=@dopaminita/landing...
       - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps chromium
       - run: pnpm test:e2e

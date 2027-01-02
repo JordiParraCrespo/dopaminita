@@ -16,8 +16,8 @@ somebody would try to keep it awake.
 ## Run it
 
 ```bash
-pnpm docker:dev && pnpm dev                 # Postgres, Redis, the API and the web app
-pnpm --filter @dopaminita/extension dev     # builds into apps/extension/dist on every save
+pnpm docker:dev    # Postgres and Redis
+pnpm dev           # the API, the web app, and apps/extension/dist on every save
 ```
 
 Open `chrome://extensions`, switch on **Developer mode**, choose **Load

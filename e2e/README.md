@@ -16,7 +16,7 @@ the extension in it. The iPhone app is walked through in `apps/ios/UITests`.
 
 ```bash
 cp .env.example .env          # EMAIL_PROVIDER=console is what makes the log a mailbox
-pnpm docker:up                # Postgres and Redis
+pnpm docker:dev               # Postgres and Redis
 pnpm build
 pnpm test:e2e                 # from the root: all of it
 pnpm --filter @dopaminita/e2e e2e --project=web -g "wrong PIN"

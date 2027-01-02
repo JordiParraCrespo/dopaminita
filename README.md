@@ -26,10 +26,8 @@ Node 22.22 or newer, pnpm and Docker.
 ```bash
 pnpm install
 cp .env.example .env
-pnpm docker:dev                                  # Postgres and Redis
-pnpm exec turbo run build --filter=@dopaminita/api...
-pnpm --filter @dopaminita/api migration:run
-pnpm dev                                         # http://localhost:3000, the landing on 3004
+pnpm docker:dev    # Postgres and Redis
+pnpm dev           # http://localhost:3000, the landing on 3004
 ```
 
 Then load `apps/extension/dist` in `chrome://extensions`. The iPhone app needs a

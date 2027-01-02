@@ -9,7 +9,7 @@ import { defineConfig, devices } from '@playwright/test';
  *   - `landing` drives the page that tells people about it.
  *
  * They need what `pnpm build` leaves, and the Postgres and Redis of
- * `pnpm docker:up`. Whatever of the three apps is not running is started from
+ * `pnpm docker:dev`. Whatever of the three apps is not running is started from
  * its build; one that is, `pnpm dev` included, is used as it is.
  *
  * The extension has its own suite, in `apps/extension/playwright`, because it needs a
