@@ -6,15 +6,28 @@ import { vendorChunks } from '@dopaminita/tsconfig/vite-chunks.mjs';
 import tailwindcss from '@tailwindcss/vite';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defaultClientConditions, defineConfig, loadEnv } from 'vite';
+import { defaultClientConditions, defineConfig, loadEnv, type Plugin } from 'vite';
 import pkg from './package.json' with { type: 'json' };
 import { sideBySide } from './vite-side-by-side';
 
-/** What the server lets a page do, so that a test runs into it before a visitor does. */
-const policy = /Content-Security-Policy "([^"]+)"/.exec(
-  readFileSync(path.resolve(import.meta.dirname, 'nginx.conf'), 'utf8'),
-)?.[1];
-if (!policy) throw new Error('nginx.conf has no Content-Security-Policy');
+/**
+ * What the server says of a page and of its files, so that a test runs into it
+ * before a visitor does.
+ */
+const server = readFileSync(path.resolve(import.meta.dirname, 'nginx.conf'), 'utf8');
+const policy = /Content-Security-Policy "([^"]+)"/.exec(server)?.[1];
+const kept = /\/assets\/" "([^"]+)"/.exec(server)?.[1];
+if (!policy || !kept) throw new Error('nginx.conf no longer says what this reads from it');
+
+const keepsFiles = (): Plugin => ({
+  name: 'keeps-files',
+  configurePreviewServer: ({ middlewares }) => {
+    middlewares.use('/assets', (_, response, next) => {
+      response.setHeader('Cache-Control', kept);
+      next();
+    });
+  },
+});
 
 // There is one .env, at the monorepo root; a .env placed in apps/web is
 // deliberately not read.
@@ -45,6 +58,7 @@ export default defineConfig({
     }),
     tailwindcss(),
     sideBySide(),
+    keepsFiles(),
   ],
   resolve: {
     alias: {

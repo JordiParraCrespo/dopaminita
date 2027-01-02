@@ -41,7 +41,7 @@ pnpm --filter @dopaminita/e2e exec playwright install webkit
 E2E_BROWSER=webkit pnpm test:e2e --project=web --project=landing
 ```
 
-`firefox` works the same way. GitHub tries the first two.
+`firefox` works the same way. GitHub tries all three.
 
 ## What to know
 
