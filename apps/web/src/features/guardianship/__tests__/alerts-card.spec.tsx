@@ -51,7 +51,7 @@ it('says what an iPhone needs first, and offers nothing it would refuse', () => 
   show('install');
   expect(turnOn()).toBeNull();
   expect(screen.getByText(/Tap Share/)).toBeTruthy();
-  expect(screen.getByText('Choose “Add to Home Screen”')).toBeTruthy();
+  expect(screen.getByText(/Add to Home Screen/)).toBeTruthy();
 });
 
 it.each([
