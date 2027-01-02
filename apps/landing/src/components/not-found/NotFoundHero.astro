@@ -1,0 +1,22 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import asleep from '@dopaminita/mascots/assets/dopaminita/wait.webp';
+import still from '@dopaminita/mascots/assets/dopaminita/wait-still.webp';
+import Plush from '@/components/image/Plush.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { wordsOf } from '@/i18n';
+
+const { copy, language } = wordsOf(Astro.currentLocale);
+---
+
+<section class="px-5 pt-32 pb-20 text-center">
+  <div class="relative mx-auto w-56">
+    <span aria-hidden="true" class="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-surface-stage"></span>
+    <div class="stand relative aspect-[1/1.12]">
+      <Plush clip={asleep} still={still} class="absolute bottom-[1%] left-1/2 w-[112%] max-w-none -translate-x-1/2" />
+    </div>
+  </div>
+  <h1 class="mx-auto mt-9 max-w-3xl text-title font-semibold tracking-tighter text-balance">{copy.notFound.title}</h1>
+  <p class="mt-4 text-xl text-ink-600">{copy.notFound.body}</p>
+  <ButtonLink href={getRelativeLocaleUrl(language)} size="lg" class="mt-8">{copy.notFound.home}</ButtonLink>
+</section>

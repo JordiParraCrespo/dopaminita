@@ -1,0 +1,11 @@
+---
+import { BrandMark } from '@dopaminita/design-system-web/brand-mark';
+import { siteConfig } from '@/config/site';
+
+interface Props {
+  size: number;
+}
+---
+
+<BrandMark size={Astro.props.size} className="text-accent-pink" />
+{siteConfig.name}

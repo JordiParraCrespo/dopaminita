@@ -5,13 +5,14 @@
   },
   "nav": {
     "label": "Secciones de esta página",
+    "menu": "Menú",
     "skip": "Ir al contenido",
     "how": "Cómo funciona",
     "guardians": "Guardianes",
     "tricks": "Cómo saltárselo",
     "questions": "Preguntas",
     "signIn": "Iniciar sesión",
-    "start": "Empezar",
+    "start": "Crear cuenta",
     "language": "Idioma",
     "theme": "Tema oscuro"
   },

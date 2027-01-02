@@ -1,0 +1,46 @@
+---
+import { Menu, X } from '@dopaminita/design-system-web/icons';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+
+interface Props {
+  sections: { href: string; name: string }[];
+  class?: string;
+}
+
+const { sections, class: className } = Astro.props;
+const { copy } = wordsOf(Astro.currentLocale);
+const link = 'rounded-2xl px-4 py-3 text-lg transition-colors hover:bg-surface-hover';
+---
+
+<details data-menu class:list={['group/menu', className]}>
+  <summary
+    aria-label={copy.nav.menu}
+    class="grid size-10 cursor-pointer list-none place-items-center rounded-full transition-colors hover:bg-surface-hover [&::-webkit-details-marker]:hidden"
+  >
+    <Menu aria-hidden="true" className="size-5 group-open/menu:hidden" />
+    <X aria-hidden="true" className="hidden size-5 group-open/menu:block" />
+  </summary>
+  <nav
+    aria-label={copy.nav.label}
+    class="absolute inset-x-0 top-[calc(100%+0.5rem)] flex flex-col rounded-4xl bg-surface-card p-2 shadow-menu ring-1 ring-border-subtle"
+  >
+    {sections.map(({ href, name }) => <a href={href} class={link}>{name}</a>)}
+    <a href={links.signIn} class={`${link} sm:hidden`}>{copy.nav.signIn}</a>
+  </nav>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+
+  // A link of it leads down this same page, so nothing else would close it.
+  addEventListener('click', ({ target }) => {
+    if (!menu?.open || !(target instanceof Element)) return;
+    if (target.closest('a') || !menu.contains(target)) menu.open = false;
+  });
+  addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>

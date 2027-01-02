@@ -1,0 +1,80 @@
+---
+import { bubbleVariants } from '@dopaminita/design-system-web/bubble';
+import { cn } from '@dopaminita/design-system-web/utils';
+import friend from '@dopaminita/mascots/large/nil/give-still.webp';
+import Image from '@/components/image/Image.astro';
+import AppTile from '@/components/ui/AppTile.astro';
+import Heading from '@/components/ui/Heading.astro';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+const { steps } = copy.how;
+
+const tiles = [
+  'x',
+  'instagram',
+  'tiktok',
+  'youtube',
+  'reddit',
+  'facebook',
+  'snapchat',
+  'twitch',
+  'netflix',
+] as const;
+const card = 'reveal flex flex-col overflow-hidden rounded-4xl bg-surface-card';
+const picture = 'flex h-76 items-center justify-center px-6';
+---
+
+<section id="how" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+  <Heading title={copy.how.title} class="reveal mx-auto max-w-3xl text-center" />
+  <ol class="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-3">
+    <li class={card}>
+      <div class={picture}>
+        <div class="grid grid-cols-3 gap-4">
+          {
+            tiles.map((service, index) => (
+              <AppTile service={service} state="dozing" class="size-17" style={`animation-delay:${index * 0.22 - 7}s`} />
+            ))
+          }
+        </div>
+      </div>
+      <div class="p-7 pt-2">
+        <h3 class="text-2xl font-semibold tracking-tight">{steps.choose.title}</h3>
+        <p class="mt-2.5 text-lg leading-snug text-pretty text-ink-600">{steps.choose.body}</p>
+      </div>
+    </li>
+    <li class={card}>
+      <div class={picture}>
+        <div class={cn(bubbleVariants({ side: 'me' }), 'w-64 max-w-none self-center p-1.5')}>
+          <div class="h-42 overflow-hidden rounded-[1.125rem] bg-surface-stage">
+            <Image src={friend} alt="" widths={[240, 480]} sizes="15rem" class="mx-auto -mt-7 w-58" />
+          </div>
+          <p class="px-3 pt-3 pb-2 font-medium">{copy.how.link}</p>
+        </div>
+      </div>
+      <div class="p-7 pt-2">
+        <h3 class="text-2xl font-semibold tracking-tight">{steps.give.title}</h3>
+        <p class="mt-2.5 text-lg leading-snug text-pretty text-ink-600">{steps.give.body}</p>
+      </div>
+    </li>
+    <li class={card}>
+      <div class={picture}>
+        <div aria-hidden="true" class="flex gap-2.5">
+          {
+            ['4', '2', '7', '1'].map((digit, index) => (
+              <span class="grid h-22 w-16 place-items-center rounded-[1.25rem] bg-surface-sunken text-4xl font-semibold tabular-nums">
+                <span class="motion-safe:animate-digit" style={`animation-delay:${index * 0.28}s`}>
+                  {digit}
+                </span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+      <div class="p-7 pt-2">
+        <h3 class="text-2xl font-semibold tracking-tight">{steps.ask.title}</h3>
+        <p class="mt-2.5 text-lg leading-snug text-pretty text-ink-600">{steps.ask.body}</p>
+      </div>
+    </li>
+  </ol>
+</section>

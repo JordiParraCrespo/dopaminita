@@ -118,6 +118,25 @@ jobs:
             e2e/test-results
             /tmp/api.log
 
+  lighthouse:
+    name: The landing in Lighthouse
+    runs-on: ubuntu-latest
+    needs: check
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *pnpm
+      - *node
+      - *install
+      - run: pnpm exec turbo run build --filter=@dopaminita/landing...
+      - run: pnpm --filter @dopaminita/landing lighthouse
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lighthouse
+          include-hidden-files: true
+          path: apps/landing/.lighthouseci/report
+
   # The web has a client made from the API; the iPhone has one of its own, so it is
   # tried against the API itself. What needs an iPhone is in `ios.yml`.
   phone:

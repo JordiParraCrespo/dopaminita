@@ -1,0 +1,216 @@
+---
+import { bubbleVariants } from '@dopaminita/design-system-web/bubble';
+import { buttonVariants } from '@dopaminita/design-system-web/button';
+import {
+  Hourglass,
+  KeyRound,
+  LockOpen,
+  Phone,
+  ShieldCheck,
+} from '@dopaminita/design-system-web/icons';
+import { cn } from '@dopaminita/design-system-web/utils';
+import mum from '@dopaminita/mascots/assets/bruna/face.webp';
+import askClip from '@dopaminita/mascots/assets/dopaminita/ask.webp';
+import askStill from '@dopaminita/mascots/assets/dopaminita/ask-still.webp';
+import guardClip from '@dopaminita/mascots/assets/dopaminita/guard.webp';
+import guardStill from '@dopaminita/mascots/assets/dopaminita/guard-still.webp';
+import openClip from '@dopaminita/mascots/assets/dopaminita/open.webp';
+import openStill from '@dopaminita/mascots/assets/dopaminita/open-still.webp';
+import waitClip from '@dopaminita/mascots/assets/dopaminita/wait.webp';
+import waitStill from '@dopaminita/mascots/assets/dopaminita/wait-still.webp';
+import Plush from '@/components/image/Plush.astro';
+import AppTile from '@/components/ui/AppTile.astro';
+import Heading from '@/components/ui/Heading.astro';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+const { demo } = copy;
+
+const moods = [
+  {
+    state: 'asleep',
+    clip: guardClip,
+    still: guardStill,
+    status: demo.status.asleep,
+    Icon: ShieldCheck,
+  },
+  {
+    state: 'waiting',
+    clip: waitClip,
+    still: waitStill,
+    status: demo.status.waiting,
+    Icon: Hourglass,
+  },
+  { state: 'pin', clip: askClip, still: askStill, status: demo.status.pin, Icon: KeyRound },
+  { state: 'open', clip: openClip, still: openStill, status: demo.status.open, Icon: LockOpen },
+];
+const hers = bubbleVariants({ side: 'them' });
+const mine = bubbleVariants({ side: 'me' });
+/* A line of the chat stays away until the script says it; without one, all of it is there to read. */
+const line = 'flex flex-col played:not-data-said:hidden played:data-said:animate-say';
+---
+
+<section id="try" class="px-3 py-16 sm:px-5 sm:py-24">
+  <Heading title={demo.title} body={demo.body} class="reveal mx-auto max-w-2xl px-2 text-center" />
+
+  <div
+    data-demo
+    data-state="asleep"
+    class="group/demo reveal relative mx-auto mt-24 flex max-w-3xl flex-col rounded-[2.5rem] bg-surface-card/45 ring-1 ring-border-subtle ring-inset sm:mt-28 played:h-[38rem]"
+  >
+    <div class="relative z-10 -mt-16 flex justify-center">
+      <div class="w-32">
+        <div class="relative">
+          <span aria-hidden="true" class="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-surface-stage"></span>
+          {
+            moods.map(({ state, clip, still }) => (
+              <div
+                data-mood={state}
+                class:list={['stand relative aspect-[1/1.12]', state !== 'asleep' && 'hidden']}
+              >
+                <Plush clip={clip} still={still} class="absolute bottom-[1%] left-1/2 w-[112%] max-w-none -translate-x-1/2" />
+              </div>
+            ))
+          }
+        </div>
+        <div class="relative left-1/2 z-10 -mt-4 w-fit -translate-x-1/2 rounded-2xl bg-surface-sunken px-4 py-1.5 text-center whitespace-nowrap">
+          <p class="text-base font-semibold">Dopaminita</p>
+          {
+            moods.map(({ state, status, Icon }) => (
+              <p
+                data-mood={state}
+                class:list={[
+                  'mt-0.5 flex items-center justify-center gap-1.5 text-sm text-ink-600',
+                  state !== 'asleep' && 'hidden',
+                ]}
+              >
+                <Icon className="size-3.5" />
+                {status}
+              </p>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- What is there in place of the app, until somebody asks. -->
+    <div
+      class="hidden flex-1 flex-col items-center justify-center px-6 pb-12 text-center played:group-data-[state=asleep]/demo:flex"
+    >
+      <AppTile service="x" state="asleep" class="size-26" />
+      <h3 class="mt-7 text-3xl font-semibold tracking-tight">{demo.asleep.title}</h3>
+      <p class="mt-2.5 text-lg text-ink-600">{demo.asleep.body}</p>
+      <button type="button" data-ask class={cn(buttonVariants({ variant: 'blue', size: 'lg' }), 'mt-8')}>
+        {demo.ask}
+      </button>
+    </div>
+
+    <div
+      data-log
+      role="log"
+      class="scrollbar-thin flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-6 pb-5 [mask-image:linear-gradient(transparent,black_2.5rem)] sm:px-8 sm:pb-8 played:group-data-[state=asleep]/demo:hidden"
+    >
+      <ol class="mt-auto flex flex-col gap-2.5">
+        <li data-line="asleep" class={line}>
+          <div class={cn(hers, 'flex items-center gap-4 p-4 pr-6')}>
+            <AppTile service="x" state="asleep" class="size-16" />
+            <div>
+              <p class="font-medium">{demo.asleep.title}</p>
+              <p class="mt-0.5 text-ink-600">{demo.asleep.body}</p>
+            </div>
+          </div>
+        </li>
+        <li data-line="request" class={line}>
+          <p class={mine}>{demo.request}</p>
+        </li>
+        <li data-line="reason" class={line}>
+          <p class={mine}>{demo.reason}</p>
+        </li>
+        <li data-line="typing" class={cn(line, 'not-played:hidden')}>
+          <p class="flex items-center gap-2.5 self-start py-1.5 text-sm text-ink-600">
+            <img src={mum.src} alt="" width="28" height="28" loading="lazy" class="size-7 rounded-full bg-surface-stage" />
+            {demo.typing}
+            <span aria-hidden="true" class="flex gap-1">
+              {[0, 0.15, 0.3].map((late) => (
+                <span
+                  class="size-1.5 animate-dot rounded-full bg-ink-600"
+                  style={`animation-delay:${late}s`}
+                />
+              ))}
+            </span>
+          </p>
+        </li>
+        <li data-line="first" class={line}>
+          <div class="flex items-end gap-2.5">
+            <img src={mum.src} alt={demo.guardian} width="36" height="36" loading="lazy" class="size-9 rounded-full bg-surface-stage" />
+            <p class={hers}>{demo.first}</p>
+          </div>
+        </li>
+        <li data-line="second" class={line}>
+          <div class="flex items-end gap-2.5">
+            <img src={mum.src} alt={demo.guardian} width="36" height="36" loading="lazy" class="size-9 rounded-full bg-surface-stage" />
+            <div class={hers}>
+              <p class="mb-1.5 flex items-center gap-1.5 text-sm text-ink-600">
+                <Phone className="size-3.5 text-status-active" />
+                {demo.phone}
+              </p>
+              <p>{demo.second}</p>
+            </div>
+          </div>
+        </li>
+        <li data-line="pin" class={line}>
+          <div class="mt-3 flex flex-col items-center gap-3 rounded-3xl bg-surface-card py-6">
+            <label for="demo-pin" class="text-base font-medium">{demo.pin}</label>
+            <div class="group/pin relative" data-boxes>
+              <input
+                id="demo-pin"
+                data-pin
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="4"
+                pattern="[0-9]*"
+                class="absolute inset-0 z-10 size-full cursor-text bg-transparent text-md text-transparent caret-transparent outline-none not-played:hidden"
+              />
+              <div aria-hidden="true" class="flex gap-2.5">
+                {['4', '2', '7', '1'].map((digit) => (
+                  <span
+                    data-box
+                    class="flex h-16 w-13 items-center justify-center rounded-2xl bg-surface-sunken text-3xl font-semibold tabular-nums transition-shadow group-focus-within/pin:data-[next]:ring-2 group-focus-within/pin:data-[next]:ring-focus-ring"
+                  >
+                    {digit}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p data-wrong role="status" class="hidden text-base text-status-ended data-said:block">{demo.wrong}</p>
+          </div>
+        </li>
+        <li data-line="open" class={line}>
+          <div class={cn(hers, 'flex items-center gap-4 p-4 pr-6')}>
+            <AppTile service="x" class="size-16" />
+            <div>
+              <p>
+                {`${demo.open} `}<span data-clock class="font-semibold tabular-nums">15:00</span>
+              </p>
+              <p class="mt-1 text-ink-600">{demo.call}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            data-again
+            class={cn(buttonVariants({ variant: 'secondary' }), 'mt-4 self-center not-played:hidden')}
+          >
+            {demo.again}
+          </button>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { play } from '@/lib/demo';
+
+  const demo = document.querySelector<HTMLElement>('[data-demo]');
+  if (demo) play(demo);
+</script>

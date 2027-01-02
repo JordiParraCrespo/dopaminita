@@ -33,6 +33,7 @@ docker/**/*.log
 
 # Test
 coverage/
+.lighthouseci/
 
 # pnpm
 .pnpm-debug.log

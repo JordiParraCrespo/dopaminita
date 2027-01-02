@@ -1,0 +1,25 @@
+---
+import idle from '@dopaminita/mascots/assets/dopaminita/ask.webp';
+import still from '@dopaminita/mascots/assets/dopaminita/ask-still.webp';
+import Plush from '@/components/image/Plush.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import { links } from '@/config/links';
+import { wordsOf } from '@/i18n';
+
+const { copy } = wordsOf(Astro.currentLocale);
+---
+
+<section class="relative isolate overflow-x-clip px-5 pt-16 pb-24 text-center sm:pt-24 sm:pb-36">
+  <div class="reveal relative mx-auto w-64 sm:w-76">
+    <span aria-hidden="true" class="glow absolute -inset-[45%] -z-10 opacity-70"></span>
+    <span aria-hidden="true" class="absolute inset-x-0 bottom-0 aspect-square rounded-full bg-surface-stage"></span>
+    <div class="stand relative aspect-[1/1.12]">
+      <Plush clip={idle} still={still} class="absolute bottom-[1%] left-1/2 w-[112%] max-w-none -translate-x-1/2" />
+    </div>
+  </div>
+  <h2 class="reveal mx-auto mt-10 max-w-4xl text-loud font-bold tracking-[-0.045em] text-balance">
+    {copy.closing.title}
+  </h2>
+  <p class="reveal mt-6 text-xl text-ink-600 sm:text-2xl">{copy.closing.body}</p>
+  <ButtonLink href={links.start} size="lg" class="mt-9">{copy.nav.start}</ButtonLink>
+</section>

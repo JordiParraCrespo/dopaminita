@@ -1,0 +1,67 @@
+---
+import inter from '@dopaminita/design-system-web/fonts/inter-latin.woff2?url';
+import type { Thing } from 'schema-dts';
+import Footer from '@/components/common/Footer.astro';
+import Header from '@/components/common/Header.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import SEO from '@/components/seo/SEO.astro';
+import { siteConfig } from '@/config/site';
+import { wordsOf } from '@/i18n';
+import { siteSchemas } from '@/lib/jsonld';
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  /** Not one of the pages a search should find. */
+  noindex?: boolean;
+  /** What this page adds to the one graph of structured data. */
+  schemas?: Thing[];
+}
+
+const { copy, language } = wordsOf(Astro.currentLocale);
+const { title = copy.meta.title, noindex = false, schemas = [] } = Astro.props;
+const { themeColor } = siteConfig;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Before the styles, so the page never paints in the other theme first. -->
+    <script is:inline>
+      (() => {
+        let stored = null;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          // No storage: the device decides.
+        }
+        const dark = stored
+          ? stored === 'dark'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.add('js');
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+    <SEO title={title} description={copy.meta.description} noindex={noindex} />
+    <meta name="theme-color" content={themeColor.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={themeColor.dark} media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href={siteConfig.icon} />
+    <link rel="apple-touch-icon" href={siteConfig.icon} />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href={inter} crossorigin />
+    <JsonLd schemas={[...siteSchemas(), ...schemas]} />
+  </head>
+  <body class="min-h-svh">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-5 focus:left-5 focus:z-40 focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground"
+    >
+      {copy.nav.skip}
+    </a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>
