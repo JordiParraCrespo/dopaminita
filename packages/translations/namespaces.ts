@@ -31,6 +31,8 @@ export const namespaces = namespaceList as unknown as readonly [
   'toasts',
   'emails',
   'guardian',
+  'lock',
+  'guardianship',
 ];
 
 export type Namespace = (typeof namespaces)[number];

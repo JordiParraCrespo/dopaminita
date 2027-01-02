@@ -1,0 +1,160 @@
+{
+  "join": {
+    "title": "{{owner}} trusts you with the key",
+    "intro": "{{owner}} wants to spend less time on some apps, and picked you to guard them.",
+    "how": {
+      "ask": "When {{owner}} wants to open one, you get a message with the reason.",
+      "decide": "You say yes or no. A yes shows you a PIN to give {{owner}}.",
+      "nothing": "You install nothing and need no account."
+    },
+    "youAre": "You are “{{name}}”",
+    "accept": "I will hold the key",
+    "expires": "This invitation works until {{date}}.",
+    "loading": "Opening your invitation",
+    "missingTitle": "This link is not complete",
+    "missingBody": "Open it exactly as it was sent to you, or ask for a new one.",
+    "goneTitle": "This link no longer works",
+    "ownTitle": "Nobody can be their own guardian",
+    "ownBody": "Send this link to somebody else. The account of this lock is open in this browser."
+  },
+  "page": {
+    "title": "{{owner}}’s key",
+    "holds": "You hold {{owner}}’s key",
+    "holdsSetup": "You will hold {{owner}}’s key",
+    "quiet": "All quiet. You will hear about it when {{owner}} asks.",
+    "quietSetup": "{{owner}} is still setting things up. You will hear about it when there is something to guard.",
+    "blocks": "Out of {{owner}}’s reach",
+    "blocksSetup": "What {{owner}} wants out of reach",
+    "blocksEmpty": "Nothing yet.",
+    "openFor": "Open, {{time}} left",
+    "locked": "Locked",
+    "others": "Who else holds a key",
+    "onlyYou": "Only you hold a key.",
+    "devices": "Where it is blocked",
+    "history": "What happened",
+    "historyEmpty": "Nothing yet.",
+    "failed": "Your page could not be loaded."
+  },
+  "request": {
+    "wants": "{{owner}} wants to open",
+    "wantsChange": "{{owner}} wants to change the rules",
+    "changeNote": "With your PIN, {{owner}} can take apps or guardians off the list for {{time}}.",
+    "for": "for {{time}}",
+    "asked": "Asked {{when}}",
+    "noReason": "{{owner}} gave no reason.",
+    "covers": "It covers {{sites}}",
+    "give": "Give a PIN",
+    "giveMinutes": "Give {{time}}",
+    "decline": "Not now",
+    "changedMind": "Changed your mind? Give a PIN",
+    "youSaidNo": "You said no.",
+    "otherYes": "{{names}} already gave a PIN.",
+    "otherNo": "{{names}} said no."
+  },
+  "pin": {
+    "title": "Give {{owner}} this PIN",
+    "hint": "Say it, or send it. It works once, until {{time}}.",
+    "expired": "This PIN has run out.",
+    "again": "Make a new one",
+    "share": "Send it",
+    "shareText": "Your PIN is {{pin}}",
+    "takeBack": "Take it back",
+    "used": "{{owner}} used your PIN."
+  },
+  "decline": {
+    "title": "What do you want to tell {{owner}}?",
+    "description": "It shows up in their chat.",
+    "custom": "Or write something",
+    "customPlaceholder": "We are having dinner in ten minutes",
+    "send": "Say no",
+    "justNo": "Just say no"
+  },
+  "replies": {
+    "later": "Ask me again later",
+    "breathe": "Take a breath first",
+    "walk": "Go for a walk",
+    "call": "Call me instead"
+  },
+  "alerts": {
+    "title": "Know when {{owner}} asks",
+    "body": "Turn on notifications, so that {{owner}} does not have to chase you.",
+    "turnOn": "Turn on notifications",
+    "on": "Notifications are on in this browser",
+    "onElsewhere": "Notifications are on in another browser of yours",
+    "off": "Turn off here",
+    "blocked": "Notifications are blocked for this page. Allow them in your browser’s settings, next to the address.",
+    "failed": "This browser could not turn on notifications.",
+    "installTitle": "One more step on an iPhone",
+    "installBody": "iPhones only allow notifications from pages on the Home Screen.",
+    "installShare": "Tap Share in Safari’s bar",
+    "installAdd": "Choose “Add to Home Screen”",
+    "installOpen": "Open it from there and turn them on",
+    "emailTitle": "Or get an email",
+    "emailBody": "I write to you when {{owner}} asks.",
+    "email": "Your email",
+    "emailPlaceholder": "you@example.com",
+    "emailSave": "Write to me",
+    "emailOn": "I write to {{email}}",
+    "emailRemove": "Stop the emails"
+  },
+  "settings": {
+    "title": "Your key",
+    "language": "Language",
+    "another": "Use another phone or computer",
+    "anotherBody": "Ask {{owner}} for a new link, or have one sent to your email.",
+    "anotherSend": "Email me a link",
+    "anotherSent": "Sent. Open it on the other device.",
+    "resign": "Give the key back",
+    "resignTitle": "Give the key back?",
+    "resignBody": "You will no longer be able to help {{owner}}. They and the other guardians will be told.",
+    "resignConfirm": "Give it back"
+  },
+  "gone": {
+    "title": "You gave the key back",
+    "body": "Thank you for holding it. You can close this page."
+  },
+  "unknown": {
+    "title": "This browser does not know you yet",
+    "body": "Your page opens only where you accepted the key. If you left your email, a new link can come to you.",
+    "send": "Email me a link",
+    "sent": "If you left your email, a link is on its way. It works once.",
+    "ask": "If not, ask whoever gave you the key for a new one."
+  },
+  "story": {
+    "request": {
+      "created": "{{owner}} asked to open {{things}} for {{time}}",
+      "createdChange": "{{owner}} asked to change the rules",
+      "nudged": "{{owner}} asked again",
+      "approved": "{{guardian}} said yes",
+      "declined": "{{guardian}} said no",
+      "opened": "{{guardian}}’s PIN opened {{things}} for {{time}}",
+      "openedChange": "{{guardian}}’s PIN opened the rules",
+      "openedAlone": "{{things}} opened without a PIN: nobody answered for a day",
+      "openedAloneChange": "The rules opened without a PIN: nobody answered for a day",
+      "closed": "{{owner}} locked {{things}} early",
+      "cancelled": "{{owner}} took the request back"
+    },
+    "lock": {
+      "on": "{{owner}} handed over the keys",
+      "off": "{{owner}} turned the lock off"
+    },
+    "block": {
+      "added": "{{owner}} blocked {{things}}",
+      "changed": "{{owner}} changed {{things}}",
+      "removed": "{{owner}} stopped blocking {{things}}"
+    },
+    "guardian": {
+      "invited": "{{owner}} invited {{guardian}}",
+      "joined": "{{guardian}} holds a key",
+      "left": "{{guardian}} gave the key back",
+      "removed": "{{owner}} took the key back from {{guardian}}"
+    },
+    "device": {
+      "added": "{{owner}} put Dopaminita on {{device}}",
+      "on": "{{device}} is blocking again",
+      "off": "Blocking was switched off on {{device}}",
+      "quiet": "No news from {{device}} for two days",
+      "gone": "{{owner}} removed Dopaminita from {{device}}"
+    }
+  }
+}

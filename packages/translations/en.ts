@@ -6,8 +6,10 @@ import dashboard from './en/dashboard.json';
 import emails from './en/emails.json';
 import errors from './en/errors.json';
 import extension from './en/extension.json';
+import guardianship from './en/guardianship.json';
 import home from './en/home.json';
 import language from './en/language.json';
+import lock from './en/lock.json';
 import nav from './en/nav.json';
 import onboarding from './en/onboarding.json';
 import pages from './en/pages.json';
@@ -40,6 +42,8 @@ const en = {
   table,
   theme,
   toasts,
+  lock,
+  guardianship,
   emails,
 } as const;
 

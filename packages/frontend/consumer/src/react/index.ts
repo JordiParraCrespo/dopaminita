@@ -6,6 +6,48 @@ export {
   useRegister,
 } from './auth.queries';
 export { useConsumerApp } from './context';
+export {
+  GUARDIANSHIP_POLL,
+  guardianshipKeys,
+  type InviteAnswer,
+  type Refusal,
+  useAcceptInvite,
+  useDeclineRequest,
+  useEmailNewLink,
+  useForgetPush,
+  useGivePin,
+  useGuardianship,
+  useInvitePreview,
+  useResignGuardian,
+  useSavePush,
+  useUpdateGuardianship,
+} from './guardianship.queries';
+export {
+  type BlockChange,
+  type GuardianChange,
+  LOCK_POLL,
+  lockPollInterval,
+  locksKeys,
+  type PinTry,
+  useAddBlock,
+  useAskGuardians,
+  useCancelRequest,
+  useCloseRequest,
+  useHandOverKeys,
+  useInviteGuardian,
+  useLock,
+  useLockActivity,
+  useNudgeGuardians,
+  useOpenRequest,
+  useRemoveBlock,
+  useRemoveDevice,
+  useRemoveGuardian,
+  useRenewInvite,
+  useSayGoodbye,
+  useTurnOffLock,
+  useUpdateBlock,
+  useUpdateGuardian,
+} from './locks.queries';
 export { CONSUMER_NON_PERSISTED_FEATURES } from './persistence';
 export {
   profileKeys,
