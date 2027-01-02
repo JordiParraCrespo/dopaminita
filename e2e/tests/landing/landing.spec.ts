@@ -68,6 +68,21 @@ test('every link of the page leads somewhere', async ({ page }) => {
   }
 });
 
+test('a part comes up as it enters the window, and is whole halfway', async ({ page }) => {
+  await page.goto('/');
+  const part = page.getByRole('listitem').filter({ hasText: 'Give away the key' });
+  const bringTo = (share: number) =>
+    part.evaluate((element, share) => {
+      const { top } = element.getBoundingClientRect();
+      scrollTo({ top: scrollY + top - innerHeight * share, behavior: 'instant' });
+    }, share);
+
+  await bringTo(0.98);
+  await expect(part).not.toHaveCSS('opacity', '1');
+  await bringTo(0.4);
+  await expect(part).toHaveCSS('opacity', '1');
+});
+
 test('nothing sticks out of a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   for (const path of ['/', '/es/']) {
