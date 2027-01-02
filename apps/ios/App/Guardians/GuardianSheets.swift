@@ -51,13 +51,17 @@ struct InviteSheet: View {
   private func invite() {
     Task {
       var link: InviteLink?
+      let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+      let plush = plush ?? free
       await attempt.run(copy) {
         link = try await store.invite(
-          name: name.trimmingCharacters(in: .whitespacesAndNewlines), character: plush ?? free,
-          locale: language ?? copy.language)
+          name: name, character: plush, locale: language ?? copy.language)
       }
       guard let link else { return }
-      app.sheet = store.lock?.guardian(link.id).map { .link($0, link) }
+      // The link is shown this once, so it is also when the lock could not be read after it.
+      let invited = Guardian(
+        id: link.id, name: name, character: plush, inviteExpiresAt: link.expiresAt)
+      app.sheet = .link(store.lock?.guardian(link.id) ?? invited, link)
     }
   }
 

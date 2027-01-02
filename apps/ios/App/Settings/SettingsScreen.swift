@@ -251,6 +251,7 @@ private struct TheAccount: View {
           Text(copy("iphone.settings.signOutBody"))
         }
       Button(copy("settings.account.delete"), role: .destructive) { isDeleting = true }
+        .accessibilityIdentifier("delete-account")
         .sheet(isPresented: $isDeleting) { DeleteAccountSheet() }
     }
   }
@@ -271,6 +272,7 @@ private struct DeleteAccountSheet: View {
         if hasPassword {
           SecureField(copy("settings.account.deletePassword"), text: $typed)
             .textContentType(.password)
+            .accessibilityIdentifier("delete-password")
         } else {
           TextField(word, text: $typed)
             .textInputAutocapitalization(.characters)
@@ -296,6 +298,7 @@ private struct DeleteAccountSheet: View {
         }
       }
       .disabled(hasPassword ? typed.isEmpty : typed != word)
+      .accessibilityIdentifier("confirm-delete")
     }
   }
 }

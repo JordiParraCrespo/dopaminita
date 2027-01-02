@@ -69,6 +69,8 @@ private struct ChoosesApps: ViewModifier {
       return
     }
     Task {
+      // While this picker is on its way out, iOS shows neither the next one nor an alert.
+      try? await Task.sleep(for: .seconds(0.6))
       let isKept = await attempt.run(copy) { try await store.choose(choice, for: block.id) }
       finish(goesOn: isKept)
     }

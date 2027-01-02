@@ -47,6 +47,10 @@ struct AskSheet: View {
 
   private var locked: [Block] { store.lock?.lockedBlocks(at: store.serverTime()) ?? [] }
 
+  /// In the order of the list, whatever the order they were tapped in, and
+  /// without what opened or left the list since.
+  private var wanted: [String] { locked.map(\.id).filter(picked.contains) }
+
   private var what: some View {
     VStack(alignment: .leading, spacing: 12) {
       Text(copy("lock.ask.what")).font(.headline)
@@ -108,16 +112,14 @@ struct AskSheet: View {
     SubmitButton(copy("lock.ask.send"), isRunning: attempt.isRunning) {
       Task {
         let why = reason.trimmingCharacters(in: .whitespacesAndNewlines)
-        // In the order they are in the list, whatever the order they were tapped in.
-        let blockIds = locked.map(\.id).filter(picked.contains)
         let isSent = await attempt.run(copy) {
           try await store.ask(
-            isChange ? .change(reason: why) : .open(blockIds, minutes: minutes, reason: why))
+            isChange ? .change(reason: why) : .open(wanted, minutes: minutes, reason: why))
         }
         if isSent { dismiss() }
       }
     }
-    .disabled(picked.isEmpty && !isChange)
+    .disabled(wanted.isEmpty && !isChange)
     .accessibilityIdentifier("send-request")
   }
 }

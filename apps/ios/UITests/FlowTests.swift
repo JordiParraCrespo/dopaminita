@@ -90,6 +90,35 @@ final class FlowTests: Walk {
     XCTAssertTrue(phone["welcome-start"].waitForExistence(timeout: 10))
   }
 
+  func testAddingIsFreeAndTakingAwayIsNot() {
+    let phone = Phone("guarding")
+    phone.open(tab: 1)
+    phone.tap("block-x")
+    phone.tap(button: "Change websites")
+    phone.erase("\ntwitter.com", in: "app-sites")
+    phone.tap("save-app")
+    XCTAssertTrue(phone["problem"].waitForExistence(timeout: 10))
+    phone.picture("flow/10-refused")
+    phone["app-sites"].typeText("\ntwitter.com\nx.org")
+    phone.tap("save-app")
+    XCTAssertTrue(phone["save-app"].waitForNonExistence(timeout: 10))
+  }
+
+  func testDeletingTheAccount() {
+    let phone = Phone("guarding")
+    phone.open(tab: 3)
+    phone.app.swipeUp()
+    phone.tap("delete-account")
+    phone.type("wrong", in: "delete-password")
+    phone.tap("confirm-delete")
+    XCTAssertTrue(phone["problem"].waitForExistence(timeout: 10))
+    phone.picture("flow/11-deleting")
+    phone.erase("wrong", in: "delete-password")
+    phone.type("correct-horse", in: "delete-password")
+    phone.tap("confirm-delete")
+    XCTAssertTrue(phone["welcome-start"].waitForExistence(timeout: 10))
+  }
+
   func testItStartsWithoutAMadeUpLock() {
     let phone = Phone(nil)
     XCTAssertTrue(phone["welcome-start"].waitForExistence(timeout: 20))

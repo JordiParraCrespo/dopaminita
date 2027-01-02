@@ -108,7 +108,6 @@ private struct BlockCard: View {
       } label: {
         Label(copy("lock.apps.edit"), systemImage: "globe")
       }
-      .disabled(!isLoose)
       Button(role: .destructive) {
         isRemoving = true
       } label: {
