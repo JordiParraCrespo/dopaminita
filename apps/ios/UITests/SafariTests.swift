@@ -80,6 +80,27 @@ final class SafariTests: XCTestCase {
 
   // MARK: - The guardian
 
+  /// A link that another app opened inside of itself.
+  func test0InsideAnotherApp() throws {
+    let invite = try XCTUnwrap(waits(for: "invite-es"))
+    let app = XCUIApplication()
+    app.launchEnvironment["INSIDE"] = invite
+    app.launch()
+    let note = says("Open this in your browser first", in: app)
+    XCTAssertTrue(note.waitForExistence(timeout: 60), "It takes the app for a browser")
+    picture("inside")
+    tap("Copy the link", in: app)
+    picture("inside-copied", after: 0.6)
+    tree(app, "inside")
+    for _ in 0..<5 {
+      tap("I will hold the key", in: app)
+      if says("You will hold", in: app).waitForExistence(timeout: 25) { break }
+    }
+    XCTAssertTrue(says("Get an email instead", in: app).waitForExistence(timeout: 10))
+    picture("inside-taken")
+    app.terminate()
+  }
+
   func test1AGuardian() throws {
     let invite = try XCTUnwrap(waits(for: "invite"))
     safari.launch()

@@ -150,7 +150,8 @@ jobs:
               -destination "id=$PHONE" -collect-test-diagnostics never "$@" \
               | tee -a /tmp/test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
           }
-          walk -only-testing:UITests/SafariTests/test1AGuardian
+          walk -only-testing:UITests/SafariTests/test0InsideAnotherApp \
+            -only-testing:UITests/SafariTests/test1AGuardian
       - &show
         name: Show it in the log
         if: always()

@@ -11,6 +11,11 @@ targets:
     type: application
     platform: iOS
     sources: [Host]
+    info:
+      path: Host/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity: { NSAllowsArbitraryLoads: true }
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.dopaminita.host
   UITests:
