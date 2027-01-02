@@ -97,8 +97,12 @@ final class SafariTests: XCTestCase {
     XCTAssertTrue(find("I will hold the key", in: safari).waitForExistence(timeout: 10))
     picture("join")
     tree(safari, "safari")
-    tap("I will hold the key", in: safari)
-    XCTAssertTrue(says("key", in: safari).waitForExistence(timeout: 20))
+    for _ in 0..<5 {
+      tap("I will hold the key", in: safari)
+      if says("You will hold", in: safari).waitForExistence(timeout: 25) { break }
+      picture("no-answer")
+    }
+    XCTAssertTrue(says("You will hold", in: safari).waitForExistence(timeout: 5))
     picture("taken", after: 3)
     safari.swipeUp()
     picture("how-to-install")

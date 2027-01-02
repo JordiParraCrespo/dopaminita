@@ -19,6 +19,32 @@ env:
   HOMEBREW_NO_INSTALL_CLEANUP: "1"
 
 jobs:
+  engine:
+    name: Safari's engine and a lost file
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @dopaminita/e2e exec playwright install --with-deps webkit
+      - working-directory: e2e
+        run: |
+          (nohup node iphone-safari/stuck.mjs > /tmp/stuck.log 2>&1 &)
+          sleep 1
+          node --input-type=module -e "
+            import { webkit } from '@playwright/test';
+            const browser = await webkit.launch();
+            const page = await browser.newPage();
+            await page.goto('http://localhost:3020/');
+            await page.waitForURL('**/scene/19', { timeout: 120000 }).catch(() => {});
+            await page.waitForTimeout(8000);
+            await browser.close();"
+          cat /tmp/stuck.log
   safari:
     name: A guardian on an iPhone
     runs-on: xcode-27
@@ -83,6 +109,14 @@ jobs:
           xcrun simctl ui "$PHONE" appearance dark
           xcrun simctl spawn "$PHONE" defaults write com.apple.keyboard.preferences \
             DidShowContinuousPathIntroduction -bool true
+      - name: What Safari does with a lost file
+        continue-on-error: true
+        run: |
+          (nohup node e2e/iphone-safari/stuck.mjs > /tmp/stuck.log 2>&1 &)
+          sleep 2
+          xcrun simctl openurl "$PHONE" http://localhost:3020/
+          for try in $(seq 1 30); do sleep 5; grep -q "an import     static   502" /tmp/stuck.log && break; done
+          cat /tmp/stuck.log
       - name: Walk through it
         working-directory: e2e/iphone-safari
         run: |
