@@ -7,7 +7,7 @@ import type { KeyedHashPort } from '../../../locks/infrastructure/keyed-hash.por
 import { KEYED_HASH } from '../../../locks/locks.di-tokens';
 import type { RequestRepositoryPort } from '../../database/request.repository.port';
 import { pinText } from '../../domain/pin.factory';
-import type { PinOutcome, RequestEntity } from '../../domain/request.entity';
+import type { AnsweringGuardian, PinOutcome, RequestEntity } from '../../domain/request.entity';
 import { RequestErrors } from '../../domain/request.errors';
 import { REQUEST_REPOSITORY } from '../../requests.di-tokens';
 import { OpenRequestCommand } from './open-request.command';
@@ -27,14 +27,12 @@ export class OpenRequestCommandHandler implements ICommandHandler<OpenRequestCom
 
   async execute({ ownerId, requestId, pin }: OpenRequestCommand): Promise<void> {
     const now = new Date();
-    const names = new Map(
-      (await this.guardians.findByOwner(ownerId)).map(({ id, name }) => [id, name]),
-    );
+    const guardians = await this.guardians.findByOwner(ownerId);
     let refusal: AppError | null = null;
     const request = await this.requests.edit({ id: requestId, ownerId }, (found) => {
       if (!found.isWaiting) refusal = new AppError(RequestErrors.NOT_WAITING);
       else if (pin === undefined) refusal = this.alone(found, now);
-      else refusal = refusalOf(this.withPin(found, pin, names, now));
+      else refusal = refusalOf(this.withPin(found, pin, guardians, now));
     });
     if (request.isNone()) throw new AppError(RequestErrors.NOT_FOUND);
     if (refusal) throw refusal;
@@ -49,13 +47,13 @@ export class OpenRequestCommandHandler implements ICommandHandler<OpenRequestCom
   private withPin(
     request: RequestEntity,
     pin: string,
-    names: ReadonlyMap<string, string>,
+    guardians: readonly AnsweringGuardian[],
     now: Date,
   ): PinOutcome {
     return request.tryPin(
       ({ guardianId, pinHash }) =>
         pinHash === this.hashes.digest('pin', pinText(request.id, guardianId, pin)),
-      (guardianId) => names.get(guardianId) ?? null,
+      (guardianId) => guardians.find(({ id }) => id === guardianId),
       now,
     );
   }

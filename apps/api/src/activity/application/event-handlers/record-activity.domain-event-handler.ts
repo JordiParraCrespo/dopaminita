@@ -28,7 +28,10 @@ export class RecordActivityDomainEventHandler {
 
   @OnEvent(GuardianChangedDomainEvent.name, { suppressErrors: false })
   async onGuardian(event: GuardianChangedDomainEvent): Promise<void> {
-    await this.record(event, `guardian.${event.change}`, { guardian: event.name });
+    await this.record(event, `guardian.${event.change}`, {
+      guardian: event.name,
+      character: event.character,
+    });
   }
 
   @OnEvent(DeviceMovedDomainEvent.name, { suppressErrors: false })
@@ -38,7 +41,8 @@ export class RecordActivityDomainEventHandler {
 
   @OnEvent(RequestMovedDomainEvent.name, { suppressErrors: false })
   async onRequest(event: RequestMovedDomainEvent): Promise<void> {
-    const { aggregateId, kind, blocks, minutes, asked, guardianName, message } = event;
+    const { aggregateId, kind, blocks, minutes, asked, message } = event;
+    const { guardianName, guardianCharacter } = event;
     await this.record(event, `request.${event.move}`, {
       requestId: aggregateId,
       kind,
@@ -46,6 +50,7 @@ export class RecordActivityDomainEventHandler {
       minutes,
       ...(asked && { reason: asked }),
       ...(guardianName && { guardian: guardianName }),
+      ...(guardianCharacter && { character: guardianCharacter }),
       ...(message && { message }),
     });
   }

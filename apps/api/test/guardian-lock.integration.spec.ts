@@ -767,6 +767,7 @@ describe('A lock whose keys friends hold (integration)', () => {
         minutes: 30,
         reason: 'News',
         guardian: 'Mum',
+        character: 'nil',
       });
       expect((await pageOf(mum)).activity).toHaveLength(8);
       // Somebody else's line is no place to start from.

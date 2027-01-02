@@ -39,6 +39,7 @@ const request = (move: RequestMove, more: Partial<RequestMovedDomainEvent> = {})
     asked: '',
     guardianId: 'mum',
     guardianName: 'Mum',
+    guardianCharacter: 'bruna',
     message: '',
     answeredBy: ['mum'],
     ...more,
@@ -64,7 +65,9 @@ const stories: [string, Story | null][] = [
   ],
   ...(['joined', 'left', 'removed'] as const).map((change): [string, Story | null] => [
     `guardian ${change}`,
-    guardianStory(new GuardianChangedDomainEvent({ ...common, change, name: 'Mum' })),
+    guardianStory(
+      new GuardianChangedDomainEvent({ ...common, change, name: 'Mum', character: 'bruna' }),
+    ),
   ]),
   ...(['on', 'off', 'quiet', 'gone'] as const).map((move): [string, Story | null] => [
     `device ${move}`,

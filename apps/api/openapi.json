@@ -4826,6 +4826,11 @@
             "type": "string",
             "description": "The name of the guardian it is about"
           },
+          "character": {
+            "type": "string",
+            "enum": ["bruna", "nil", "mar", "roc", "lua", "teo", "blai", "zoe"],
+            "description": "The plush they were then"
+          },
           "message": {
             "type": "string",
             "description": "What the guardian wrote when they said no"
@@ -5009,7 +5014,7 @@
           },
           "reach": {
             "type": "string",
-            "enum": ["push", "email"],
+            "enum": ["push", "email", null],
             "nullable": true,
             "description": "How requests reach them"
           },
@@ -5145,7 +5150,7 @@
           },
           "openedBy": {
             "type": "string",
-            "enum": ["pin", "wait"],
+            "enum": ["pin", "wait", null],
             "nullable": true
           },
           "openUntil": {

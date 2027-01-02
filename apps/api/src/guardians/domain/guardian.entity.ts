@@ -149,6 +149,7 @@ export class GuardianEntity extends AggregateRoot<GuardianProps> {
         ownerId: this.props.ownerId,
         change,
         name: this.props.name,
+        character: this.props.character,
         reason,
       }),
     );

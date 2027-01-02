@@ -1,5 +1,5 @@
 import { DomainEvent, type DomainEventProps } from '@dopaminita/backend-ddd';
-import type { RequestKind } from '@dopaminita/shared';
+import type { GuardianCharacter, RequestKind } from '@dopaminita/shared';
 
 export type RequestMove =
   | 'created'
@@ -22,6 +22,7 @@ export class RequestMovedDomainEvent extends DomainEvent {
   /** Who answered, or whose PIN opened it. */
   readonly guardianId: string | null;
   readonly guardianName: string | null;
+  readonly guardianCharacter: GuardianCharacter | null;
   readonly message: string;
   /** The guardians who have said something by now, whatever it was. */
   readonly answeredBy: readonly string[];
@@ -36,6 +37,7 @@ export class RequestMovedDomainEvent extends DomainEvent {
     this.asked = props.asked;
     this.guardianId = props.guardianId;
     this.guardianName = props.guardianName;
+    this.guardianCharacter = props.guardianCharacter;
     this.message = props.message;
     this.answeredBy = props.answeredBy;
   }

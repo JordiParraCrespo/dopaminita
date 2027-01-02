@@ -111,7 +111,7 @@ export class RequestDto {
   @ApiProperty({ type: Date, nullable: true })
   openedAt!: Date | null;
 
-  @ApiProperty({ enum: ['pin', 'wait'], nullable: true })
+  @ApiProperty({ type: String, enum: ['pin', 'wait', null], nullable: true })
   openedBy!: 'pin' | 'wait' | null;
 
   @ApiProperty({ type: Date, nullable: true, description: 'Open until then; null while it is not' })

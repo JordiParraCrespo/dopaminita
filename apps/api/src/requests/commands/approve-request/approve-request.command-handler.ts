@@ -24,11 +24,11 @@ export class ApproveRequestCommandHandler implements ICommandHandler<ApproveRequ
   async execute({ guardianId, requestId, pin, now }: ApproveRequestCommand): Promise<void> {
     const guardian = await this.guardians.findOne(guardianId);
     if (guardian.isNone()) throw new AppError(GuardianErrors.NOT_FOUND);
-    const { ownerId, name } = guardian.unwrap();
+    const { ownerId, name, character } = guardian.unwrap();
     const pinHash = this.hashes.digest('pin', pinText(requestId, guardianId, pin));
     let approved = false;
     const request = await this.requests.edit({ id: requestId, ownerId }, (found) => {
-      approved = found.approve({ id: guardianId, name }, pinHash, now);
+      approved = found.approve({ id: guardianId, name, character }, pinHash, now);
     });
     if (request.isNone()) throw new AppError(RequestErrors.NOT_FOUND);
     if (!approved) throw new AppError(RequestErrors.NOT_WAITING);

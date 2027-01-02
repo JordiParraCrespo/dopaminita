@@ -1,6 +1,8 @@
 import {
   ACTIVITY_TYPES,
   type ActivityType,
+  GUARDIAN_CHARACTERS,
+  type GuardianCharacter,
   REQUEST_KINDS,
   type RequestKind,
 } from '@dopaminita/shared';
@@ -26,6 +28,9 @@ export class ActivityDataDto {
 
   @ApiPropertyOptional({ description: 'The name of the guardian it is about' })
   guardian?: string;
+
+  @ApiPropertyOptional({ enum: GUARDIAN_CHARACTERS, description: 'The plush they were then' })
+  character?: GuardianCharacter;
 
   @ApiPropertyOptional({ description: 'What the guardian wrote when they said no' })
   message?: string;

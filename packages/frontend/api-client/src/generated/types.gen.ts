@@ -502,6 +502,10 @@ export type ActivityDataDto = {
      */
     guardian?: string;
     /**
+     * The plush they were then
+     */
+    character?: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+    /**
      * What the guardian wrote when they said no
      */
     message?: string;
@@ -579,7 +583,7 @@ export type GuardianDto = {
     /**
      * How requests reach them
      */
-    reach: 'push' | 'email';
+    reach: 'push' | 'email' | null;
     /**
      * Where they are set up
      */
@@ -634,7 +638,7 @@ export type RequestDto = {
      */
     nextNudgeAt: string | null;
     openedAt: string | null;
-    openedBy: 'pin' | 'wait';
+    openedBy: 'pin' | 'wait' | null;
     /**
      * Open until then; null while it is not
      */

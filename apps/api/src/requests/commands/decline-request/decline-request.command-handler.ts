@@ -19,13 +19,14 @@ export class DeclineRequestCommandHandler implements ICommandHandler<DeclineRequ
   async execute({ guardianId, requestId, message }: DeclineRequestCommand): Promise<void> {
     const guardian = await this.guardians.findOne(guardianId);
     if (guardian.isNone()) throw new AppError(GuardianErrors.NOT_FOUND);
-    const { ownerId, name } = guardian.unwrap();
+    const { ownerId, name, character } = guardian.unwrap();
     const everyone = (await this.guardians.findByOwner(ownerId))
       .filter(({ isActive }) => isActive)
       .map(({ id }) => id);
     let declined = false;
     const request = await this.requests.edit({ id: requestId, ownerId }, (found) => {
-      declined = found.decline({ id: guardianId, name }, message, everyone, new Date());
+      const refuser = { id: guardianId, name, character };
+      declined = found.decline(refuser, message, everyone, new Date());
     });
     if (request.isNone()) throw new AppError(RequestErrors.NOT_FOUND);
     if (!declined) throw new AppError(RequestErrors.NOT_WAITING);

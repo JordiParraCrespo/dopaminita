@@ -23,7 +23,12 @@ export class GuardianDto extends GuardianFaceDto {
   @ApiProperty({ type: Date, nullable: true, description: 'Until when the link that is out works' })
   inviteExpiresAt!: Date | null;
 
-  @ApiProperty({ enum: ['push', 'email'], nullable: true, description: 'How requests reach them' })
+  @ApiProperty({
+    type: String,
+    enum: ['push', 'email', null],
+    nullable: true,
+    description: 'How requests reach them',
+  })
   reach!: 'push' | 'email' | null;
 
   @ApiProperty({ type: [GuardianBrowserDto], description: 'Where they are set up' })

@@ -6,6 +6,7 @@ import {
 } from '@dopaminita/backend-ddd';
 import {
   type BlockService,
+  type GuardianCharacter,
   LOCK_LIMITS,
   type RequestKind,
   type RequestSource,
@@ -62,6 +63,7 @@ export interface AskProps {
 export interface AnsweringGuardian {
   id: string;
   name: string;
+  character: GuardianCharacter;
 }
 
 export type PinOutcome =
@@ -199,14 +201,14 @@ export class RequestEntity extends AggregateRoot<RequestProps> {
    */
   tryPin(
     matches: (answer: Answer) => boolean,
-    nameOf: (guardianId: string) => string | null,
+    find: (guardianId: string) => AnsweringGuardian | undefined,
     now: Date,
   ): PinOutcome {
     const live = this.props.answers.filter((answer) => isLive(answer, now));
     if (!this.isWaiting || !live.length) return { result: 'no-pin' };
     const right = live.find(matches);
     if (right) {
-      this.open('pin', now, { id: right.guardianId, name: nameOf(right.guardianId) ?? '' });
+      this.open('pin', now, find(right.guardianId));
       return { result: 'opened' };
     }
     this.props.wrongPins += 1;
@@ -300,6 +302,7 @@ export class RequestEntity extends AggregateRoot<RequestProps> {
         asked: this.props.reason,
         guardianId: guardian?.id ?? null,
         guardianName: guardian?.name ?? null,
+        guardianCharacter: guardian?.character ?? null,
         message,
         answeredBy: this.props.answers.map(({ guardianId }) => guardianId),
         reason,

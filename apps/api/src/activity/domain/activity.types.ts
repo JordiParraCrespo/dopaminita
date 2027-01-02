@@ -1,4 +1,4 @@
-import type { ActivityType, RequestKind } from '@dopaminita/shared';
+import type { ActivityType, GuardianCharacter, RequestKind } from '@dopaminita/shared';
 
 /** What a line of the activity list needs to read on its own, years later. */
 export interface ActivityData {
@@ -10,6 +10,7 @@ export interface ActivityData {
   /** What the person wrote when they asked. */
   reason?: string;
   guardian?: string;
+  character?: GuardianCharacter;
   /** What the guardian wrote when they said no. */
   message?: string;
   device?: string;
