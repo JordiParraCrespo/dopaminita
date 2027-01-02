@@ -8,10 +8,3 @@
 /* Dark mode is class-driven. `[data-theme='dark']` is accepted too so markup
    copied from the brand's reference pages themes correctly. */
 @custom-variant dark (&:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *));
-
-/* The words of `index.html`, which are only true after a while. */
-@keyframes late {
-  from {
-    visibility: hidden;
-  }
-}

@@ -21,6 +21,18 @@
     <!-- Starts the session lookup in parallel with the bundle download instead
          of after it. Same-origin file, same CSP reasoning as above. -->
     <script src="/session-preload.js"></script>
+    <!-- Here, because the app's styles may be what does not come. -->
+    <style>
+      #late {
+        visibility: hidden;
+        animation: late 1ms 15s forwards;
+      }
+      @keyframes late {
+        to {
+          visibility: visible;
+        }
+      }
+    </style>
   </head>
   <body class="min-h-svh antialiased">
     <!-- What `SessionGate` draws while it waits, until the app is here to draw it:
@@ -33,7 +45,8 @@
         ></div>
       </div>
       <div
-        class="fixed inset-x-0 top-1/2 mx-auto mt-10 flex max-w-sm animate-[late_1ms_15s_both] flex-col gap-4 px-6 text-center text-base leading-normal text-balance text-ink-600"
+        id="late"
+        class="fixed inset-x-0 top-1/2 mx-auto mt-10 flex max-w-sm flex-col gap-4 px-6 text-center text-base leading-normal text-balance text-ink-600"
       >
         <p lang="en">%LATE_EN%</p>
         <p lang="es">%LATE_ES%</p>
