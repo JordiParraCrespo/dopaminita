@@ -7,6 +7,9 @@ final class RealTests: Walk {
   private let safari = XCUIApplication(bundleIdentifier: "com.apple.mobilesafari")
   private let folder = URL(filePath: ProcessInfo.processInfo.environment["SHOTS"] ?? "/tmp")
 
+  /// One thing that is not there must not hide what comes after it.
+  override func setUp() async throws { continueAfterFailure = true }
+
   private func write(_ text: String, to name: String) {
     try? text.write(to: folder.appending(path: name), atomically: true, encoding: .utf8)
   }
@@ -34,21 +37,35 @@ final class RealTests: Walk {
     }
   }
 
+  /// A tile takes no tap while the one before is on its way to the server.
+  private func add(_ service: String, on phone: Phone) {
+    for _ in 0..<3 {
+      phone.tap("add-\(service)")
+      if phone["add-\(service)"].wait(for: \.isSelected, toEqual: true, timeout: 6) { return }
+    }
+    XCTFail("\(service) was not added")
+  }
+
   func testTheWholeOfIt() throws {
     let email = "app-\(Int(Date().timeIntervalSince1970))@e2e.dopaminita.test"
     let password = "Sup3rSecret!Pass"
     let phone = Phone(nil)
     phone.tap("welcome-start")
-    for (field, text) in [("First name", "Alex"), ("Last name", "User")] {
+    for (field, text) in [("First name", "Alex"), ("Last name", "User"), ("Email", email)] {
       phone.tap(phone.app.textFields[field].firstMatch)
       phone.app.textFields[field].firstMatch.typeText(text)
     }
-    phone.type(email, in: "email")
     let secret = phone.app.secureTextFields.firstMatch
     phone.tap(secret)
     Thread.sleep(forTimeInterval: 1)
     Phone.picture("real/01-signing-up")
+    for owner in [phone.app, phone.home] {
+      let own = owner.buttons
+        .matching(NSPredicate(format: "label CONTAINS[c] 'own password'")).firstMatch
+      if own.exists { own.tap() }
+    }
     secret.typeText(password)
+    Phone.picture("real/01-typed")
     phone.tap(button: "Create account")
     phone.keepsNoPassword()
     write("\(email) \(password)", to: "real-owner")
@@ -58,8 +75,8 @@ final class RealTests: Walk {
     allowsWhateverIsAsked(phone)
     Phone.picture("real/03-screen-time")
     phone.tap("setup-add-app")
-    phone.tap("add-x")
-    phone.tap("add-instagram")
+    add("x", on: phone)
+    add("instagram", on: phone)
     Phone.picture("real/04-adding")
     phone.tap("added")
     phone.sees("who holds the key")
@@ -74,6 +91,11 @@ final class RealTests: Walk {
     phone.tap("link-done")
     Phone.picture("real/07-invited")
 
+    safari.launch()
+    for hello in ["Continue", "Not Now", "OK"] {
+      let button = safari.buttons[hello].firstMatch
+      if button.waitForExistence(timeout: 2) { button.tap() }
+    }
     safari.open(invite)
     inSafari("I will hold the key").tap()
     Phone.picture("real/08-in-safari")

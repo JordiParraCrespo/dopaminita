@@ -129,13 +129,18 @@ final class SafariTests: XCTestCase {
   }
 
   private func fromTheHomeScreen() {
-    XCUIDevice.shared.press(.home)
     picture("home-screen", after: 2)
     tree(home, "home-screen")
     let icon = home.icons.matching(
       NSPredicate(format: "label CONTAINS 'Alex' OR label CONTAINS 'Dopaminita key'")
     ).firstMatch
     guard icon.waitForExistence(timeout: 10) else { return XCTFail("It is not on the Home Screen") }
+    if !icon.isHittable { XCUIDevice.shared.press(.home) }
+    for _ in 0..<3 where !icon.isHittable {
+      home.swipeLeft()
+      Thread.sleep(forTimeInterval: 1.5)
+    }
+    picture("its-icon")
     icon.tap()
     let isThere = installed.wait(for: .runningForeground, timeout: 10)
     write("In front: \(isThere), \(installed.state.rawValue)", to: "state.txt")
@@ -194,8 +199,13 @@ final class SafariTests: XCTestCase {
     XCTAssertTrue(email.waitForExistence(timeout: 30))
     picture("login")
     fill(email, with: owner[0])
+    picture("login-email")
     let password = safari.webViews.secureTextFields.firstMatch
-    fill(password, with: owner[1])
+    // It is behind the bar over the keyboard, whose arrow leads there.
+    tap("Next", in: safari)
+    Thread.sleep(forTimeInterval: 1.5)
+    picture("login-next")
+    password.typeText(owner[1])
     picture("login-typed")
     password.typeText("\n")
     for _ in 0..<2 {
@@ -228,8 +238,10 @@ final class SafariTests: XCTestCase {
   func test4WhereToAllowThem() {
     let settings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
     settings.launch()
-    let list = find("Notifications", in: settings)
-    for _ in 0..<6 where !(list.exists && list.isHittable) { settings.swipeUp() }
+    let notifications = find("Notifications", in: settings)
+    for _ in 0..<4 where !(notifications.exists && notifications.isHittable) { settings.swipeUp() }
+    // A simulated iPhone has no such row, and keeps them with each app.
+    let list = notifications.exists ? notifications : find("Apps", in: settings)
     picture("settings")
     guard list.exists else { return tree(settings, "settings") }
     list.tap()
@@ -258,7 +270,7 @@ final class SafariTests: XCTestCase {
     picture("es-page-menu")
     tree(safari, "es-page-menu")
     tap("ShareButton", in: safari)
-    picture("es-share", after: 3)
+    picture("es-share", after: 6)
     tree(safari, "es-share")
     let actions = safari.cells.matching(identifier: "actionGroupCell")
     if actions.count > 3 { actions.element(boundBy: 3).tap() }

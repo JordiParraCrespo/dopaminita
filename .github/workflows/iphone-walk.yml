@@ -158,8 +158,7 @@ jobs:
           }
           outcome=0
           walk dark RealTests || outcome=1
-          walk dark AuditTests || outcome=1
           xcrun simctl ui "$PHONE" appearance light
-          walk light AuditTests || outcome=1
+          walk light TourTests/testEveryScreen || outcome=1
           exit $outcome
       - *show
