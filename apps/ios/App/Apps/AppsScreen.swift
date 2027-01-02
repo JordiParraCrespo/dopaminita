@@ -166,7 +166,7 @@ private struct BlockCard: View {
     if isHere {
       Label(copy("iphone.choose.here"), systemImage: "checkmark.circle.fill")
         .font(.caption.weight(.medium))
-        .foregroundStyle(.green)
+        .foregroundStyle(Color.goodInk)
     } else {
       Label(copy("iphone.choose.button"), systemImage: "hand.tap.fill")
         .font(.caption.weight(.medium))

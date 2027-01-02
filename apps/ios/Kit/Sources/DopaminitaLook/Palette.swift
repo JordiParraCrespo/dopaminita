@@ -24,7 +24,13 @@
     /// What the owner says, and the one thing to press.
     public static let own = Color(hex: 0x2F6FE4)
     /// The same blue for words and symbols, where a dark page would swallow it.
-    public static let ownInk = Color(light: 0x2F6FE4, dark: 0x4A95FA)
+    public static let ownInk = Color(light: 0x1669E3, dark: 0x4A95FA)
+    /// What goes well, what goes wrong and what the key is for, in words. iOS
+    /// makes its green, red and yellow for symbols: as letters on a light card
+    /// they can hardly be read. These are the web's, where a test measures them.
+    public static let goodInk = Color(light: 0x007538, dark: 0x43C67F)
+    public static let badInk = Color(light: 0xC2232F, dark: 0xFF7A7E)
+    public static let keyInk = Color(light: 0x975500, dark: 0xF0AD4B)
     /// The plush.
     public static let plush = Color(hex: 0xF27BA5)
     /// The key.

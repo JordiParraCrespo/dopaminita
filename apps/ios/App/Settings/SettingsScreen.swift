@@ -57,7 +57,7 @@ private struct TheLock: View {
       Text(copy("settings.sections.lock"))
     } footer: {
       if let problem = attempt.problem {
-        Text(problem).foregroundStyle(.red)
+        Text(problem).foregroundStyle(Color.badInk)
       } else if lock.lock.isOn, !isLoose {
         Text(copy("lock.rules.lockedHint"))
       }
@@ -106,7 +106,7 @@ private struct ThisPhone: View {
       Text(copy("iphone.settings.thisPhone"))
     } footer: {
       if isRefused {
-        Text(copy("iphone.settings.keepsAppsLocked")).foregroundStyle(.red)
+        Text(copy("iphone.settings.keepsAppsLocked")).foregroundStyle(Color.badInk)
       } else {
         Text(copy("iphone.settings.keepsAppsHint"))
       }
@@ -128,7 +128,7 @@ private struct ThisPhone: View {
   {
     let said = LabeledContent {
       Text(isOn ? copy("iphone.settings.on") : copy("iphone.settings.off"))
-        .foregroundStyle(isOn ? AnyShapeStyle(.secondary) : AnyShapeStyle(.red))
+        .foregroundStyle(isOn ? AnyShapeStyle(.secondary) : AnyShapeStyle(Color.badInk))
     } label: {
       Label(title, systemImage: symbol)
     }
@@ -171,7 +171,7 @@ private struct OtherDevices: View {
     Section {
       ForEach(others) { device in
         LabeledContent {
-          Text(said(device)).foregroundStyle(device.state == .on ? .green : .red)
+          Text(said(device)).foregroundStyle(device.state == .on ? Color.goodInk : .badInk)
         } label: {
           Label(device.name, systemImage: device.kind == .iphone ? "iphone" : "globe")
           Text(copy("lock.devices.lastSeen", ["when": ago(device.lastSeenAt)]))
@@ -188,7 +188,7 @@ private struct OtherDevices: View {
     } header: {
       Text(copy("iphone.settings.otherDevices"))
     } footer: {
-      if let problem = attempt.problem { Text(problem).foregroundStyle(.red) }
+      if let problem = attempt.problem { Text(problem).foregroundStyle(Color.badInk) }
     }
     .alert(
       copy("lock.devices.removeTitle", ["name": forgetting?.name ?? ""]),

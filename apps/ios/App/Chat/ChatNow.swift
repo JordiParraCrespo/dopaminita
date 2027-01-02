@@ -159,7 +159,7 @@ struct ProblemNote: View {
     if let text {
       Text(text)
         .font(.footnote)
-        .foregroundStyle(.red)
+        .foregroundStyle(Color.badInk)
         .accessibilityIdentifier("problem")
     }
   }

@@ -109,7 +109,7 @@ private struct HolderRow: View {
         Text(guardian.name).font(.callout.weight(.semibold))
         Text(said)
           .font(.footnote)
-          .foregroundStyle(hasPin ? AnyShapeStyle(Color.key) : AnyShapeStyle(.secondary))
+          .foregroundStyle(hasPin ? AnyShapeStyle(Color.keyInk) : AnyShapeStyle(.secondary))
       }
       Spacer()
       if answer?.answer != .no {

@@ -38,7 +38,7 @@ struct ProblemRow: View {
       Section {
         Label(text, systemImage: "exclamationmark.triangle.fill")
           .font(.callout)
-          .foregroundStyle(.red)
+          .foregroundStyle(Color.badInk)
           .accessibilityIdentifier("problem")
       }
     }

@@ -103,7 +103,7 @@ private struct AppsCard: View {
           if store.chosen.contains(block.id) {
             Label(copy("iphone.choose.here"), systemImage: "checkmark.circle.fill")
               .font(.footnote.weight(.medium))
-              .foregroundStyle(.green)
+              .foregroundStyle(Color.goodInk)
           } else {
             Button(copy("iphone.choose.button")) {
               // The ones after it follow by themselves.
