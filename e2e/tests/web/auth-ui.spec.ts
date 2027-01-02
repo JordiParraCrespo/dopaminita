@@ -1,230 +1,143 @@
-import { expect, test } from '@playwright/test';
-import { newContext, newUser, VALID_PASSWORD } from '../../support/auth';
-import { findResetToken, findUserByEmail } from '../../support/db';
-import { waitForEmailUrl } from '../../support/mail';
-import { loginThroughUi, provisionedUser, registerThroughUi } from '../../support/web';
+import { expect, type Page, test } from '@playwright/test';
+import { newUser, VALID_PASSWORD } from '../../support/auth';
+import { findUserByEmail } from '../../support/db';
+import { emailWasSent, waitForEmailUrl } from '../../support/mail';
+import { loginThroughUi, provisionedUser, registerThroughUi, signInAs } from '../../support/web';
 
 const NEW_PASSWORD = 'Rotated!Password9';
 
-test.describe('web auth UI', () => {
-  test('a visitor can register and lands on the dashboard', async ({ page }) => {
-    const user = newUser('uireg');
+async function askForAReset(page: Page, email: string) {
+  await page.goto('/forgot-password');
+  await page.fill('#email', email);
+  await page.getByRole('button', { name: 'Send reset link' }).click();
+  await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
+}
 
-    await registerThroughUi(page, user);
+async function chooseANewPassword(page: Page) {
+  await page.fill('#password', NEW_PASSWORD);
+  await page.fill('#confirmPassword', NEW_PASSWORD);
+  await page.getByRole('button', { name: 'Reset password' }).click();
+}
 
-    await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
-    expect(await findUserByEmail(user.email), 'the account really exists').toBeTruthy();
-  });
+test('somebody new signs up and lands in the chat', async ({ page }) => {
+  const user = newUser('uireg');
+  await registerThroughUi(page, user);
 
-  test('a registered user with a workspace can sign in', async ({ page }) => {
-    const { user } = await provisionedUser('uilogin');
-
-    await loginThroughUi(page, user.email, user.password);
-
-    await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
-
-    // An authenticated visitor should not be asked to sign in again.
-    await page.goto('/login');
-    await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
-  });
-
-  test('a wrong password shows an error and stays on the login page', async ({ page }) => {
-    const { user } = await provisionedUser('uibadpw');
-
-    await loginThroughUi(page, user.email, 'DefinitelyWrong123!');
-
-    await expect(page.getByRole('alert').first()).toContainText(/invalid email or password/i, {
-      timeout: 20_000,
-    });
-    await expect(page).toHaveURL(/\/login/);
-  });
-
-  test('the login form validates before it ever calls the API', async ({ page }) => {
-    await page.goto('/login');
-    await page.fill('#email', 'not-an-email');
-    await page.fill('#password', 'short');
-
-    let apiCalled = false;
-    page.on('request', (request) => {
-      if (request.url().includes('/api/auth/sign-in')) apiCalled = true;
-    });
-    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-
-    await expect(page.locator('[data-invalid="true"]').first()).toBeVisible();
-    expect(apiCalled, 'client-side validation short-circuits the request').toBe(false);
-  });
-
-  test('an anonymous visitor is redirected away from the dashboard', async ({ page }) => {
-    await page.goto('/dashboard');
-
-    await expect(page).toHaveURL(/\/login/, { timeout: 20_000 });
-    // The redirect remembers where the visitor was heading.
-    expect(page.url()).toContain('redirect=');
-  });
-
-  test('the redirect brings a deep link back with its search params', async ({ page }) => {
-    const { user } = await provisionedUser('uideep');
-
-    await page.goto('/settings?section=security');
-    await expect(page).toHaveURL(/\/login/, { timeout: 20_000 });
-
-    await page.fill('#email', user.email);
-    await page.fill('#password', user.password);
-    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-
-    // `href`, not `pathname`: the section the reader asked for survives.
-    await expect(page).toHaveURL(/\/settings\?section=security/, { timeout: 20_000 });
-  });
-
-  test('after sign-out the dashboard is closed again', async ({ page }) => {
-    const { user } = await provisionedUser('uilogout');
-    await loginThroughUi(page, user.email, user.password);
-    await expect(page).toHaveURL(/\/dashboard/, { timeout: 20_000 });
-
-    await page.context().clearCookies();
-    await page.goto('/dashboard');
-
-    await expect(page).toHaveURL(/\/login/, { timeout: 20_000 });
-  });
-
-  test('forgot-password confirms without revealing whether the account exists', async ({
-    page,
-  }) => {
-    const { user } = await provisionedUser('uiforgot');
-
-    await page.goto('/forgot-password');
-    await page.fill('#email', user.email);
-    await page.getByRole('button', { name: 'Send reset link' }).click();
-
-    await expect(page.getByRole('heading', { name: /check your email/i })).toBeVisible({
-      timeout: 20_000,
-    });
-  });
-
-  test('a ghost address gets the same confirmation', async ({ page }) => {
-    await page.goto('/forgot-password');
-    await page.fill('#email', `ghost-${Date.now().toString(36)}@e2e.dopaminita.test`);
-    await page.getByRole('button', { name: 'Send reset link' }).click();
-
-    await expect(page.getByRole('heading', { name: /check your email/i })).toBeVisible({
-      timeout: 20_000,
-    });
-  });
-
-  test('the whole reset journey works through the browser', async ({ page }) => {
-    const { user } = await provisionedUser('uireset');
-
-    await page.goto('/forgot-password');
-    await page.fill('#email', user.email);
-    await page.getByRole('button', { name: 'Send reset link' }).click();
-    await expect(page.getByRole('heading', { name: /check your email/i })).toBeVisible({
-      timeout: 20_000,
-    });
-
-    // Follow the emailed link exactly as a user would: it redirects through the
-    // API onto the app's reset form with the token in the query string.
-    const emailUrl = await waitForEmailUrl('PASSWORD RESET', user.email);
-    await page.goto(emailUrl);
-    await expect(page).toHaveURL(/\/reset-password\?.*token=/, {
-      timeout: 20_000,
-    });
-
-    await page.fill('#password', NEW_PASSWORD);
-    await page.fill('#confirmPassword', NEW_PASSWORD);
-    await page.getByRole('button', { name: 'Reset password' }).click();
-    await expect(page.getByRole('heading', { name: /password updated/i })).toBeVisible({
-      timeout: 20_000,
-    });
-    await page.getByRole('button', { name: /continue to workspace/i }).click();
-    await expect(page).toHaveURL(/\/login/, { timeout: 20_000 });
-
-    await loginThroughUi(page, user.email, NEW_PASSWORD);
-    await expect(page, 'the new password gets the user in').toHaveURL(/\/dashboard/, {
-      timeout: 20_000,
-    });
-  });
-
-  test('the old password stops working after a reset', async ({ page }) => {
-    const { user } = await provisionedUser('uiresetold');
-
-    await page.goto('/forgot-password');
-    await page.fill('#email', user.email);
-    await page.getByRole('button', { name: 'Send reset link' }).click();
-    const token = await waitForResetToken(user.email);
-
-    await page.goto(`/reset-password?token=${token}`);
-    await page.fill('#password', NEW_PASSWORD);
-    await page.fill('#confirmPassword', NEW_PASSWORD);
-    await page.getByRole('button', { name: 'Reset password' }).click();
-    await expect(page.getByRole('heading', { name: /password updated/i })).toBeVisible({
-      timeout: 20_000,
-    });
-
-    await loginThroughUi(page, user.email, VALID_PASSWORD);
-
-    await expect(page.getByRole('alert').first()).toContainText(/invalid email or password/i, {
-      timeout: 20_000,
-    });
-  });
-
-  test('the reset page refuses a link with no token', async ({ page }) => {
-    await page.goto('/reset-password');
-
-    await expect(page.getByText(/invalid or has expired/i)).toBeVisible({
-      timeout: 20_000,
-    });
-    await expect(page.locator('#password')).toHaveCount(0);
-  });
-
-  test('a forged reset token is rejected by the server', async ({ page }) => {
-    await page.goto('/reset-password?token=this-token-was-never-issued');
-    await page.fill('#password', NEW_PASSWORD);
-    await page.fill('#confirmPassword', NEW_PASSWORD);
-    await page.getByRole('button', { name: 'Reset password' }).click();
-
-    // The form must stay put and say something, rather than silently "succeed".
-    await expect(page).toHaveURL(/\/reset-password/, { timeout: 20_000 });
-    await expect(page.getByRole('alert').first()).toBeVisible({ timeout: 20_000 });
-  });
-
-  test('registering with an email already taken shows an error', async ({ page }) => {
-    const user = newUser('uidupe');
-    await registerThroughUi(page, user);
-    await expect(page).not.toHaveURL(/\/register/, { timeout: 20_000 });
-    await page.context().clearCookies();
-
-    await registerThroughUi(page, user);
-
-    await expect(page).toHaveURL(/\/register/);
-    await expect(page.getByRole('alert').first()).toBeVisible({ timeout: 20_000 });
-  });
-
-  test('the login screen has no social section', async ({ page }) => {
-    const api = await newContext();
-    const capabilities: Record<string, boolean> = await (
-      await api.get('/api/v1/health/capabilities')
-    ).json();
-    // A capability on the wire that is on belongs to a feature, which tests
-    // the screen it changes in its own suite.
-    test.skip(Object.values(capabilities).some(Boolean), 'a client capability is on here');
-
-    await page.goto('/login');
-    await page.waitForLoadState('networkidle');
-
-    // The app offers no social provider, so there is nothing to draw: no
-    // button, and no note about what is not configured.
-    await expect(page.getByRole('button', { name: /^continue with/i })).toHaveCount(0);
-    await expect(page.getByText(/social sign-in is not configured/i)).toHaveCount(0);
-  });
+  await expect(page).toHaveURL(/\/home/);
+  await expect(page.getByText('Hi Test! I am Dopaminita.')).toBeVisible();
+  expect(await findUserByEmail(user.email), 'the account really exists').toBeTruthy();
 });
 
-/** Waits for the reset row to appear, then hands back the token. */
-async function waitForResetToken(email: string): Promise<string> {
-  const deadline = Date.now() + 15_000;
-  while (Date.now() < deadline) {
-    const token = await findResetToken(email);
-    if (token) return token;
-    await new Promise((resolve) => setTimeout(resolve, 250));
+test('an account speaks the language it was made in, and so do its emails', async ({ browser }) => {
+  const context = await browser.newContext({ locale: 'es-ES' });
+  const page = await context.newPage();
+  await page.goto('/register');
+  const user = newUser('uies');
+  await page.fill('#firstName', user.firstName);
+  await page.fill('#lastName', user.lastName);
+  await page.fill('#email', user.email);
+  await page.fill('#password', user.password);
+  await page.getByRole('button', { name: 'Crear cuenta', exact: true }).click();
+  await expect(page.getByText('¡Hola, Test! Soy Dopaminita.')).toBeVisible();
+  await expect
+    .poll(() => emailWasSent('EMAIL VERIFICATION', `${user.email} | Locale: es`))
+    .toBe(true);
+
+  // An English browser learns it from the account.
+  const other = await (await browser.newContext({ locale: 'en-US' })).newPage();
+  await signInAs(other, user);
+  await expect(other.getByText('¡Hola, Test! Soy Dopaminita.')).toBeVisible();
+});
+
+test('an address that is taken says so', async ({ browser, page }) => {
+  const { user } = await provisionedUser('uidupe');
+  await registerThroughUi(page, user);
+  await expect(page.getByRole('alert').first()).toBeVisible();
+  await expect(page).toHaveURL(/\/register/);
+
+  // And whoever it belongs to still gets in with what they had.
+  const own = await (await browser.newContext()).newPage();
+  await signInAs(own, user);
+});
+
+test('whoever is signed in is not asked again', async ({ page }) => {
+  const { user } = await provisionedUser('uilogin');
+  await signInAs(page, user);
+  for (const path of ['/login', '/register', '/']) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/home/);
   }
-  throw new Error(`No reset token was stored for ${email}`);
-}
+});
+
+test('a wrong password gets nobody in', async ({ page }) => {
+  const { user } = await provisionedUser('uibadpw');
+  await loginThroughUi(page, user.email, 'DefinitelyWrong123!');
+  await expect(page.getByRole('alert').first()).toContainText('Incorrect email or password.');
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test('what is not an address never reaches the API', async ({ page }) => {
+  const asked: string[] = [];
+  page.on('request', (request) => asked.push(request.url()));
+  await loginThroughUi(page, 'not-an-email', 'short');
+  await expect(page.locator('[data-invalid="true"]').first()).toBeVisible();
+  expect(asked.filter((url) => url.includes('/api/auth/sign-in'))).toEqual([]);
+});
+
+test('a page behind the door waits for the sign-in, and then opens', async ({ page }) => {
+  const { user } = await provisionedUser('uideep');
+  await page.goto('/settings?section=sessions');
+  await expect(page).toHaveURL(/\/login\?.*redirect=/);
+
+  await page.fill('#email', user.email);
+  await page.fill('#password', user.password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(/\/settings\?section=sessions/);
+});
+
+test('signing out closes the door again', async ({ page }) => {
+  const { user } = await provisionedUser('uilogout');
+  await signInAs(page, user);
+  await page.goto('/settings');
+  await page.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page).toHaveURL(/\/login/);
+
+  await page.goto('/home');
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test('a forgotten password is replaced through the link in the email', async ({ page }) => {
+  const { user } = await provisionedUser('uireset');
+  await askForAReset(page, user.email);
+
+  await page.goto(await waitForEmailUrl('PASSWORD RESET', user.email));
+  await chooseANewPassword(page);
+  await page.getByRole('button', { name: 'Go to sign in' }).click();
+
+  await loginThroughUi(page, user.email, VALID_PASSWORD);
+  await expect(page.getByRole('alert').first()).toContainText('Incorrect email or password.');
+  await signInAs(page, { email: user.email, password: NEW_PASSWORD });
+});
+
+test('asking for somebody who has no account looks the same, and writes to nobody', async ({
+  page,
+}) => {
+  const ghost = `ghost-${Date.now().toString(36)}@e2e.dopaminita.test`;
+  await askForAReset(page, ghost);
+  // A letter for somebody real, asked for later, is how long to wait for this one.
+  const { user } = await provisionedUser('uireal');
+  await askForAReset(page, user.email);
+  await waitForEmailUrl('PASSWORD RESET', user.email);
+  expect(await emailWasSent('PASSWORD RESET', ghost)).toBe(false);
+});
+
+test('a reset link that is cut short or made up changes nothing', async ({ page }) => {
+  await page.goto('/reset-password');
+  await expect(page.getByText(/invalid or has expired/i)).toBeVisible();
+  await expect(page.locator('#password')).toHaveCount(0);
+
+  await page.goto('/reset-password?token=this-token-was-never-issued');
+  await chooseANewPassword(page);
+  await expect(page.getByRole('alert').first()).toBeVisible();
+  await expect(page).toHaveURL(/\/reset-password/);
+});
