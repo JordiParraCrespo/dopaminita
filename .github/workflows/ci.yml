@@ -41,13 +41,14 @@ jobs:
           pnpm check:hooks
           pnpm check:biome-plugins
           pnpm check:api-structure
-          pnpm check:public-api
           pnpm check:structure
           pnpm check:compiler
           pnpm check:comments
           pnpm lint:design
           pnpm test:scripts
       - run: pnpm build
+      # Compiles each package against what the others build, so it comes after them.
+      - run: pnpm check:public-api
       - name: Architecture boundaries
         run: pnpm arch
       - run: pnpm typecheck
