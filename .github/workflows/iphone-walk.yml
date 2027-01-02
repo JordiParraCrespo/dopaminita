@@ -35,18 +35,10 @@ jobs:
           cache: pnpm
       - &install
         run: pnpm install --frozen-lockfile
-      - &phone
-        name: Start an iPhone
-        run: |
-          phone=$(xcrun simctl list devices available --json \
-            | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
-          echo "PHONE=$phone" >> "$GITHUB_ENV"
-          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
-          xcrun simctl boot "$phone"
       - &servers
         name: Postgres, Redis and the settings
         run: |
-          brew install postgresql@18 redis xcodegen
+          for try in 1 2 3; do brew install postgresql@18 redis xcodegen && break; done
           postgres=$(brew --prefix postgresql@18)/bin
           "$postgres/initdb" -D /tmp/postgres -U dopaminita --auth=trust -E UTF8 --locale=C > /dev/null
           "$postgres/pg_ctl" -D /tmp/postgres -w -l /tmp/postgres.log start
@@ -64,8 +56,16 @@ jobs:
           mkdir -p shots
           (cd apps/api && nohup node dist/main > /tmp/api.log 2>&1 &)
           (cd apps/web && nohup pnpm exec vite preview --strictPort --port 3000 > /tmp/web.log 2>&1 &)
-          curl -sS --retry 60 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3001/api/v1/health
+          curl -sS --retry 150 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3001/api/v1/health 2> /dev/null || (tail -40 /tmp/api.log; exit 1)
           curl -sS --retry 60 --retry-delay 1 --retry-all-errors -o /dev/null http://localhost:3000/
+      - &phone
+        name: Start an iPhone
+        run: |
+          phone=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+ Pro$"))] | last | .udid')
+          echo "PHONE=$phone" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$phone"
       - name: Build the walk
         working-directory: e2e/iphone-safari
         run: |
@@ -132,10 +132,10 @@ jobs:
       - *pnpm
       - *node
       - *install
-      - *phone
       - *servers
       - *build
       - *start
+      - *phone
       - name: Build the app and its walk
         working-directory: apps/ios
         run: |
@@ -150,9 +150,16 @@ jobs:
         run: |
           set -o pipefail
           (nohup node ../../e2e/iphone-safari/phone.mjs "$GITHUB_WORKSPACE/shots" "$PHONE" > /tmp/phone.log 2>&1 &)
-          TEST_RUNNER_SHOTS="$GITHUB_WORKSPACE/shots" xcodebuild test-without-building \
-            -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
-            -destination "id=$PHONE" -collect-test-diagnostics never \
-            -only-testing:UITests/RealTests \
-            | tee /tmp/test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
+          walk() {
+            TEST_RUNNER_SHOTS="$GITHUB_WORKSPACE/shots" TEST_RUNNER_LOOK=$1 xcodebuild test-without-building \
+              -project Dopaminita.xcodeproj -scheme Dopaminita -derivedDataPath build \
+              -destination "id=$PHONE" -collect-test-diagnostics never "-only-testing:UITests/$2" \
+              | tee -a /tmp/test.log | grep --line-buffered -E "^Test (Case|Suite)|error:|Executed|skipped"
+          }
+          outcome=0
+          walk dark RealTests || outcome=1
+          walk dark AuditTests || outcome=1
+          xcrun simctl ui "$PHONE" appearance light
+          walk light AuditTests || outcome=1
+          exit $outcome
       - *show
