@@ -6,6 +6,11 @@
     "privacy": "Privacy",
     "terms": "Terms"
   },
+  "notFound": {
+    "title": "There is nothing behind this door",
+    "body": "I looked twice.",
+    "home": "Back to the start"
+  },
   "updated": "Last changed on 2 January 2027",
   "privacy": {
     "title": "Privacy",

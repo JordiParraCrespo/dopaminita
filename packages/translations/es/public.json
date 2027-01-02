@@ -6,6 +6,11 @@
     "privacy": "Privacidad",
     "terms": "Condiciones"
   },
+  "notFound": {
+    "title": "Detrás de esta puerta no hay nada",
+    "body": "He mirado dos veces.",
+    "home": "Volver al principio"
+  },
   "updated": "Último cambio: 2 de enero de 2027",
   "privacy": {
     "title": "Privacidad",

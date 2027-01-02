@@ -44,7 +44,6 @@
     "signOut": "Sign out"
   },
   "options": {
-    "title": "Settings",
     "accountTitle": "Account",
     "stays": "Your sites stay asleep when you sign out.",
     "appearanceTitle": "Appearance",

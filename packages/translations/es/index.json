@@ -244,7 +244,6 @@
       "signOut": "Cerrar sesión"
     },
     "options": {
-      "title": "Ajustes",
       "accountTitle": "Cuenta",
       "stays": "Tus webs siguen durmiendo aunque cierres sesión.",
       "appearanceTitle": "Aspecto",
@@ -270,6 +269,11 @@
     "navigation": {
       "privacy": "Privacidad",
       "terms": "Condiciones"
+    },
+    "notFound": {
+      "title": "Detrás de esta puerta no hay nada",
+      "body": "He mirado dos veces.",
+      "home": "Volver al principio"
     },
     "updated": "Último cambio: 2 de enero de 2027",
     "privacy": {
