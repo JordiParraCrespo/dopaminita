@@ -215,6 +215,7 @@ struct LinkSheet: View {
               .accessibilityIdentifier("copy-link")
             }
             .buttonStyle(.glass)
+            .font(.subheadline.weight(.semibold))
             .lineLimit(1)
             .minimumScaleFactor(0.7)
           }
