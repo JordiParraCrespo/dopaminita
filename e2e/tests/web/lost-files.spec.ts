@@ -49,9 +49,48 @@ test('a server that never answers is not waited for in silence', async ({ page }
 test('a page whose file does not arrive says so, and comes with the next try', async ({ page }) => {
   await page.route(THE_PAGE, (route) => route.abort());
   await page.goto('/g/join#any');
+  const loadsByItself = page.waitForEvent('load');
+  await expect(page.getByRole('heading')).toHaveText('I could not open this page');
+  await loadsByItself;
   await expect(page.getByRole('heading')).toHaveText('I could not open this page');
 
   await page.unroute(THE_PAGE);
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('heading')).toHaveText('This link is not complete');
+});
+
+test('without a network the app stays, says so, and goes on when it is back', async ({
+  context,
+  page,
+}) => {
+  await page.goto('/login');
+  const register = page.getByRole('link', { name: 'Create an account' });
+  await expect(register).toBeVisible();
+
+  await context.setOffline(true);
+  await register.click();
+  const tryAgain = page.getByRole('button', { name: 'Try again' });
+  await tryAgain.click();
+  await expect(page.getByText('Could not reach the server.')).toBeVisible();
+  await expect(page.getByRole('heading')).toHaveText('I could not open this page');
+
+  await context.setOffline(false);
+  await tryAgain.click();
+  await expect(page.getByRole('heading')).toHaveText('Meet Dopaminita');
+});
+
+test('whoever leaves a page that is still on its way is not brought back', async ({ page }) => {
+  await page.route(THE_PAGE, () => {});
+  // Slower than the page that is left takes to notice.
+  await page.route('**/login', async (route) => {
+    await new Promise((go) => setTimeout(go, 500));
+    await route.continue();
+  });
+  const onItsWay = page.waitForRequest(THE_PAGE);
+  await page.goto('/g/join#any', { waitUntil: 'commit' });
+  await onItsWay;
+
+  await page.goto('/login');
+  await expect(page.getByRole('link', { name: 'Create an account' })).toBeVisible();
+  await expect(page).toHaveURL(/\/login$/);
 });
