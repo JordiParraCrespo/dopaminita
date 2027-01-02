@@ -15,7 +15,8 @@ export const updateGuardianSchema = z.object({
   character: z.enum(GUARDIAN_CHARACTERS).optional(),
 });
 
-const inviteToken = z.string().min(20).max(200);
+/** 256 bits in base64url. A chat can cut a long link short, and this is how that shows. */
+const inviteToken = z.base64url().length(43);
 
 export const previewInviteSchema = z.object({ token: inviteToken });
 

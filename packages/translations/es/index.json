@@ -479,12 +479,12 @@
       "regenerateTitle": "Nuevos códigos de respaldo",
       "regenerateDescription": "Tus códigos de respaldo actuales dejarán de funcionar. Introduce tu contraseña para obtener otros nuevos.",
       "regenerate": "Nuevos códigos de respaldo",
-      "title": "Acceso en dos pasos",
+      "title": "Verificación en dos pasos",
       "description": "Pide también un código de tu móvil.",
       "on": "Activado",
       "needsPassword": "Para quien entra con contraseña",
-      "turnedOn": "El acceso en dos pasos está activado.",
-      "turnedOff": "El acceso en dos pasos está desactivado."
+      "turnedOn": "La verificación en dos pasos está activada.",
+      "turnedOff": "La verificación en dos pasos está desactivada."
     },
     "account": {
       "title": "Tu cuenta",
@@ -966,7 +966,7 @@
     "pin": {
       "title": "Dale este PIN a {{owner}}",
       "hint": "Díselo o envíaselo. Sirve una vez, hasta las {{time}}.",
-      "expired": "Este PIN ha caducado.",
+      "expired": "Este PIN ya no sirve.",
       "again": "Crear otro",
       "share": "Enviarlo",
       "shareText": "Tu PIN es {{pin}}",

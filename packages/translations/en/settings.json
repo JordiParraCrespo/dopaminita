@@ -56,7 +56,7 @@
     "language": "Language"
   },
   "twoFactor": {
-    "enableTitle": "Set up two-factor authentication",
+    "enableTitle": "Set up two-step sign-in",
     "enablePasswordStep": "Enter your password to start. Signing in with a password will then also ask for a code from your authenticator app.",
     "enableScanStep": "Scan the QR code with your authenticator app, then enter the 6-digit code it shows.",
     "enableCodesStep": "Save these backup codes somewhere safe. Each one signs you in once if you lose your authenticator app, and they are not shown again.",
@@ -69,7 +69,7 @@
     "continue": "Continue",
     "verify": "Turn on",
     "done": "Done",
-    "disableTitle": "Turn off two-factor authentication?",
+    "disableTitle": "Turn off two-step sign-in?",
     "disableDescription": "Signing in will only need your password, and devices you chose to trust will ask again if you turn it back on. Enter your password to confirm.",
     "disable": "Turn off",
     "regenerateTitle": "New backup codes",

@@ -54,6 +54,26 @@ describe('user settings', () => {
     expect(userSettings.update).toHaveBeenCalledWith({ theme: 'light', locale: 'es' });
   });
 
+  it('keeps both of two changes made in a row', async () => {
+    const { wrapper, userSettings } = setup();
+    let stored = { ...SAVED, theme: 'system' };
+    userSettings.get.mockImplementation(async () => stored);
+    userSettings.update.mockImplementation(async (next) => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      stored = { ...stored, ...next };
+      return stored;
+    });
+    const { result } = renderHook(() => useUpdateUserSettings(), { wrapper });
+
+    act(() => {
+      result.current.mutate({ theme: 'dark' });
+      result.current.mutate({ locale: 'es' });
+    });
+
+    await waitFor(() => expect(userSettings.update).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(stored).toMatchObject({ theme: 'dark', locale: 'es' }));
+  });
+
   it('is not undone by a read that left before the save', async () => {
     const { wrapper, userSettings, queryClient } = setup();
     let answer: (stale: unknown) => void = () => {};

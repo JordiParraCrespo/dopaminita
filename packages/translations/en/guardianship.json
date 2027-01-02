@@ -51,7 +51,7 @@
   "pin": {
     "title": "Give {{owner}} this PIN",
     "hint": "Say it, or send it. It works once, until {{time}}.",
-    "expired": "This PIN has run out.",
+    "expired": "This PIN no longer works.",
     "again": "Make a new one",
     "share": "Send it",
     "shareText": "Your PIN is {{pin}}",

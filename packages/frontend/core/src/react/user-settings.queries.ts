@@ -33,6 +33,9 @@ export function useUpdateUserSettings(
   const queryClient = useQueryClient();
 
   return useMutation({
+    // One after the other: a theme and a language chosen in a row would both
+    // read the old document, and the second save would undo the first.
+    scope: { id: 'user-settings' },
     mutationFn: async (change: Partial<UpdateUserSettingsDto>) => {
       const { theme, locale } = await app.userSettings.get();
       return app.userSettings.update({ theme, locale, ...change });

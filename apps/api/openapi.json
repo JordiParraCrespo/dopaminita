@@ -4377,8 +4377,11 @@
         "properties": {
           "token": {
             "type": "string",
-            "minLength": 20,
-            "maxLength": 200
+            "minLength": 43,
+            "maxLength": 43,
+            "format": "base64url",
+            "contentEncoding": "base64url",
+            "pattern": "^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$"
           }
         },
         "required": ["token"]
@@ -4410,8 +4413,11 @@
         "properties": {
           "token": {
             "type": "string",
-            "minLength": 20,
-            "maxLength": 200
+            "minLength": 43,
+            "maxLength": 43,
+            "format": "base64url",
+            "contentEncoding": "base64url",
+            "pattern": "^(?:[A-Za-z0-9_-]{4})*(?:[A-Za-z0-9_-]{2,3})?$"
           },
           "locale": {
             "type": "string",
