@@ -89,7 +89,7 @@
   private let launch = ContinuousClock.now
 
   extension ManagedSettingsStore.Name {
-    static let lock = Self("lock")
+    static var lock: Self { Self("lock") }
   }
 
   /// A moment when something that is open has to be shut.
@@ -118,12 +118,14 @@
     let name: DeviceActivityName
     let schedule: DeviceActivitySchedule
 
-    static let all = [0, 6, 12, 18].map { hour in
-      Watch(
-        name: .init("watch.\(hour)"),
-        schedule: DeviceActivitySchedule(
-          intervalStart: DateComponents(hour: hour, minute: 0),
-          intervalEnd: DateComponents(hour: hour + 5, minute: 59), repeats: true))
+    static var all: [Watch] {
+      [0, 6, 12, 18].map { hour in
+        Watch(
+          name: .init("watch.\(hour)"),
+          schedule: DeviceActivitySchedule(
+            intervalStart: DateComponents(hour: hour, minute: 0),
+            intervalEnd: DateComponents(hour: hour + 5, minute: 59), repeats: true))
+      }
     }
   }
 

@@ -48,6 +48,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: brew install xcodegen
       - run: node scripts/project.mjs
+      - name: Say everything that is wrong, not only the first of it
+        run: defaults write com.apple.dt.Xcode IDEBuildOperationContinueBuildingAfterErrors -bool YES
       - name: Build for the simulator
         run: |
           set -o pipefail
