@@ -1,4 +1,4 @@
-import type { Locale, TableDensity, Theme } from '@dopaminita/shared';
+import type { Locale, Theme } from '@dopaminita/shared';
 import { Column, CreateDateColumn, Entity, PrimaryColumn, UpdateDateColumn } from 'typeorm';
 
 /**
@@ -20,15 +20,6 @@ export class UserSettingsOrmEntity {
 
   @Column({ type: 'varchar', default: 'en' })
   locale!: Locale;
-
-  @Column({ type: 'varchar', default: 'comfortable' })
-  density!: TableDensity;
-
-  @Column({ type: 'boolean', default: true })
-  weeklyDigest!: boolean;
-
-  @Column({ type: 'boolean', default: false })
-  productUpdates!: boolean;
 
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt!: Date;

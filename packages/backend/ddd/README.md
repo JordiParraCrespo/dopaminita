@@ -24,7 +24,8 @@ rules.
 - **Transactional outbox**: `OutboxService` (stage domain events / BullMQ jobs
   in the same transaction as the aggregate write; claim with
   `FOR UPDATE SKIP LOCKED`; retries with backoff and expiring leases, renewed
-  by `extendLease` before each row of a batch and fenced on the owner),
+  by `extendLease` before each row of a batch and fenced on the owner; a
+  delivered row is deleted),
   `OutboxRelay` (drain loop + publisher contract), `OutboxMessageSchema`
   (decorator-free `EntitySchema` for the `outbox_message` table).
 - **Utilities**: `RequestContextService`, `convertPropsToObject`, `describeError`

@@ -34,15 +34,15 @@ describe('OutboxRelayService on a stop', () => {
       },
       claim: async () => claimed.splice(0),
       extendLease: async (_owner: string, ids: string[]) => ids,
-      markProcessed: async () => {
-        steps.push('marked');
+      removeDelivered: async () => {
+        steps.push('deleted');
       },
     } as unknown as OutboxService;
     const moduleRef = await Test.createTestingModule({
       providers: [
         {
           provide: OutboxRelayService,
-          useValue: new OutboxRelayService(outbox, new EventEmitter2(), queue, queue),
+          useValue: new OutboxRelayService(outbox, new EventEmitter2(), queue, queue, queue),
         },
         {
           provide: 'QUEUES',
@@ -55,6 +55,6 @@ describe('OutboxRelayService on a stop', () => {
     void drain?.();
     await moduleRef.close();
 
-    expect(steps).toEqual(['added', 'marked', 'queues closed']);
+    expect(steps).toEqual(['added', 'deleted', 'queues closed']);
   });
 });

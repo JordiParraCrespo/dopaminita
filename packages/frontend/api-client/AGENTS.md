@@ -1,8 +1,8 @@
 # @dopaminita/api-client — Agent Instructions
 
 Typed API client **auto-generated** from the API's OpenAPI/Swagger spec.
-Consumed by `@dopaminita/frontend-core`, `@dopaminita/frontend-consumer` and
-`@dopaminita/frontend-admin`.
+Consumed by `@dopaminita/frontend-core`, `@dopaminita/frontend-consumer` and the
+extension's service worker.
 
 > Read the root [`CLAUDE.md`](../../../CLAUDE.md) first.
 
@@ -28,10 +28,7 @@ object in it is `{ [key: string]: unknown }`: parse it with the shared Zod
 schema where you read it (see `UsersRepository.myPermissions`), never cast it.
 
 The legacy services in `src/data-access/` are not regenerated: change one by
-hand alongside its endpoint, and delete it with the endpoint. One that serves
-an optional feature is in that feature's `paths` in
-`scripts/starter/features.json` (the organization services are), because a
-prune followed by its `regenerate` step removes the DTOs it imports.
+hand alongside its endpoint, and delete it with the endpoint.
 
 ## Layout
 
@@ -40,6 +37,7 @@ src/
 ├── generated/       # hey-api output: types, SDK, client, react-query (do not hand-edit)
 ├── data-access/     # legacy client (services), no longer regenerated
 ├── configure.ts     # ApiClientConfig, auth header helpers
+├── patience.ts      # fetch that gives up after a while, for every request
 └── index.ts         # written by `generate`
 ```
 

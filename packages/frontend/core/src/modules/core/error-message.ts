@@ -61,10 +61,9 @@ export interface ResolvedErrorMessage {
  */
 export function createErrorMessageResolver({ t, translateCode }: ErrorMessageResolverOptions) {
   /**
-   * @param fallback Already-translated sentence to use when the failure carries
-   *   no code this catalog knows. Pass the screen's own copy where it is more
-   *   specific than the generic one ("Incorrect email or password"); omit it and
-   *   a generic translated sentence is used.
+   * @param fallback Already-translated sentence to use when the server turned
+   *   it down with no code this catalog knows. It says what did not work and
+   *   never why, which nobody knows then; omit it and a generic one is used.
    */
   return function resolveErrorMessage(error: unknown, fallback?: string): ResolvedErrorMessage {
     // An empty sentinel code: `toAppError` only overrides it when the error
@@ -76,17 +75,15 @@ export function createErrorMessageResolver({ t, translateCode }: ErrorMessageRes
     const { code, problem, status } = appError;
     const translated = code ? translateCode(code) : undefined;
 
-    // "Unreachable" is claimed only when there is no HTTP status at all — the
-    // request never got an answer. A failure that *has* a status was answered by
-    // the server and deserves the caller's own copy, even when it carried no
-    // problem document: Better Auth's client rejects a wrong password with a
-    // plain 401 and no document, and telling that user to check their
-    // connection would be actively misleading.
-    const reachedServer = status !== undefined;
-    const generic = reachedServer ? (fallback ?? t('errors.fallback')) : t('errors.unreachable');
+    // No status at all, or a page of whatever stands in front of a server that
+    // is down or starting: nobody has looked at what was asked.
+    const isAway = status === undefined || (status >= 500 && !problem);
+    const generic = isAway ? t('errors.unreachable') : (fallback ?? t('errors.fallback'));
+    // Better Auth's own limit names no code.
+    const tooOften = status === 429 ? translateCode('RATE_001') : undefined;
 
     return {
-      message: translated ?? generic,
+      message: translated ?? tooOften ?? generic,
       // The API's catalog code, or whatever code the failure named (Better
       // Auth's, say) — undefined when it named none.
       code: problem?.code ?? (code || undefined),

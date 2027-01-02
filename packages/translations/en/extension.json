@@ -2,31 +2,50 @@
   "chrome": {
     "extName": "Dopaminita",
     "extShortName": "Dopaminita",
-    "extDescription": "Your Dopaminita account, one click away from any tab."
+    "extDescription": "Puts the sites that eat your day to sleep. Only a friend’s PIN wakes them up.",
+    "saidYes": "$1 said yes",
+    "saidYesBody": "Ask $1 for the PIN and type it in.",
+    "saidNo": "$1 said no"
   },
   "signIn": {
     "title": "Sign in to Dopaminita",
-    "description": "Use your Dopaminita account to reach your workspace from any tab.",
-    "noAccount": "New to Dopaminita?",
-    "createAccount": "Create an account"
+    "description": "With the account your guardians look after."
   },
-  "account": {
-    "title": "Your account",
-    "connectedTo": "Connected to {{host}}",
-    "loadError": "Dopaminita could not load your account.",
-    "retry": "Try again"
+  "asleep": {
+    "title": "{{site}} is asleep",
+    "body": "Your guardians hold the key. With a PIN from one of them it wakes up for a while.",
+    "signedOut": "Your guardians hold the key. Sign in to ask them for a PIN.",
+    "awakeTitle": "{{site}} is awake",
+    "awakeUntil": "Until {{time}}. Then it goes back to sleep.",
+    "awakeBody": "Nothing keeps it asleep right now.",
+    "goIn": "Go to {{site}}",
+    "unknownTitle": "Nobody is asleep here",
+    "unknownBody": "This is not one of the sites you keep away from.",
+    "failed": "Dopaminita could not load your lock."
+  },
+  "another": {
+    "title": "This Chrome has other guardians",
+    "body": "Another account locked it, and a second one does not open it. Sign in with the first to ask for a PIN."
+  },
+  "popup": {
+    "setup": "Nothing is asleep yet. Pick what to keep away, and who holds the key.",
+    "setupButton": "Finish setting it up"
+  },
+  "doorways": {
+    "noAccess": "On {{sites}} you see an error instead of me.",
+    "allow": "Let me in",
+    "incognito": "Incognito is not guarded. Switch on “Allow in Incognito” on the next page.",
+    "guard": "Guard it"
   },
   "nav": {
     "account": "Account",
-    "openSidePanel": "Open side panel",
-    "openWorkspace": "Open Dopaminita",
+    "openApp": "Open Dopaminita",
     "settings": "Settings",
     "signOut": "Sign out"
   },
   "options": {
-    "title": "Settings",
-    "description": "How Dopaminita behaves in this browser.",
     "accountTitle": "Account",
+    "stays": "Your sites stay asleep when you sign out.",
     "appearanceTitle": "Appearance",
     "theme": "Theme",
     "language": "Language",
@@ -34,7 +53,7 @@
     "shortcutsDescription": "Open Dopaminita from any tab with <kbd>{{open}}</kbd>.",
     "manageShortcuts": "Change shortcut",
     "privacyTitle": "Privacy",
-    "privacyDescription": "Dopaminita talks only to your Dopaminita server, to sign you in and load your account. It asks Chrome for access to no website and reads none of the pages you visit.",
+    "privacyDescription": "Dopaminita gives Chrome the list of sites you keep away from, and Chrome puts them to sleep. It reads none of the pages you visit, and it tells nobody which ones you tried to open. It talks only to your Dopaminita server.",
     "version": "Version {{version}}"
   }
 }

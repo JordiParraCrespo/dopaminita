@@ -18,7 +18,7 @@ mapper — not inline in a service, handler, or controller.** This includes:
 - Building a props object for a domain method (e.g. a `toSyncProps(data)` that
   assembles the fields for `entity.sync(props)`).
 - Normalizing an external API result into a DTO (coercion, date parsing,
-  unwrapping `{ member }` / `{ users }` envelopes).
+  unwrapping a `{ session }` or a `{ users }` envelope).
 
 Services and controllers stay thin: they orchestrate and delegate to a mapper
 for the transform. Keep mappers **pure** (framework-free, no DI) so they are
@@ -32,19 +32,18 @@ double-casts or repeated `as Record<string, unknown>` at call sites.
 
 ```ts
 // GOOD — mapper narrows once; the service is cast-free
-export function mapMember(input: unknown): MemberResponseDto {
-  const m = asRecord(input);
+export function mapSession(input: unknown): SessionResponseDto {
+  const s = asRecord(input);
   return {
-    id: String(m.id),
-    userId: String(m.userId),
-    role: String(m.role) /* ... */,
+    id: String(s.id),
+    userAgent: String(s.userAgent) /* ... */,
   };
 }
-// service:  return mapMember(unwrap(result, 'member'));
+// service:  return mapSession(unwrap(result, 'session'));
 
 // BAD — dirty casts leaking into the service
-const member =
-  (result as unknown as { member?: Raw }).member ?? (result as unknown as Raw);
+const session =
+  (result as unknown as { session?: Raw }).session ?? (result as unknown as Raw);
 ```
 
 Shared shaping helpers (`asRecord`, `asArray`, `unwrap`, `unwrapArray`) live in
@@ -72,16 +71,12 @@ reason to skip the module contract (see [`ARCHITECTURE.md`](./ARCHITECTURE.md)):
 - every result normalized through the module's mapper;
 - one use-case slice per operation.
 
-`profile/infrastructure/` is the port and gateway to copy, and
-`organizations/` is the same shape at a larger size: a port and gateway per
-Better Auth plugin part, read-only repositories over the plugin's tables so a
-command's controller can answer with what it just wrote, and one slice per
-route.
+`profile/infrastructure/` is the port and gateway to copy.
 
 ## Config
 
 Config is composed from `registerAs` factories in `src/config/` (`app`,
-`database`, `redis`, `email`, `storage`), listed once in
+`database`, `redis`, `email` and the rest), listed once in
 `src/config/index.ts` (`configs`), loaded by `AppModule` and read via
 `ConfigService`. Optional-credential config
 (an integration's key) uses genuinely optional schema keys (`z.string().optional()`,

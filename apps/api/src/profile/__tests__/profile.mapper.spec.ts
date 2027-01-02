@@ -6,12 +6,7 @@ import { UserSettingsEntity } from '../domain/user-settings.entity';
 import { ProfileMapper, type SessionRecord } from '../profile.mapper';
 
 function makeUser(
-  overrides: {
-    phone?: string | null;
-    avatarUrl?: string | null;
-    twoFactorEnabled?: boolean;
-    hasPassword?: boolean;
-  } = {},
+  overrides: { phone?: string | null; twoFactorEnabled?: boolean; hasPassword?: boolean } = {},
 ) {
   return UserEntity.create({
     id: 'user-uuid',
@@ -23,7 +18,6 @@ function makeUser(
       lastName: 'Rodrigo',
       phone: overrides.phone ?? '+34 600 123 456',
       jobTitle: 'Founder',
-      avatarUrl: overrides.avatarUrl ?? 'avatars/user-uuid.png',
       role: 'owner',
       isActive: true,
       emailVerified: true,
@@ -57,9 +51,6 @@ describe('ProfileMapper', () => {
         props: {
           theme: 'dark',
           locale: 'en',
-          density: 'compact',
-          weeklyDigest: false,
-          productUpdates: true,
         },
       });
 
@@ -76,9 +67,6 @@ describe('ProfileMapper', () => {
       record.userId = 'user-uuid';
       record.theme = 'light';
       record.locale = 'es';
-      record.density = 'comfortable';
-      record.weeklyDigest = true;
-      record.productUpdates = false;
       record.createdAt = new Date('2026-01-01');
       record.updatedAt = new Date('2026-01-02');
 
@@ -86,9 +74,6 @@ describe('ProfileMapper', () => {
         userId: 'user-uuid',
         theme: 'light',
         locale: 'es',
-        density: 'comfortable',
-        weeklyDigest: true,
-        productUpdates: false,
         createdAt: new Date('2026-01-01'),
         updatedAt: new Date('2026-01-02'),
       });
@@ -96,16 +81,8 @@ describe('ProfileMapper', () => {
   });
 
   describe('toProfileResponse', () => {
-    it('takes the avatar URL from the caller, not the stored key', () => {
-      // What is persisted is a storage key; only the caller has resolved it
-      // against the storage back-end.
-      const dto = mapper.toProfileResponse(makeUser(), 'https://cdn.example.com/a.png?sig=1');
-
-      expect(dto.avatarUrl).toBe('https://cdn.example.com/a.png?sig=1');
-    });
-
     it('carries the contact details the user directory withholds', () => {
-      const dto = mapper.toProfileResponse(makeUser(), null);
+      const dto = mapper.toProfileResponse(makeUser());
 
       expect(dto).toMatchObject({
         id: 'user-uuid',
@@ -121,23 +98,17 @@ describe('ProfileMapper', () => {
     it("reports the user's two-factor enrolment", () => {
       // Was hard-coded to false while the plugin was off; a user who switched
       // two-factor on would have been told it was still off.
-      expect(
-        mapper.toProfileResponse(makeUser({ twoFactorEnabled: true }), null).twoFactorEnabled,
-      ).toBe(true);
-      expect(mapper.toProfileResponse(makeUser(), null).twoFactorEnabled).toBe(false);
+      expect(mapper.toProfileResponse(makeUser({ twoFactorEnabled: true })).twoFactorEnabled).toBe(
+        true,
+      );
+      expect(mapper.toProfileResponse(makeUser()).twoFactorEnabled).toBe(false);
     });
 
     it('says whether the account has a password sign-in', () => {
       // Two-factor guards password sign-in only; an account made through a
       // social provider is offered a setup it could never finish otherwise.
-      expect(mapper.toProfileResponse(makeUser({ hasPassword: false }), null).hasPassword).toBe(
-        false,
-      );
-      expect(mapper.toProfileResponse(makeUser(), null).hasPassword).toBe(true);
-    });
-
-    it('passes a null avatar through', () => {
-      expect(mapper.toProfileResponse(makeUser({ avatarUrl: null }), null).avatarUrl).toBeNull();
+      expect(mapper.toProfileResponse(makeUser({ hasPassword: false })).hasPassword).toBe(false);
+      expect(mapper.toProfileResponse(makeUser()).hasPassword).toBe(true);
     });
   });
 

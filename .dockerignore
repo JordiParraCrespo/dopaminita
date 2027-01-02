@@ -1,9 +1,6 @@
 .git
 .github
 .turbo
-.expo
-.next
-.docusaurus
 node_modules
 **/node_modules
 dist

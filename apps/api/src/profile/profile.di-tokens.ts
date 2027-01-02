@@ -8,9 +8,6 @@ export const USER_SETTINGS_REPOSITORY = Symbol('USER_SETTINGS_REPOSITORY');
 /** Read-only view of Better Auth's `session` table (`SessionReaderPort`). */
 export const SESSION_READER = Symbol('SESSION_READER');
 
-/** Where an avatar is kept and how a stored value becomes a URL. */
-export const AVATAR_STORAGE = Symbol('AVATAR_STORAGE');
-
 /** Password changes and session revocation for the caller's own account. */
 export const PROFILE_AUTH = Symbol('PROFILE_AUTH');
 

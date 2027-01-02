@@ -1,0 +1,99 @@
+{
+  "app": {
+    "name": "{{owner}}’s key",
+    "shortName": "{{owner}}’s key"
+  },
+  "notes": {
+    "action": "Open my page",
+    "helper": "Open it where you accepted the key.",
+    "asked": {
+      "title": "{{owner}} wants to open {{things}}",
+      "body": "For {{time}}: “{{reason}}”"
+    },
+    "askedBare": {
+      "title": "{{owner}} wants to open {{things}}",
+      "body": "For {{time}}. Will you give a PIN?"
+    },
+    "askedChange": {
+      "title": "{{owner}} wants to change the rules",
+      "body": "“{{reason}}”"
+    },
+    "askedChangeBare": {
+      "title": "{{owner}} wants to change the rules",
+      "body": "Will you give a PIN?"
+    },
+    "nudged": {
+      "title": "{{owner}} is still waiting for you",
+      "body": "To open {{things}} for {{time}}."
+    },
+    "nudgedChange": {
+      "title": "{{owner}} is still waiting for you",
+      "body": "To change the rules."
+    },
+    "opened": {
+      "title": "{{owner}} opened {{things}}",
+      "body": "{{guardian}} gave the PIN. It locks again in {{time}}."
+    },
+    "openedChange": {
+      "title": "{{owner}} can change the rules",
+      "body": "{{guardian}} gave the PIN. They lock again in {{time}}."
+    },
+    "openedAlone": {
+      "title": "{{owner}} opened {{things}} without a PIN",
+      "body": "Nobody answered for a day. It locks again in {{time}}."
+    },
+    "openedAloneChange": {
+      "title": "{{owner}} can change the rules",
+      "body": "Nobody answered for a day, so no PIN was needed."
+    },
+    "lockOn": {
+      "title": "You hold {{owner}}’s key now",
+      "body": "When {{owner}} wants to open something, you will hear about it here."
+    },
+    "lockOff": {
+      "title": "{{owner}} switched the lock off",
+      "body": "Nothing is blocked any more."
+    },
+    "blockRemoved": {
+      "title": "{{owner}} stopped blocking {{things}}",
+      "body": "It opens without a PIN from now on."
+    },
+    "guardianJoined": {
+      "title": "{{guardian}} holds a key too",
+      "body": "Any of you can give {{owner}} a PIN."
+    },
+    "guardianLeft": {
+      "title": "{{guardian}} gave the key back",
+      "body": "The rest of you can still give {{owner}} a PIN."
+    },
+    "guardianRemoved": {
+      "title": "{{guardian}} no longer holds a key",
+      "body": "{{owner}} took it back."
+    },
+    "deviceOn": {
+      "title": "{{device}} is blocking again",
+      "body": "Everything {{owner}} locked is locked there."
+    },
+    "deviceOff": {
+      "title": "{{owner}} switched blocking off",
+      "body": "Nothing is blocked on {{device}}."
+    },
+    "deviceQuiet": {
+      "title": "No news from {{device}}",
+      "body": "It has said nothing for two days. {{owner}} may have deleted the app."
+    },
+    "deviceGone": {
+      "title": "{{owner}} removed Dopaminita",
+      "body": "Nothing is blocked on {{device}} any more."
+    },
+    "link": {
+      "title": "Your link to {{owner}}’s key",
+      "body": "Open it where you want to answer {{owner}}. It works once, for the next 7 days.",
+      "action": "Open my page"
+    },
+    "farewell": {
+      "title": "{{owner}} deleted their account",
+      "body": "Nothing is blocked any more, and your key went with it. Thank you for holding it."
+    }
+  }
+}

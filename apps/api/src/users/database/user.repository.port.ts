@@ -1,4 +1,4 @@
-import type { Paginated, RepositoryPort } from '@dopaminita/backend-ddd';
+import type { Paginated, RepositoryPort, StageJobParams } from '@dopaminita/backend-ddd';
 import type { Role } from '@dopaminita/shared';
 import type { Option } from 'oxide.ts';
 import type { UserEntity } from '../domain/user.entity';
@@ -25,6 +25,7 @@ export interface UserRepositoryPort extends Omit<RepositoryPort<UserEntity>, 'sa
    * throws, nothing is written. `None` when there is no such account.
    */
   edit(id: string, change: (user: UserEntity) => void): Promise<Option<UserEntity>>;
-  findOneByEmail(email: string): Promise<Option<UserEntity>>;
   findUsers(params: FindUsersParams): Promise<Paginated<UserEntity>>;
+  /** Answers whether this call removed the account. Only then is `owed` queued: both commit together. */
+  delete(user: UserEntity, owed?: readonly StageJobParams[]): Promise<boolean>;
 }

@@ -31,7 +31,7 @@ export function TwoFactorCodeForm({
   return (
     <form id={id} onSubmit={handleSubmit(onSubmit)} noValidate>
       <Field data-invalid={Boolean(errors.code)}>
-        <FieldLabel htmlFor={`${id}-code`}>{t('profile.twoFactor.code')}</FieldLabel>
+        <FieldLabel htmlFor={`${id}-code`}>{t('settings.twoFactor.code')}</FieldLabel>
         <Input
           {...register('code')}
           id={`${id}-code`}

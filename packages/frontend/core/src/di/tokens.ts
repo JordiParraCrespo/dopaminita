@@ -1,9 +1,8 @@
 /**
- * DI tokens of the kernel: what every product package and every app can rely
- * on being bound. A product package declares its own tokens next to its
- * modules (`@dopaminita/frontend-consumer`, `@dopaminita/frontend-admin`) and spreads
- * these in, so a product service injects `TOKENS.AnalyticsService` the same
- * way a kernel one does.
+ * DI tokens of the kernel: what every app can rely on being bound. The product
+ * package (`@dopaminita/frontend-consumer`) declares its own next to its modules
+ * and spreads these in, so a product service injects `TOKENS.AnalyticsService`
+ * the same way a kernel one does.
  */
 export const TOKENS = {
   StorageService: Symbol.for('StorageService'),
@@ -15,8 +14,6 @@ export const TOKENS = {
   AuthService: Symbol.for('AuthService'),
   CapabilitiesRepository: Symbol.for('CapabilitiesRepository'),
   CapabilitiesService: Symbol.for('CapabilitiesService'),
-  UserRepository: Symbol.for('UserRepository'),
-  UsersService: Symbol.for('UsersService'),
   UserSettingsRepository: Symbol.for('UserSettingsRepository'),
   UserSettingsService: Symbol.for('UserSettingsService'),
 } as const;

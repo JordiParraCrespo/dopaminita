@@ -28,10 +28,6 @@
     "./validation": {
       "types": "./dist/validation/index.d.ts",
       "import": "./dist/validation/index.js"
-    },
-    "./config": {
-      "types": "./src/config/index.ts",
-      "import": "./src/config/index.ts"
     }
   },
   "peerDependencies": {
@@ -61,7 +57,7 @@
     "@dopaminita/api-client": "workspace:*",
     "@dopaminita/shared": "workspace:*",
     "@tanstack/query-core": "^5.105.0",
-    "better-auth": "^1.7.14",
+    "better-auth": "^1.7.32",
     "inversify": "^8.2.3",
     "reflect-metadata": "^0.2.2",
     "zod": "^4.6.7",

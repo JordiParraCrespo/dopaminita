@@ -13,7 +13,6 @@ export interface UserProps {
   lastName: string;
   phone: string | null;
   jobTitle: string | null;
-  avatarUrl: string | null;
   role: Role;
   isActive: boolean;
   emailVerified: boolean;
@@ -33,7 +32,6 @@ export interface UpdateUserProps {
   lastName?: string;
   phone?: string | null;
   jobTitle?: string | null;
-  avatarUrl?: string | null;
   role?: Role;
   isActive?: boolean;
 }
@@ -68,10 +66,6 @@ export class UserEntity extends AggregateRoot<UserProps> {
     return this.props.jobTitle;
   }
 
-  get avatarUrl(): string | null {
-    return this.props.avatarUrl;
-  }
-
   get role(): Role {
     return this.props.role;
   }
@@ -103,7 +97,6 @@ export class UserEntity extends AggregateRoot<UserProps> {
     if (props.lastName !== undefined) this.props.lastName = props.lastName;
     if (props.phone !== undefined) this.props.phone = props.phone;
     if (props.jobTitle !== undefined) this.props.jobTitle = props.jobTitle;
-    if (props.avatarUrl !== undefined) this.props.avatarUrl = props.avatarUrl;
     if (props.role !== undefined) this.props.role = props.role;
     if (props.isActive !== undefined) this.props.isActive = props.isActive;
     this.setUpdatedAt(new Date());
@@ -114,8 +107,7 @@ export class UserEntity extends AggregateRoot<UserProps> {
     this.addEvent(
       new UserDeletedDomainEvent({
         aggregateId: this.id,
-        email: this.props.email.value,
-        reason: 'User account was deleted; downstream cleanup (sessions, files, analytics) is owed',
+        reason: 'the devices of this account have to find out that they may open',
       }),
     );
   }

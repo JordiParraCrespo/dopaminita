@@ -1,4 +1,4 @@
-import { LOCALES, TABLE_DENSITIES, THEMES } from '@dopaminita/shared';
+import { LOCALES, THEMES } from '@dopaminita/shared';
 import { ApiProperty } from '@nestjs/swagger';
 
 /**
@@ -14,15 +14,6 @@ export class UserSettingsResponseDto {
 
   @ApiProperty({ enum: LOCALES })
   locale!: (typeof LOCALES)[number];
-
-  @ApiProperty({ enum: TABLE_DENSITIES })
-  density!: (typeof TABLE_DENSITIES)[number];
-
-  @ApiProperty()
-  weeklyDigest!: boolean;
-
-  @ApiProperty()
-  productUpdates!: boolean;
 
   @ApiProperty()
   createdAt!: Date;

@@ -1,46 +1,16 @@
 # @dopaminita/auth — Agent Instructions
 
-Shared Better Auth configuration: the user-fields schema, the plugin options
-both sides must agree on, and the client-side `unwrap`/`toAuthSession` helpers.
+> Read the root [`CLAUDE.md`](../../CLAUDE.md) first, then the
+> [`README.md`](README.md): the two entries and why one of them is never built.
 
-> Read the root [`CLAUDE.md`](../../CLAUDE.md) first.
+- What both sides must agree on goes here. What only the server knows goes to
+  `apps/api/src/auth/infrastructure/better-auth.config.ts`, and what only a browser
+  knows to the app's `lib/auth-client.ts`.
+- `src/client.ts` is left out of this package's build; the apps type check it.
+  `src/session-preload.ts` too, because it touches `window`.
+- What the root entry exports keeps its literal types (`as const satisfies …`), or
+  Better Auth's inference on the server loosens without saying so.
+- This package does not depend on `@dopaminita/frontend-core`: `AuthSession` mirrors
+  its `IAuthClient` contract by shape.
 
-## The one rule that matters
-
-**`./client` ships TypeScript sources on purpose — never give it a build
-step.** Better Auth derives client endpoint/session types from the plugin
-tuple through inference chains that do not survive `.d.ts` emission. The
-`exports["./client"]` map points at `src/client.ts`; Vite and Metro transpile
-it in the consuming apps. Only the root entry (consumed by the NestJS API,
-whose `tsc` cannot compile sources out of `node_modules`) is built to
-CJS + `.d.ts` — and it must export only plain, explicitly typed values.
-
-Consequences:
-
-- `src/client.ts` is excluded from `tsconfig.json`'s build; it is type-checked
-  by the consuming apps (`apps/web` runs `tsc -b` in its build).
-- `src/session-preload.ts` is excluded for a second reason: it touches `window`,
-  and the root build compiles against `lib: ES2022` with no DOM. It is browser
-  code, reached only through `./client`. Anything else that needs `window`
-  belongs there too, or in the app.
-- Anything exported from the root entry must keep literal types
-  (`as const satisfies ...`), or Better Auth's inference on the server degrades.
-
-## What goes where
-
-- Config both sides must agree on (user fields, the org `teams` flag) → here.
-- Server-only options (database, hooks, emails, admin roles, OAuth) →
-  `apps/api/src/auth/infrastructure/better-auth.config.ts`.
-- Platform glue (Expo plugin, SecureStore, cookies) → the apps.
-- The `IAuthClient` contract → `@dopaminita/frontend` (this package must not depend
-  on it; `AuthSession` here mirrors it structurally).
-
-## Commands
-
-```bash
-pnpm --filter @dopaminita/auth build
-pnpm --filter @dopaminita/auth test
-pnpm --filter @dopaminita/auth lint
-```
-
-See [`.agents/rules/api-config.md`](../../.agents/rules/api-config.md) for how the API mounts this configuration and [`.agents/rules/frontend-architecture.md`](../../.agents/rules/frontend-architecture.md) for where the apps wrap the client.
+See [`.agents/rules/api-config.md`](../../.agents/rules/api-config.md) for how the API mounts it.

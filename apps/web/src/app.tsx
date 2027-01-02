@@ -2,7 +2,9 @@ import { Toaster } from '@dopaminita/design-system-web';
 import { useAuthState } from '@dopaminita/frontend-core/react';
 import { useTheme } from '@dopaminita/frontend-web';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { SessionGate } from '@/features/auth/sections/session-gate';
+import { NotLoadedScreen } from '@/features/public/screens/not-loaded';
 import { app } from '@/lib/dopaminita';
 import { routeTree } from './routeTree.gen';
 
@@ -26,6 +28,7 @@ const router = createRouter({
   // not through a route loader. Leaving the router's own preload cache at 30s
   // would give a second, disagreeing staleness rule the day a loader appears.
   defaultPreloadStaleTime: 0,
+  defaultErrorComponent: NotLoadedScreen,
 });
 
 declare module '@tanstack/react-router' {
@@ -57,18 +60,17 @@ app.auth.store.subscribe((state, previous) => {
  * toast twice — mount it here and nowhere else.
  */
 export function App() {
-  // The design system's `Toaster` reads `next-themes`, which this app does not
-  // run — left to itself it would fall back to `system` and light up against
-  // `prefers-color-scheme` while the rest of the product follows the toggle.
+  // Left to itself the `Toaster` follows the device, not what was chosen here.
   const { theme } = useTheme();
   const { isAuthenticated } = useAuthState();
+  const { t } = useTranslation();
 
   return (
     <>
       <SessionGate>
         <RouterProvider router={router} context={{ auth: { isAuthenticated } }} />
       </SessionGate>
-      <Toaster theme={theme} position="bottom-right" />
+      <Toaster theme={theme} position="bottom-right" containerAriaLabel={t('common.notices')} />
     </>
   );
 }

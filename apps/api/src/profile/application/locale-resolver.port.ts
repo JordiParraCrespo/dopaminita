@@ -1,24 +1,12 @@
-/** The language and timezone to write something in. */
-export interface ResolvedLocale {
-  locale: string;
-  timeZone: string;
-}
-
 /**
- * Which language to write to someone who is not making a request.
- *
- * A queued email has no `Accept-Language` to read, so the only signal is what
- * the recipient saved. The caller says who the recipient is; where the
- * preference is stored, and what the deployment falls back to, is not its
- * business.
+ * Which language to write in to somebody who is not making a request, as the
+ * worker that sends the emails does.
  */
 export interface LocaleResolverPort {
-  /** Resolve for a known account. */
-  resolveForRecipient(userId: string): Promise<ResolvedLocale>;
-
   /**
-   * Resolve for an email address: an invitee may already be a user with a
-   * saved language, or a brand-new address that gets the default.
+   * What they saved, or else the language that was `spoken` when the email was
+   * asked for, or else the deployment's own. Somebody without an account has
+   * no `userId`, and nothing saved.
    */
-  resolveForEmailRecipient(email: string): Promise<ResolvedLocale>;
+  resolve(userId: string | null, spoken: string | null): Promise<string>;
 }

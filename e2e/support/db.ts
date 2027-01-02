@@ -80,18 +80,6 @@ export async function findResetToken(email: string): Promise<string | undefined>
   return identifier ? identifier.slice('reset-password:'.length) : undefined;
 }
 
-export async function countResetTokens(email: string): Promise<number> {
-  const rows = await query<{ count: string }>(
-    `SELECT count(*)::text AS count
-       FROM "verification" v
-       JOIN "user" u ON u."id"::text = v."value"
-      WHERE lower(u."email") = lower($1)
-        AND v."identifier" LIKE 'reset-password:%'`,
-    [email],
-  );
-  return Number(rows[0]?.count ?? '0');
-}
-
 /** Force a token to look expired without waiting out its real lifetime. */
 export async function expireResetToken(token: string): Promise<void> {
   await query(
@@ -111,24 +99,6 @@ export async function findRoleNames(userId: string): Promise<string[]> {
     [userId],
   );
   return rows.map((row) => row.name);
-}
-
-export async function findOrganizationsForUser(
-  userId: string,
-): Promise<{ organizationId: string; role: string; orgName: string }[]> {
-  return query<{ organizationId: string; role: string; orgName: string }>(
-    `SELECT m."organizationId", m."role", o."name" AS "orgName"
-       FROM "member" m JOIN "organization" o ON o."id" = m."organizationId"
-      WHERE m."userId" = $1`,
-    [userId],
-  );
-}
-
-export async function findTeamsForUser(userId: string): Promise<{ name: string }[]> {
-  return query<{ name: string }>(
-    `SELECT t."name" FROM "teamMember" tm JOIN "team" t ON t."id" = tm."teamId" WHERE tm."userId" = $1`,
-    [userId],
-  );
 }
 
 /** Password hash, so tests can prove a reset actually changed the credential. */

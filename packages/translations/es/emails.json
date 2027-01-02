@@ -1,58 +1,30 @@
 {
   "common": {
     "brandName": "Dopaminita",
-    "footer": "Recibes este correo porque tienes una cuenta en Dopaminita.",
-    "pasteLink": "O pega este enlace en tu navegador:"
+    "footer": "Recibes esto porque tienes una cuenta en Dopaminita.",
+    "pasteLink": "Si el botón no hace nada, abre esta dirección:"
   },
   "passwordReset": {
-    "subject": "Restablece tu contraseña",
-    "preview": "Restablece tu contraseña de Dopaminita; el enlace funciona una vez y caduca pronto.",
-    "heading": "Restablece tu contraseña",
-    "body": "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta. Elige una nueva y podrás volver a tu espacio de trabajo.",
-    "action": "Restablecer contraseña",
-    "helper": "Este enlace solo puede usarse una vez y caduca pronto. Si ya ha caducado, solicita otro desde la pantalla de inicio de sesión.",
-    "closing": "¿No lo has solicitado? Ignora este correo; tu contraseña seguirá siendo la misma.",
-    "footerNote": "Este es un correo de seguridad, por eso siempre lo recibirás."
+    "subject": "Elige una contraseña nueva",
+    "preview": "El enlace funciona una sola vez, durante la próxima hora.",
+    "heading": "Elige una contraseña nueva",
+    "body": "Me has pedido una contraseña nueva. Cuando la elijas, habrá que volver a entrar en cada navegador y en cada móvil.",
+    "action": "Elegir una contraseña nueva",
+    "helper": "El enlace funciona una sola vez, durante la próxima hora. Después, pide otro donde inicias sesión.",
+    "closing": "Si no has sido tú, no hagas nada. Tu contraseña sigue siendo la misma."
   },
   "emailVerification": {
-    "subject": "Verifica tu correo",
-    "preview": "Verifica tu dirección de correo de Dopaminita para terminar de configurar tu cuenta.",
-    "heading": "Verifica tu correo",
-    "body": "Confirma esta dirección para terminar de configurar tu cuenta y mantenerla segura.",
-    "action": "Verificar correo",
-    "helper": "Este enlace de verificación caduca pronto y solo sirve para esta cuenta.",
-    "closing": "¿No has creado una cuenta? Puedes ignorar este correo.",
-    "footerNote": "Este es un correo de seguridad, por eso siempre lo recibirás."
+    "subject": "Confirma tu correo",
+    "preview": "Con él podrás volver a entrar si olvidas tu contraseña.",
+    "heading": "¡Hola, {{name}}! ¿Es este tu correo?",
+    "body": "Soy Dopaminita. Guardo lejos de ti las apps que se comen tu día, y tus amigos tienen la llave. Dime que esta dirección es tuya: con ella podrás volver a entrar si olvidas tu contraseña.",
+    "action": "Sí, es el mío",
+    "helper": "El enlace funciona durante un día.",
+    "closing": "Si no has creado una cuenta, no hagas nada."
   },
-  "welcome": {
-    "subject": "Te damos la bienvenida a Dopaminita",
-    "preview": "Tu cuenta de Dopaminita está lista.",
-    "eyebrow": "Cuenta lista",
-    "heading": "Te damos la bienvenida a Dopaminita",
-    "greeting": "Hola, {{name}}:",
-    "body": "Tu cuenta se ha creado correctamente. Nos alegra tenerte a bordo.",
-    "support": "Si tienes alguna pregunta, responde a este correo y nuestro equipo te ayudará.",
-    "signoff": "— El equipo de Dopaminita"
-  },
-  "invitation": {
-    "subject": "Te han invitado a {{organizationName}}",
-    "preview": "{{inviterName}} te ha invitado al espacio {{organizationName}}; configura tu cuenta.",
-    "hero": "Te han invitado",
-    "heading": "Únete al espacio {{organizationName}}",
-    "body": "Acepta la invitación para empezar a trabajar con tu equipo.",
-    "inviterLine": "{{inviterName}} te ha invitado",
-    "roleLine": "Te unirás como {{role}}",
-    "roles": {
-      "owner": "Propietario",
-      "admin": "Administrador",
-      "member": "Miembro"
-    },
-    "benefitsTitle": "Qué tendrás:",
-    "benefitWorkspace": "Todo lo que tu equipo ha guardado en este espacio, en un solo lugar",
-    "benefitCollaboration": "Un lugar donde trabajar con las personas que te han invitado",
-    "benefitAccount": "Una sola cuenta para todos los espacios a los que pertenezcas",
-    "action": "Aceptar invitación",
-    "helper": "Esta invitación caduca en 2 días.",
-    "ignore": "¿No esperabas esta invitación? Puedes ignorar este correo."
+  "guardianNote": {
+    "footer": "Recibes esto porque guardas una llave en Dopaminita.",
+    "lastFooter": "Recibes esto porque guardabas una llave en Dopaminita. Es el último.",
+    "closing": "Puedes devolver la llave cuando quieras, en los ajustes de esa página."
   }
 }

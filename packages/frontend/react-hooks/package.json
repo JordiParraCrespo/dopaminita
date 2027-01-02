@@ -2,7 +2,7 @@
   "name": "@dopaminita/react-hooks",
   "version": "0.1.0",
   "private": true,
-  "description": "Generic React hooks with no DOM, React Native or product in them: useControlled, useDebouncedValue, useDebouncedCallback, useNow.",
+  "description": "Generic React hooks with no DOM or product in them.",
   "type": "module",
   "main": "./src/index.ts",
   "types": "./src/index.ts",
@@ -31,7 +31,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5",
+    "vite": "^8.4.6",
     "vitest": "^5.0.5"
   }
 }

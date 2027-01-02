@@ -1,4 +1,4 @@
-import { paginationSchema } from '@dopaminita/backend-core';
+import { paginationSchema } from '@dopaminita/shared';
 import { createZodDto } from 'nestjs-zod';
 import { z } from 'zod';
 

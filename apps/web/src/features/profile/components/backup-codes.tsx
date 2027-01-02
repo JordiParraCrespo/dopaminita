@@ -20,16 +20,16 @@ export function BackupCodes({
   return (
     <div className="flex flex-col gap-3">
       <ul
-        aria-label={t('profile.twoFactor.backupCodesLabel')}
+        aria-label={t('settings.twoFactor.backupCodesLabel')}
         className="grid grid-cols-2 gap-x-6 gap-y-1.5 rounded-xl border border-border-subtle bg-surface-sunken px-5 py-4 font-mono text-sm text-ink-900"
       >
         {codes.map((code) => (
           <li key={code}>{code}</li>
         ))}
       </ul>
-      <Button type="button" variant="outline" size="sm" className="self-start" onClick={onCopy}>
+      <Button type="button" variant="secondary" size="sm" className="self-start" onClick={onCopy}>
         {copied ? <Check /> : <Copy />}
-        {t('profile.twoFactor.copyCodes')}
+        {t('settings.twoFactor.copyCodes')}
       </Button>
     </div>
   );

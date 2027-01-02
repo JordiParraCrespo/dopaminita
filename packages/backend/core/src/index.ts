@@ -26,10 +26,6 @@ export {
 export { AllExceptionsFilter } from './filters/all-exceptions.filter';
 export type { Mapper } from './interfaces/mapper.interface';
 export {
-  type AuthRouteLoggingMiddleware,
-  createAuthRouteLoggingMiddleware,
-} from './logging/auth-route-logging.middleware';
-export {
   CORRELATION_HEADER,
   resolveCorrelationId,
 } from './logging/correlation-id';
@@ -43,7 +39,7 @@ export {
 } from './logging/pino-http-options';
 export { QuietBootLogger } from './logging/quiet-boot.logger';
 export { UserContextInterceptor } from './logging/user-context.interceptor';
-export { HTTP_LATENCY_BUCKETS_SECONDS, MILLISECOND_LATENCY_BUCKETS } from './metrics/buckets';
+export { HTTP_LATENCY_BUCKETS_SECONDS } from './metrics/buckets';
 export {
   HTTP_METRICS_MAX_GROUPS,
   HTTP_METRICS_MAX_RULES,
@@ -67,13 +63,13 @@ export {
   metricToken,
 } from './metrics/metric';
 export { MetricsModule, type MetricsModuleOptions } from './metrics/metrics.module';
+export {
+  type AuthRouteMiddleware,
+  createAuthRouteMiddleware,
+} from './middleware/auth-route.middleware';
 export { RequestContextMiddleware } from './middleware/request-context.middleware';
 export { SanitizePipe } from './pipes/sanitize.pipe';
 export { ZodValidationPipe } from './pipes/zod-validation.pipe';
-export {
-  PaginatedRequest,
-  paginationSchema,
-} from './requests/paginated.request';
 export {
   CapabilitiesService,
   type CapabilityMap,

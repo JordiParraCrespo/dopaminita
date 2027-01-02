@@ -18,13 +18,12 @@
  *    A date that says when outside data was read, or when a vendor retires
  *    or ends something, passes: it is a fact about the world, not a decision.
  *
- * Directives are not prose and none of the shapes matches one: the starter's
- * `dopaminita:begin`/`dopaminita:end`/`dopaminita:plugins` markers, `biome-ignore`,
- * `@ts-expect-error` all pass.
+ * Directives are not prose and none of the shapes matches one: `biome-ignore`
+ * and `@ts-expect-error` both pass.
  *
  * It reads the production TypeScript and `.mjs` under `apps/`, `packages/` and
- * `scripts/` that git tracks or would track (a plugin's files count before
- * they are committed). Tests, migrations and generated files are not read.
+ * `scripts/` that git tracks or would track (a new file counts before
+ * it is committed). Tests, migrations and generated files are not read.
  * There is no ledger: a hit is fixed, not excused.
  *
  * Run: pnpm check:comments
@@ -320,7 +319,7 @@ function walk(dir, root, out = []) {
 
 /**
  * The files under `root`: in a repository, the ones git tracks or would track,
- * so a plugin's files count before they are committed; every one otherwise.
+ * so a new file counts before it is committed; every one otherwise.
  */
 function filesOf(root) {
   try {

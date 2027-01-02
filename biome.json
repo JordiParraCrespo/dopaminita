@@ -54,9 +54,8 @@
       "!**/node_modules",
       "!**/dist",
       "!**/build",
-      "!**/.next",
       "!**/.turbo",
-      "!**/.docusaurus",
+      "!**/.astro",
       "!**/coverage",
       "!**/playwright-report",
       "!**/blob-report",
@@ -68,11 +67,33 @@
       "!**/*.css",
       "!**/*.gen.ts",
       "!pnpm-lock.yaml",
+      "!apps/ios/App/Resources",
       "!**/packages/frontend/api-client/src/data-access",
       "!**/packages/frontend/design-system/*/src/components"
     ]
   },
   "overrides": [
+    {
+      "includes": ["packages/shared/src/permissions/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noTemplateCurlyInString": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    },
     {
       "includes": [
         "packages/frontend/*/src/**",

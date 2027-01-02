@@ -1,11 +1,14 @@
+import { describeError } from '@dopaminita/backend-ddd';
 import { QUEUE_NAMES } from '@dopaminita/shared';
 import { Logger } from '@nestjs/common';
 import { Queue } from 'bullmq';
 import { EMAIL_JOB_OPTIONS } from '../../config/queue-options.config';
 
+const logger = new Logger('EmailQueue');
+
 /**
  * Standalone BullMQ queue used by the Better Auth instance to enqueue
- * transactional emails (password reset, email verification, welcome).
+ * transactional emails (password reset, email verification).
  *
  * Better Auth is configured outside of the NestJS DI container, so it cannot
  * inject the queue provided by `@nestjs/bullmq`. Instead it pushes jobs onto
@@ -17,6 +20,8 @@ export const emailQueue = new Queue(QUEUE_NAMES.EMAIL, {
     host: process.env.REDIS_HOST ?? 'localhost',
     port: Number.parseInt(process.env.REDIS_PORT ?? '6379', 10),
     password: process.env.REDIS_PASSWORD || undefined,
+    // What is added while Redis is away waits for it, however long that is.
+    maxRetriesPerRequest: null,
   },
   defaultJobOptions: EMAIL_JOB_OPTIONS,
 });
@@ -26,25 +31,16 @@ export const emailQueue = new Queue(QUEUE_NAMES.EMAIL, {
 // and would take the process down. The queue reconnects on its own, so log and
 // carry on. This queue lives outside the DI container, so nothing else owns it.
 emailQueue.on('error', (error: Error) => {
-  new Logger('EmailQueue').warn(`Redis connection error: ${error.message}`);
+  logger.warn(`Redis connection error: ${error.message}`);
 });
 
 /**
- * Enqueue an email without letting a queue failure reach the caller.
- *
- * For sign-up hooks the enqueue is genuinely best-effort: Better Auth does not
- * await the hook, so a rejection here escapes as an unhandled rejection rather
- * than failing anything a user would see. Handlers that *should* surface the
- * failure to the caller keep awaiting `emailQueue.add` directly.
+ * Leaves an email with the queue. Nobody waits for it: the time an answer takes
+ * would tell who has an account here, and with Redis away there would be no
+ * answer at all.
  */
-export async function enqueueEmailBestEffort(
-  name: string,
-  data: Record<string, unknown>,
-): Promise<void> {
-  try {
-    await emailQueue.add(name, data);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    new Logger('EmailQueue').warn(`Could not enqueue "${name}" email: ${message}`);
-  }
+export function queueEmail(name: string, email: Record<string, unknown>): void {
+  emailQueue.add(name, email).catch((error: unknown) => {
+    logger.error(`The ${name} email was not queued: ${describeError(error)}`);
+  });
 }

@@ -1,30 +1,16 @@
-import { render } from '@react-email/render';
+import { render, toPlainText } from '@react-email/render';
 import * as React from 'react';
-import type {
-  EmailVerificationEmailParams,
-  InvitationEmailParams,
-  PasswordResetEmailParams,
-  WelcomeEmailParams,
-} from './email.service';
-import { EmailVerificationEmail } from './templates/email-verification';
-import { InvitationEmail } from './templates/invitation';
-import { PasswordResetEmail } from './templates/password-reset';
-import { WelcomeEmail } from './templates/welcome';
+import type { EmailContent } from './email.service';
+import { Letter } from './templates/letter';
 
-export async function renderPasswordResetEmail(params: PasswordResetEmailParams): Promise<string> {
-  return render(React.createElement(PasswordResetEmail, params));
-}
+/** A heading in capitals, as it would be, shouts a name. */
+const asWritten = { selector: 'h1', options: { uppercase: false } };
 
-export async function renderEmailVerificationEmail(
-  params: EmailVerificationEmailParams,
-): Promise<string> {
-  return render(React.createElement(EmailVerificationEmail, params));
-}
-
-export async function renderWelcomeEmail(params: WelcomeEmailParams): Promise<string> {
-  return render(React.createElement(WelcomeEmail, params));
-}
-
-export async function renderInvitationEmail(params: InvitationEmailParams): Promise<string> {
-  return render(React.createElement(InvitationEmail, params));
+/**
+ * Both halves of an email. Some people read only the text, and a filter trusts
+ * an email without it less.
+ */
+export async function renderEmail(email: EmailContent): Promise<{ html: string; text: string }> {
+  const html = await render(React.createElement(Letter, email));
+  return { html, text: toPlainText(html, { selectors: [asWritten] }) };
 }

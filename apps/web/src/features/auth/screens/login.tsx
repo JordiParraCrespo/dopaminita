@@ -1,7 +1,7 @@
 import { isTwoFactorRequired, useLogin } from '@dopaminita/frontend-core/react';
 import {
-  AuthSubtitle,
-  AuthTitle,
+  AuthFooterNote,
+  AuthHead,
   OAuthCallbackNotice,
   SocialLoginButtons,
   TwoFactorChallenge,
@@ -18,7 +18,7 @@ export function LoginScreen({
   oauthError,
 }: {
   redirectTo?: string;
-  /** Prefills the form for an invitee who already has an account. */
+  /** Prefills the form, for a link that knows who it was sent to. */
   email?: string;
   /** Better Auth's `?error=<code>` from a failed social round-trip. */
   oauthError?: string;
@@ -27,12 +27,14 @@ export function LoginScreen({
   const resolveError = useErrorMessage();
   const navigate = useNavigate();
   const login = useLogin();
+  // Until the app is here: on a slow line that takes a while after the password was right.
+  const isBusy = login.isPending || login.isSuccess;
 
   const enterApp = () => {
     // Split rather than pass the whole string as `to`: the target may
-    // carry search params (`/settings?section=security`), and `to` is a
-    // path — everything after the `?` would be swallowed into the pathname.
-    const [pathname, query] = (redirectTo ?? '/dashboard').split('?');
+    // carry search params (`/settings?section=sessions`), and `to` is a
+    // path, so everything after the `?` would be swallowed into it.
+    const [pathname, query] = (redirectTo ?? '/home').split('?');
     navigate({
       to: pathname,
       search: Object.fromEntries(new URLSearchParams(query ?? '')),
@@ -59,19 +61,16 @@ export function LoginScreen({
 
   return (
     <>
-      <AuthTitle>{t('auth.login.title')}</AuthTitle>
-      <AuthSubtitle>{t('auth.login.description')}</AuthSubtitle>
+      <AuthHead mood="ask" title={t('auth.login.title')}>
+        {t('auth.login.description')}
+      </AuthHead>
 
       <OAuthCallbackNotice code={oauthError} className="mb-4" />
 
       <LoginForm
         defaultEmail={email}
-        isPending={login.isPending}
-        error={
-          login.error
-            ? resolveError(login.error, t('auth.login.invalidCredentials')).message
-            : undefined
-        }
+        isPending={isBusy}
+        error={login.error ? resolveError(login.error).message : undefined}
         forgotPasswordLink={
           <Link
             to="/forgot-password"
@@ -83,7 +82,17 @@ export function LoginScreen({
         onSubmit={onSubmit}
       />
 
-      <SocialLoginButtons disabled={login.isPending} />
+      <SocialLoginButtons disabled={isBusy} />
+
+      <AuthFooterNote>
+        {t('auth.login.noAccount')}{' '}
+        <Link
+          to="/register"
+          className="font-medium text-accent-blue transition-opacity hover:opacity-80"
+        >
+          {t('auth.login.signUp')}
+        </Link>
+      </AuthFooterNote>
     </>
   );
 }

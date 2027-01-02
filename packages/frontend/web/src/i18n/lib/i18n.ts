@@ -64,10 +64,22 @@ export const i18nReady = i18n
     },
     detection: {
       order: ['localStorage', 'navigator', 'htmlTag'],
-      caches: ['localStorage'],
+      // What the browser speaks is not a choice. Kept as one, it would stand in
+      // the way of the language the account has saved.
+      caches: [],
       lookupLocalStorage: LOCALE_STORAGE_KEY,
       convertDetectedLanguage: toCatalogTag,
     },
   });
+
+void i18nReady.then(() => {
+  i18n.on('languageChanged', (locale) => {
+    try {
+      localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // No storage: it is asked for again on the next visit.
+    }
+  });
+});
 
 export default i18n;

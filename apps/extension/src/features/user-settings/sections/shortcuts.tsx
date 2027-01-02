@@ -1,4 +1,4 @@
-import { Button, Kbd } from '@dopaminita/design-system-web';
+import { Button } from '@dopaminita/design-system-web';
 import { Trans, useTranslation } from 'react-i18next';
 import { SettingsCard } from '@/features/user-settings/components/settings-card';
 import { useOpenShortcut } from '@/features/user-settings/hooks/use-open-shortcut';
@@ -16,7 +16,9 @@ export function Shortcuts() {
         <Trans
           i18nKey="extension.options.shortcutsDescription"
           values={{ open: open || '—' }}
-          components={{ kbd: <Kbd /> }}
+          components={{
+            kbd: <kbd className="rounded-md bg-secondary px-1.5 py-0.5 text-sm text-ink-900" />,
+          }}
         />
       }
     >

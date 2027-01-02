@@ -12,10 +12,7 @@ import { UserResponseDto } from './dtos/user.response.dto';
  * `name` is Better Auth's display name and is *derived* here from the first
  * and last name: the member list and the invitation email read `name`, and a
  * profile update that left it alone kept showing the old name everywhere the
- * user is not the one looking. `image` is round-tripped rather than skipped: the
- * avatar endpoints write it, and mapping it both ways means an update that does
- * not mention the avatar leaves whatever is there — including one a social
- * provider supplied at sign-up — exactly as it was. `twoFactorEnabled` is read
+ * user is not the one looking. `twoFactorEnabled` is read
  * and never written: Better Auth's two-factor plugin is its only writer, and a
  * profile save that raced a user switching two-factor on would otherwise put
  * back the value it had read. `hasPassword` is computed from Better Auth's
@@ -32,7 +29,6 @@ export class UserMapper implements Mapper<UserEntity, UserOrmEntity, UserRespons
     record.name = displayNameOf(entity);
     record.phone = entity.phone;
     record.jobTitle = entity.jobTitle;
-    record.image = entity.avatarUrl;
     record.role = entity.role;
     record.isActive = entity.isActive;
     record.emailVerified = entity.emailVerified;
@@ -50,7 +46,6 @@ export class UserMapper implements Mapper<UserEntity, UserOrmEntity, UserRespons
         lastName: record.lastName,
         phone: record.phone,
         jobTitle: record.jobTitle,
-        avatarUrl: record.image,
         role: record.role,
         isActive: record.isActive,
         emailVerified: record.emailVerified,

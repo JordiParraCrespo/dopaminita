@@ -10,9 +10,6 @@ const SAVED = {
   userId: 'user-1',
   theme: 'dark',
   locale: 'en',
-  density: 'comfortable',
-  weeklyDigest: true,
-  productUpdates: false,
   createdAt: new Date('2026-09-01T10:00:00Z'),
   updatedAt: new Date('2026-09-01T10:00:00Z'),
 };
@@ -43,24 +40,38 @@ describe('user settings', () => {
   });
 
   it('lays the change over what is stored now, not over the copy on screen', async () => {
-    // The digest was switched off on another device after this one read the
+    // The language was changed on another device after this one read the
     // document. The endpoint replaces all of it, so sending the copy on screen
-    // with a new density would switch the digest back on.
+    // with a new theme would change the language back.
     const { wrapper, userSettings, queryClient } = setup();
     queryClient.setQueryData(userSettingsKeys.me(), SAVED);
-    userSettings.get.mockResolvedValue({ ...SAVED, weeklyDigest: false });
+    userSettings.get.mockResolvedValue({ ...SAVED, locale: 'es' });
     const { result } = renderHook(() => useUpdateUserSettings(), { wrapper });
 
-    act(() => result.current.mutate({ density: 'compact' }));
+    act(() => result.current.mutate({ theme: 'light' }));
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(userSettings.update).toHaveBeenCalledWith({
-      theme: 'dark',
-      locale: 'en',
-      density: 'compact',
-      weeklyDigest: false,
-      productUpdates: false,
+    expect(userSettings.update).toHaveBeenCalledWith({ theme: 'light', locale: 'es' });
+  });
+
+  it('keeps both of two changes made in a row', async () => {
+    const { wrapper, userSettings } = setup();
+    let stored = { ...SAVED, theme: 'system' };
+    userSettings.get.mockImplementation(async () => stored);
+    userSettings.update.mockImplementation(async (next) => {
+      await new Promise((resolve) => setTimeout(resolve, 5));
+      stored = { ...stored, ...next };
+      return stored;
     });
+    const { result } = renderHook(() => useUpdateUserSettings(), { wrapper });
+
+    act(() => {
+      result.current.mutate({ theme: 'dark' });
+      result.current.mutate({ locale: 'es' });
+    });
+
+    await waitFor(() => expect(userSettings.update).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(stored).toMatchObject({ theme: 'dark', locale: 'es' }));
   });
 
   it('is not undone by a read that left before the save', async () => {
@@ -70,7 +81,7 @@ describe('user settings', () => {
     renderHook(() => useUserSettings(), { wrapper });
     const { result } = renderHook(() => useUpdateUserSettings(), { wrapper });
 
-    act(() => result.current.mutate({ density: 'compact' }));
+    act(() => result.current.mutate({ theme: 'dark' }));
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     await act(async () => answer({ ...SAVED, theme: 'light' }));
 
@@ -81,13 +92,7 @@ describe('user settings', () => {
     const { wrapper, userSettings, queryClient } = setup();
     const { result } = renderHook(() => useUpdateUserSettings(), { wrapper });
 
-    const dto = {
-      theme: 'dark',
-      locale: 'en',
-      density: 'compact',
-      weeklyDigest: false,
-      productUpdates: true,
-    } as const;
+    const dto = { theme: 'dark', locale: 'en' } as const;
     act(() => result.current.mutate(dto));
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));

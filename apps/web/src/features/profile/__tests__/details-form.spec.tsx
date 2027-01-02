@@ -3,9 +3,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DetailsForm, type DetailsFormValues } from '@/features/profile/forms/details-form';
 
 /**
- * The details card follows the saved profile, so a refetch (a window focus, a
- * picture uploaded from the card above) reaches it while it is typed in. What
- * breaks this: resetting every field when one saved value moves, sending the
+ * The details card follows the saved profile, so a refetch (a window focus)
+ * reaches it while it is typed in. What breaks this: resetting every field when one saved value moves, sending the
  * fields nobody edited, or registering the inputs in a way the React Compiler
  * keeps across a reset, which leaves them showing one text and saving another.
  */
@@ -16,14 +15,14 @@ vi.mock('react-i18next', () => ({
 
 afterEach(cleanup);
 
-const SAVED: DetailsFormValues = { firstName: 'Ada', lastName: 'Byron', phone: '', jobTitle: '' };
+const SAVED: DetailsFormValues = { firstName: 'Ada', lastName: 'Byron' };
 
 const field = (name: keyof DetailsFormValues) =>
-  screen.getByLabelText<HTMLInputElement>(`profile.details.${name}`);
+  screen.getByLabelText<HTMLInputElement>(`settings.profile.${name}`);
 const type = (name: keyof DetailsFormValues, value: string) =>
   fireEvent.change(field(name), { target: { value } });
 const button = (name: 'save' | 'cancel') =>
-  screen.getByRole<HTMLButtonElement>('button', { name: `profile.details.${name}` });
+  screen.getByRole<HTMLButtonElement>('button', { name: `settings.profile.${name}` });
 
 function openCard() {
   const onSubmit = vi.fn(
@@ -33,7 +32,13 @@ function openCard() {
     }),
   );
   const card = (values: DetailsFormValues) => (
-    <DetailsForm values={values} email="ada@example.com" isPending={false} onSubmit={onSubmit} />
+    <DetailsForm
+      values={values}
+      email="ada@example.com"
+      isPending={false}
+      problem={null}
+      onSubmit={onSubmit}
+    />
   );
   const { rerender } = render(card(SAVED));
   return {

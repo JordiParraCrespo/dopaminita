@@ -1,0 +1,83 @@
+# Sends a new version of the Chrome extension to its Chrome Web Store item.
+#
+# The version is the one in apps/extension/package.json: raise it in a pull
+# request, and merging that sends it. Once Google approves it, Chrome updates
+# every install. A version that was sent has an `extension-v<version>` tag and
+# is skipped, so a run may be repeated.
+#
+# Off until the item exists: apps/extension/README.md, "Publishing", says what
+# to set.
+name: Release extension
+
+on:
+  push:
+    branches: [main]
+    paths: [apps/extension/package.json]
+  workflow_dispatch:
+
+concurrency: ${{ github.workflow }}
+
+permissions:
+  contents: write
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+
+jobs:
+  publish:
+    name: Send to the Chrome Web Store
+    if: vars.EXTENSION_PUBLISH_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Is this version out already?
+        id: release
+        run: |
+          version=$(node -p "require('./apps/extension/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --tags origin "refs/tags/extension-v$version" > /dev/null; then
+            echo "Version $version was sent before. Nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "isNew=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        if: steps.release.outputs.isNew
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: steps.release.outputs.isNew
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Build and test
+        if: steps.release.outputs.isNew
+        env:
+          EXTENSION_PUBLIC_API_URL: ${{ vars.EXTENSION_PUBLIC_API_URL }}
+          EXTENSION_PUBLIC_WEB_URL: ${{ vars.EXTENSION_PUBLIC_WEB_URL }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec turbo run build --filter=@dopaminita/extension...
+          pnpm --filter @dopaminita/extension test
+          pnpm --filter @dopaminita/extension zip
+      - name: Upload and submit for review
+        if: steps.release.outputs.isNew
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          VERSION: ${{ steps.release.outputs.version }}
+        # `bash` by name adds pipefail. Without it a refusal counts as sent.
+        shell: bash
+        run: |
+          node apps/extension/scripts/publish.mjs "apps/extension/release/dopaminita-extension-$VERSION.zip" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+      # Only after the store took it: the tag is what says that it is out.
+      - name: Tag it
+        if: steps.release.outputs.isNew
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          gh release create "extension-v$VERSION" --target "$GITHUB_SHA" --title "Extension $VERSION" \
+            --notes "Sent to the Chrome Web Store. Chrome updates every install once it is approved." \
+            "apps/extension/release/dopaminita-extension-$VERSION.zip"

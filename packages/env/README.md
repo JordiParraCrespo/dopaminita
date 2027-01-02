@@ -16,8 +16,7 @@ add a per-package `.env`.
    that is already set** — real environment variables always win, which is what
    makes the same loader correct in CI and in production containers.
 
-Outside any workspace (e.g. an installed CLI binary run from an arbitrary
-directory) it is a silent no-op.
+Outside any workspace, as in a container, it does nothing.
 
 ## Usage
 
@@ -38,9 +37,6 @@ const { root, loaded, applied } = loadEnv();
 
 ## Who uses it
 
-- `apps/api` — every entrypoint (`main.ts`, TypeORM CLI `data-source.ts`,
-  `database/seed.ts`, `generate-openapi.ts`) and `auth/infrastructure/better-auth.config.ts` load it first.
-- `apps/mobile` (and `apps/admin-mobile`, a plugin) — each app's `app.config.ts` calls it so
-  Expo/Metro inline `EXPO_PUBLIC_*` values from the root `.env`.
-- `apps/web` does **not** need it: `vite.config.ts` points `envDir` at the
-  workspace root, so Vite reads the root `.env` itself.
+Every entrypoint of `apps/api` (`main.ts`, the TypeORM CLI, `generate-openapi.ts`)
+loads it first. The Vite apps and the landing do not need it: their `envDir` is the
+root of the repository.

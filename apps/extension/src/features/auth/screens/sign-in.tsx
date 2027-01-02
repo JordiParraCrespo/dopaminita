@@ -1,63 +1,19 @@
-import { isTwoFactorRequired, useLogin } from '@dopaminita/frontend-core/react';
-import {
-  AuthSubtitle,
-  AuthTitle,
-  TwoFactorChallenge,
-  useErrorMessage,
-} from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
-import { SignInForm } from '@/features/auth/forms/sign-in-form';
-import { LINKS } from '@/lib/nav';
-import { broadcast } from '@/runtime/messaging';
+import { SignIn } from '@/features/auth/sections/sign-in';
 
-/**
- * Sign-in, in whichever page asked: the popup, the side panel, the options
- * page. Password and two-factor only; creating an account and resetting a
- * password open the web app, which has the screens for them.
- *
- * Success needs no navigation — the session gate above re-renders on the auth
- * store — only a word to the other open pages. That word goes in the hook's
- * options, never in `mutate(…, { onSuccess })`: the sign-in flips the auth
- * store before it resolves, the gate unmounts this screen, and TanStack Query
- * drops a `mutate` callback whose component is gone. The other pages would
- * never hear of it.
- */
+/** Signing in, where that is all there is to do. */
 export function SignInScreen() {
   const { t } = useTranslation();
-  const resolveError = useErrorMessage();
-  const signedIn = () => void broadcast('session/changed');
-  const login = useLogin({ onSuccess: signedIn });
-
-  if (isTwoFactorRequired(login.error)) {
-    return <TwoFactorChallenge onSuccess={signedIn} onCancel={login.reset} />;
-  }
 
   return (
-    <>
-      <AuthTitle className="text-xl">{t('extension.signIn.title')}</AuthTitle>
-      <AuthSubtitle className="mb-6">{t('extension.signIn.description')}</AuthSubtitle>
-
-      <SignInForm
-        isPending={login.isPending}
-        error={
-          login.error
-            ? resolveError(login.error, t('auth.login.invalidCredentials')).message
-            : undefined
-        }
-        onForgotPassword={() => void LINKS.forgotPassword()}
-        onSubmit={(values) => login.mutate(values)}
-      />
-
-      <p className="mt-6 text-center text-sm text-ink-600">
-        {t('extension.signIn.noAccount')}{' '}
-        <button
-          type="button"
-          onClick={() => void LINKS.register()}
-          className="text-accent-blue transition-opacity hover:opacity-80"
-        >
-          {t('extension.signIn.createAccount')}
-        </button>
-      </p>
-    </>
+    <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-xl font-semibold text-ink-900">{t('extension.signIn.title')}</h2>
+        <p className="text-sm leading-normal text-ink-600">{t('extension.signIn.description')}</p>
+      </div>
+      <div>
+        <SignIn />
+      </div>
+    </div>
   );
 }

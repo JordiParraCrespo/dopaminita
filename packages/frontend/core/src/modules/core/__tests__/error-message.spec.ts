@@ -9,6 +9,7 @@ const MESSAGES: Record<string, string> = {
   ORG_002: 'That organization address is already taken.',
   INVALID_EMAIL_OR_PASSWORD: 'Incorrect email or password.',
   AUTH_002: 'You do not have permission to do that.',
+  RATE_001: 'Wait a minute and try again.',
 };
 
 const resolve = createErrorMessageResolver({
@@ -65,18 +66,35 @@ describe('createErrorMessageResolver', () => {
     expect(resolved.message).toBe('You do not have permission to do that.');
   });
 
-  it('keeps the screen’s copy for a server failure carrying no problem document', () => {
-    // Better Auth's client rejects a wrong password through `AuthRequestError`:
-    // a real 401, but no problem document. Treating "no document" as "could not
-    // connect" told a user who mistyped their password to check their wifi.
-    const wrongPassword = Object.assign(new Error('Invalid email or password'), {
-      status: 401,
-    });
+  it('keeps the screen’s copy for a refusal carrying no problem document', () => {
+    // Better Auth's client rejects through `AuthRequestError`: a real 4xx, but
+    // no problem document, and nothing that checking the wifi would help with.
+    const refused = Object.assign(new Error('Invalid origin'), { status: 403 });
 
-    const resolved = resolve(wrongPassword, 'Incorrect email or password.');
+    expect(resolve(refused, 'Could not sign in.').message).toBe('Could not sign in.');
+  });
 
-    expect(resolved.message).toBe('Incorrect email or password.');
-    expect(resolved.message).not.toBe('Could not reach the server.');
+  it('takes the page of a proxy for a server that is away', () => {
+    for (const status of [500, 502, 503, 504]) {
+      const starting = Object.assign(new Error('Bad gateway'), { status });
+      expect(resolve(starting, 'Could not sign in.').message).toBe('Could not reach the server.');
+    }
+  });
+
+  it('does not say that of a server that says itself what broke', () => {
+    const broken = apiFailure({ status: 500, code: 'INTERNAL_ERROR' });
+
+    expect(resolve(broken).message).toBe('Something went wrong.');
+  });
+
+  it('says to wait after too many tries, whoever counted them', () => {
+    // Better Auth's own limit answers with a sentence in English and no code.
+    const counted = Object.assign(new Error('Too many requests.'), { status: 429 });
+
+    expect(resolve(counted, 'Could not sign in.').message).toBe('Wait a minute and try again.');
+    expect(resolve(apiFailure({ status: 429, code: 'RATE_001' })).message).toBe(
+      'Wait a minute and try again.',
+    );
   });
 
   it('translates a Better Auth code carried on the error itself', () => {

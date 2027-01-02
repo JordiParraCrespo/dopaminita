@@ -2,7 +2,6 @@ import { Button, FieldGroup } from '@dopaminita/design-system-web';
 import {
   AuthField,
   AuthFormError,
-  authControlClass,
   PasswordChecklist,
   PasswordInput,
   type PasswordRule,
@@ -46,7 +45,7 @@ export function ResetPasswordForm({
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
-      <FieldGroup className="gap-4">
+      <FieldGroup>
         {error && <AuthFormError>{error}</AuthFormError>}
 
         <AuthField
@@ -87,7 +86,7 @@ export function ResetPasswordForm({
           className="-mt-1.5 mb-1.5"
         >
           {(satisfied) => (
-            <Button type="submit" disabled={isPending || !satisfied} className={authControlClass}>
+            <Button type="submit" disabled={isPending || !satisfied} size="lg">
               {isPending ? t('auth.resetPassword.submitting') : t('auth.resetPassword.submit')}
             </Button>
           )}

@@ -21,6 +21,9 @@ const SRC = resolve(__dirname, '..');
 /** An id in the path, and no refusal but the guards': the reason it has none. */
 const NOTHING_TO_REFUSE: Readonly<Record<string, string>> = {
   'GET /v1/users/:userId/roles': 'an account that does not exist holds no roles',
+  'GET /v1/guardian/:guardianId': 'the cookie names the guardian, so an unknown one is a 401',
+  'GET /v1/guardian/:guardianId/manifest.webmanifest': 'the same',
+  'GET /v1/farewells/:ownerId': 'an account that was never there has not left',
 };
 
 interface Operation {

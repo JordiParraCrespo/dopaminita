@@ -1,13 +1,5 @@
-import { MailCheck } from '@dopaminita/design-system-web/icons';
 import { useForgotPassword } from '@dopaminita/frontend-core/react';
-import {
-  AuthBackLink,
-  AuthIconCircle,
-  AuthNote,
-  AuthSubtitle,
-  AuthTitle,
-  useErrorMessage,
-} from '@dopaminita/frontend-web';
+import { AuthBackLink, AuthHead, AuthNote, useErrorMessage } from '@dopaminita/frontend-web';
 import { useState } from 'react';
 import { Trans, useTranslation } from 'react-i18next';
 import { ForgotPasswordForm } from '@/features/auth/forms/forgot-password-form';
@@ -25,11 +17,7 @@ export function ForgotPasswordScreen() {
   if (sentTo) {
     return (
       <>
-        <AuthIconCircle>
-          <MailCheck />
-        </AuthIconCircle>
-        <AuthTitle>{t('auth.forgotPassword.successTitle')}</AuthTitle>
-        <AuthSubtitle>
+        <AuthHead mood="wait" title={t('auth.forgotPassword.successTitle')}>
           <Trans
             i18nKey="auth.forgotPassword.sentMessage"
             values={{ email: sentTo }}
@@ -37,7 +25,7 @@ export function ForgotPasswordScreen() {
               address: <strong className="font-medium text-ink-900" />,
             }}
           />
-        </AuthSubtitle>
+        </AuthHead>
         <AuthNote>
           <Trans
             i18nKey="auth.forgotPassword.notReceived"
@@ -46,7 +34,7 @@ export function ForgotPasswordScreen() {
                 <button
                   type="button"
                   onClick={() => setSentTo(null)}
-                  className="text-accent-blue transition-opacity hover:opacity-80"
+                  className="font-medium text-accent-blue transition-opacity hover:opacity-80"
                 />
               ),
             }}
@@ -59,8 +47,9 @@ export function ForgotPasswordScreen() {
 
   return (
     <>
-      <AuthTitle>{t('auth.forgotPassword.title')}</AuthTitle>
-      <AuthSubtitle>{t('auth.forgotPassword.description')}</AuthSubtitle>
+      <AuthHead mood="wait" title={t('auth.forgotPassword.title')}>
+        {t('auth.forgotPassword.description')}
+      </AuthHead>
 
       <ForgotPasswordForm
         isPending={isPending}

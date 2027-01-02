@@ -14,7 +14,6 @@ import { useDopaminitaApp } from './context';
 import { withCacheOnSuccess } from './mutations';
 import { reconcileCacheOwner } from './persistence';
 import { authKeys } from './query-keys';
-import { usersKeys } from './users.queries';
 
 export { authKeys };
 
@@ -99,14 +98,8 @@ export function useSocialProviders() {
 
 export function useLogin(options?: Omit<UseMutationOptions<void, Error, LoginDto>, 'mutationFn'>) {
   const app = useDopaminitaApp();
-  const queryClient = useQueryClient();
 
-  return useMutation({
-    mutationFn: (dto: LoginDto) => app.auth.login(dto),
-    ...withCacheOnSuccess(options, () => {
-      queryClient.invalidateQueries({ queryKey: usersKeys.me() });
-    }),
-  });
+  return useMutation({ mutationFn: (dto: LoginDto) => app.auth.login(dto), ...options });
 }
 
 /**
@@ -118,13 +111,10 @@ export function useVerifyTwoFactor(
   options?: Omit<UseMutationOptions<void, Error, VerifyTwoFactorParams>, 'mutationFn'>,
 ) {
   const app = useDopaminitaApp();
-  const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (params: VerifyTwoFactorParams) => app.auth.verifyTwoFactor(params),
-    ...withCacheOnSuccess(options, () => {
-      queryClient.invalidateQueries({ queryKey: usersKeys.me() });
-    }),
+    ...options,
   });
 }
 

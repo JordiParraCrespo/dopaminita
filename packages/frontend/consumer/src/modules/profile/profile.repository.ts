@@ -1,10 +1,15 @@
 import {
+  heyApiSdk as api,
   ProfileApi,
   type ProfileResponseDto,
   type UserSessionResponseDto,
 } from '@dopaminita/api-client';
 import { AppError, MapApiError } from '@dopaminita/frontend-core';
-import type { ChangeOwnPasswordDto, UpdateProfileDto } from '@dopaminita/shared/schemas/profile';
+import type {
+  ChangeOwnPasswordDto,
+  DeleteAccountDto,
+  UpdateProfileDto,
+} from '@dopaminita/shared/schemas/profile';
 import { injectable } from 'inversify';
 import { ProfileEntity, UserSessionEntity } from './profile.entity';
 import { ProfileErrors } from './profile.errors';
@@ -17,7 +22,6 @@ function toProfile(data: ProfileResponseDto): ProfileEntity {
     data.lastName,
     data.phone,
     data.jobTitle,
-    data.avatarUrl,
     data.role,
     data.emailVerified,
     data.twoFactorEnabled,
@@ -57,23 +61,14 @@ export class ProfileRepository {
     return toProfile(data);
   }
 
-  @MapApiError(ProfileErrors.UPLOAD_AVATAR_FAILED)
-  async uploadAvatar(file: Blob): Promise<ProfileEntity> {
-    const data = await ProfileApi.uploadAvatar({ file });
-    if (!data) throw new AppError(ProfileErrors.UPLOAD_AVATAR_FAILED);
-    return toProfile(data);
-  }
-
-  @MapApiError(ProfileErrors.DELETE_AVATAR_FAILED)
-  async deleteAvatar(): Promise<ProfileEntity> {
-    const data = await ProfileApi.deleteAvatar();
-    if (!data) throw new AppError(ProfileErrors.DELETE_AVATAR_FAILED);
-    return toProfile(data);
-  }
-
   @MapApiError(ProfileErrors.CHANGE_PASSWORD_FAILED)
   async changePassword(dto: ChangeOwnPasswordDto): Promise<void> {
     await ProfileApi.changePassword(dto);
+  }
+
+  @MapApiError(ProfileErrors.DELETE_ACCOUNT_FAILED)
+  async deleteAccount(dto: DeleteAccountDto): Promise<void> {
+    await api.deleteAccount({ body: dto, throwOnError: true });
   }
 
   @MapApiError(ProfileErrors.FETCH_SESSIONS_FAILED)

@@ -1,152 +1,62 @@
 # @dopaminita/extension
 
-A Manifest V3 Chrome extension over the consumer product, built as the base
-the next extension starts from. Its one feature is the one every extension
-needs first: **signing in**. It covers email and password with two-factor, an
-authenticated request to the API, signing out, and every open page agreeing on
-who is signed in. Whatever the extension is for, it goes on top of that.
+The Chrome extension: it puts the sites somebody keeps away from to sleep, and
+only a guardian's PIN wakes them up.
 
-| Surface | What it shows | Where |
-| --- | --- | --- |
-| **Popup** | The toolbar button (`Alt+Shift+F`): sign-in, or the account and the way onward | `src/entrypoints/popup.tsx` |
-| **Side panel** | A room beside any tab: sign-in, or the account. A real extension's main screen goes here | `src/entrypoints/sidepanel.tsx` |
-| **Options page** | Account, appearance, the shortcut, and what the extension can reach; opened on first install | `src/entrypoints/options.tsx` |
-| **Service worker** | Opens the options page on install; where work with no page to run in goes | `src/background/` |
+| Page | What it is for |
+| --- | --- |
+| **Asleep page** | What Chrome shows in place of a blocked site: ask for it, type the PIN, go in |
+| **Popup** | The toolbar button (`Alt+Shift+D`): what is open and for how long, asking, locking again |
+| **Options** | Signing in, the ways around the lock that are still open, theme, language |
+| **Service worker** | Everything else, with no page open and nobody signed in |
 
-It signs in with the same Better Auth session the web app uses, the API's
-httpOnly cookie. It reaches the API through the same kernel
-(`@dopaminita/frontend-core`) and product package (`@dopaminita/frontend-consumer`). The
-screens are built from `@dopaminita/design-system-web` and the web kit, so the
-extension looks like the product because it is the product.
-
-## Stack
-
-- Vite, building the pages and the service worker into one `dist/`, and a
-  content script too once you add one (`vite.config.ts` says why each is its
-  own bundle), driven by `scripts/build.mjs`
-- The manifest written as typed code (`manifest.config.ts`), generated at
-  build time, its permission list held by a test
-- React 19 with the React Compiler, Tailwind v4, `@dopaminita/design-system-web`
-- TanStack Query, persisted to `chrome.storage.local`, so the popup opens on
-  the last answers instead of a spinner
-- react-i18next over `@dopaminita/translations` (`extension.*`). Chrome's own
-  strings (`_locales/`) are written from the same catalog
-- Typed messaging and typed, validated storage over `chrome.*`
-  (`src/runtime/`), the only code that calls Chrome
-- Vitest against an in-memory `chrome`; Playwright against a real Chromium
+[`ARCHITECTURE.md`](./ARCHITECTURE.md) says how a site falls asleep and what
+somebody would try to keep it awake.
 
 ## Run it
 
-Configuration comes from the **root `.env`**. Only `EXTENSION_PUBLIC_*` values
-reach the bundle.
-
 ```bash
-pnpm docker:dev                          # Postgres + Redis
-pnpm --filter @dopaminita/api dev             # the API the extension signs in to
-pnpm --filter @dopaminita/extension keygen    # once: pins the extension id (see below)
-pnpm --filter @dopaminita/extension dev       # build on save, into apps/extension/dist
+pnpm docker:dev    # Postgres and Redis
+pnpm dev           # the API, the web app, and apps/extension/dist on every save
 ```
 
-Then open `chrome://extensions`, switch on **Developer mode**, choose **Load
-unpacked** and pick `apps/extension/dist`. Do that once: `dev` runs a reload
-server, and the development build's service worker reloads the whole extension
-on every rebuild.
+Open `chrome://extensions`, switch on **Developer mode**, choose **Load
+unpacked** and pick `apps/extension/dist`. Once is enough: it reloads itself.
 
-### Signing in from the extension
+The API lets an extension in by its id. An unpacked one gets its id from
+`EXTENSION_PUBLIC_KEY`, and `.env.example` has a key and its id for
+development. `pnpm --filter @dopaminita/extension keygen` makes another pair.
 
-The API admits an extension by its origin, `chrome-extension://<id>`. An
-unpacked extension's id comes from its folder path, which is different on every
-machine. `keygen` prints a public key that fixes it, and the id it produces:
+## Check it
 
 ```bash
-pnpm --filter @dopaminita/extension keygen
-# EXTENSION_PUBLIC_KEY=MIIBIjANBgkqh…   → the manifest's `key`, which pins the id
-# EXTENSION_IDS=<32 letters, a–p>       → the API's trusted origins
+pnpm --filter @dopaminita/extension test    # the worker and the pages, on an in-memory Chrome
+pnpm --filter @dopaminita/extension build
+pnpm --filter @dopaminita/extension e2e     # the built extension in a real Chrome
 ```
 
-Put both lines in the root `.env`, restart the API, rebuild the extension.
-`EXTENSION_IDS` takes a comma-separated list: add the Web Store's id when the
-extension is published.
-
-## Every command
-
-```bash
-pnpm --filter @dopaminita/extension dev      # watch build + reload server
-pnpm --filter @dopaminita/extension build    # tsc -b, then the production build
-pnpm --filter @dopaminita/extension test     # Vitest + the build tools' node tests
-pnpm --filter @dopaminita/extension e2e      # Playwright: the built extension in Chromium
-pnpm --filter @dopaminita/extension zip      # release/dopaminita-extension-<version>.zip
-pnpm --filter @dopaminita/extension lint
-pnpm --filter @dopaminita/extension lint:design
-pnpm --filter @dopaminita/extension arch     # dependency-cruiser
-```
-
-`e2e` loads `dist/` into Chromium (`pnpm --filter @dopaminita/extension exec
-playwright install chromium` once) and plays the API itself, so it needs
-nothing else running. It signs in with a password, with two-factor and with a
-wrong password, and checks that a sign-in in the popup reaches an open side
-panel and that a sign-out there reaches back.
-
-## Building your extension on it
-
-1. Name it: `extension.chrome` in `@dopaminita/translations` (the name, the
-   description), the icons in `public/icons/`, `version` in `package.json`.
-2. Ask for what it needs and no more, in `manifest.config.ts`, with the test
-   beside it updated. Read a page with `activeTab` + `scripting` after the
-   person invokes the extension, not host access to every site. Prefer an
-   `optional_permissions` entry requested inside the click that needs it.
-3. Put its screens where the account pane is (`features/profile/sections/account-overview.tsx`
-   in the popup and the side panel), as features named after a module of the
-   kernel or the consumer package (`node scripts/scaffold-feature.mjs --app extension --module <module>`).
-4. Give work with no page (a menu, a shortcut, an alarm) to the service worker,
-   asked by message. Read or change pages with a content script: write
-   `src/content/index.ts` and it is built as `content.js`.
-
-[`ARCHITECTURE.md`](./ARCHITECTURE.md) has each of these as a recipe.
+`e2e` plays the API and the blocked sites itself, so it needs nothing else
+running. It uses Playwright's Chromium (`playwright install chromium`), or the
+one in `CHROME_PATH`. Lint, boundaries and the rest are the repository's.
 
 ## Publishing
 
-1. Bump `version` in `package.json`. Chrome refuses an update whose version is
-   not higher.
-2. `pnpm --filter @dopaminita/extension build && pnpm --filter @dopaminita/extension zip`.
-   `zip` refuses a development build, drops the source maps and the `key`
-   (the store assigns its own), and writes a reproducible archive: the same
-   `dist/` always zips to the same bytes.
-3. Upload `release/dopaminita-extension-<version>.zip` in the Chrome Web Store
-   developer dashboard. Point `EXTENSION_PUBLIC_API_URL` at production before
-   building: it is also the manifest's host permission.
-4. Add the published id to the API's `EXTENSION_IDS`.
+The extension is an unlisted item of the Chrome Web Store: who has the link can
+install it, and Chrome keeps it up to date. Merging a new `version` in
+`package.json` sends it (`.github/workflows/release-extension.yml`).
 
-The listing's name and description come from `extension.chrome` in
-`@dopaminita/translations`, per locale. The options page's privacy section is the
-permission list in words; keep the two in step (`manifest.spec.ts` fails when
-the list changes).
+The store's API cannot create an item, so the first version goes by hand:
 
-## Layout
-
-```
-manifest.config.ts       the manifest, as typed code
-popup.html sidepanel.html options.html
-public/                  icons, theme-init.js (the theme before first paint)
-scripts/                 build, store-zip, keygen, the reload server, the zip writer
-src/
-├── entrypoints/         popup.tsx sidepanel.tsx options.tsx — compose, never contain
-├── background/          the service worker
-├── runtime/             the only code that calls chrome.*: protocol, messaging,
-│                        storage, tabs, dev reload
-├── features/<module>/   auth, profile, user-settings — kind directories
-├── lib/                 dopaminita.ts, auth-client.ts, nav.ts, query.ts
-├── providers/           the root every page renders in
-└── styles/globals.css
-playwright/              the built extension, in Chromium
-```
-
-## Not in the box
-
-- **Social sign-in.** A provider's redirect cannot land back in a popup that
-  closed when it lost focus. Use `chrome.identity.launchWebAuthFlow` from the
-  service worker (add the `identity` permission), and add
-  `https://<id>.chromiumapp.org/` to the provider's redirect URLs. Then pass
-  `socialProviders` in `src/lib/dopaminita.ts` as the web app does.
-- **Firefox and Safari.** The code is plain MV3, but nothing here is tested
-  there.
+1. Build with `EXTENSION_PUBLIC_API_URL` and `EXTENSION_PUBLIC_WEB_URL` set to
+   production, then `pnpm --filter @dopaminita/extension zip`, and upload
+   `release/dopaminita-extension-<version>.zip` in the developer dashboard.
+2. Fill in the listing, set its visibility to *Unlisted* and give
+   `https://<web app>/privacy` as the privacy policy. Why it asks for what it
+   asks for is in `manifest.config.ts`.
+3. Put the item's id in the API's `EXTENSION_IDS` and the item's address in the
+   web app's `VITE_CHROME_EXTENSION_URL`.
+4. In the repository, set the variables `EXTENSION_PUBLISH_ENABLED=true`,
+   `EXTENSION_PUBLIC_API_URL` and `EXTENSION_PUBLIC_WEB_URL`, and the secrets
+   `CWS_PUBLISHER_ID`, `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`
+   and `CWS_REFRESH_TOKEN`
+   ([how to get them](https://developer.chrome.com/docs/webstore/using-api)).

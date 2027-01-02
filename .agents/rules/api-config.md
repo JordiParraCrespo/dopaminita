@@ -32,8 +32,7 @@ its documentation. Never add a per-package `.env` or `.env.example`.
   is 1–64 characters of `[A-Za-z0-9._:-]`, otherwise a UUID replaces it. Log
   the validated id, never the raw header.
 - `apps/web` does not use the loader: `vite.config.ts` points `envDir` at the
-  workspace root. `apps/mobile` calls `loadEnv()` in `app.config.ts` so Metro
-  inlines `EXPO_PUBLIC_*` values from the root file.
+  workspace root.
 
 ## Optional capabilities: a missing key removes a feature, it never throws
 
@@ -69,9 +68,8 @@ without it. Model absence honestly:
   its UI already reveals. Add a capability to `CLIENT_CAPABILITIES` only when
   a client has a UI decision hanging on it.
 - Feature code that would need a missing key fails fast with a clear domain
-  error ("Billing is not configured on this server", as the `billing`
-  plugin's `StripePaymentGateway` does) — never by passing a placeholder
-  downstream.
+  error ("Billing is not configured on this server") — never by passing a
+  placeholder downstream.
 
 ```typescript
 // WRONG — crashes at boot if env var is empty
@@ -254,8 +252,10 @@ Request logging comes from `LoggingModule` in `@dopaminita/backend-core`
   auth guards resolve — never add them by hand, and never log emails or names.
 - **`/api/auth/*` is logged through Better Auth's `middleware` option** on
   `BetterAuthModule.forRoot` in `AppModule`. Better Auth mounts its handler
-  onto the HTTP adapter before Nest binds consumer middleware, so the main
-  request logger cannot see those routes — keep that option wired.
+  onto the HTTP adapter before Nest binds consumer middleware, so neither the
+  main request logger nor the exception filter sees those routes — keep that
+  option wired. Without it a database that is away for a moment ends the
+  process.
 - **SQL query logging is opt-in** via `DB_LOG_QUERIES=true`, off by default
   because it buries every other line under a wall of SELECTs. Even when
   enabled, `TypeOrmQueryLogger` drops bound parameters — they carry user data.

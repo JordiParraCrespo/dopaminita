@@ -1,53 +1,21 @@
 # @dopaminita/shared
 
-Framework-agnostic contracts shared between the API, the frontend package, and
-the generated API client. This is the single source of truth for DTO shapes,
-domain types, authorization rules, and constants — define them here once instead
-of duplicating them per app.
+What the API, the browsers and the iPhone must agree on, said once.
 
-## What's inside
+| Import | What is in it |
+| --- | --- |
+| `@dopaminita/shared/constants/lock` | the limits of a lock (how long it opens, how long a PIN lives, how many tries), the services that can be blocked, the plush friends |
+| `…/schemas/lock`, `…/guardian`, `…/auth`, `…/profile`, `…/domain-name` | Zod schemas: the API validates with them, the forms too |
+| `…/permissions`, `…/scopes` | what an admin may do, and what a credential may |
+| `…/types` | `ProblemDetails`, `ClientCapabilities` |
 
-| Export path                 | Contents                                                                                                                                |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `@dopaminita/shared`             | Re-exports everything below                                                                                                             |
-| `@dopaminita/shared/schemas`     | Zod schemas — the source of truth for request/response DTOs                                                                             |
-| `@dopaminita/shared/types`       | TypeScript types: `Role`, `PermissionDefinition`, `PaginationParams`, `PaginatedResponse<T>`, `ProblemDetails`, `ClientCapabilities` |
-| `@dopaminita/shared/permissions` | CASL helpers — `defineAbilitiesFromPermissions` (DB-driven, source of truth), the legacy `defineAbilitiesFor` fallback, and `ENDPOINT_POLICIES` |
-| `@dopaminita/shared/constants`   | `PAGINATION`, `ROLES`, `SYSTEM_ROLES`, `ORGANIZATION_ROLES`, `SYSTEM_ROLE_PERMISSIONS`, `QUEUE_NAMES`                                                 |
+`@dopaminita/shared` has all of it, for the API. A browser imports the narrow paths,
+never the root: the root brings the permission engine along.
 
-## Usage
-
-```ts
-import { loginSchema } from "@dopaminita/shared/schemas";
-import type { PaginatedResponse } from "@dopaminita/shared/types";
-import { defineAbilitiesFromPermissions } from "@dopaminita/shared/permissions";
-import { PAGINATION } from "@dopaminita/shared/constants";
-```
-
-## Conventions
-
-- Zod schemas are the single source of truth for DTOs; the API derives its
-  validation from them and the typed API client is generated to match.
-- Authorization is database-backed dynamic RBAC. `defineAbilitiesFromPermissions`
-  builds a CASL ability from a role's stored permissions and is shared by both
-  backend and frontend. See `.agents/rules/rbac-roles.md`.
-- `ENDPOINT_POLICIES` declares what each guarded endpoint demands, keyed by the
-  path the API mounts it at. A client that hides a destination behind
-  permissions reads its rules from here rather than restating them.
-- A client's own route paths are **not** shared — they stay in the app that
-  mounts them, and a gated nav row names the endpoint it reads. That is what
-  lets `apps/api` check its controllers against the catalog without depending
-  on a frontend package.
-
-## Scripts
+The iPhone takes the constants from here too, through
+`apps/ios/scripts/resources.mjs`.
 
 ```bash
-pnpm build   # tsc -> dist
-pnpm dev     # tsc --watch
-pnpm lint    # biome check src/
+pnpm --filter @dopaminita/shared test
+pnpm --filter @dopaminita/shared build   # everybody else reads dist/
 ```
-
-## Consumed by
-
-`apps/api`, `packages/auth`, `packages/backend/authz`, `packages/backend/core`,
-`packages/frontend/*`, `packages/frontend/api-client`.

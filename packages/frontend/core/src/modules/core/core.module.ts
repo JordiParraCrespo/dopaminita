@@ -1,4 +1,4 @@
-import { applyApiClientConfig, OpenAPI, rememberHeaders } from '@dopaminita/api-client';
+import { applyApiClientConfig, OpenAPI } from '@dopaminita/api-client';
 import { ContainerModule } from 'inversify';
 import { TOKENS } from '../../di/tokens';
 import type { IAnalyticsClient } from '../analytics/analytics.client';
@@ -12,28 +12,20 @@ export interface CoreModuleConfig {
   authClient: IAuthClient;
   /**
    * Platform-specific analytics adapter. Optional: with no provider configured
-   * the app falls back to a no-op client so the boilerplate runs without an
-   * analytics account.
+   * the app falls back to a no-op client, so it runs without an analytics
+   * account.
    */
   analytics?: IAnalyticsClient;
 }
 
 export function createCoreModule(config: CoreModuleConfig): ContainerModule {
   return new ContainerModule(({ bind }) => {
-    // Authentication is cookie-based. On web the browser sends the session
-    // cookie automatically (credentials: include). On native, the Better Auth
-    // Expo client stores the cookie in SecureStore and exposes it via
-    // `getAuthHeaders()`, which we attach to every generated API request.
+    // The session is a cookie the browser sends by itself, once a request
+    // includes credentials.
     OpenAPI.BASE = config.apiBaseUrl;
     OpenAPI.WITH_CREDENTIALS = true;
     OpenAPI.CREDENTIALS = 'include';
-    OpenAPI.HEADERS = () => config.authClient.getAuthHeaders();
-    rememberHeaders(() => config.authClient.getAuthHeaders());
-    void applyApiClientConfig({
-      baseUrl: config.apiBaseUrl,
-      credentials: 'include',
-      headers: () => config.authClient.getAuthHeaders(),
-    });
+    void applyApiClientConfig({ baseUrl: config.apiBaseUrl, credentials: 'include' });
 
     bind<IStorageService>(TOKENS.StorageService).toConstantValue(config.storage);
     bind<IAuthClient>(TOKENS.AuthClient).toConstantValue(config.authClient);

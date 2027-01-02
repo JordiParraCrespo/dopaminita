@@ -1,17 +1,10 @@
 import { Button, FieldGroup, Input } from '@dopaminita/design-system-web';
-import {
-  AuthField,
-  AuthFormError,
-  authControlClass,
-  authInputClass,
-  PasswordInput,
-  useZodResolver,
-} from '@dopaminita/frontend-web';
+import { AuthField, AuthFormError, useZodResolver } from '@dopaminita/frontend-web';
 import { type LoginDto, loginSchema } from '@dopaminita/shared/schemas/auth';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-/** Email and password. Props in, `onSubmit` out; the screen above owns the mutation. */
+/** Email and password. Props in, `onSubmit` out; the section above owns the mutation. */
 export function SignInForm({
   isPending,
   error,
@@ -37,7 +30,7 @@ export function SignInForm({
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <FieldGroup>
-        {error && <AuthFormError>{error}</AuthFormError>}
+        {error ? <AuthFormError>{error}</AuthFormError> : null}
 
         <AuthField label={t('auth.email')} htmlFor="email" error={errors.email}>
           <Input
@@ -49,23 +42,22 @@ export function SignInForm({
             placeholder={t('auth.emailPlaceholder')}
             aria-invalid={Boolean(errors.email)}
             disabled={isPending}
-            className={authInputClass}
           />
         </AuthField>
 
         <AuthField label={t('auth.password')} htmlFor="password" error={errors.password}>
-          <PasswordInput
+          <Input
             {...register('password')}
             id="password"
+            type="password"
             autoComplete="current-password"
             placeholder={t('auth.passwordPlaceholder')}
             aria-invalid={Boolean(errors.password)}
             disabled={isPending}
-            className={authInputClass}
           />
         </AuthField>
 
-        <div className="flex justify-end">
+        <div className="mb-2 flex justify-end">
           <button
             type="button"
             onClick={onForgotPassword}
@@ -75,7 +67,7 @@ export function SignInForm({
           </button>
         </div>
 
-        <Button type="submit" disabled={isPending} className={authControlClass}>
+        <Button type="submit" disabled={isPending} size="lg">
           {isPending ? t('auth.login.submitting') : t('auth.login.submit')}
         </Button>
       </FieldGroup>

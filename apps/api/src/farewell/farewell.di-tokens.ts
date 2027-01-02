@@ -1,0 +1,1 @@
+export const FAREWELL_REPOSITORY = Symbol('FAREWELL_REPOSITORY');

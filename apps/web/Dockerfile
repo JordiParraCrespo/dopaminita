@@ -16,12 +16,20 @@ COPY packages/frontend/consumer/package.json ./packages/frontend/consumer/
 COPY packages/frontend/api-client/package.json ./packages/frontend/api-client/
 COPY packages/frontend/web/package.json ./packages/frontend/web/
 COPY packages/translations/package.json ./packages/translations/
+COPY packages/mascots/package.json ./packages/mascots/
 RUN pnpm install --frozen-lockfile --filter @dopaminita/web...
 
 FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app ./
 COPY . .
+# They go in the bundle. Empty is fine: the page then names none of them.
+ARG VITE_IPHONE_APP_URL
+ARG VITE_CHROME_EXTENSION_URL
+ARG VITE_CONTACT_EMAIL
+ENV VITE_IPHONE_APP_URL=$VITE_IPHONE_APP_URL \
+    VITE_CHROME_EXTENSION_URL=$VITE_CHROME_EXTENSION_URL \
+    VITE_CONTACT_EMAIL=$VITE_CONTACT_EMAIL
 RUN pnpm --filter @dopaminita/web... build
 
 FROM nginx:alpine AS runner
@@ -34,18 +42,10 @@ RUN find /usr/share/nginx/html -type f \
          -o -name '*.html' -o -name '*.txt' \) \
       -exec sh -c 'gzip -9c "$1" > "$1.gz"' _ {} \;
 ENV API_UPSTREAM=api:3001
-# Origins the Content-Security-Policy in nginx.conf admits beyond 'self'. None
-# by default: the container's environment sets them. CSP_CONNECT_ORIGINS
-# (`connect-src`) is for a third-party service the app talks to or a
-# VITE_API_URL on a different origin; CSP_SCRIPT_ORIGINS (`script-src`) only
-# for a host the app loads code from.
-ENV CSP_CONNECT_ORIGINS=""
-ENV CSP_SCRIPT_ORIGINS=""
-# The variable there was before the two above. Set, it is added to
-# `connect-src` only (it used to widen `script-src` too); prefer
-# CSP_CONNECT_ORIGINS.
-ENV CSP_EXTRA_ORIGINS=""
-ENV NGINX_ENVSUBST_FILTER='(API_UPSTREAM|CSP_CONNECT_ORIGINS|CSP_SCRIPT_ORIGINS|CSP_EXTRA_ORIGINS)'
+# nginx's own `$…` stay as they are: only these two are filled in at start, the
+# second one by nginx itself, from the name servers of the network it is on.
+ENV NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+ENV NGINX_ENVSUBST_FILTER="API_UPSTREAM|NGINX_LOCAL_RESOLVERS"
 COPY apps/web/nginx.conf /etc/nginx/templates/default.conf.template
 EXPOSE 3000
 CMD ["nginx", "-g", "daemon off;"]

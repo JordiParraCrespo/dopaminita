@@ -19,15 +19,6 @@ export type Theme = (typeof THEMES)[number];
 export const LOCALES = ['en', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** Row height in data tables. */
-export const TABLE_DENSITIES = ['comfortable', 'compact'] as const;
-export type TableDensity = (typeof TABLE_DENSITIES)[number];
-
-/** Image types accepted for an avatar, and the ceiling on its size. */
-export const AVATAR_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const;
-export type AvatarMimeType = (typeof AVATAR_MIME_TYPES)[number];
-export const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
-
 /**
  * Editable profile fields. Every field is optional — the screen saves the whole
  * card, but a client may patch a single one. `phone` and `jobTitle` accept
@@ -53,6 +44,11 @@ export const changeOwnPasswordSchema = changePasswordSchema.extend({
   revokeOtherSessions: z.boolean().optional().default(true),
 });
 
+/** Deleting your own account. An account that signs in with Google alone has no password to give. */
+export const deleteAccountSchema = z.object({
+  password: z.string().min(1).max(128).optional(),
+});
+
 /**
  * Preferences are replaced wholesale (`PUT`) rather than patched: the settings
  * pane always holds every value, and a full replace means a client can never
@@ -61,62 +57,12 @@ export const changeOwnPasswordSchema = changePasswordSchema.extend({
 export const updateUserSettingsSchema = z.object({
   theme: z.enum(THEMES),
   locale: z.enum(LOCALES),
-  density: z.enum(TABLE_DENSITIES),
-  weeklyDigest: z.boolean(),
-  productUpdates: z.boolean(),
-});
-
-/** Alias kept for callers that think of the whole record as "the settings". */
-export const userSettingsSchema = updateUserSettingsSchema;
-
-export const profileResponseSchema = z.object({
-  id: z.string().uuid(),
-  email: z.string().email(),
-  firstName: z.string(),
-  lastName: z.string(),
-  phone: z.string().nullable(),
-  jobTitle: z.string().nullable(),
-  avatarUrl: z.string().nullable(),
-  role: z.string(),
-  emailVerified: z.boolean(),
-  /**
-   * True once the user has confirmed an authenticator app (Better Auth's
-   * `twoFactor` plugin). Signing in with a password then also asks for a code.
-   */
-  twoFactorEnabled: z.boolean(),
-  /**
-   * Whether the user can sign in with a password. Two-factor guards password
-   * sign-in only, so an account without one has nothing for it to protect.
-   */
-  hasPassword: z.boolean(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-});
-
-export const userSessionResponseSchema = z.object({
-  id: z.string().uuid(),
-  ipAddress: z.string().nullable(),
-  userAgent: z.string().nullable(),
-  /** True for the session the request was made with — it cannot be revoked. */
-  current: z.boolean(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
-  expiresAt: z.string().datetime(),
-});
-
-export const userSettingsResponseSchema = updateUserSettingsSchema.extend({
-  userId: z.string().uuid(),
-  createdAt: z.string().datetime(),
-  updatedAt: z.string().datetime(),
 });
 
 export type UpdateProfileDto = z.infer<typeof updateProfileSchema>;
 export type UpdateUserSettingsDto = z.infer<typeof updateUserSettingsSchema>;
-export type UserSettingsDto = UpdateUserSettingsDto;
-export type UserSettingsResponse = z.infer<typeof userSettingsResponseSchema>;
 export type ChangeOwnPasswordDto = z.infer<typeof changeOwnPasswordSchema>;
-export type ProfileResponse = z.infer<typeof profileResponseSchema>;
-export type UserSessionResponse = z.infer<typeof userSessionResponseSchema>;
+export type DeleteAccountDto = z.infer<typeof deleteAccountSchema>;
 
 /**
  * The preferences a user has before they ever open the settings pane. The API
@@ -126,7 +72,4 @@ export type UserSessionResponse = z.infer<typeof userSessionResponseSchema>;
 export const DEFAULT_USER_SETTINGS: UpdateUserSettingsDto = {
   theme: 'system',
   locale: 'en',
-  density: 'comfortable',
-  weeklyDigest: true,
-  productUpdates: false,
 };

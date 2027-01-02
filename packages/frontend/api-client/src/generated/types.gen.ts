@@ -58,9 +58,6 @@ export type UserSettingsResponseDto = {
     userId: string;
     theme: 'light' | 'dark' | 'system';
     locale: 'en' | 'es';
-    density: 'comfortable' | 'compact';
-    weeklyDigest: boolean;
-    productUpdates: boolean;
     createdAt: string;
     updatedAt: string;
 };
@@ -68,34 +65,6 @@ export type UserSettingsResponseDto = {
 export type UpdateUserSettingsRequest = {
     theme: 'light' | 'dark' | 'system';
     locale: 'en' | 'es';
-    density: 'comfortable' | 'compact';
-    weeklyDigest: boolean;
-    productUpdates: boolean;
-};
-
-export type ProfileResponseDto = {
-    id: string;
-    /**
-     * Read-only here — changing it is an admin operation.
-     */
-    email: string;
-    firstName: string;
-    lastName: string;
-    phone: string | null;
-    jobTitle: string | null;
-    avatarUrl: string | null;
-    role: string;
-    emailVerified: boolean;
-    /**
-     * True once the user has confirmed an authenticator app; signing in with a password then also asks for a code.
-     */
-    twoFactorEnabled: boolean;
-    /**
-     * Whether the user can sign in with a password. False for an account made through a social provider until a password is set; two-factor authentication only guards password sign-in, so it needs one.
-     */
-    hasPassword: boolean;
-    createdAt: string;
-    updatedAt: string;
 };
 
 export type UserSessionResponseDto = {
@@ -118,6 +87,30 @@ export type ChangePasswordRequest = {
     currentPassword: string;
     newPassword: string;
     revokeOtherSessions?: boolean;
+};
+
+export type ProfileResponseDto = {
+    id: string;
+    /**
+     * Read-only here — changing it is an admin operation.
+     */
+    email: string;
+    firstName: string;
+    lastName: string;
+    phone: string | null;
+    jobTitle: string | null;
+    role: string;
+    emailVerified: boolean;
+    /**
+     * True once the user has confirmed an authenticator app; signing in with a password then also asks for a code.
+     */
+    twoFactorEnabled: boolean;
+    /**
+     * Whether the user can sign in with a password. False for an account made through a social provider until a password is set; two-factor authentication only guards password sign-in, so it needs one.
+     */
+    hasPassword: boolean;
+    createdAt: string;
+    updatedAt: string;
 };
 
 export type UpdateProfileRequest = {
@@ -337,6 +330,408 @@ export type ReadinessResponseDto = {
     checks: ReadinessChecksDto;
 };
 
+export type CreateBlockRequest = {
+    name: string;
+    service: 'x' | 'instagram' | 'tiktok' | 'youtube' | 'reddit' | 'facebook' | 'threads' | 'snapchat' | 'twitch' | 'netflix' | 'linkedin' | 'pinterest' | 'custom';
+    domains?: Array<string>;
+};
+
+export type CreatedResponseDto = {
+    id: string;
+};
+
+export type UpdateBlockRequest = {
+    name?: string;
+    domains?: Array<string>;
+    onPhone?: boolean;
+};
+
+export type InviteGuardianRequest = {
+    name: string;
+    character: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+    locale?: 'en' | 'es';
+};
+
+export type InviteLinkResponseDto = {
+    id: string;
+    /**
+     * The link to send. It works once.
+     */
+    url: string;
+    expiresAt: string;
+};
+
+export type UpdateGuardianRequest = {
+    name?: string;
+    character?: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+};
+
+export type PreviewInviteRequest = {
+    token: string;
+};
+
+export type InvitePreviewResponseDto = {
+    /**
+     * The first name of whoever asks
+     */
+    ownerName: string;
+    /**
+     * What the owner calls the guardian
+     */
+    name: string;
+    character: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+    expiresAt: string;
+};
+
+export type AcceptInviteRequest = {
+    token: string;
+    locale: 'en' | 'es';
+};
+
+export type AcceptedInviteResponseDto = {
+    /**
+     * The guardian this browser is set up as
+     */
+    guardianId: string;
+};
+
+export type EmailNewLinkRequest = {
+    guardianId: string;
+};
+
+export type WebAppManifestIconDto = {
+    src: string;
+    sizes: string;
+    type: string;
+    purpose: string;
+};
+
+export type WebAppManifestDto = {
+    id: string;
+    name: string;
+    short_name: string;
+    start_url: string;
+    scope: string;
+    display: string;
+    background_color: string;
+    theme_color: string;
+    icons: Array<WebAppManifestIconDto>;
+};
+
+export type HandOffSessionRequest = {
+    code: string;
+};
+
+export type SavePushRequest = {
+    endpoint: string;
+    keys: {
+        p256dh: string;
+        auth: string;
+    };
+};
+
+export type UpdateOwnGuardianRequest = {
+    locale?: 'en' | 'es';
+    email?: string | null;
+};
+
+export type CreateRequestRequest = {
+    kind: 'open' | 'change';
+    blockIds?: Array<string>;
+    minutes?: 15 | 30 | 60;
+    reason?: string;
+    source: 'iphone' | 'chrome' | 'web';
+};
+
+export type OpenRequestRequest = {
+    pin?: string;
+};
+
+export type GivenPinResponseDto = {
+    pin: string;
+    expiresAt: string;
+};
+
+export type DeclineRequestRequest = {
+    message?: string;
+};
+
+export type RegisterDeviceRequest = {
+    kind: 'iphone' | 'chrome';
+    name: string;
+    installId: string;
+    protection: 'on' | 'off';
+    version?: string;
+};
+
+export type RegisteredDeviceResponseDto = {
+    id: string;
+    /**
+     * What the page that opens when the app is uninstalled says goodbye with
+     */
+    goodbyeToken: string;
+};
+
+export type SayGoodbyeRequest = {
+    token: string;
+};
+
+export type CheckInDeviceRequest = {
+    protection: 'on' | 'off';
+    version?: string;
+};
+
+export type ActivityDataDto = {
+    requestId?: string;
+    kind?: 'open' | 'change';
+    blocks?: Array<string>;
+    minutes?: number;
+    /**
+     * What the person wrote when they asked
+     */
+    reason?: string;
+    /**
+     * The name of the guardian it is about
+     */
+    guardian?: string;
+    /**
+     * The plush they were then
+     */
+    character?: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+    /**
+     * What the guardian wrote when they said no
+     */
+    message?: string;
+    /**
+     * The name of the device it is about
+     */
+    device?: string;
+};
+
+export type ActivityDto = {
+    id: string;
+    type: 'request.created' | 'request.nudged' | 'request.approved' | 'request.declined' | 'request.opened' | 'request.opened-alone' | 'request.closed' | 'request.cancelled' | 'lock.on' | 'lock.off' | 'block.added' | 'block.changed' | 'block.removed' | 'guardian.invited' | 'guardian.joined' | 'guardian.left' | 'guardian.removed' | 'device.added' | 'device.on' | 'device.off' | 'device.quiet' | 'device.gone';
+    data: ActivityDataDto;
+    createdAt: string;
+};
+
+export type ActivityPageDto = {
+    /**
+     * Newest first
+     */
+    items: Array<ActivityDto>;
+    /**
+     * Send it back as `before` for more
+     */
+    before: string | null;
+};
+
+export type LockStateDto = {
+    /**
+     * Whether the guardians hold the keys; nothing is blocked before
+     */
+    isOn: boolean;
+    lockedAt: string | null;
+    /**
+     * Until when the rules may be loosened with the lock on; null when they may not
+     */
+    changesUntil: string | null;
+};
+
+export type BlockDto = {
+    id: string;
+    name: string;
+    service: 'x' | 'instagram' | 'tiktok' | 'youtube' | 'reddit' | 'facebook' | 'threads' | 'snapchat' | 'twitch' | 'netflix' | 'linkedin' | 'pinterest' | 'custom';
+    /**
+     * Each covers its subdomains
+     */
+    domains: Array<string>;
+    /**
+     * Whether apps were chosen for it on the iPhone
+     */
+    onPhone: boolean;
+    /**
+     * Open until then; null while locked
+     */
+    openUntil: string | null;
+    /**
+     * The request that keeps it open: closing that one locks it again
+     */
+    openRequestId: string | null;
+};
+
+export type GuardianBrowserDto = {
+    label: string;
+    lastSeenAt: string;
+};
+
+export type GuardianDto = {
+    id: string;
+    name: string;
+    character: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+    /**
+     * Null while they have not accepted
+     */
+    joinedAt: string | null;
+    /**
+     * Until when the link that is out works
+     */
+    inviteExpiresAt: string | null;
+    /**
+     * How requests reach them
+     */
+    reach: 'push' | 'email' | null;
+    /**
+     * Where they are set up
+     */
+    browsers: Array<GuardianBrowserDto>;
+};
+
+export type RequestedBlockDto = {
+    id: string;
+    name: string;
+    service: 'x' | 'instagram' | 'tiktok' | 'youtube' | 'reddit' | 'facebook' | 'threads' | 'snapchat' | 'twitch' | 'netflix' | 'linkedin' | 'pinterest' | 'custom';
+};
+
+export type AnswerDto = {
+    guardianId: string;
+    answer: 'yes' | 'no';
+    /**
+     * What they wrote when they said no; may be empty
+     */
+    message: string;
+    answeredAt: string;
+    /**
+     * Until when the PIN they gave is good; null when they have none to read out
+     */
+    pinUntil: string | null;
+};
+
+export type RequestDto = {
+    id: string;
+    kind: 'open' | 'change';
+    status: 'waiting' | 'opened' | 'declined' | 'cancelled';
+    /**
+     * Empty for a change of the rules
+     */
+    blocks: Array<RequestedBlockDto>;
+    minutes: number;
+    /**
+     * May be empty
+     */
+    reason: string;
+    source: 'iphone' | 'chrome' | 'web';
+    createdAt: string;
+    /**
+     * One per guardian who answered
+     */
+    answers: Array<AnswerDto>;
+    /**
+     * When it opens without a PIN; null once somebody said no, or it is over
+     */
+    aloneAt: string | null;
+    /**
+     * When the guardians may be reminded; null when they may be now
+     */
+    nextNudgeAt: string | null;
+    openedAt: string | null;
+    openedBy: 'pin' | 'wait' | null;
+    /**
+     * Open until then; null while it is not
+     */
+    openUntil: string | null;
+};
+
+export type DeviceDto = {
+    id: string;
+    kind: 'iphone' | 'chrome';
+    name: string;
+    /**
+     * `off` cannot block, `quiet` has not been heard of for two days
+     */
+    state: 'on' | 'off' | 'quiet' | 'gone';
+    lastSeenAt: string;
+};
+
+export type LockResponseDto = {
+    /**
+     * Whose lock it is: a device keeps to the one it took
+     */
+    ownerId: string;
+    /**
+     * The server’s clock, for countdowns that do not trust the device’s
+     */
+    now: string;
+    lock: LockStateDto;
+    blocks: Array<BlockDto>;
+    guardians: Array<GuardianDto>;
+    /**
+     * The last one made
+     */
+    request: RequestDto | null;
+    devices: Array<DeviceDto>;
+};
+
+export type OwnGuardianDto = {
+    id: string;
+    name: string;
+    character: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+    locale: 'en' | 'es';
+    email: string | null;
+    /**
+     * Whether this browser gets notifications
+     */
+    hasPush: boolean;
+};
+
+export type GuardianFaceDto = {
+    id: string;
+    name: string;
+    character: 'bruna' | 'nil' | 'mar' | 'roc' | 'lua' | 'teo' | 'blai' | 'zoe';
+};
+
+export type GuardianPageResponseDto = {
+    /**
+     * The server’s clock, for countdowns that do not trust the device’s
+     */
+    now: string;
+    guardian: OwnGuardianDto;
+    /**
+     * The first name of whoever they guard
+     */
+    ownerName: string;
+    lock: LockStateDto;
+    blocks: Array<BlockDto>;
+    /**
+     * The last one made
+     */
+    request: RequestDto | null;
+    /**
+     * Everyone who holds a key, them included
+     */
+    guardians: Array<GuardianFaceDto>;
+    devices: Array<DeviceDto>;
+    /**
+     * The newest first
+     */
+    activity: Array<ActivityDto>;
+    /**
+     * The key a browser subscribes to notifications with; null when they are off
+     */
+    pushKey: string | null;
+};
+
+export type DeleteAccountRequest = {
+    password?: string;
+};
+
+export type FarewellResponseDto = {
+    /**
+     * When the account was deleted; null while it is there, and for one that never existed. Only a date opens anything.
+     */
+    leftAt: string | null;
+};
+
 export type GetSettingsData = {
     body?: never;
     path?: never;
@@ -388,76 +783,6 @@ export type UpdateSettingsResponses = {
 };
 
 export type UpdateSettingsResponse = UpdateSettingsResponses[keyof UpdateSettingsResponses];
-
-export type DeleteAvatarData = {
-    body?: never;
-    path?: never;
-    query?: never;
-    url: '/api/v1/profile/avatar';
-};
-
-export type DeleteAvatarErrors = {
-    /**
-     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
-     */
-    401: ProblemDetailsDto;
-    /**
-     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
-     */
-    403: ProblemDetailsDto;
-    /**
-     * PROFILE_001 — Profile not found
-     */
-    404: ProblemDetailsDto;
-};
-
-export type DeleteAvatarError = DeleteAvatarErrors[keyof DeleteAvatarErrors];
-
-export type DeleteAvatarResponses = {
-    200: ProfileResponseDto;
-};
-
-export type DeleteAvatarResponse = DeleteAvatarResponses[keyof DeleteAvatarResponses];
-
-export type UploadAvatarData = {
-    body: {
-        file: Blob | File;
-    };
-    path?: never;
-    query?: never;
-    url: '/api/v1/profile/avatar';
-};
-
-export type UploadAvatarErrors = {
-    /**
-     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
-     */
-    401: ProblemDetailsDto;
-    /**
-     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
-     */
-    403: ProblemDetailsDto;
-    /**
-     * PROFILE_001 — Profile not found
-     */
-    404: ProblemDetailsDto;
-    /**
-     * PROFILE_005 — Image too large
-     */
-    413: ProblemDetailsDto;
-    /**
-     * PROFILE_004 — Unsupported image type
-     */
-    415: ProblemDetailsDto;
-};
-
-export type UploadAvatarError = UploadAvatarErrors[keyof UploadAvatarErrors];
-
-export type UploadAvatarResponses = {
-    201: ProfileResponseDto;
-};
-
-export type UploadAvatarResponse = UploadAvatarResponses[keyof UploadAvatarResponses];
 
 export type RevokeOtherSessionsData = {
     body?: never;
@@ -591,6 +916,47 @@ export type ChangePasswordResponses = {
 };
 
 export type ChangePasswordResponse = ChangePasswordResponses[keyof ChangePasswordResponses];
+
+export type DeleteAccountData = {
+    body: DeleteAccountRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/profile';
+};
+
+export type DeleteAccountErrors = {
+    /**
+     * PROFILE_002 — The account has a password, and this is not it
+     */
+    400: ProblemDetailsDto;
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * PROFILE_001 — Profile not found
+     */
+    404: ProblemDetailsDto;
+    /**
+     * RATE_001 — Rate limit reached
+     */
+    429: ProblemDetailsDto;
+};
+
+export type DeleteAccountError = DeleteAccountErrors[keyof DeleteAccountErrors];
+
+export type DeleteAccountResponses = {
+    /**
+     * Account deleted
+     */
+    204: void;
+};
+
+export type DeleteAccountResponse = DeleteAccountResponses[keyof DeleteAccountResponses];
 
 export type GetProfileData = {
     body?: never;
@@ -1214,3 +1580,1053 @@ export type ReadinessResponses = {
 };
 
 export type ReadinessResponse = ReadinessResponses[keyof ReadinessResponses];
+
+export type CreateBlockData = {
+    body: CreateBlockRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/blocks';
+};
+
+export type CreateBlockErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * LOCK_004 — The list is full
+     *
+     * LOCK_003 — Already blocked
+     */
+    409: ProblemDetailsDto;
+};
+
+export type CreateBlockError = CreateBlockErrors[keyof CreateBlockErrors];
+
+export type CreateBlockResponses = {
+    201: CreatedResponseDto;
+};
+
+export type CreateBlockResponse = CreateBlockResponses[keyof CreateBlockResponses];
+
+export type DeleteBlockData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/blocks/{id}';
+};
+
+export type DeleteBlockErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * LOCK_002 — No such block
+     */
+    404: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type DeleteBlockError = DeleteBlockErrors[keyof DeleteBlockErrors];
+
+export type DeleteBlockResponses = {
+    /**
+     * No longer blocked
+     */
+    204: void;
+};
+
+export type DeleteBlockResponse = DeleteBlockResponses[keyof DeleteBlockResponses];
+
+export type UpdateBlockData = {
+    body: UpdateBlockRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/blocks/{id}';
+};
+
+export type UpdateBlockErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * LOCK_002 — No such block
+     */
+    404: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type UpdateBlockError = UpdateBlockErrors[keyof UpdateBlockErrors];
+
+export type UpdateBlockResponses = {
+    /**
+     * Changed
+     */
+    204: void;
+};
+
+export type UpdateBlockResponse = UpdateBlockResponses[keyof UpdateBlockResponses];
+
+export type TurnOffLockData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/lock';
+};
+
+export type TurnOffLockErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type TurnOffLockError = TurnOffLockErrors[keyof TurnOffLockErrors];
+
+export type TurnOffLockResponses = {
+    /**
+     * The rules are the caller’s to change again
+     */
+    204: void;
+};
+
+export type TurnOffLockResponse = TurnOffLockResponses[keyof TurnOffLockResponses];
+
+export type GetLockData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/lock';
+};
+
+export type GetLockErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+};
+
+export type GetLockError = GetLockErrors[keyof GetLockErrors];
+
+export type GetLockResponses = {
+    200: LockResponseDto;
+};
+
+export type GetLockResponse = GetLockResponses[keyof GetLockResponses];
+
+export type InviteGuardianData = {
+    body: InviteGuardianRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/guardians';
+};
+
+export type InviteGuardianErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * GUARDIAN_002 — No room for more
+     */
+    409: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type InviteGuardianError = InviteGuardianErrors[keyof InviteGuardianErrors];
+
+export type InviteGuardianResponses = {
+    201: InviteLinkResponseDto;
+};
+
+export type InviteGuardianResponse = InviteGuardianResponses[keyof InviteGuardianResponses];
+
+export type RenewInviteData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/guardians/{id}/invite';
+};
+
+export type RenewInviteErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type RenewInviteError = RenewInviteErrors[keyof RenewInviteErrors];
+
+export type RenewInviteResponses = {
+    200: InviteLinkResponseDto;
+};
+
+export type RenewInviteResponse = RenewInviteResponses[keyof RenewInviteResponses];
+
+export type RemoveGuardianData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/guardians/{id}';
+};
+
+export type RemoveGuardianErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type RemoveGuardianError = RemoveGuardianErrors[keyof RemoveGuardianErrors];
+
+export type RemoveGuardianResponses = {
+    /**
+     * No longer a guardian
+     */
+    204: void;
+};
+
+export type RemoveGuardianResponse = RemoveGuardianResponses[keyof RemoveGuardianResponses];
+
+export type UpdateGuardianData = {
+    body: UpdateGuardianRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/guardians/{id}';
+};
+
+export type UpdateGuardianErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+};
+
+export type UpdateGuardianError = UpdateGuardianErrors[keyof UpdateGuardianErrors];
+
+export type UpdateGuardianResponses = {
+    /**
+     * Changed
+     */
+    204: void;
+};
+
+export type UpdateGuardianResponse = UpdateGuardianResponses[keyof UpdateGuardianResponses];
+
+export type HandOverKeysData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/lock/hand-over';
+};
+
+export type HandOverKeysErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * LOCK_005 — Nothing is blocked yet, or no guardian has accepted
+     */
+    409: ProblemDetailsDto;
+};
+
+export type HandOverKeysError = HandOverKeysErrors[keyof HandOverKeysErrors];
+
+export type HandOverKeysResponses = {
+    /**
+     * The guardians hold the keys
+     */
+    204: void;
+};
+
+export type HandOverKeysResponse = HandOverKeysResponses[keyof HandOverKeysResponses];
+
+export type PreviewInviteData = {
+    body: PreviewInviteRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/invites/preview';
+};
+
+export type PreviewInviteErrors = {
+    /**
+     * GUARDIAN_003 — Used or unknown
+     */
+    404: ProblemDetailsDto;
+    /**
+     * GUARDIAN_004 — Expired
+     */
+    410: ProblemDetailsDto;
+};
+
+export type PreviewInviteError = PreviewInviteErrors[keyof PreviewInviteErrors];
+
+export type PreviewInviteResponses = {
+    200: InvitePreviewResponseDto;
+};
+
+export type PreviewInviteResponse = PreviewInviteResponses[keyof PreviewInviteResponses];
+
+export type AcceptInviteData = {
+    body: AcceptInviteRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/invites/accept';
+};
+
+export type AcceptInviteErrors = {
+    /**
+     * GUARDIAN_005 — It is your own lock
+     */
+    403: ProblemDetailsDto;
+    /**
+     * GUARDIAN_003 — Used or unknown
+     */
+    404: ProblemDetailsDto;
+    /**
+     * GUARDIAN_004 — Expired
+     */
+    410: ProblemDetailsDto;
+};
+
+export type AcceptInviteError = AcceptInviteErrors[keyof AcceptInviteErrors];
+
+export type AcceptInviteResponses = {
+    200: AcceptedInviteResponseDto;
+};
+
+export type AcceptInviteResponse = AcceptInviteResponses[keyof AcceptInviteResponses];
+
+export type EmailNewLinkData = {
+    body: EmailNewLinkRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/invites/lost';
+};
+
+export type EmailNewLinkResponses = {
+    /**
+     * Sent, if that guardian left an address
+     */
+    202: unknown;
+};
+
+export type GetManifestData = {
+    body?: never;
+    path: {
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}/manifest.webmanifest';
+};
+
+export type GetManifestErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+};
+
+export type GetManifestError = GetManifestErrors[keyof GetManifestErrors];
+
+export type GetManifestResponses = {
+    200: WebAppManifestDto;
+};
+
+export type GetManifestResponse = GetManifestResponses[keyof GetManifestResponses];
+
+export type HandOffSessionData = {
+    body: HandOffSessionRequest;
+    path: {
+        guardianId: string;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}/hand-off';
+};
+
+export type HandOffSessionErrors = {
+    /**
+     * GUARDIAN_006 — Not a good code
+     */
+    401: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+};
+
+export type HandOffSessionError = HandOffSessionErrors[keyof HandOffSessionErrors];
+
+export type HandOffSessionResponses = {
+    /**
+     * This app is set up as the guardian
+     */
+    204: void;
+};
+
+export type HandOffSessionResponse = HandOffSessionResponses[keyof HandOffSessionResponses];
+
+export type ForgetPushData = {
+    body?: never;
+    path: {
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}/push';
+};
+
+export type ForgetPushErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+};
+
+export type ForgetPushError = ForgetPushErrors[keyof ForgetPushErrors];
+
+export type ForgetPushResponses = {
+    /**
+     * Notifications are off here
+     */
+    204: void;
+};
+
+export type ForgetPushResponse = ForgetPushResponses[keyof ForgetPushResponses];
+
+export type SavePushData = {
+    body: SavePushRequest;
+    path: {
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}/push';
+};
+
+export type SavePushErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+};
+
+export type SavePushError = SavePushErrors[keyof SavePushErrors];
+
+export type SavePushResponses = {
+    /**
+     * Notifications are on here
+     */
+    204: void;
+};
+
+export type SavePushResponse = SavePushResponses[keyof SavePushResponses];
+
+export type ResignGuardianData = {
+    body?: never;
+    path: {
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}';
+};
+
+export type ResignGuardianErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+};
+
+export type ResignGuardianError = ResignGuardianErrors[keyof ResignGuardianErrors];
+
+export type ResignGuardianResponses = {
+    /**
+     * No longer a guardian
+     */
+    204: void;
+};
+
+export type ResignGuardianResponse = ResignGuardianResponses[keyof ResignGuardianResponses];
+
+export type GetGuardianPageData = {
+    body?: never;
+    path: {
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}';
+};
+
+export type GetGuardianPageErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+};
+
+export type GetGuardianPageError = GetGuardianPageErrors[keyof GetGuardianPageErrors];
+
+export type GetGuardianPageResponses = {
+    200: GuardianPageResponseDto;
+};
+
+export type GetGuardianPageResponse = GetGuardianPageResponses[keyof GetGuardianPageResponses];
+
+export type UpdateOwnGuardianData = {
+    body: UpdateOwnGuardianRequest;
+    path: {
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}';
+};
+
+export type UpdateOwnGuardianErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+    /**
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+};
+
+export type UpdateOwnGuardianError = UpdateOwnGuardianErrors[keyof UpdateOwnGuardianErrors];
+
+export type UpdateOwnGuardianResponses = {
+    /**
+     * Changed
+     */
+    204: void;
+};
+
+export type UpdateOwnGuardianResponse = UpdateOwnGuardianResponses[keyof UpdateOwnGuardianResponses];
+
+export type CreateRequestData = {
+    body: CreateRequestRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/requests';
+};
+
+export type CreateRequestErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * REQUEST_009 — Something is not blocked
+     */
+    404: ProblemDetailsDto;
+    /**
+     * REQUEST_008 — Nothing is locked
+     *
+     * REQUEST_002 — One is waiting already
+     */
+    409: ProblemDetailsDto;
+};
+
+export type CreateRequestError = CreateRequestErrors[keyof CreateRequestErrors];
+
+export type CreateRequestResponses = {
+    201: CreatedResponseDto;
+};
+
+export type CreateRequestResponse = CreateRequestResponses[keyof CreateRequestResponses];
+
+export type OpenRequestData = {
+    body: OpenRequestRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/requests/{id}/open';
+};
+
+export type OpenRequestErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * REQUEST_006 — Only a PIN opens it now
+     *
+     * REQUEST_004 — Not the PIN
+     *
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * REQUEST_001 — No such request
+     */
+    404: ProblemDetailsDto;
+    /**
+     * REQUEST_005 — No PIN is good
+     *
+     * REQUEST_003 — No longer waiting
+     */
+    409: ProblemDetailsDto;
+};
+
+export type OpenRequestError = OpenRequestErrors[keyof OpenRequestErrors];
+
+export type OpenRequestResponses = {
+    /**
+     * Open
+     */
+    204: void;
+};
+
+export type OpenRequestResponse = OpenRequestResponses[keyof OpenRequestResponses];
+
+export type NudgeRequestData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/requests/{id}/nudge';
+};
+
+export type NudgeRequestErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * REQUEST_001 — No such request
+     */
+    404: ProblemDetailsDto;
+    /**
+     * REQUEST_003 — No longer waiting
+     */
+    409: ProblemDetailsDto;
+    /**
+     * REQUEST_007 — Reminded a moment ago
+     */
+    429: ProblemDetailsDto;
+};
+
+export type NudgeRequestError = NudgeRequestErrors[keyof NudgeRequestErrors];
+
+export type NudgeRequestResponses = {
+    /**
+     * Reminded
+     */
+    204: void;
+};
+
+export type NudgeRequestResponse = NudgeRequestResponses[keyof NudgeRequestResponses];
+
+export type CancelRequestData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/requests/{id}/cancel';
+};
+
+export type CancelRequestErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * REQUEST_001 — No such request
+     */
+    404: ProblemDetailsDto;
+    /**
+     * REQUEST_003 — No longer waiting
+     */
+    409: ProblemDetailsDto;
+};
+
+export type CancelRequestError = CancelRequestErrors[keyof CancelRequestErrors];
+
+export type CancelRequestResponses = {
+    /**
+     * The guardians are no longer asked
+     */
+    204: void;
+};
+
+export type CancelRequestResponse = CancelRequestResponses[keyof CancelRequestResponses];
+
+export type CloseRequestData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/requests/{id}/close';
+};
+
+export type CloseRequestErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * REQUEST_001 — No such request
+     */
+    404: ProblemDetailsDto;
+};
+
+export type CloseRequestError = CloseRequestErrors[keyof CloseRequestErrors];
+
+export type CloseRequestResponses = {
+    /**
+     * Locked
+     */
+    204: void;
+};
+
+export type CloseRequestResponse = CloseRequestResponses[keyof CloseRequestResponses];
+
+export type ApproveRequestData = {
+    body?: never;
+    path: {
+        requestId: string;
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}/requests/{requestId}/approve';
+};
+
+export type ApproveRequestErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+    /**
+     * REQUEST_001 — No such request
+     *
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+    /**
+     * REQUEST_003 — No longer waiting
+     */
+    409: ProblemDetailsDto;
+};
+
+export type ApproveRequestError = ApproveRequestErrors[keyof ApproveRequestErrors];
+
+export type ApproveRequestResponses = {
+    200: GivenPinResponseDto;
+};
+
+export type ApproveRequestResponse = ApproveRequestResponses[keyof ApproveRequestResponses];
+
+export type DeclineRequestData = {
+    body: DeclineRequestRequest;
+    path: {
+        requestId: string;
+        guardianId: unknown;
+    };
+    query?: never;
+    url: '/api/v1/guardian/{guardianId}/requests/{requestId}/decline';
+};
+
+export type DeclineRequestErrors = {
+    /**
+     * GUARDIAN_006 — Not set up here
+     */
+    401: ProblemDetailsDto;
+    /**
+     * REQUEST_001 — No such request
+     *
+     * GUARDIAN_001 — No such guardian
+     */
+    404: ProblemDetailsDto;
+    /**
+     * REQUEST_003 — No longer waiting
+     */
+    409: ProblemDetailsDto;
+};
+
+export type DeclineRequestError = DeclineRequestErrors[keyof DeclineRequestErrors];
+
+export type DeclineRequestResponses = {
+    /**
+     * Said no
+     */
+    204: void;
+};
+
+export type DeclineRequestResponse = DeclineRequestResponses[keyof DeclineRequestResponses];
+
+export type RegisterDeviceData = {
+    body: RegisterDeviceRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/devices';
+};
+
+export type RegisterDeviceErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+};
+
+export type RegisterDeviceError = RegisterDeviceErrors[keyof RegisterDeviceErrors];
+
+export type RegisterDeviceResponses = {
+    200: RegisteredDeviceResponseDto;
+};
+
+export type RegisterDeviceResponse = RegisterDeviceResponses[keyof RegisterDeviceResponses];
+
+export type SayGoodbyeData = {
+    body: SayGoodbyeRequest;
+    path?: never;
+    query?: never;
+    url: '/api/v1/devices/goodbye';
+};
+
+export type SayGoodbyeResponses = {
+    /**
+     * Noted, whether or not the token was known
+     */
+    204: void;
+};
+
+export type SayGoodbyeResponse = SayGoodbyeResponses[keyof SayGoodbyeResponses];
+
+export type CheckInDeviceData = {
+    body: CheckInDeviceRequest;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/devices/{id}/check-in';
+};
+
+export type CheckInDeviceErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * DEVICE_001 — No such device
+     */
+    404: ProblemDetailsDto;
+};
+
+export type CheckInDeviceError = CheckInDeviceErrors[keyof CheckInDeviceErrors];
+
+export type CheckInDeviceResponses = {
+    /**
+     * Noted
+     */
+    204: void;
+};
+
+export type CheckInDeviceResponse = CheckInDeviceResponses[keyof CheckInDeviceResponses];
+
+export type RemoveDeviceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/devices/{id}';
+};
+
+export type RemoveDeviceErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+    /**
+     * DEVICE_001 — No such device
+     */
+    404: ProblemDetailsDto;
+    /**
+     * LOCK_001 — The rules are locked
+     */
+    423: ProblemDetailsDto;
+};
+
+export type RemoveDeviceError = RemoveDeviceErrors[keyof RemoveDeviceErrors];
+
+export type RemoveDeviceResponses = {
+    /**
+     * No longer on the list
+     */
+    204: void;
+};
+
+export type RemoveDeviceResponse = RemoveDeviceResponses[keyof RemoveDeviceResponses];
+
+export type ListActivityData = {
+    body?: never;
+    path?: never;
+    query?: {
+        limit?: number;
+        before?: string;
+    };
+    url: '/api/v1/activity';
+};
+
+export type ListActivityErrors = {
+    /**
+     * AUTH_001 / TOKEN_003 — No credential was presented, or it is invalid or expired
+     */
+    401: ProblemDetailsDto;
+    /**
+     * AUTH_002 / TOKEN_004 / TOKEN_005 / TOKEN_006 / TOKEN_007 — The caller's roles, or their credential's scopes, do not permit this
+     */
+    403: ProblemDetailsDto;
+};
+
+export type ListActivityError = ListActivityErrors[keyof ListActivityErrors];
+
+export type ListActivityResponses = {
+    200: ActivityPageDto;
+};
+
+export type ListActivityResponse = ListActivityResponses[keyof ListActivityResponses];
+
+export type GetFarewellData = {
+    body?: never;
+    path: {
+        ownerId: string;
+    };
+    query?: never;
+    url: '/api/v1/farewells/{ownerId}';
+};
+
+export type GetFarewellResponses = {
+    200: FarewellResponseDto;
+};
+
+export type GetFarewellResponse = GetFarewellResponses[keyof GetFarewellResponses];

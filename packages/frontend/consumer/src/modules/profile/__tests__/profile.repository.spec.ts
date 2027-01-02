@@ -7,8 +7,6 @@ vi.mock('@dopaminita/api-client', () => ({
   ProfileApi: {
     getProfile: vi.fn(),
     updateProfile: vi.fn(),
-    uploadAvatar: vi.fn(),
-    deleteAvatar: vi.fn(),
     changePassword: vi.fn(),
     findSessions: vi.fn(),
     revokeSession: vi.fn(),
@@ -23,7 +21,6 @@ const PROFILE = {
   lastName: 'Rodrigo',
   phone: '+34 600 123 456',
   jobTitle: 'Founder',
-  avatarUrl: 'https://cdn.example.com/a.png',
   role: 'owner',
   emailVerified: true,
   twoFactorEnabled: false,
@@ -87,14 +84,5 @@ describe('ProfileRepository', () => {
 
     expect(error).toBeInstanceOf(AppError);
     expect((error as AppError).code).toBe('PROFILE_CLIENT_001');
-  });
-
-  it('sends the avatar as a multipart file field', async () => {
-    vi.mocked(ProfileApi.uploadAvatar).mockResolvedValue(PROFILE as never);
-    const file = { type: 'image/png', size: 10 } as Blob;
-
-    await repository.uploadAvatar(file);
-
-    expect(ProfileApi.uploadAvatar).toHaveBeenCalledWith({ file });
   });
 });

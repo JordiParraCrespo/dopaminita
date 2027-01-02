@@ -1,5 +1,10 @@
 import { likeContains } from '@dopaminita/backend-core';
-import { OutboxService, Paginated, type PaginatedQueryParams } from '@dopaminita/backend-ddd';
+import {
+  OutboxService,
+  Paginated,
+  type PaginatedQueryParams,
+  type StageJobParams,
+} from '@dopaminita/backend-ddd';
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { None, type Option, Some } from 'oxide.ts';
@@ -59,11 +64,6 @@ export class UserRepository implements UserRepositoryPort {
     return record ? Some(this.mapper.toDomain(record)) : None;
   }
 
-  async findOneByEmail(email: string): Promise<Option<UserEntity>> {
-    const record = await this.repository.findOneBy({ email });
-    return record ? Some(this.mapper.toDomain(record)) : None;
-  }
-
   async findAll(): Promise<UserEntity[]> {
     const records = await this.repository.find();
     return records.map((record) => this.mapper.toDomain(record));
@@ -120,13 +120,16 @@ export class UserRepository implements UserRepositoryPort {
 
   /**
    * Deletes the row and answers whether this call removed it. The events are
-   * staged only then: a deletion that lost to another one owes none.
+   * staged only then: a deletion that lost to another one owes none. What this
+   * account still owed goes with it, names and reasons included.
    */
-  async delete(entity: UserEntity): Promise<boolean> {
+  async delete(entity: UserEntity, owed: readonly StageJobParams[] = []): Promise<boolean> {
     const deleted = await this.dataSource.transaction(async (manager) => {
       const { affected } = await manager.getRepository(UserOrmEntity).delete({ id: entity.id });
       if (!affected) return false;
+      await this.outbox.discard(manager, { ownerId: entity.id });
       await this.outbox.stageEvents(manager, entity.domainEvents);
+      for (const job of owed) await this.outbox.stageJob(manager, job);
       return true;
     });
     if (deleted) await this.deliverEventsOf(entity);

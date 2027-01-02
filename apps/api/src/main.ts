@@ -1,6 +1,4 @@
 import '@dopaminita/env/load';
-import type { ServerResponse } from 'node:http';
-import { resolve } from 'node:path';
 import { QuietBootLogger, SanitizePipe } from '@dopaminita/backend-core';
 import { VersioningType } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -10,7 +8,7 @@ import { SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { Logger } from 'nestjs-pino';
 import { ZodValidationPipe } from 'nestjs-zod';
-import { AppModule } from './app.module';
+import { migrate } from './database/migrate';
 import {
   exitWhenShutdownStalls,
   SHUTDOWN_SIGNALS,
@@ -18,6 +16,12 @@ import {
 import { createOpenApiDocument } from './openapi-document';
 
 async function bootstrap() {
+  // Better Auth compares the tables with its own as soon as `AppModule` is
+  // imported, and holds on to what it saw: on a database that is still to be
+  // migrated, every sign-in would fail until the next restart.
+  await migrate();
+  const { AppModule } = await import('./app.module.js');
+
   // `bodyParser: false` is required by `@thallesp/nestjs-better-auth` so that
   // Better Auth can read the raw request body. The module re-registers the
   // JSON / urlencoded parsers for the rest of the controllers.
@@ -47,38 +51,13 @@ async function bootstrap() {
   const trustProxy = configService.get<number>('app.trustProxy') ?? 0;
   if (trustProxy > 0) app.set('trust proxy', trustProxy);
 
-  app.use(helmet());
+  // HTTPS for this address alone: whether everything below it has it too is not
+  // for one app to promise.
+  app.use(helmet({ strictTransportSecurity: { includeSubDomains: false } }));
   app.enableCors({
     origin: [configService.getOrThrow<string>('app.frontendUrl')],
     credentials: true,
   });
-
-  // Serve locally-stored avatars over HTTP. The `local` storage backend writes
-  // an avatar to `<uploadDir>/<key>` and hands the client an absolute
-  // `<publicUrl>/uploads/<key>` pointing back here (see `LocalStorageService`),
-  // so the browser loads it from the API regardless of where the SPA is hosted —
-  // the documented Tier-1 serves the web app from a different origin. Mount it
-  // outside the `api` global prefix to match that URL. A driver that hands back
-  // absolute URLs of its own needs no route, so this is gated on the local
-  // provider.
-  //
-  // **Only the `avatars/` subtree is mounted, never the upload root.** This
-  // route has no guard — that is deliberate for avatars, which are public by
-  // nature and loaded cross-origin by an `<img>` tag. Anything else written to
-  // the upload directory must be public by nature too before it is added here,
-  // or it needs a guarded route of its own.
-  if ((configService.get<string>('storage.provider') ?? 'local') === 'local') {
-    const uploadDir = resolve(configService.get<string>('storage.uploadDir') ?? './uploads');
-    app.useStaticAssets(resolve(uploadDir, 'avatars'), {
-      prefix: '/uploads/avatars',
-      // These files are public and loaded cross-origin by the SPA, so relax
-      // helmet's default same-origin CORP for them — otherwise the browser
-      // blocks the `<img>` and the avatar silently falls back to initials.
-      setHeaders: (res: ServerResponse) => {
-        res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-      },
-    });
-  }
 
   app.setGlobalPrefix('api');
   app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });

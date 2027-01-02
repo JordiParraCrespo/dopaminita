@@ -1,149 +1,124 @@
 {
   "footer": {
-    "legalNavigation": "Información legal",
-    "operator": "Operado por el propietario del espacio de trabajo."
+    "contact": "¿Dudas? Escribe a {{email}}"
   },
-  "home": {
-    "cta": "Entrar al espacio de trabajo",
-    "description": "Invita a compañeros, define roles y permisos y conecta las herramientas que usáis, todo desde un espacio de trabajo seguro.",
-    "eyebrow": "Espacio de trabajo para equipos",
-    "featuresTitle": "Lo que el espacio de trabajo aporta a tu equipo",
-    "socialSignIn": {
-      "body": "Cuando inicias sesión con la cuenta de otro servicio, usamos tu información básica de perfil para autenticarte y crear o vincular tu cuenta.",
-      "eyebrow": "Uso claro de los datos de acceso",
-      "scope": "El inicio de sesión social solo solicita tu nombre, dirección de correo y foto de perfil. No lee tu correo, tus archivos ni ningún otro dato de ese servicio. Las integraciones opcionales requieren una autorización separada y explícita.",
-      "title": "El inicio de sesión social solo sirve para tu cuenta."
-    },
-    "privacyCta": "Cómo protegemos los datos",
-    "title": "Un espacio de trabajo para tu equipo, con el acceso adecuado para cada persona.",
-    "features": {
-      "team": {
-        "title": "Gestión del equipo",
-        "body": "Invita a miembros, ve quién está activo y mantén la plantilla en un solo sitio."
+  "navigation": {
+    "privacy": "Privacidad",
+    "terms": "Condiciones"
+  },
+  "notFound": {
+    "title": "Detrás de esta puerta no hay nada",
+    "body": "He mirado dos veces.",
+    "home": "Volver al principio"
+  },
+  "notLoaded": {
+    "title": "No he podido abrir esta página",
+    "body": "Puede que no tengas internet, o que algo se haya roto por mi parte."
+  },
+  "late": "Estoy tardando demasiado. Mira si tienes internet y vuelve a abrir esta página. Si sigo sin venir, prueba con un móvil más nuevo o con un ordenador.",
+  "updated": "Último cambio: 2 de enero de 2027",
+  "privacy": {
+    "title": "Privacidad",
+    "summary": "Dopaminita guarda lo mínimo: qué bloqueas, quién tiene tus llaves y qué les has pedido. No enseña anuncios, no sigue a nadie y no vende nada.",
+    "sections": {
+      "who": {
+        "title": "Quién responde de tus datos",
+        "body": "Quien lleve la copia de Dopaminita en la que te registraste. Decide dónde se aloja y contesta a tus preguntas."
       },
-      "access": {
-        "title": "Roles y permisos",
-        "body": "Da a cada rol exactamente lo que necesita y cámbialo sin desplegar nada."
+      "you": {
+        "title": "Qué guarda sobre ti",
+        "body": "Tu nombre, tu correo y tu contraseña, convertida en un código del que no se puede sacar. De cada sitio desde el que entras, el tipo de navegador o de teléfono, su dirección de internet y cuándo se usó por última vez. Si entras con otro servicio, ese servicio da tu nombre, tu correo y tu foto, y nada más.\n\nSobre tu candado: las apps y webs que bloqueas, los nombres y peluches de tus guardianes, cada vez que has pedido algo con el motivo que diste y lo que contestaron, y el nombre de cada dispositivo que bloquea con la última vez que se supo de él."
       },
-      "api": {
-        "title": "Acceso por API",
-        "body": "Crea claves de API con permisos acotados para que tus herramientas y automatizaciones trabajen junto al equipo."
+      "iphone": {
+        "title": "Qué se queda en tu iPhone",
+        "body": "Las apps que eliges allí. Apple le da a Dopaminita unos códigos que solo ese teléfono entiende. El servidor solo sabe que has elegido alguna."
+      },
+      "chrome": {
+        "title": "Qué ve la extensión de Chrome",
+        "body": "Le da a Chrome la lista de webs que bloqueas, y es Chrome quien las bloquea. No lee las páginas que visitas ni tu historial, y no le cuenta a nadie cuáles has intentado abrir."
+      },
+      "guardians": {
+        "title": "Si eres guardián",
+        "body": "Guarda el nombre que te pusieron, tu idioma, tus respuestas y el tipo de navegador desde el que contestas, con la última vez que abrió tu página. Si activas las notificaciones, guarda la dirección que da tu navegador para enviarlas. Si dejas tu correo, solo lo ve Dopaminita: ni la persona a la que ayudas ni los demás guardianes.\n\nSi devuelves la llave, todo eso se borra, menos tu nombre en el historial de lo que pasó."
+      },
+      "seen": {
+        "title": "Qué ven tus guardianes de ti",
+        "body": "Tu nombre, qué bloqueas, qué pides y por qué, dónde está instalada Dopaminita y si funciona, y qué ha pasado últimamente. Si la apagas o la quitas, se les avisa."
+      },
+      "helpers": {
+        "title": "Quién más interviene",
+        "body": "La empresa que aloja el servidor, la que envía los correos y los servicios de notificaciones de Apple, Google, Mozilla o Microsoft, que llevan mensajes que no pueden leer. Alguno puede estar fuera de la Unión Europea, con las garantías que pide su ley."
+      },
+      "cookies": {
+        "title": "Cookies",
+        "body": "Una que mantiene tu sesión abierta y otra por cada llave que tengas. Tu navegador también recuerda el tema, el idioma y lo último que viste, para que la página se abra rápido. Nada de eso te sigue a otros sitios."
+      },
+      "why": {
+        "title": "Por qué puede guardarlo",
+        "body": "Porque sin ello no puede hacer lo que le has pedido, y porque has dicho que sí a lo que depende de ti, como las notificaciones y los correos. Puedes retirar ese sí cuando quieras."
+      },
+      "time": {
+        "title": "Cuánto tiempo",
+        "body": "Mientras tengas cuenta. Si la borras en Ajustes, tu candado, tus guardianes y todo lo que pasó se borran con ella, al momento. Queda el número al azar que tenía tu cuenta y el día en que se fue, para que tu móvil y tu navegador sepan que pueden abrirlo todo. Una copia de seguridad, si la hay, pierde lo demás cuando la sustituye otra más nueva."
+      },
+      "rights": {
+        "title": "Tus derechos",
+        "body": "Puedes ver, corregir, llevarte o borrar lo que guarda sobre ti, y oponerte a cómo se usa. Escribe a quien la lleve, que tiene que contestarte. Si no lo hace, reclama ante tu autoridad de protección de datos; en España es la AEPD."
+      },
+      "changes": {
+        "title": "Si esto cambia",
+        "body": "El texto nuevo estará en esta página con su fecha. Si cambia algo que te importe, se te avisará antes."
       }
     }
   },
-  "navigation": {
-    "home": "Inicio",
-    "privacy": "Política de privacidad",
-    "signIn": "Iniciar sesión",
-    "terms": "Términos del servicio"
-  },
-  "privacy": {
-    "changes": {
-      "body": "Podemos actualizar esta política cuando cambie el servicio o la normativa. Publicaremos aquí la versión vigente y daremos un aviso adicional cuando un cambio afecte de forma relevante a tus derechos.",
-      "title": "Cambios en esta política"
-    },
-    "children": {
-      "body": "El servicio es una herramienta empresarial y no está dirigido a menores de 16 años.",
-      "title": "Menores"
-    },
-    "contactLabel": "Contacta con el operador del espacio de trabajo para solicitudes de privacidad.",
-    "controller": {
-      "body": "El operador del espacio de trabajo es responsable de los datos personales descritos en esta política. El servicio es un espacio de trabajo empresarial usado por equipos autorizados.",
-      "title": "Quién es responsable de tus datos"
-    },
-    "cookies": {
-      "body": "El servicio usa cookies esenciales y almacenamiento del navegador para mantener tu sesión iniciada, proteger el servicio, recordar tus preferencias de idioma y tema y guardar en caché datos de la aplicación para un rendimiento fiable. Estas tecnologías son necesarias para ofrecer el espacio de trabajo. Si se introduce analítica opcional, daremos cualquier aviso u opción que exija la ley antes de usarla.",
-      "title": "Cookies y almacenamiento local"
-    },
-    "data": {
-      "account": "Datos de cuenta e identidad, como nombre, correo de trabajo, foto de perfil, proveedor de autenticación y pertenencia a organizaciones.",
-      "content": "Contenido introducido o subido por tu organización, incluidos notas, mensajes y archivos adjuntos cuando se usan esas funciones.",
-      "integrations": "Datos de conexión y tokens de servicios de terceros que un usuario autorizado decida conectar.",
-      "intro": "Los datos que tratamos dependen de cómo tú y tu organización utilicéis el servicio. Pueden incluir:",
-      "socialSignIn": "Los datos de perfil de un servicio con el que eliges iniciar sesión: tu nombre, dirección de correo, foto de perfil e identificadores del proveedor. Los usamos solo para autenticarte, proteger el acceso y crear o vincular tu perfil, y no los vendemos ni los usamos para publicidad.",
-      "socialSignInConsent": "Iniciar sesión con otro servicio no da acceso a tu correo, tus archivos ni a ningún otro servicio de ese proveedor. Si tu organización activa más adelante una integración compatible con él, pedimos los permisos correspondientes mediante una pantalla de consentimiento separada y usamos esos datos solo para ofrecer la integración que elegiste.",
-      "technical": "Datos técnicos y de seguridad, incluidos dirección IP, información del navegador, marcas de tiempo, sesiones, registros de errores y eventos de seguridad.",
-      "title": "Datos que tratamos",
-      "workspace": "Datos del espacio de trabajo, incluidos roles, permisos, ajustes, eventos de auditoría y actividad necesaria para prestar el servicio."
-    },
-    "eyebrow": "Legal",
-    "lastUpdated": "Última actualización: 27 de agosto de 2026.",
-    "purposes": {
-      "body": "Tratamos datos para prestar y administrar el servicio, autenticar usuarios, facilitar la colaboración, mantener la seguridad, responder solicitudes y cumplir la ley. Según el contexto, la base jurídica es la ejecución de un contrato, nuestro interés legítimo en operar y proteger el servicio, el consentimiento cuando sea necesario o el cumplimiento de una obligación legal.",
-      "title": "Finalidades y bases jurídicas"
-    },
-    "retention": {
-      "body": "Conservamos los datos de cuenta y del espacio mientras la cuenta u organización correspondiente siga activa y durante el periodo limitado necesario para seguridad, recuperación, resolución de disputas y obligaciones legales. Los datos eliminados pueden permanecer en copias cifradas hasta que expiren en su ciclo normal. Las credenciales de integraciones se eliminan al borrar la conexión, sin perjuicio de copias operativas de corta duración.",
-      "title": "Durante cuánto tiempo conservamos los datos"
-    },
-    "rights": {
-      "authority": "También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) o tu autoridad de control local.",
-      "body": "Cuando corresponda, puedes solicitar acceso, rectificación, supresión, limitación o portabilidad de tus datos personales, oponerte a determinados tratamientos o retirar tu consentimiento sin afectar al tratamiento lícito anterior. Escríbenos desde el correo asociado a tu cuenta para que podamos verificar y responder a tu solicitud.",
-      "title": "Tus derechos de privacidad"
-    },
-    "security": {
-      "body": "Aplicamos medidas técnicas y organizativas diseñadas para proteger los datos, como conexiones cifradas, controles de acceso, infraestructura aislada, gestión de secretos, registros de seguridad y acceso administrativo restringido. Ningún sistema garantiza una seguridad absoluta, pero revisamos y mejoramos estas medidas conforme evoluciona el servicio.",
-      "title": "Seguridad"
-    },
-    "sharing": {
-      "body": "Compartimos datos solo cuando es necesario para operar el servicio, cumplir la ley o seguir las instrucciones de tu organización. Los proveedores pueden incluir los de alojamiento, almacenamiento, autenticación, correo e integraciones que tu organización active. Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías aplicables, como decisiones de adecuación o cláusulas contractuales tipo. No vendemos datos personales.",
-      "title": "Proveedores y transferencias internacionales"
-    },
-    "summary": "Esta política explica qué datos personales trata el servicio, por qué los usamos y las opciones y derechos que tienes.",
-    "title": "Política de privacidad"
-  },
   "terms": {
-    "acceptableUse": {
-      "body": "No puedes usar el servicio de forma ilegal; infringir derechos de terceros; enviar spam o contenido dañino; introducir malware; eludir controles de acceso; interrumpir el servicio; extraer datos de forma abusiva; ni intentar acceder sin autorización a datos, cuentas o infraestructura.",
-      "title": "3. Uso aceptable"
-    },
-    "accounts": {
-      "body": "Debes facilitar información exacta, proteger tus credenciales y usar únicamente cuentas y espacios a los que estés autorizado. Eres responsable de la actividad realizada desde tu cuenta y debes avisarnos si sospechas un acceso no autorizado. Los administradores de la organización controlan los miembros, roles y contenido del espacio.",
-      "title": "2. Cuentas y acceso"
-    },
-    "availability": {
-      "body": "Trabajamos para mantener el servicio seguro y disponible, pero el mantenimiento, los fallos y los eventos fuera de nuestro control razonable pueden interrumpir el acceso. Podemos cambiar o retirar funciones e intentaremos avisar con antelación razonable cuando un cambio importante afecte negativamente a clientes activos.",
-      "title": "6. Disponibilidad y cambios"
-    },
-    "changes": {
-      "body": "Podemos actualizar estos términos para reflejar cambios del servicio, negocio o normativa. La versión vigente se publicará aquí. Avisaremos con antelación razonable antes de aplicar cambios sustancialmente perjudiciales a clientes activos.",
-      "title": "11. Cambios en estos términos"
-    },
-    "contact": {
-      "body": "Las preguntas sobre estos términos pueden enviarse al operador del espacio de trabajo.",
-      "title": "12. Contacto"
-    },
-    "content": {
-      "body": "Tú y tu organización conserváis la propiedad del contenido enviado al servicio. Nos concedéis el permiso limitado necesario para alojar, tratar, transmitir y respaldar ese contenido únicamente para prestar, proteger y dar soporte al servicio. Sois responsables de disponer de los derechos y la base jurídica necesarios para aportar y usar ese contenido.",
-      "title": "4. Tu contenido"
-    },
-    "eyebrow": "Legal",
-    "intellectualProperty": {
-      "body": "El servicio, su software, diseño, marca y documentación pertenecen al operador del espacio de trabajo o a sus licenciantes. Estos términos te otorgan un derecho limitado, no exclusivo e intransferible a usar el servicio durante tu acceso autorizado; no transfieren la propiedad.",
-      "title": "7. Nuestra propiedad intelectual"
-    },
-    "lastUpdated": "Última actualización: 27 de agosto de 2026.",
-    "law": {
-      "body": "Estos términos se rigen por la ley española. Los conflictos se someterán a los tribunales competentes de España, sin afectar a los derechos o fueros imperativos disponibles para consumidores conforme a la ley aplicable.",
-      "title": "10. Ley aplicable"
-    },
-    "liability": {
-      "body": "Prestamos el servicio con diligencia y competencia razonables. En la medida máxima permitida por la ley, no respondemos de pérdidas indirectas o imprevisibles, lucro cesante ni fallos causados por terceros o hechos fuera de nuestro control razonable. Nada en estos términos excluye responsabilidades que legalmente no puedan excluirse ni limita derechos obligatorios de consumidores.",
-      "title": "9. Garantías y responsabilidad"
-    },
-    "service": {
-      "body": "El servicio ofrece herramientas de colaboración en equipo, gestión de accesos e integraciones compatibles. Las funciones pueden cambiar a medida que mejoramos el servicio. También se aplica el acuerdo comercial independiente de tu organización, si existe; en caso de conflicto con estos términos públicos, prevalece el acuerdo firmado.",
-      "title": "1. El servicio"
-    },
-    "summary": "Estos términos regulan el acceso autorizado y el uso del servicio, un espacio de trabajo empresarial operado por su propietario.",
-    "termination": {
-      "body": "Puedes dejar de usar el servicio en cualquier momento. Podemos restringir o suspender el acceso cuando sea razonablemente necesario ante un riesgo de seguridad, actividad ilegal, incumplimiento grave o impago conforme a un acuerdo aplicable. Usaremos medidas proporcionales y avisaremos cuando las circunstancias lo permitan.",
-      "title": "8. Suspensión y terminación"
-    },
-    "thirdParties": {
-      "body": "El servicio puede conectarse a productos de terceros si lo solicitas. Se aplican sus propios términos y políticas de privacidad, y su disponibilidad o actuación queda fuera de nuestro control. Puedes desconectar las integraciones opcionales desde el espacio cuando esté disponible.",
-      "title": "5. Servicios de terceros"
-    },
-    "title": "Términos del servicio"
+    "title": "Condiciones",
+    "summary": "Lo que aceptas al usar Dopaminita, dicho claro.",
+    "sections": {
+      "what": {
+        "title": "Qué hace",
+        "body": "Mantiene cerradas las apps y webs que eliges. Para abrir una durante un rato, o para aflojar las reglas, necesitas un PIN de alguien que has escogido tú. Si nadie contesta en 24 horas, puedes abrirla tú."
+      },
+      "choice": {
+        "title": "Te quedas fuera a propósito",
+        "body": "De eso se trata, así que piensa qué pones. No bloquees nada que puedas necesitar en una emergencia, para tu salud o para tu trabajo."
+      },
+      "own": {
+        "title": "Solo en lo tuyo",
+        "body": "Instálala en tu teléfono y en tu navegador. No está hecha para controlar a otra persona, y usarla para eso no está permitido."
+      },
+      "account": {
+        "title": "Tu cuenta",
+        "body": "Da un correo de verdad, no le digas a nadie tu contraseña y no compartas la cuenta. Tienes que tener al menos 14 años."
+      },
+      "guardians": {
+        "title": "Ser guardián",
+        "body": "Es un favor, no una obligación. Puedes contestar o no, decir que no sin dar motivos y devolver la llave cuando quieras. No respondes de lo que haga la persona a la que ayudas."
+      },
+      "manners": {
+        "title": "Qué no se puede hacer",
+        "body": "Molestar a guardianes que no quieren que les pidan nada, intentar entrar en cuentas que no son tuyas o saturar el servicio."
+      },
+      "promises": {
+        "title": "Qué no puede prometer",
+        "body": "Ayuda con una costumbre. No es un tratamiento, y no puede bloquearlo todo: tu teléfono y tu navegador siempre te dejan apagarla en sus ajustes. Puede fallar, cambiar o dejar de existir."
+      },
+      "liability": {
+        "title": "Si algo sale mal",
+        "body": "Quien la lleve responde de lo que diga la ley, y no de pérdidas que nadie podía esperar. Nada de esto te quita los derechos que tienes como consumidor."
+      },
+      "end": {
+        "title": "Marcharse",
+        "body": "Borra tu cuenta cuando quieras. Quien la lleve puede cerrar una cuenta que incumpla estas condiciones, y te avisará antes si puede."
+      },
+      "law": {
+        "title": "Qué ley se aplica",
+        "body": "La española, y los tribunales que te correspondan como consumidor."
+      },
+      "changes": {
+        "title": "Si esto cambia",
+        "body": "El texto nuevo estará en esta página con su fecha. Si cambia algo que te importe, se te avisará antes."
+      }
+    }
   }
 }

@@ -13,8 +13,6 @@ import { createCoreModule } from '../modules/core/core.module';
 import type { IStorageService } from '../modules/core/storage.service';
 import type { UserSettingsService } from '../modules/user-settings';
 import { UserSettingsModule } from '../modules/user-settings';
-import type { UsersService } from '../modules/users';
-import { UsersModule } from '../modules/users';
 import { TOKENS } from './tokens';
 
 /**
@@ -51,11 +49,9 @@ export interface DopaminitaAppConfig {
    */
   socialProviders?: readonly SocialSignInProvider[];
   /**
-   * The product's modules: `consumerModules` from `@dopaminita/frontend-consumer`
-   * or `adminModules` from `@dopaminita/frontend-admin`. The kernel binds what
-   * every product shares (session, users, capabilities, analytics); the app
-   * decides which product it is by what it loads here, and adds any optional
-   * module beside it.
+   * The product's modules, `consumerModules` from `@dopaminita/frontend-consumer`,
+   * and any optional module beside them. The kernel binds what does not depend
+   * on the product: the session, the settings, the capabilities, analytics.
    */
   modules?: ContainerModule[];
 }
@@ -77,7 +73,6 @@ export class DopaminitaApp {
     container.load(AnalyticsModule);
     container.load(AuthModule);
     container.load(CapabilitiesModule);
-    container.load(UsersModule);
     container.load(UserSettingsModule);
 
     // The product's modules, and anything else the app adds
@@ -92,10 +87,6 @@ export class DopaminitaApp {
 
   get auth(): AuthService {
     return this.container.get(TOKENS.AuthService);
-  }
-
-  get users(): UsersService {
-    return this.container.get(TOKENS.UsersService);
   }
 
   get userSettings(): UserSettingsService {

@@ -1,28 +1,96 @@
 {
-  "general": {
-    "description": "How your workspace is named and shown to everyone on the team.",
-    "logo": "Logo",
-    "logoHint": "Square PNG or SVG, at least 128×128",
-    "logoUrl": "Logo URL",
-    "name": "Organisation name",
-    "nameHint": "Shown in the sidebar and to everyone in the workspace",
-    "remove": "Remove",
-    "save": "Save changes",
-    "saveSuccess": "Organization settings saved",
-    "title": "General"
+  "title": "Settings",
+  "signOut": "Sign out",
+  "sections": {
+    "lock": "The lock",
+    "profile": "You",
+    "password": "Password",
+    "sessions": "Sessions",
+    "preferences": "Look and language"
   },
-  "nav": {
-    "general": "General",
-    "integrations": "Integrations",
-    "label": "Settings sections",
-    "notifications": "Notifications",
-    "security": "Security"
+  "profile": {
+    "description": "Your guardians see your first name when you ask them for something.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "emailHint": "You sign in with it, and it cannot be changed yet.",
+    "save": "Save",
+    "cancel": "Undo"
   },
-  "security": {
-    "description": "Every device signed in to your account, and a way to end any of them.",
-    "sessions": "Active sessions",
-    "title": "Security"
+  "password": {
+    "description": "Use a password you use nowhere else.",
+    "current": "Current password",
+    "new": "New password",
+    "newDescription": "At least 8 characters",
+    "newPlaceholder": "New password",
+    "confirm": "Once more",
+    "confirmPlaceholder": "The new password again",
+    "mismatch": "Both passwords must be the same.",
+    "submit": "Change password",
+    "changed": "Password changed. Your other devices have been signed out.",
+    "none": "You sign in with Google, so there is no password to change here."
   },
-  "subtitle": "Your account and its security.",
-  "title": "Settings"
+  "sessions": {
+    "title": "Where you are signed in",
+    "description": "Sign out anything you do not recognise.",
+    "note": "Signing a phone or a browser out does not open what it blocks: it keeps its rules until your guardians say otherwise.",
+    "activeNow": "Active now",
+    "thisDevice": "This one",
+    "signOut": "Sign out",
+    "signOutAll": "Sign out everywhere else",
+    "revokeTitle": "Sign out {{device}}?",
+    "revokeDescription": "It will have to sign in again.",
+    "revokeOthersTitle": "Sign out everywhere else?",
+    "revokeOthersDescription": "Everything but this browser will have to sign in again.",
+    "unknownDevice": "Unknown device",
+    "unknownLocation": "Unknown address"
+  },
+  "preferences": {
+    "description": "Saved for every device you sign in on. A device that chose for itself keeps its own.",
+    "theme": "Theme",
+    "themes": {
+      "system": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": "Language"
+  },
+  "twoFactor": {
+    "enableTitle": "Set up two-step sign-in",
+    "enablePasswordStep": "Enter your password to start. Signing in with a password will then also ask for a code from your authenticator app.",
+    "enableScanStep": "Scan the QR code with your authenticator app, then enter the 6-digit code it shows.",
+    "enableCodesStep": "Save these backup codes somewhere safe. Each one signs you in once if you lose your authenticator app, and they are not shown again.",
+    "password": "Password",
+    "code": "Code from your app",
+    "qrLabel": "QR code for your authenticator app",
+    "manualEntry": "Cannot scan it? Enter this key instead:",
+    "backupCodesLabel": "Backup codes",
+    "copyCodes": "Copy codes",
+    "continue": "Continue",
+    "verify": "Turn on",
+    "done": "Done",
+    "disableTitle": "Turn off two-step sign-in?",
+    "disableDescription": "Signing in will only need your password, and devices you chose to trust will ask again if you turn it back on. Enter your password to confirm.",
+    "disable": "Turn off",
+    "regenerateTitle": "New backup codes",
+    "regenerateDescription": "Your current backup codes will stop working. Enter your password to get new ones.",
+    "regenerate": "New backup codes",
+    "title": "Two-step sign-in",
+    "description": "Ask for a code from your phone too.",
+    "on": "On",
+    "needsPassword": "For sign-ins with a password",
+    "turnedOn": "Two-step sign-in is on.",
+    "turnedOff": "Two-step sign-in is off."
+  },
+  "account": {
+    "title": "Your account",
+    "delete": "Delete your account",
+    "deleteDescription": "Your lock, your guardians and everything that happened go with it.",
+    "deleteTitle": "Delete your account?",
+    "deleteBody": "Everything opens on every device, and it cannot be undone. Your guardians will be told.",
+    "deletePassword": "Your password",
+    "deleteTyped": "Type {{word}} to confirm",
+    "deleteWord": "DELETE",
+    "deleteConfirm": "Delete it"
+  }
 }

@@ -1,214 +1,93 @@
 # apps/web Architecture — routes compose, features contain
 
-`apps/web` is the consumer product's browser app: a Vite SPA on TanStack
-Router. It owns its routes and its features and nothing else; every line of
-domain logic and every component a second app could want lives below it, in a
-package.
+A Vite single-page app on TanStack Router. It owns its routes and its features;
+every line of domain logic, and every component the extension draws too, lives
+below it in a package.
 
-This document is the source of truth for the app. `.dependency-cruiser.cjs`,
-`scripts/check-frontend-structure.mjs` and the scoped rule file
-`.agents/rules/frontend-architecture.md` enforce what is described here. When
-they disagree, fix the code or update both together. The tier-wide model is
+`.dependency-cruiser.cjs`, `scripts/check-frontend-structure.mjs` and
+`.agents/rules/frontend-architecture.md` enforce what is described here. When they
+disagree, fix the code or update both together. The model of the whole tier is
 [`packages/frontend/ARCHITECTURE.md`](../../packages/frontend/ARCHITECTURE.md).
 
-## The layers
-
 ```
-  src/routes/                     TanStack Router file routes
-      │                           Route + beforeLoad/validateSearch + a mount
-      ▼
-  src/features/<module>/          screens sections dialogs forms
-      │                           components hooks lib __tests__
-      ├──────────────► @dopaminita/frontend-web        the web platform kit
-      │                  AppShell, DataTable, PageHead, useTableQuery,
-      │                  useZodResolver, dateFormatter, LocalStorageService
-      │                       │
-      │                       ▼
-      │                @dopaminita/design-system-web   Base UI + Tailwind v4
+  src/routes/                  a URL: what guards it and what it mounts
       │
-      ├──────────────► @dopaminita/frontend-consumer   organizations, profile
-      │                       │
-      └──────────────► @dopaminita/frontend-core       auth, users, user-settings,
-                              │                   capabilities, analytics, DopaminitaApp
-                              ▼
-                       @dopaminita/api-client, @dopaminita/shared
+      ▼
+  src/features/<module>/       screens sections dialogs forms components hooks lib
+      │
+      ├────► @dopaminita/frontend-web        the chat, the plush, asking, the PIN, the chrome
+      │            └────► @dopaminita/design-system-web
+      │
+      └────► @dopaminita/frontend-consumer   locks, guardianship, profile
+                   └────► @dopaminita/frontend-core
 ```
 
-Imports run one way down that list. A feature never imports another feature; a
-kit is imported by its package name, never by a path into its `src/`; this app
-loads `@dopaminita/frontend-consumer` and would fail `pnpm arch` for touching
-`@dopaminita/frontend-admin`.
+A feature never imports another feature, and a package is imported by its name.
 
-## The anatomy of a feature
+## The routes
 
-`src/features/<module>/` holds kind directories and nothing else — no
-`index.ts`, no sub-directory inside a kind.
+| Who | Route | How it is guarded |
+| --- | --- | --- |
+| somebody signed out | `_auth/_public/*`: `/login`, `/register`, the two password screens | `redirectSignedIn` sends the others to `/home` |
+| the owner | `_authenticated/*`: `/home`, `/apps`, `/guardians`, `/devices`, `/settings` | `redirectSignedOut` sends the others to `/login` |
+| a guardian | `/g/join`, `/g/<id>` | by no route: the API knows their cookie, and the page says so when it does not |
+| anybody | `/goodbye`, `/privacy`, `/terms` | not at all |
 
-| Kind | What goes there | Fetch? | Router? | Example in this app |
-| --- | --- | --- | --- | --- |
-| `screens/` | the page body a route mounts | yes | yes | `profile/screens/profile.tsx` |
-| `sections/` | a pane, a card group, a table | yes | yes | `profile/sections/session-list.tsx` |
-| `dialogs/` | one dialog per file, owning its mutation | yes | yes | `profile/dialogs/revoke-session.tsx` |
-| `forms/` | React Hook Form over a shared Zod schema; props in, `onSubmit` out | no | no | `auth/forms/login-form.tsx` |
-| `components/` | entity UI: a row, a badge, a hero, a preview | no | no | `profile/components/session-row.tsx` |
-| `hooks/` | `use-*.ts` over queries and UI state; the only home of an effect | yes | yes | — none yet in this app |
-| `lib/` | types, mappers, constants; no JSX | no | no | `profile/lib/panes.ts` |
-| `__tests__/` | Vitest + Testing Library specs | — | — | — |
+Three things are easy to break here:
 
-`forms-and-components-stay-pure` is the cruiser rule behind the two "no"
-columns: the section, dialog or screen above them fetches and passes the
-result down.
+- **The secret of an invitation is in the fragment**, `/g/join#<token>`, because a
+  browser never sends a fragment to a server. Never move it to the path or the
+  query, where it would reach logs and the preview a chat app draws.
+- **A guardian's copy on the home screen has none of the browser's cookies.**
+  `use-page-manifest.ts` gives it a manifest of its own, whose start address
+  carries a one-time hand-off (`?from=`).
+- **Chrome opens `/goodbye` when the extension is removed.** That page tells the
+  guardians, so it works signed out.
 
-## A route file composes
+A route holds its `beforeLoad`, its `validateSearch` and a component that mounts a
+screen. It stays under 120 lines and never reaches into `forms/`, `components/` or
+`hooks/`.
 
-A route file holds the `Route` — `beforeLoad`, `validateSearch`, `staticData`,
-`component` — and a component that mounts a screen or arranges sections. It
-may read a feature's `lib/` for a search schema. It may not reach into
-`forms/`, `components/` or `hooks/`, and it stays under 120 lines; past that
-the checker tells you to move the body into `features/<module>/screens/`.
+## A feature
 
-```tsx
-// src/routes/_auth/_public/forgot-password.tsx
-import { createFileRoute } from '@tanstack/react-router';
-import { ForgotPasswordScreen } from '@/features/auth/screens/forgot-password';
+| Kind | What goes there | May it fetch? |
+| --- | --- | --- |
+| `screens/` | what a route mounts | yes |
+| `sections/` | a pane, a list, a card of the chat | yes |
+| `dialogs/` | one dialog per file, owning its mutation | yes |
+| `forms/` | React Hook Form over a shared Zod schema; props in, `onSubmit` out | no |
+| `components/` | a row, a bubble, a preview; props only | no |
+| `hooks/` | `use-*.ts`; the only home of an effect | yes |
+| `lib/` | types, mappers, constants; no JSX | no |
 
-export const Route = createFileRoute('/_auth/_public/forgot-password')({
-  component: ForgotPasswordPage,
-  staticData: { legalNoteKey: 'auth.forgotPassword.legal' },
-});
+A feature is named after a module of `consumer` or `core`, or is `public`. There is
+no `index.ts` and no sub-directory inside a kind.
 
-function ForgotPasswordPage() {
-  return <ForgotPasswordScreen />;
-}
-```
+`locks` is the owner's side and `guardianship` the guardian's. What both draw (who
+holds the key, what was asked) comes from the kit's `lock` concern.
 
-The longer ones are the same shape with more router surface:
-`src/routes/_auth/_public/login.tsx` names every search key it trusts (because
-`validateSearch` *replaces* the search), `src/routes/_authenticated.tsx`
-redirects an unauthenticated caller in `beforeLoad`, and
-`src/routes/_authenticated/settings/index.tsx` keeps the open pane in the URL
-while carrying every other key through untouched.
-`src/routeTree.gen.ts` is generated by the router plugin — never edited.
+## Add a screen
 
-### The walk in is one layout
+1. Its module exists in `packages/frontend/consumer`, or add it there first.
+2. `features/<module>/screens/<screen>.tsx`, and the sections it composes. Each
+   section asks for what it draws.
+3. A route in `src/routes/` that mounts it, and a row in `src/lib/nav.ts` if it is a
+   place the owner goes to.
+4. Its words in every language of `packages/translations`.
+5. A spec in `e2e/tests/web/`.
 
-`_auth` is the split screen, and everything before the console sits under it:
-`_auth/_public/` the four sign-in screens, `_auth/accept-invitation.tsx` the
-invitation, `_auth/onboarding.tsx` the workspace step. It is not "every page
-outside the console" — `/`, `/about`, `/privacy` and `/terms` are outside it
-too, each its own page with no shared chrome.
+`/scaffold-feature` walks through the same steps.
 
-The layout carries no guard, because its children want three different answers
-to "who may be here":
+## What is this app's own
 
-| Route | Who | How |
-|---|---|---|
-| `_auth/_public.tsx` | signed-out only | `redirectSignedIn` → `/dashboard` |
-| `_auth/onboarding.tsx` | signed-in only | `beforeLoad` → `/login` |
-| `_auth/accept-invitation.tsx` | either | no guard |
+`src/lib/` holds settings, never helpers; a fourth file fails `check:structure`.
 
-`_public` is pathless, which is why `/login` and `/register` sit at the root.
-`onboarding` is not — that file *is* the `/onboarding` segment. The `_` prefix
-decides only whether a folder contributes a URL segment; it says nothing about
-whether a route is a layout or a guard.
+- `dopaminita.ts` puts the container together with `consumerModules`.
+- `auth-client.ts` is the Better Auth client. It says which language the page is in,
+  so that an account and its emails start in it, and it takes the answer
+  `public/session-preload.js` already asked for.
+- `nav.ts` lists the owner's five screens.
 
-Putting `accept-invitation` under the unguarded layout is what replaced the
-exception the guard used to carry. `redirectSignedIn` no longer accepts a list
-of paths to let through: where a route sits says who may reach it, and cannot
-fall out of step with its path.
-
-## Render rules
-
-- **State lives in the lowest component that reads it.** The open pane is
-  search state on `/settings` and `/profile`, read by the route that switches
-  panes (through the kit's `SectionNav`); the sections below it hold their
-  own. A dialog opened from a row menu is the exception: `token-table.tsx` and
-  `session-list.tsx` keep *which* row is being revoked, because the menu
-  unmounts when it closes, and the dialog owns the mutation.
-- **Fetch in the component that draws the result.** `general-settings.tsx`
-  asks for the organization itself; the settings route reads it again only
-  for the heading it draws. `pnpm check:structure` reports a route, screen or
-  section that subscribes only to hand a result to one child, and a section
-  or dialog that only hands a data prop on.
-- **Subscribe at the leaf.** The kit's `PasswordChecklist` is the reference:
-  it takes `control` and calls `useWatch` itself, so a keystroke re-renders the
-  checklist and the submit button it gates, not the form around them.
-  `organizations/components/logo-preview.tsx` does the same for the logo
-  preview. A form-level `useWatch` or `watch()` is the thing this replaces.
-- **An effect synchronises with something outside React, and says what.** It
-  lives in a `hooks/` file with a comment naming the system; Biome forbids
-  `useEffect` anywhere else in the app. This app currently has none — the
-  browser glue it would need (theme, analytics, i18n) already sits in
-  `@dopaminita/frontend-web`.
-- **The React Compiler is on** (`compiler: true` in `vite.config.ts`). No
-  `useMemo`, `useCallback` or `memo` outside `hooks/`; Biome forbids the import.
-- **One component per file.** Biome's `noNestedComponentDefinitions` is on.
-
-## Add a feature
-
-```bash
-node scripts/scaffold-feature.mjs --app web --module profile [--screen profile]
-```
-
-It creates the eight kind directories with a note in each and a first screen.
-Then: write the screen, add a route in `src/routes/` that mounts it, add a nav
-row in `src/lib/nav.ts` if the screen is a destination (a gated row's
-`policies` come from `ENDPOINT_POLICIES` in `@dopaminita/shared/permissions`, keyed
-by the endpoint it reads), add the translation keys, and
-add a spec in `e2e/tests/web/`.
-
-Module names this app may use: the kernel's `analytics`, `auth`,
-`capabilities`, `user-settings`, `users`; the consumer product's
-`organizations`, `profile`; and the app's allowlist, `dashboard` and `public`.
-Anything else has to become a module of `@dopaminita/frontend-consumer` first — the
-domain leads.
-
-## What the checkers enforce
-
-`pnpm --filter @dopaminita/web arch` (`.dependency-cruiser.cjs` over
-`packages/tsconfig/depcruise/frontend-app.cjs`):
-
-- `no-circular` — no import cycles, type-only edges excepted.
-- `features-are-islands` — a feature never imports another feature.
-- `routes-compose` — a route never imports a feature's `forms/`, `components/`
-  or `hooks/`.
-- `forms-and-components-stay-pure` — neither touches the query port or the router.
-- `lib-has-no-jsx` — a feature's `lib/` imports `react` for types only.
-- `one-product-per-app` — this app is the consumer product and never loads
-  `@dopaminita/frontend-admin`.
-- `kit-through-its-entry` — `@dopaminita/frontend-web` by its package name only.
-
-`pnpm check:structure` — feature names against the module lists above, the
-kind directories, no barrel and no sub-directory inside a kind, the 120-line
-route cap, the `src/lib/` allowlist, no app file whose basename the kit
-already ships, and that this app carries a README, an AGENTS.md linking a rule
-file, and this document.
-
-Biome (`overrides` in `biome.json`) — no `useEffect` outside `hooks/`, no
-`useMemo`/`useCallback`/`memo` outside `hooks/`, no nested components.
-
-## What is deliberately per-app
-
-`src/lib/` holds configuration, never helpers: `dopaminita.ts`, `auth-client.ts`,
-`nav.ts`. A fourth file fails `check:structure`.
-
-- **`dopaminita.ts`** — `DopaminitaApp.create({ modules: consumerModules })` with the
-  kit's `LocalStorageService`. It passes no `analytics` client, so events go
-  to the kernel's no-op one. Loading the consumer modules is what makes this
-  app that product; `apps/admin-web` runs the same file with `adminModules`.
-- **`auth-client.ts`** — the Better Auth browser client. `signUp` actually
-  creates an account here, and `signInSocial` passes
-  `requestSignUp: intent === 'sign-up'` so only `/register` lifts the API's
-  `disableImplicitSignUp`; the control plane's copy throws from `signUp`
-  instead. Its `errorCallbackURL` returns to the screen the reader started on,
-  and `getSession` consumes `public/session-preload.js` when the API is
-  same-origin.
-- **`nav.ts`** — the workspace's two destinations, `/dashboard` and
-  `/settings`, plus `USER_MENU_LINKS`. Both rows are ungated (`policies: []`);
-  a row that needs a permission takes it from `ENDPOINT_POLICIES` in
-  `@dopaminita/shared/permissions`, never a literal rule list. `apps/admin-web`
-  lists `/users` and `/roles` instead.
-
-The query client is a provider, not a lib file: `src/providers/query-provider.tsx`
-applies the kernel's persistence policy with `CONSUMER_NON_PERSISTED_FEATURES`,
-and `src/providers/dopaminita-provider.tsx` puts `app` in context.
+`src/providers/query-provider.tsx` keeps the query cache in the browser, without the
+lock, the guardian's page or the profile: a lock restored from yesterday would say
+open what is shut.

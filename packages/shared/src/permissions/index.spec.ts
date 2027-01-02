@@ -74,7 +74,6 @@ describe('defineAbilitiesFromPermissions', () => {
           {
             action: 'update',
             subject: 'Article',
-            // biome-ignore lint/suspicious/noTemplateCurlyInString: literal placeholder interpolated at runtime
             conditions: { authorId: '${user.id}' },
           },
         ],
@@ -92,7 +91,6 @@ describe('defineAbilitiesFromPermissions', () => {
           {
             action: 'read',
             subject: 'Article',
-            // biome-ignore lint/suspicious/noTemplateCurlyInString: literal placeholder interpolated at runtime
             conditions: { organizationId: '${activeOrganizationId}' },
           },
         ],
@@ -109,7 +107,6 @@ describe('defineAbilitiesFromPermissions', () => {
           {
             action: 'update',
             subject: 'Article',
-            // biome-ignore lint/suspicious/noTemplateCurlyInString: literal placeholder interpolated at runtime
             conditions: { authorId: '${user.id}' },
           },
         ],
@@ -137,7 +134,6 @@ describe('defineAbilitiesFromPermissions', () => {
           {
             action: 'read',
             subject: 'Article',
-            // biome-ignore lint/suspicious/noTemplateCurlyInString: literal placeholder interpolated at runtime
             conditions: { authorId: { $in: ['${user.id}', 'static-id'] } },
           },
         ],
@@ -310,7 +306,6 @@ describe('scope placeholders', () => {
 describe('canAccess', () => {
   it('checks conditional User grants against the actual record', () => {
     const ability = defineAbilitiesFromPermissions(
-      // biome-ignore lint/suspicious/noTemplateCurlyInString: runtime permission placeholder
       [{ action: 'update', subject: 'User', conditions: { id: '${user.id}' } }],
       { user: { id: 'owner' } },
     );

@@ -8,19 +8,9 @@ import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useZodResolver } from '../../forms';
-import {
-  AuthField,
-  AuthFormError,
-  authControlClass,
-  authInputClass,
-} from '../components/auth-primitives';
+import { AuthField, AuthFormError } from '../components/auth-primitives';
 
-/**
- * The second step of a password sign-in on an account with two-factor on: a
- * code from the authenticator app, or a backup code when the app is out of
- * reach. Both web apps' login screens show it when `useLogin` rejects with
- * `isTwoFactorRequired`, and hand the values to `useVerifyTwoFactor`.
- */
+/** The second step of a sign-in: a code from the app, or a backup code when it is out of reach. */
 export function TwoFactorChallengeForm({
   isPending,
   error,
@@ -69,7 +59,6 @@ export function TwoFactorChallengeForm({
               placeholder="123456"
               aria-invalid={Boolean(errors.code)}
               disabled={isPending}
-              className={authInputClass}
             />
           </AuthField>
         ) : (
@@ -86,7 +75,6 @@ export function TwoFactorChallengeForm({
               placeholder="xxxxx-xxxxx"
               aria-invalid={Boolean(errors.code)}
               disabled={isPending}
-              className={authInputClass}
             />
           </AuthField>
         )}
@@ -109,7 +97,7 @@ export function TwoFactorChallengeForm({
           )}
         />
 
-        <Button type="submit" disabled={isPending} className={authControlClass}>
+        <Button type="submit" size="lg" disabled={isPending}>
           {isPending ? t('auth.twoFactor.verifying') : t('auth.twoFactor.verify')}
         </Button>
 

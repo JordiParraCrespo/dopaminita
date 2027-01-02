@@ -1,12 +1,11 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@dopaminita/design-system-web';
+import { Avatar, AvatarFallback } from '@dopaminita/design-system-web';
 import type { ProfileEntity } from '@dopaminita/frontend-consumer';
 
-/** Avatar, name and address on one line. Props only. */
+/** Who is signed in, on one line. */
 export function Person({ user }: { user: ProfileEntity }) {
   return (
     <div className="flex min-w-0 items-center gap-3">
-      <Avatar size="sm">
-        {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}
+      <Avatar className="size-9" aria-hidden="true">
         <AvatarFallback>{user.initials}</AvatarFallback>
       </Avatar>
       <div className="min-w-0">

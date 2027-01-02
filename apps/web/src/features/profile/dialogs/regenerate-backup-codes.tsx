@@ -33,11 +33,11 @@ export function RegenerateBackupCodesDialog({ onClose }: { onClose: () => void }
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t('profile.twoFactor.regenerateTitle')}</DialogTitle>
+          <DialogTitle>{t('settings.twoFactor.regenerateTitle')}</DialogTitle>
           <DialogDescription>
             {codes
-              ? t('profile.twoFactor.enableCodesStep')
-              : t('profile.twoFactor.regenerateDescription')}
+              ? t('settings.twoFactor.enableCodesStep')
+              : t('settings.twoFactor.regenerateDescription')}
           </DialogDescription>
         </DialogHeader>
         <DialogBody>
@@ -63,15 +63,15 @@ export function RegenerateBackupCodesDialog({ onClose }: { onClose: () => void }
         <DialogFooter>
           {codes ? (
             <Button type="button" onClick={onClose}>
-              {t('profile.twoFactor.done')}
+              {t('settings.twoFactor.done')}
             </Button>
           ) : (
             <>
-              <Button type="button" variant="outline" onClick={onClose}>
+              <Button type="button" variant="secondary" onClick={onClose}>
                 {t('common.cancel')}
               </Button>
               <Button type="submit" form={FORM} disabled={generate.isPending}>
-                {t('profile.twoFactor.regenerate')}
+                {t('settings.twoFactor.regenerate')}
               </Button>
             </>
           )}

@@ -1,7 +1,18 @@
+# `docs/deploy.md` says how to put this on a server. It builds the three images
+# on the spot (`pnpm docker:prod --build`) unless `.env` names ready-made ones.
+name: dopaminita
+
+# Docker keeps every line for ever if nobody says otherwise, and the day the disk
+# is full nothing opens any more.
+x-logs: &logs
+  driver: json-file
+  options: { max-size: 10m, max-file: "3" }
+
 services:
   postgres:
     image: postgres:18-alpine
     restart: always
+    logging: *logs
     environment:
       POSTGRES_USER: ${DB_USERNAME:-dopaminita}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in the root .env}
@@ -20,7 +31,11 @@ services:
 
   redis:
     image: redis:8-alpine
+    # Writes down what it holds as it goes, not just now and then: a crash would
+    # lose the hourly look for devices that went quiet until the API starts again.
+    command: ["redis-server", "--appendonly", "yes"]
     restart: always
+    logging: *logs
     volumes:
       - redis_data:/data
     healthcheck:
@@ -30,8 +45,12 @@ services:
       retries: 5
 
   api:
-    image: ${API_IMAGE:-ghcr.io/your-org/dopaminita-api:latest}
+    image: ${API_IMAGE:-dopaminita-api}
+    build:
+      context: ..
+      dockerfile: apps/api/Dockerfile
     restart: always
+    logging: *logs
     depends_on:
       postgres:
         condition: service_healthy
@@ -39,13 +58,11 @@ services:
         condition: service_healthy
     # Every setting the API reads comes from the repo's one `.env`, which the
     # root `.env.example` documents variable by variable. The image does not
-    # ship it, and this used to be a hand-kept list of the variables to forward
-    # — which drifts: anything missing from it (email delivery, TRUST_PROXY,
-    # a plugin's settings) could not be configured at all. Run with
-    # `--env-file .env` from the repo root (`pnpm docker:prod`) so the `${…}`
-    # values in this file are read from the same file. Required: a production
-    # stack without it would boot on the defaults below, so Compose refuses to
-    # start instead.
+    # ship it, and a hand-kept list of the variables to forward would drift. Run
+    # with `--env-file .env` from the repo root (`pnpm docker:prod`) so the
+    # `${…}` values in this file are read from the same file. Required: a
+    # production stack without it would boot on the defaults below, so Compose
+    # refuses to start instead.
     env_file:
       - path: ../.env
         required: true
@@ -80,33 +97,58 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    # Loopback only: a reverse proxy on the host (TLS, the public name) fronts
-    # it, and clients that call the API directly reach it through that proxy.
-    # Published on every interface, the port would be open to the internet
-    # past any host firewall: Docker writes its own iptables rules, which
-    # bypass ufw.
-    ports:
-      - "127.0.0.1:3001:3001"
 
+  # The app and the API under one address: nginx serves the pages and passes
+  # `/api` on, which is where the iPhone app and the extension call it too.
   web:
-    image: ${WEB_IMAGE:-ghcr.io/your-org/dopaminita-web:latest}
+    image: ${WEB_IMAGE:-dopaminita-web}
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_IPHONE_APP_URL: ${VITE_IPHONE_APP_URL:-}
+        VITE_CHROME_EXTENSION_URL: ${VITE_CHROME_EXTENSION_URL:-}
+        VITE_CONTACT_EMAIL: ${VITE_CONTACT_EMAIL:-}
     restart: always
-    # nginx resolves the `api` upstream when it starts, and proxies /api to it.
+    logging: *logs
     depends_on:
       api:
         condition: service_healthy
-    # The web image is a static Vite build served by nginx — VITE_* values are
-    # baked in at image build time. The runtime knobs are the origins nginx's
-    # Content-Security-Policy admits beyond 'self' (see apps/web/nginx.conf),
-    # read from the root `.env` like the API's settings: CSP_CONNECT_ORIGINS
-    # (`connect-src`), CSP_SCRIPT_ORIGINS (`script-src`), and the older
-    # CSP_EXTRA_ORIGINS, now read into `connect-src` only. Unset admits none.
-    environment:
-      CSP_CONNECT_ORIGINS: ${CSP_CONNECT_ORIGINS:-}
-      CSP_SCRIPT_ORIGINS: ${CSP_SCRIPT_ORIGINS:-}
-      CSP_EXTRA_ORIGINS: ${CSP_EXTRA_ORIGINS:-}
+    # Loopback only: what ends TLS and holds the public name stands in front.
+    # Published on every interface, the port would be open to the internet past
+    # any host firewall: Docker writes its own iptables rules, which bypass ufw.
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+
+  # Static: its addresses are written in when the image is built.
+  landing:
+    image: ${LANDING_IMAGE:-dopaminita-landing}
+    build:
+      context: ..
+      dockerfile: apps/landing/Dockerfile
+      args:
+        VITE_LANDING_URL: ${VITE_LANDING_URL:?set VITE_LANDING_URL in the root .env}
+        FRONTEND_URL: ${FRONTEND_URL:?set FRONTEND_URL in the root .env}
+        VITE_IPHONE_APP_URL: ${VITE_IPHONE_APP_URL:-}
+        VITE_CHROME_EXTENSION_URL: ${VITE_CHROME_EXTENSION_URL:-}
+    restart: always
+    logging: *logs
+    ports:
+      - "127.0.0.1:${LANDING_PORT:-3004}:3004"
+
+  # The way in when nothing else on the server ends TLS (`--profile tunnel`):
+  # it calls Cloudflare from inside, so no port has to be open. The two public
+  # names are set on the tunnel, one to http://web:3000 and one to
+  # http://landing:3004.
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.0
+    profiles: [tunnel]
+    restart: always
+    logging: *logs
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on: [web, landing]
 
 volumes:
   postgres_data:

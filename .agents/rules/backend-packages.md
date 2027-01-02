@@ -25,9 +25,8 @@ All `packages/backend/*` must have both `"import"` and `"require"` in their `pac
 
 There are two kinds of backend package:
 
-**Pluggable services** (`email`, `storage`, `cache`, `queue`) — an abstract
-service behind a `@Global` module. Where it can run on more than one driver
-(`email`, `storage`), the package ships one and `register(drivers)` takes the
+**Pluggable services** (`email`, `cache`, `queue`) — an abstract service behind
+a `@Global` module. Where it can run on more than one driver (`email`), the package ships one and `register(drivers)` takes the
 app's driver map and binds the one config names (see `nestjs-architecture.md`):
 
 ```
@@ -127,8 +126,8 @@ All backend packages depend on `@dopaminita/tsconfig` for TypeScript config. Ref
 the compiled-CJS convention **on purpose**: its `./client` entry points at
 `src/client.ts` rather than a `dist/` build, because Better Auth derives the
 client's endpoint and session types from the plugin tuple through inference
-chains that do not survive `.d.ts` emission. Vite (web) and Metro (mobile)
-transpile the sources directly. Only the root `@dopaminita/auth` entry — plain,
+chains that do not survive `.d.ts` emission. Vite
+transpiles the sources directly. Only the root `@dopaminita/auth` entry — plain,
 explicitly typed config values for the NestJS API — is compiled to CJS +
 `.d.ts` like everything else. Do not "fix" `./client` to build like a backend
 package; see `packages/auth/README.md`.

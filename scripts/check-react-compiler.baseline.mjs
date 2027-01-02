@@ -9,16 +9,8 @@
  * code that needs it, with the reason in the review.
  */
 export const BASELINE = {
-  'apps/web': [
-    'packages/frontend/core/src/react/analytics.queries.ts',
-    'packages/frontend/design-system/web/src/components/combobox.tsx',
-    'packages/frontend/design-system/web/src/components/stage-breakdown.tsx',
-  ],
-  // The kit and design-system files apps/web lists, for the same reasons; the
-  // extension's own source compiles whole.
-  'apps/extension': [
-    'packages/frontend/core/src/react/analytics.queries.ts',
-    'packages/frontend/design-system/web/src/components/combobox.tsx',
-    'packages/frontend/design-system/web/src/components/stage-breakdown.tsx',
-  ],
+  'apps/web': ['packages/frontend/core/src/react/analytics.queries.ts'],
+  // The kernel's file, which apps/web lists too; the extension's own source
+  // compiles whole.
+  'apps/extension': ['packages/frontend/core/src/react/analytics.queries.ts'],
 };

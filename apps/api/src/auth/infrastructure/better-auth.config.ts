@@ -11,8 +11,9 @@ import { orUndefined } from '../../config/env';
 import { adminPluginRoles } from './admin-roles.util';
 import { authIpAddressOptions } from './auth-client-ip.util';
 import { refuseBlankName } from './blank-name-gate.util';
-import { emailQueue, enqueueEmailBestEffort } from './email-queue.util';
+import { emailQueue, queueEmail } from './email-queue.util';
 import { accountLinking, socialProviders } from './oauth-providers.config';
+import { spokenLocale } from './spoken-locale.util';
 import { protectSuperadmins } from './superadmin-guard.util';
 
 const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:3000';
@@ -46,10 +47,17 @@ pool.on('error', (error: Error) => {
 
 const adminUserIds = superadminIdsFromEnv();
 
+/** The emails, and the page that asks for a new password, say how long each works. */
+const RESET_LINK_SECONDS = 60 * 60;
+const CONFIRM_LINK_SECONDS = 24 * 60 * 60;
+
+/** The callbacks' types leave out the additional fields, which the user has. */
+const firstNameOf = (user: { name: string; firstName?: unknown }): string =>
+  typeof user.firstName === 'string' && user.firstName ? user.firstName : user.name;
+
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL ?? 'http://localhost:3001',
   basePath: '/api/auth',
-  disabledPaths: [],
   secret: process.env.BETTER_AUTH_SECRET,
   database: pool,
   trustedOrigins: [frontendUrl, ...extensionOrigins],
@@ -144,10 +152,12 @@ export const auth = betterAuth({
     // the new password (the web flow already lands on /login on success).
     // `changePassword` offers the same thing through `revokeOtherSessions`.
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: async ({ user, url }) => {
-      await emailQueue.add('password-reset', {
+    resetPasswordTokenExpiresIn: RESET_LINK_SECONDS,
+    sendResetPassword: async ({ user, url }, request) => {
+      queueEmail('password-reset', {
         to: user.email,
         userId: user.id,
+        locale: spokenLocale(request?.headers.get('accept-language')),
         url,
       });
     },
@@ -155,11 +165,18 @@ export const auth = betterAuth({
   emailVerification: {
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
-    sendVerificationEmail: async ({ user, url }) => {
-      await emailQueue.add('email-verification', {
+    expiresIn: CONFIRM_LINK_SECONDS,
+    sendVerificationEmail: async ({ user, url }, request) => {
+      // Back to the web app wherever the account was made: the iPhone and the
+      // extension have no page to come back to, and `/` alone is the API's.
+      const link = new URL(url);
+      link.searchParams.set('callbackURL', frontendUrl);
+      queueEmail('email-verification', {
         to: user.email,
         userId: user.id,
-        url,
+        name: firstNameOf(user),
+        locale: spokenLocale(request?.headers.get('accept-language')),
+        url: link.href,
       });
     },
   },
@@ -178,12 +195,16 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        after: async (user) => {
-          await enqueueEmailBestEffort('welcome', {
-            to: user.email,
-            userId: user.id,
-            name: user.name,
-          });
+        after: async (user, context) => {
+          // Before the next email leaves: the worker writes in the language it finds here.
+          const locale = spokenLocale(context?.headers?.get('accept-language'));
+          if (locale) {
+            await pool.query(
+              `INSERT INTO "user_settings" ("userId", "locale") VALUES ($1, $2)
+                 ON CONFLICT DO NOTHING`,
+              [user.id, locale],
+            );
+          }
           // Assign the default `user` role in the RBAC join so new sign-ups get
           // their permissions from the same source as everyone else. Best-effort:
           // the AbilityFactory falls back to the legacy `user.role` column if the
@@ -198,16 +219,6 @@ export const auth = betterAuth({
           } catch {
             // Roles table not migrated yet, or transient error — ignore.
           }
-          // Sign-up deliberately stops here: a new account holds nothing and
-          // belongs nowhere until it creates a workspace or an invitation puts
-          // it in one. This used to provision a personal organization with an
-          // `owner` membership, which read as generosity and was the opposite —
-          // the default `user` role grants none of the CRM, so the account
-          // owned an organization it had no permission to open, and the
-          // dashboard the app redirects to answered 403 on the first screen
-          // after registering. Creating an organization is now what grants
-          // access to it (see `CreateOrganizationCommandHandler`), so the two are
-          // one act instead of two mechanisms that disagreed.
         },
       },
     },
@@ -243,10 +254,9 @@ export const auth = betterAuth({
       // The account name an authenticator app files the code under.
       issuer: process.env.TWO_FACTOR_ISSUER || 'Dopaminita',
     }),
-    // Accepts `Authorization: Bearer <session token>`. Used by the API's own
-    // auth guard, which mints a short-lived delegated session for a scoped
-    // credential so the organization/admin façades — which resolve the caller
-    // through Better Auth — keep working for API tokens.
+    // Accepts `Authorization: Bearer <session token>`: the iPhone app keeps its
+    // session in the Keychain, where its extensions can read it too, and no
+    // cookie jar is shared between them.
     bearer(),
   ],
 });

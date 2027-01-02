@@ -16,7 +16,6 @@ function makeUser(): UserEntity {
       lastName: 'Rodrigo',
       phone: '+34 600 123 456',
       jobTitle: 'Founder',
-      avatarUrl: 'avatars/user-uuid.png',
       role: 'user',
       isActive: true,
       emailVerified: true,
@@ -70,13 +69,6 @@ describe('UpdateProfileCommandHandler', () => {
 
     expect(user.phone).toBeNull();
     expect(user.jobTitle).toBe('Founder');
-  });
-
-  it('never touches the avatar', async () => {
-    // Avatars have their own endpoints; a profile save must not blank one.
-    await service.execute(new UpdateProfileCommand({ userId: 'user-uuid', firstName: 'Adrián' }));
-
-    expect(user.avatarUrl).toBe('avatars/user-uuid.png');
   });
 
   it('cannot change the role, even if one is smuggled into the props', async () => {

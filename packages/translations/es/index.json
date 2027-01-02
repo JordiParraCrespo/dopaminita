@@ -1,33 +1,15 @@
 {
   "common": {
     "appName": "Dopaminita",
-    "controlAppName": "Dopaminita Control",
     "loading": "Cargando...",
+    "notices": "Avisos",
     "error": "Algo salió mal",
-    "save": "Guardar",
     "cancel": "Cancelar",
-    "delete": "Eliminar",
-    "edit": "Editar",
-    "create": "Crear",
-    "search": "Buscar",
-    "back": "Volver",
-    "next": "Siguiente",
     "confirm": "Confirmar",
     "retry": "Reintentar",
-    "orContinueWith": "O continúa con",
-    "or": "o",
-    "relative": {
-      "day": "{{count}}d",
-      "hour": "{{count}}h",
-      "minute": "{{count}}min",
-      "month": "{{count}}mes",
-      "now": "ahora",
-      "week": "{{count}}sem",
-      "year": "{{count}}a"
-    }
+    "or": "o"
   },
   "validation": {
-    "title": "Error de validación",
     "required": "Este campo es obligatorio",
     "email": "Introduce una dirección de correo válida",
     "minLength": "Debe tener al menos {{min}} caracteres",
@@ -47,7 +29,6 @@
   "errors": {
     "fallback": "Algo ha ido mal. Inténtalo de nuevo.",
     "unreachable": "No se ha podido contactar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
-    "correlationId": "Referencia: {{id}}",
     "byCode": {
       "VALIDATION_FAILED": "Algunos de los datos introducidos no son válidos.",
       "AUTH_001": "Inicia sesión para continuar.",
@@ -61,22 +42,6 @@
       "ROLE_002": "Ya existe un rol con ese nombre.",
       "ROLE_003": "Los roles del sistema no se pueden eliminar ni renombrar.",
       "ROLE_004": "Este rol debe conservar el acceso completo.",
-      "ORG_001": "No se ha encontrado esa organización.",
-      "ORG_002": "Esa dirección de organización ya está en uso.",
-      "ORG_003": "No eres miembro de esta organización.",
-      "ORG_004": "Tu rol en esta organización no permite eso.",
-      "ORG_005": "No se ha encontrado ese miembro.",
-      "ORG_006": "Esa persona ya es miembro de esta organización.",
-      "ORG_007": "Una organización siempre debe tener un propietario.",
-      "ORG_008": "No se ha encontrado esa invitación.",
-      "ORG_009": "Esa invitación se envió a otra cuenta.",
-      "ORG_010": "Esa persona ya ha sido invitada.",
-      "ORG_011": "Verifica primero tu dirección de correo electrónico.",
-      "ORG_012": "No se ha encontrado ese espacio de trabajo.",
-      "ORG_013": "Ya existe un espacio de trabajo con ese nombre.",
-      "ORG_014": "Esta organización ha alcanzado uno de sus límites.",
-      "ORG_015": "No se ha podido completar esa solicitud.",
-      "ORG_016": "Las organizaciones no están disponibles temporalmente. Inténtalo de nuevo.",
       "INVALID_EMAIL_OR_PASSWORD": "Correo electrónico o contraseña incorrectos.",
       "INVALID_EMAIL": "Esa dirección de correo electrónico no es válida.",
       "INVALID_PASSWORD": "Esa contraseña no es correcta.",
@@ -96,22 +61,13 @@
       "ROLE_008": "Cambia a una organización para crear un rol en ella.",
       "AUTHZ_001": "No eres miembro de esa organización.",
       "AUTHZ_002": "Hay un problema de configuración en el servidor. Inténtalo más tarde.",
-      "GRANT_001": "No se ha encontrado esa concesión de acceso.",
-      "GRANT_002": "No puedes conceder más acceso del que tienes tú.",
-      "GRANT_003": "Esa persona o equipo no forma parte de esta organización.",
-      "GRANT_004": "Elige una organización antes de gestionar las concesiones de acceso.",
-      "RATE_001": "Estás enviando solicitudes demasiado rápido. Espera un momento y vuelve a intentarlo.",
-      "PROFILE_001": "No hemos encontrado tu perfil.",
-      "PROFILE_002": "La contraseña actual no es correcta.",
-      "PROFILE_003": "No hemos encontrado esa sesión.",
-      "PROFILE_004": "Ese tipo de archivo no sirve como foto de perfil.",
-      "PROFILE_005": "Esa imagen es demasiado grande. Elige una de menos de 2 MB.",
+      "RATE_001": "Ha sido mucho en poco tiempo. Espera un minuto y vuelve a intentarlo.",
+      "PROFILE_001": "No se ha encontrado tu perfil.",
+      "PROFILE_002": "Esa no es tu contraseña.",
+      "PROFILE_003": "No se ha encontrado esa sesión.",
       "PROFILE_006": "Esa nueva contraseña no es lo bastante segura.",
       "PROFILE_007": "No puedes cerrar la sesión del dispositivo que estás usando ahora.",
-      "PROFILE_008": "No hemos podido contactar con el servicio de cuentas. Inténtalo de nuevo.",
-      "PROFILE_CLIENT_010": "Ese tipo de archivo no se puede usar como foto de perfil.",
-      "PROFILE_CLIENT_011": "Esa imagen es demasiado grande. Elige una de menos de 2 MB.",
-      "OAUTH_CONSENT_NO_REDIRECT": "El servidor no ha indicado a dónde continuar.",
+      "PROFILE_008": "El servicio de cuentas no ha respondido. Inténtalo de nuevo.",
       "AUTH_CLIENT_004": "Esta cuenta tiene activada la verificación en dos pasos. Inicia sesión desde la página de acceso con tu aplicación de autenticación.",
       "INVALID_CODE": "Ese código no es correcto. Revisa tu aplicación de autenticación e inténtalo de nuevo.",
       "INVALID_BACKUP_CODE": "Ese código de respaldo no es correcto o ya se ha usado.",
@@ -122,7 +78,28 @@
       "TOTP_NOT_ENABLED": "Esta cuenta no tiene configurada la verificación en dos pasos.",
       "USER_005": "Solo un superadministrador puede cambiar la cuenta de otro superadministrador.",
       "ROLE_009": "Solo un superadministrador puede cambiar el rol de superadministrador.",
-      "BLANK_NAME": "Introduce un nombre."
+      "BLANK_NAME": "Introduce un nombre.",
+      "LOCK_001": "Las reglas están bloqueadas. Pide permiso a un guardián antes de cambiarlas.",
+      "LOCK_002": "Eso ya no está en tu lista.",
+      "LOCK_003": "Eso ya está en tu lista.",
+      "LOCK_004": "Tu lista está llena. Quita algo primero.",
+      "LOCK_005": "Bloquea algo y espera a que un guardián acepte antes de entregar las llaves.",
+      "GUARDIAN_001": "Ese guardián ya no está aquí.",
+      "GUARDIAN_002": "No puedes tener más guardianes.",
+      "GUARDIAN_003": "Este enlace ya se ha usado. Pide uno nuevo.",
+      "GUARDIAN_004": "Este enlace ha caducado. Pide uno nuevo.",
+      "GUARDIAN_005": "Este es tu propio candado. Nadie puede ser su propio guardián.",
+      "GUARDIAN_006": "Este navegador ya no abre esta página. Pide un enlace nuevo.",
+      "REQUEST_001": "Esa petición ya no está aquí.",
+      "REQUEST_002": "Ya tienes una petición esperando respuesta.",
+      "REQUEST_003": "Esta petición ya no espera respuesta.",
+      "REQUEST_004": "Ese no es el PIN.",
+      "REQUEST_005": "Ahora mismo no hay ningún PIN para esta petición. Pide uno nuevo a un guardián.",
+      "REQUEST_006": "De momento, esto solo se abre con un PIN.",
+      "REQUEST_007": "Se lo acabas de recordar. Dales unos minutos.",
+      "REQUEST_008": "Tus guardianes aún no tienen las llaves, así que no hay nada bloqueado.",
+      "REQUEST_009": "Algo de lo que pides ya no está en tu lista.",
+      "DEVICE_001": "Ese dispositivo ya no está en tu lista."
     }
   },
   "auth": {
@@ -133,44 +110,37 @@
     "firstName": "Nombre",
     "lastName": "Apellido",
     "login": {
-      "title": "Bienvenido de nuevo",
-      "description": "Inicia sesión para seguir donde lo dejó tu equipo.",
+      "title": "Hola de nuevo",
+      "description": "Tus apps siguen donde las dejaste: fuera de tu alcance.",
       "submit": "Iniciar sesión",
       "submitting": "Iniciando sesión...",
       "forgotPassword": "¿Olvidaste tu contraseña?",
-      "noAccount": "¿No tienes una cuenta?",
-      "signUp": "Regístrate",
-      "invalidCredentials": "Correo electrónico o contraseña inválidos",
-      "failedTitle": "Error al iniciar sesión",
-      "failedMessage": "No se pudo iniciar sesión.",
+      "noAccount": "¿Es tu primera vez?",
+      "signUp": "Crea una cuenta",
       "continueWith": "Continuar con {{provider}}",
       "socialFailed": "No se pudo iniciar el acceso social. Inténtalo de nuevo o inicia sesión con tu correo y contraseña."
     },
     "register": {
-      "title": "Crea una cuenta",
-      "description": "Configura tu cuenta para empezar a trabajar con tu equipo.",
+      "title": "Conoce a Dopaminita",
+      "description": "Crea una cuenta, elige las apps que quieres cerrar y da las llaves a tus amigos.",
       "passwordPlaceholder": "Crea una contraseña",
       "submit": "Crear cuenta",
       "submitting": "Creando cuenta...",
       "hasAccount": "¿Ya tienes una cuenta?",
       "signIn": "Iniciar sesión",
       "failed": "Error en el registro",
-      "successTitle": "Cuenta creada",
-      "successMessage": "Ya puedes iniciar sesión.",
       "passwordLabel": "Crear contraseña"
     },
     "forgotPassword": {
       "title": "Olvidé mi contraseña",
-      "description": "Introduce tu correo y te enviaremos un enlace para restablecerla",
+      "description": "Introduce tu correo y te enviaré un enlace",
       "submit": "Enviar enlace",
       "submitting": "Enviando...",
       "successTitle": "Revisa tu correo",
-      "successMessage": "Si existe una cuenta con ese correo, recibirás un enlace para restablecer tu contraseña en breve.",
       "backToSignIn": "Volver a iniciar sesión",
       "error": "Algo salió mal",
-      "legal": "Solo los miembros de este espacio de trabajo pueden restablecer una contraseña.",
       "notReceived": "¿No te ha llegado? Revisa tu carpeta de spam o <retry>prueba con otro correo</retry>.",
-      "sentMessage": "Hemos enviado un enlace para restablecer tu contraseña a <address>{{email}}</address>. Caduca en 30 minutos."
+      "sentMessage": "Si <address>{{email}}</address> tiene una cuenta, le llegará un enlace. Funciona una sola vez, durante la próxima hora."
     },
     "resetPassword": {
       "title": "Restablecer contraseña",
@@ -184,42 +154,17 @@
       "requestNewLink": "Solicitar un nuevo enlace",
       "successTitle": "Contraseña actualizada",
       "successMessage": "Ya puedes iniciar sesión.",
-      "failedTitle": "Error al restablecer",
       "error": "No se pudo restablecer la contraseña",
       "confirmPassword": "Confirmar contraseña",
       "confirmPasswordPlaceholder": "Repite la contraseña",
-      "continue": "Ir al espacio de trabajo",
-      "legal": "Solo los miembros de este espacio de trabajo pueden restablecer una contraseña."
+      "continue": "Ir a iniciar sesión"
     },
+    "linkGone": "Ese enlace ya no funciona, y no te hace falta. Inicia sesión como siempre.",
     "session": {
       "errorTitle": "Problema de conexión",
-      "errorMessage": "No pudimos restaurar tu sesión. Comprueba tu conexión e inténtalo de nuevo.",
+      "errorMessage": "No se ha podido abrir tu sesión. Comprueba tu conexión e inténtalo de nuevo.",
       "retry": "Reintentar",
       "retrying": "Reintentando..."
-    },
-    "acceptInvitation": {
-      "acceptExisting": "Unirme al espacio de trabajo",
-      "createPassword": "Crear contraseña",
-      "createPasswordPlaceholder": "Elige una contraseña",
-      "description": "Termina de configurar tu cuenta para empezar a trabajar con tu equipo.",
-      "eyebrow": "Te han invitado",
-      "fullName": "Nombre completo",
-      "fullNamePlaceholder": "Tu nombre completo",
-      "invalidLink": "Este enlace de invitación está incompleto. Pide al propietario que envíe una nueva invitación.",
-      "invitedYou": "{{inviter}} te ha invitado",
-      "joining": "Uniéndome…",
-      "joiningAs": "Te unes como {{role}}",
-      "submit": "Crear cuenta y unirme",
-      "title": "Únete al espacio de trabajo"
-    },
-    "art": {
-      "body": "Invita a tu equipo, decide quién puede hacer qué y mantén el trabajo en marcha desde un único lugar.",
-      "features": {
-        "team": "Roles y permisos que encajan con cómo trabajáis",
-        "workspaces": "Crea un espacio de trabajo e invita a tu equipo",
-        "security": "Sesiones, claves de API e inicio de sesión bajo tu control"
-      },
-      "headline": "Todo lo que tu equipo necesita, en un solo espacio de trabajo."
     },
     "firstNamePlaceholder": "Tu nombre",
     "hidePassword": "Ocultar contraseña",
@@ -227,11 +172,12 @@
     "oauth": {
       "accountNotLinked": "Esa dirección ya tiene una cuenta con contraseña. Inicia sesión con tu contraseña; cuando la dirección esté verificada, este botón también funcionará.",
       "failed": "Ese acceso no se completó. Inténtalo de nuevo o usa tu correo y contraseña.",
-      "noAccount": "Todavía no hay ninguna cuenta con ese acceso. Crea una abajo: los botones de proveedor lo hacen en un solo paso."
+      "noAccount": "Todavía no hay ninguna cuenta con ese acceso. Crea una aquí abajo."
     },
     "passwordRules": {
       "case": "Mayúsculas y minúsculas",
       "length": "Al menos 8 caracteres",
+      "needs": "Tu contraseña necesita al menos 8 caracteres.",
       "match": "Las dos contraseñas coinciden",
       "number": "Al menos un número"
     },
@@ -246,185 +192,68 @@
       "verifying": "Verificando...",
       "useBackupCode": "Usar un código de respaldo",
       "useApp": "Usar tu aplicación de autenticación",
-      "back": "Volver",
-      "invalidCode": "Ese código no es correcto."
+      "back": "Volver"
     }
-  },
-  "dashboard": {
-    "title": "Panel",
-    "welcome": "Bienvenido de nuevo, {{name}}.",
-    "gettingStarted": "Primeros pasos",
-    "gettingStartedDescription": "Este es un panel de ejemplo. Conecta tus datos y personalízalo.",
-    "accountStatus": "Tu rol es <role>{{role}}</role> y tu cuenta está <status>{{status}}</status>.",
-    "active": "activa",
-    "inactive": "inactiva"
-  },
-  "home": {
-    "greeting": "Hola de nuevo, {{name}}",
-    "greetingFallback": "Hola de nuevo",
-    "subtitle": "Esto es lo que está pasando con tu cuenta.",
-    "overview": "Resumen",
-    "totalUsers": "Usuarios totales",
-    "activeSessions": "Sesiones activas",
-    "apiCalls": "Llamadas a la API",
-    "uptime": "Tiempo activo",
-    "account": "Cuenta",
-    "accountDescription": "Tu perfil y estado actual.",
-    "email": "Correo electrónico",
-    "role": "Rol",
-    "status": "Estado",
-    "active": "Activa",
-    "inactive": "Inactiva",
-    "memberSince": "Miembro desde",
-    "admin": "Administrador",
-    "accountUnavailable": "No pudimos cargar tu cuenta. Comprueba tu conexión e inténtalo de nuevo.",
-    "retry": "Reintentar",
-    "retrying": "Reintentando...",
-    "signOut": "Cerrar sesión",
-    "signingOut": "Cerrando sesión..."
   },
   "nav": {
-    "menu": "Menú",
-    "dashboard": "Panel",
-    "logOut": "Cerrar sesión",
-    "commandEmpty": "Sin resultados.",
-    "commandPlaceholder": "Busca páginas y acciones…",
-    "goTo": "Ir a",
-    "primaryNavigation": "Navegación principal",
-    "profile": "Perfil",
-    "search": "Buscar",
-    "settings": "Ajustes",
-    "team": "Equipo",
-    "users": "Usuarios",
-    "roles": "Roles",
-    "toggleSidebar": "Mostrar u ocultar el menú",
-    "viewProfile": "Ver perfil"
-  },
-  "control": {
-    "accessDeniedTitle": "Se necesita acceso al panel de control",
-    "accessDeniedDescription": "Este espacio está reservado a los administradores de la plataforma.",
-    "auth": {
-      "headline": "Gestiona tu producto desde un panel de control seguro.",
-      "body": "Accede con una cuenta administradora de la plataforma para gestionar todas tus aplicaciones.",
-      "noAccount": "Esta identidad no tiene una cuenta del panel de control. Pide a un administrador de la plataforma que la cree.",
-      "features": {
-        "users": "Crea y gestiona cuentas de usuario",
-        "roles": "Define roles de aplicación reutilizables",
-        "security": "Cierra sesiones y bloquea el acceso al instante"
-      }
-    },
-    "roles": {
-      "title": "Roles y permisos",
-      "description": "Define reglas de acceso reutilizables para las aplicaciones de consumo.",
-      "permissionCount_one": "{{count}} permiso",
-      "permissionCount_other": "{{count}} permisos"
-    },
-    "users": {
-      "title": "Usuarios",
-      "description": "Gestiona cuentas, roles de aplicación y acceso activo.",
-      "search": "Buscar usuarios…",
-      "add": "Añadir usuario",
-      "empty": "Todavía no hay usuarios",
-      "noMatches": "Ningún usuario coincide con la búsqueda",
-      "noRoles": "Sin roles",
-      "superAdmin": "Superadministrador",
-      "consumer": "Usuario",
-      "active": "Activo",
-      "banned": "Bloqueado",
-      "columns": {
-        "name": "Usuario",
-        "email": "Correo",
-        "roles": "Roles de app",
-        "access": "Acceso de plataforma",
-        "status": "Estado",
-        "joined": "Alta"
-      },
-      "actions": {
-        "roles": "Gestionar roles de app",
-        "password": "Cambiar contraseña",
-        "sessions": "Cerrar sesiones",
-        "ban": "Bloquear usuario",
-        "unban": "Desbloquear usuario",
-        "delete": "Eliminar usuario"
-      },
-      "create": {
-        "title": "Añadir usuario",
-        "description": "Crea una cuenta de consumo. Después podrás asignarle roles de aplicación.",
-        "password": "Contraseña temporal (opcional)",
-        "submit": "Crear usuario"
-      },
-      "roles": {
-        "title": "Roles de aplicación",
-        "description": "Elige los roles que {{name}} usa en las aplicaciones de consumo.",
-        "noDescription": "Sin descripción"
-      },
-      "password": {
-        "title": "Establecer una contraseña",
-        "description": "Sustituye la contraseña de acceso de {{name}}.",
-        "label": "Nueva contraseña",
-        "submit": "Cambiar contraseña"
-      },
-      "confirm": {
-        "ban": {
-          "title": "¿Bloquear este usuario?",
-          "description": "{{name}} perderá el acceso inmediatamente.",
-          "submit": "Bloquear usuario"
-        },
-        "unban": {
-          "title": "¿Desbloquear este usuario?",
-          "description": "{{name}} podrá volver a iniciar sesión.",
-          "submit": "Desbloquear usuario"
-        },
-        "sessions": {
-          "title": "¿Cerrar todas las sesiones?",
-          "description": "Se cerrará la sesión de {{name}} en todos los dispositivos.",
-          "submit": "Cerrar sesiones"
-        },
-        "delete": {
-          "title": "¿Eliminar este usuario?",
-          "description": "La cuenta de {{name}} y sus accesos se eliminarán permanentemente.",
-          "submit": "Eliminar usuario"
-        }
-      }
-    }
+    "main": "Principal"
   },
   "extension": {
     "chrome": {
       "extName": "Dopaminita",
       "extShortName": "Dopaminita",
-      "extDescription": "Tu cuenta de Dopaminita, a un clic desde cualquier pestaña."
+      "extDescription": "Duerme las webs que se comen tu día. Solo el PIN de un amigo las despierta.",
+      "saidYes": "$1 ha dicho que sí",
+      "saidYesBody": "Pídele el PIN a $1 y escríbelo.",
+      "saidNo": "$1 ha dicho que no"
     },
     "signIn": {
       "title": "Inicia sesión en Dopaminita",
-      "description": "Usa tu cuenta de Dopaminita para llegar a tu espacio de trabajo desde cualquier pestaña.",
-      "noAccount": "¿Eres nuevo en Dopaminita?",
-      "createAccount": "Crea una cuenta"
+      "description": "Con la cuenta que cuidan tus guardianes."
     },
-    "account": {
-      "title": "Tu cuenta",
-      "connectedTo": "Conectado a {{host}}",
-      "loadError": "Dopaminita no ha podido cargar tu cuenta.",
-      "retry": "Volver a intentarlo"
+    "asleep": {
+      "title": "{{site}} duerme",
+      "body": "Tus guardianes tienen la llave. Con un PIN de cualquiera de ellos se despierta un rato.",
+      "signedOut": "Tus guardianes tienen la llave. Inicia sesión para pedirles un PIN.",
+      "awakeTitle": "{{site}} se ha despertado",
+      "awakeUntil": "Hasta las {{time}}. Luego vuelve a dormir.",
+      "awakeBody": "Ahora mismo nada hace que duerma.",
+      "goIn": "Ir a {{site}}",
+      "unknownTitle": "Aquí no duerme nadie",
+      "unknownBody": "Esta no es una de las webs que quieres lejos.",
+      "failed": "Dopaminita no ha podido cargar tu candado."
+    },
+    "another": {
+      "title": "Este Chrome tiene otros guardianes",
+      "body": "Lo cerró otra cuenta, y una segunda no lo abre. Inicia sesión con la primera para pedir un PIN."
+    },
+    "popup": {
+      "setup": "Todavía no duerme nada. Elige qué quieres lejos y quién tiene la llave.",
+      "setupButton": "Terminar de prepararlo"
+    },
+    "doorways": {
+      "noAccess": "En {{sites}} ves un error en vez de verme a mí.",
+      "allow": "Déjame entrar",
+      "incognito": "El modo incógnito no está vigilado. Activa «Permitir en modo Incógnito» en la página que se abre.",
+      "guard": "Vigilarlo"
     },
     "nav": {
       "account": "Cuenta",
-      "openSidePanel": "Abrir el panel lateral",
-      "openWorkspace": "Abrir Dopaminita",
+      "openApp": "Abrir Dopaminita",
       "settings": "Ajustes",
       "signOut": "Cerrar sesión"
     },
     "options": {
-      "title": "Ajustes",
-      "description": "Cómo se comporta Dopaminita en este navegador.",
       "accountTitle": "Cuenta",
-      "appearanceTitle": "Apariencia",
+      "stays": "Tus webs siguen durmiendo aunque cierres sesión.",
+      "appearanceTitle": "Aspecto",
       "theme": "Tema",
       "language": "Idioma",
       "shortcutsTitle": "Atajo de teclado",
       "shortcutsDescription": "Abre Dopaminita desde cualquier pestaña con <kbd>{{open}}</kbd>.",
       "manageShortcuts": "Cambiar el atajo",
       "privacyTitle": "Privacidad",
-      "privacyDescription": "Dopaminita solo se comunica con tu servidor de Dopaminita, para iniciar tu sesión y cargar tu cuenta. No pide a Chrome acceso a ningún sitio web ni lee las páginas que visitas.",
+      "privacyDescription": "Dopaminita le da a Chrome la lista de webs que quieres lejos, y es Chrome quien las duerme. No lee las páginas que visitas y no le cuenta a nadie cuáles has intentado abrir. Solo habla con tu servidor de Dopaminita.",
       "version": "Versión {{version}}"
     }
   },
@@ -433,249 +262,186 @@
     "en": "English",
     "es": "Español"
   },
-  "consent": {
-    "title": "{{client}} quiere acceder a tu cuenta",
-    "description": "Has iniciado sesión como {{email}}. Al aprobar podrá actuar en tu nombre con los permisos siguientes.",
-    "noPermissions": "Esta aplicación no ha pedido ningún permiso.",
-    "unknownScopes": "También ha pedido permisos que este despliegue no reconoce: {{scopes}}",
-    "effectiveNote": "Nunca podrá hacer más de lo que permiten tus roles, y puedes desconectarla cuando quieras.",
-    "narrowerAlternative": "¿Necesitas conceder algo más limitado?",
-    "apiTokensLink": "Crea un token de API",
-    "approve": "Aprobar",
-    "deny": "Denegar",
-    "invalidTitle": "Este enlace ha caducado",
-    "invalidDescription": "Vuelve a iniciar la conexión desde la aplicación que te ha traído aquí.",
-    "backToDashboard": "Volver al panel",
-    "unknownClient": "Una aplicación"
-  },
-  "onboarding": {
-    "description": "Tu cuenta está lista. Crea un espacio de trabajo para tu equipo o únete a uno al que te hayan invitado.",
-    "eyebrow": "Casi listo",
-    "invitation": {
-      "join": "Entrar",
-      "joining": "Entrando…",
-      "loadFailed": "No se han podido cargar tus invitaciones.",
-      "role": "Entrarás como {{role}}",
-      "title": "Te han invitado a un espacio de trabajo"
+  "public": {
+    "footer": {
+      "contact": "¿Dudas? Escribe a {{email}}"
     },
-    "signOut": "Cerrar sesión",
-    "title": "Crea tu espacio de trabajo",
-    "create": {
-      "name": "Nombre del espacio de trabajo",
-      "namePlaceholder": "Acme S.L.",
-      "hint": "Podrás cambiarle el nombre más adelante desde Ajustes.",
-      "submit": "Crear espacio de trabajo",
-      "submitting": "Creando…"
-    }
-  },
-  "pages": {
-    "profile": {
-      "description": "Gestiona tu cuenta personal en este espacio de trabajo.",
-      "title": "Mi perfil"
+    "navigation": {
+      "privacy": "Privacidad",
+      "terms": "Condiciones"
     },
-    "team": {
-      "common": {
-        "cancel": "Cancelar",
-        "error": "Algo ha fallado. Inténtalo de nuevo.",
-        "loading": "Cargando…"
-      },
-      "confirm": {
-        "cancelDescription": "El enlace de invitación dejará de funcionar.",
-        "cancelTitle": "¿Cancelar esta invitación?",
-        "deleteRoleDescription": "Los miembros asignados perderán los permisos que concede.",
-        "deleteRoleTitle": "¿Eliminar este rol?",
-        "removeDescription": "Perderá el acceso a este espacio. Su cuenta no se eliminará.",
-        "removeTitle": "¿Eliminar este miembro?"
-      },
-      "description": "Gestiona quién puede acceder al espacio de trabajo {{workspace}} y qué le permite hacer su rol.",
-      "invite": {
-        "description": "Añade compañeros por correo. Su rol puede ajustarse después de que se unan.",
-        "emails": "Direcciones de email",
-        "emailsHint": "Separa varias direcciones con comas o saltos de línea.",
-        "emailsPlaceholder": "nombre@empresa.com, otra@empresa.com",
-        "role": "Acceso a la organización",
-        "roles": {
-          "admin": "Administrador",
-          "member": "Miembro",
-          "owner": "Propietario"
+    "notFound": {
+      "title": "Detrás de esta puerta no hay nada",
+      "body": "He mirado dos veces.",
+      "home": "Volver al principio"
+    },
+    "notLoaded": {
+      "title": "No he podido abrir esta página",
+      "body": "Puede que no tengas internet, o que algo se haya roto por mi parte."
+    },
+    "late": "Estoy tardando demasiado. Mira si tienes internet y vuelve a abrir esta página. Si sigo sin venir, prueba con un móvil más nuevo o con un ordenador.",
+    "updated": "Último cambio: 2 de enero de 2027",
+    "privacy": {
+      "title": "Privacidad",
+      "summary": "Dopaminita guarda lo mínimo: qué bloqueas, quién tiene tus llaves y qué les has pedido. No enseña anuncios, no sigue a nadie y no vende nada.",
+      "sections": {
+        "who": {
+          "title": "Quién responde de tus datos",
+          "body": "Quien lleve la copia de Dopaminita en la que te registraste. Decide dónde se aloja y contesta a tus preguntas."
         },
-        "send": "Enviar invitación",
-        "sendMany": "Enviar {{count}} invitaciones",
-        "sending": "Enviando…",
-        "title": "Invitar miembros"
-      },
-      "memberRole": {
-        "description": "Elige el rol de aplicación de {{name}}.",
-        "noRole": "Sin rol personalizado",
-        "role": "Rol",
-        "save": "Guardar rol",
-        "title": "Editar rol del miembro"
-      },
-      "members": {
-        "cancelInvite": "Cancelar invitación",
-        "columns": {
-          "email": "Email",
-          "joined": "Alta",
-          "name": "Nombre",
-          "organizationRole": "Rol en la organización",
-          "role": "Rol",
-          "status": "Estado"
+        "you": {
+          "title": "Qué guarda sobre ti",
+          "body": "Tu nombre, tu correo y tu contraseña, convertida en un código del que no se puede sacar. De cada sitio desde el que entras, el tipo de navegador o de teléfono, su dirección de internet y cuándo se usó por última vez. Si entras con otro servicio, ese servicio da tu nombre, tu correo y tu foto, y nada más.\n\nSobre tu candado: las apps y webs que bloqueas, los nombres y peluches de tus guardianes, cada vez que has pedido algo con el motivo que diste y lo que contestaron, y el nombre de cada dispositivo que bloquea con la última vez que se supo de él."
         },
-        "editRole": "Editar rol",
-        "export": "Exportar CSV",
-        "invite": "Invitar",
-        "remove": "Eliminar miembro",
-        "search": "Buscar miembros",
-        "status": {
-          "active": "Activo",
-          "inactive": "Inactivo",
-          "invited": "Invitado"
+        "iphone": {
+          "title": "Qué se queda en tu iPhone",
+          "body": "Las apps que eliges allí. Apple le da a Dopaminita unos códigos que solo ese teléfono entiende. El servidor solo sabe que has elegido alguna."
         },
-        "empty": "No se han encontrado miembros.",
-        "noMatches": "Ningún miembro coincide con los filtros."
-      },
-      "roleForm": {
-        "create": "Crear rol",
-        "description": "Ponle nombre al rol y elige qué puede hacer.",
-        "details": "Descripción",
-        "detailsPlaceholder": "¿Qué puede hacer este rol?",
-        "edit": "Editar",
-        "editTitle": "Editar rol",
-        "name": "Nombre del rol",
-        "namePlaceholder": "p. ej. Editor de contenido",
-        "newTitle": "Nuevo rol personalizado",
-        "noPermissionResults": "Ningún permiso coincide con la búsqueda.",
-        "none": "Ninguno",
-        "permissions": "Permisos",
-        "save": "Guardar cambios",
-        "saving": "Guardando…",
-        "searchPermissions": "Buscar permisos",
-        "view": "Ver"
-      },
-      "roles": {
-        "columns": {
-          "description": "Descripción",
-          "role": "Rol",
-          "type": "Tipo"
+        "chrome": {
+          "title": "Qué ve la extensión de Chrome",
+          "body": "Le da a Chrome la lista de webs que bloqueas, y es Chrome quien las bloquea. No lee las páginas que visitas ni tu historial, y no le cuenta a nadie cuáles has intentado abrir."
         },
-        "custom": "Personalizado",
-        "delete": "Eliminar",
-        "duplicate": "Duplicar",
-        "edit": "Editar",
-        "empty": "No se han encontrado roles.",
-        "export": "Exportar CSV",
-        "new": "Nuevo rol",
-        "search": "Buscar roles",
-        "system": "Sistema"
-      },
-      "stats": {
-        "active": "Cuentas activas",
-        "members": "Miembros",
-        "pending": "Invitaciones pendientes"
-      },
-      "tabs": {
-        "members": "Miembros",
-        "roles": "Roles"
-      },
-      "title": "Equipo",
-      "permissionAreas": {
-        "team": {
-          "name": "Equipo",
-          "hint": "Miembros, invitaciones y roles"
+        "guardians": {
+          "title": "Si eres guardián",
+          "body": "Guarda el nombre que te pusieron, tu idioma, tus respuestas y el tipo de navegador desde el que contestas, con la última vez que abrió tu página. Si activas las notificaciones, guarda la dirección que da tu navegador para enviarlas. Si dejas tu correo, solo lo ve Dopaminita: ni la persona a la que ayudas ni los demás guardianes.\n\nSi devuelves la llave, todo eso se borra, menos tu nombre en el historial de lo que pasó."
         },
-        "organization": {
-          "name": "Organización",
-          "hint": "Nombre, logotipo y espacios de trabajo"
+        "seen": {
+          "title": "Qué ven tus guardianes de ti",
+          "body": "Tu nombre, qué bloqueas, qué pides y por qué, dónde está instalada Dopaminita y si funciona, y qué ha pasado últimamente. Si la apagas o la quitas, se les avisa."
         },
-        "users": {
-          "name": "Usuarios",
-          "hint": "El directorio de usuarios"
+        "helpers": {
+          "title": "Quién más interviene",
+          "body": "La empresa que aloja el servidor, la que envía los correos y los servicios de notificaciones de Apple, Google, Mozilla o Microsoft, que llevan mensajes que no pueden leer. Alguno puede estar fuera de la Unión Europea, con las garantías que pide su ley."
         },
-        "api": {
-          "name": "Claves de API",
-          "hint": "Tokens de API personales"
+        "cookies": {
+          "title": "Cookies",
+          "body": "Una que mantiene tu sesión abierta y otra por cada llave que tengas. Tu navegador también recuerda el tema, el idioma y lo último que viste, para que la página se abra rápido. Nada de eso te sigue a otros sitios."
         },
-        "billing": {
-          "name": "Facturación",
-          "hint": "Suscripción y facturas"
+        "why": {
+          "title": "Por qué puede guardarlo",
+          "body": "Porque sin ello no puede hacer lo que le has pedido, y porque has dicho que sí a lo que depende de ti, como las notificaciones y los correos. Puedes retirar ese sí cuando quieras."
         },
-        "audit": {
-          "name": "Registro de auditoría",
-          "hint": "Quién hizo qué, y cuándo"
+        "time": {
+          "title": "Cuánto tiempo",
+          "body": "Mientras tengas cuenta. Si la borras en Ajustes, tu candado, tus guardianes y todo lo que pasó se borran con ella, al momento. Queda el número al azar que tenía tu cuenta y el día en que se fue, para que tu móvil y tu navegador sepan que pueden abrirlo todo. Una copia de seguridad, si la hay, pierde lo demás cuando la sustituye otra más nueva."
+        },
+        "rights": {
+          "title": "Tus derechos",
+          "body": "Puedes ver, corregir, llevarte o borrar lo que guarda sobre ti, y oponerte a cómo se usa. Escribe a quien la lleve, que tiene que contestarte. Si no lo hace, reclama ante tu autoridad de protección de datos; en España es la AEPD."
+        },
+        "changes": {
+          "title": "Si esto cambia",
+          "body": "El texto nuevo estará en esta página con su fecha. Si cambia algo que te importe, se te avisará antes."
+        }
+      }
+    },
+    "terms": {
+      "title": "Condiciones",
+      "summary": "Lo que aceptas al usar Dopaminita, dicho claro.",
+      "sections": {
+        "what": {
+          "title": "Qué hace",
+          "body": "Mantiene cerradas las apps y webs que eliges. Para abrir una durante un rato, o para aflojar las reglas, necesitas un PIN de alguien que has escogido tú. Si nadie contesta en 24 horas, puedes abrirla tú."
+        },
+        "choice": {
+          "title": "Te quedas fuera a propósito",
+          "body": "De eso se trata, así que piensa qué pones. No bloquees nada que puedas necesitar en una emergencia, para tu salud o para tu trabajo."
+        },
+        "own": {
+          "title": "Solo en lo tuyo",
+          "body": "Instálala en tu teléfono y en tu navegador. No está hecha para controlar a otra persona, y usarla para eso no está permitido."
+        },
+        "account": {
+          "title": "Tu cuenta",
+          "body": "Da un correo de verdad, no le digas a nadie tu contraseña y no compartas la cuenta. Tienes que tener al menos 14 años."
+        },
+        "guardians": {
+          "title": "Ser guardián",
+          "body": "Es un favor, no una obligación. Puedes contestar o no, decir que no sin dar motivos y devolver la llave cuando quieras. No respondes de lo que haga la persona a la que ayudas."
+        },
+        "manners": {
+          "title": "Qué no se puede hacer",
+          "body": "Molestar a guardianes que no quieren que les pidan nada, intentar entrar en cuentas que no son tuyas o saturar el servicio."
+        },
+        "promises": {
+          "title": "Qué no puede prometer",
+          "body": "Ayuda con una costumbre. No es un tratamiento, y no puede bloquearlo todo: tu teléfono y tu navegador siempre te dejan apagarla en sus ajustes. Puede fallar, cambiar o dejar de existir."
+        },
+        "liability": {
+          "title": "Si algo sale mal",
+          "body": "Quien la lleve responde de lo que diga la ley, y no de pérdidas que nadie podía esperar. Nada de esto te quita los derechos que tienes como consumidor."
+        },
+        "end": {
+          "title": "Marcharse",
+          "body": "Borra tu cuenta cuando quieras. Quien la lleve puede cerrar una cuenta que incumpla estas condiciones, y te avisará antes si puede."
+        },
+        "law": {
+          "title": "Qué ley se aplica",
+          "body": "La española, y los tribunales que te correspondan como consumidor."
+        },
+        "changes": {
+          "title": "Si esto cambia",
+          "body": "El texto nuevo estará en esta página con su fecha. Si cambia algo que te importe, se te avisará antes."
         }
       }
     }
   },
-  "profile": {
-    "changePhoto": "Cambiar foto",
-    "details": {
-      "cancel": "Cancelar",
-      "description": "Tu información personal. Así te ven tus compañeros en todo el espacio de trabajo.",
-      "email": "Correo electrónico",
-      "emailDescription": "Se usa para iniciar sesión y recibir avisos",
-      "emailHint": "Lo gestiona tu espacio de trabajo: escribe a un administrador para cambiarlo.",
-      "firstName": "Nombre",
-      "jobTitle": "Puesto",
-      "jobTitleDescription": "Aparece en tu ficha de perfil",
-      "lastName": "Apellidos",
-      "phone": "Teléfono",
-      "save": "Guardar cambios",
-      "title": "Perfil"
+  "settings": {
+    "title": "Ajustes",
+    "signOut": "Cerrar sesión",
+    "sections": {
+      "lock": "El candado",
+      "profile": "Tú",
+      "password": "Contraseña",
+      "sessions": "Sesiones",
+      "preferences": "Aspecto e idioma"
     },
-    "joined": "Se unió en {{date}}",
+    "profile": {
+      "description": "Tus guardianes ven tu nombre cuando les pides algo.",
+      "firstName": "Nombre",
+      "lastName": "Apellidos",
+      "email": "Correo electrónico",
+      "emailHint": "Es con el que inicias sesión, y aún no se puede cambiar.",
+      "save": "Guardar",
+      "cancel": "Deshacer"
+    },
     "password": {
-      "confirm": "Confirmar contraseña",
-      "confirmPlaceholder": "Repite la nueva contraseña",
+      "description": "Usa una contraseña que no uses en ningún otro sitio.",
       "current": "Contraseña actual",
-      "description": "Protege tu cuenta con una contraseña sólida y verificación en dos pasos.",
-      "mismatch": "Las dos contraseñas deben coincidir.",
       "new": "Nueva contraseña",
       "newDescription": "Al menos 8 caracteres",
       "newPlaceholder": "Nueva contraseña",
-      "submit": "Actualizar contraseña",
-      "title": "Contraseña",
-      "twoFactor": "Verificación en dos pasos",
-      "twoFactorDescription": "Pedir un código de tu aplicación de autenticación al iniciar sesión.",
-      "twoFactorOn": "Activada"
-    },
-    "sections": {
-      "details": "Perfil",
-      "password": "Contraseña",
-      "sessions": "Sesiones",
-      "preferences": "Preferencias"
+      "confirm": "Otra vez",
+      "confirmPlaceholder": "Repite la nueva contraseña",
+      "mismatch": "Las dos contraseñas deben coincidir.",
+      "submit": "Cambiar contraseña",
+      "changed": "Contraseña cambiada. Se ha cerrado la sesión en tus otros dispositivos.",
+      "none": "Entras con Google, así que aquí no hay contraseña que cambiar."
     },
     "sessions": {
+      "title": "Dónde has iniciado sesión",
+      "description": "Cierra la sesión en lo que no reconozcas.",
+      "note": "Cerrar la sesión de un móvil o un navegador no abre lo que bloquea: mantiene sus reglas hasta que tus guardianes digan otra cosa.",
       "activeNow": "Activa ahora",
-      "credentialsNote": "Aquí solo aparecen dispositivos. Las claves de API y las apps conectadas se revocan en API y webhooks: cerrar la sesión de un dispositivo no las desactiva.",
-      "description": "Dispositivos con la sesión iniciada en tu cuenta. Cierra cualquiera que no reconozcas.",
-      "empty": "No hay ningún dispositivo con la sesión iniciada.",
-      "revokeDescription": "Ese dispositivo tendrá que volver a iniciar sesión para acceder a tu cuenta.",
-      "revokeOthersDescription": "Todos los dispositivos salvo este tendrán que volver a iniciar sesión. Las claves de API y las apps conectadas siguen funcionando.",
-      "revokeOthersTitle": "¿Cerrar la sesión en el resto de dispositivos?",
-      "revokeTitle": "¿Cerrar la sesión de {{device}}?",
+      "thisDevice": "Este",
       "signOut": "Cerrar sesión",
-      "signOutAll": "Cerrar el resto de sesiones",
-      "thisDevice": "Este dispositivo",
-      "title": "Sesiones",
-      "unknownDevice": "Dispositivo no reconocido",
+      "signOutAll": "Cerrar sesión en los demás",
+      "revokeTitle": "¿Cerrar la sesión en {{device}}?",
+      "revokeDescription": "Tendrá que volver a iniciar sesión.",
+      "revokeOthersTitle": "¿Cerrar la sesión en los demás?",
+      "revokeOthersDescription": "Todo menos este navegador tendrá que volver a iniciar sesión.",
+      "unknownDevice": "Dispositivo desconocido",
       "unknownLocation": "Dirección desconocida"
     },
     "preferences": {
-      "title": "Preferencias",
-      "description": "Cómo se ve el espacio de trabajo y qué llega a tu bandeja.",
-      "darkTheme": "Tema oscuro",
-      "darkThemeDescription": "Cambia todo el espacio de trabajo a una paleta oscura.",
-      "language": "Idioma",
-      "density": "Densidad de las tablas",
-      "densityDescription": "Altura de fila en las tablas del espacio de trabajo",
-      "densities": {
-        "comfortable": "Cómoda",
-        "compact": "Compacta"
+      "description": "Se guarda para todos tus dispositivos. El que haya elegido por su cuenta conserva lo suyo.",
+      "theme": "Tema",
+      "themes": {
+        "system": "Automático",
+        "light": "Claro",
+        "dark": "Oscuro"
       },
-      "weeklyDigest": "Resumen semanal",
-      "weeklyDigestDescription": "Resumen de los lunes con lo ocurrido en tu espacio de trabajo.",
-      "productUpdates": "Novedades del producto",
-      "productUpdatesDescription": "Correos ocasionales sobre nuevas funciones."
+      "language": "Idioma"
     },
     "twoFactor": {
       "enableTitle": "Configurar la verificación en dos pasos",
@@ -697,266 +463,687 @@
       "regenerateTitle": "Nuevos códigos de respaldo",
       "regenerateDescription": "Tus códigos de respaldo actuales dejarán de funcionar. Introduce tu contraseña para obtener otros nuevos.",
       "regenerate": "Nuevos códigos de respaldo",
-      "needsPassword": "Requiere inicio de sesión con contraseña"
+      "title": "Verificación en dos pasos",
+      "description": "Pide también un código de tu móvil.",
+      "on": "Activado",
+      "needsPassword": "Para quien entra con contraseña",
+      "turnedOn": "La verificación en dos pasos está activada.",
+      "turnedOff": "La verificación en dos pasos está desactivada."
+    },
+    "account": {
+      "title": "Tu cuenta",
+      "delete": "Eliminar tu cuenta",
+      "deleteDescription": "Con ella se van tu candado, tus guardianes y todo lo que ha pasado.",
+      "deleteTitle": "¿Eliminar tu cuenta?",
+      "deleteBody": "Se abre todo en todos los dispositivos, y no se puede deshacer. Se lo diré a tus guardianes.",
+      "deletePassword": "Tu contraseña",
+      "deleteTyped": "Escribe {{word}} para confirmar",
+      "deleteWord": "ELIMINAR",
+      "deleteConfirm": "Eliminarla"
     }
-  },
-  "public": {
-    "footer": {
-      "legalNavigation": "Información legal",
-      "operator": "Operado por el propietario del espacio de trabajo."
-    },
-    "home": {
-      "cta": "Entrar al espacio de trabajo",
-      "description": "Invita a compañeros, define roles y permisos y conecta las herramientas que usáis, todo desde un espacio de trabajo seguro.",
-      "eyebrow": "Espacio de trabajo para equipos",
-      "featuresTitle": "Lo que el espacio de trabajo aporta a tu equipo",
-      "socialSignIn": {
-        "body": "Cuando inicias sesión con la cuenta de otro servicio, usamos tu información básica de perfil para autenticarte y crear o vincular tu cuenta.",
-        "eyebrow": "Uso claro de los datos de acceso",
-        "scope": "El inicio de sesión social solo solicita tu nombre, dirección de correo y foto de perfil. No lee tu correo, tus archivos ni ningún otro dato de ese servicio. Las integraciones opcionales requieren una autorización separada y explícita.",
-        "title": "El inicio de sesión social solo sirve para tu cuenta."
-      },
-      "privacyCta": "Cómo protegemos los datos",
-      "title": "Un espacio de trabajo para tu equipo, con el acceso adecuado para cada persona.",
-      "features": {
-        "team": {
-          "title": "Gestión del equipo",
-          "body": "Invita a miembros, ve quién está activo y mantén la plantilla en un solo sitio."
-        },
-        "access": {
-          "title": "Roles y permisos",
-          "body": "Da a cada rol exactamente lo que necesita y cámbialo sin desplegar nada."
-        },
-        "api": {
-          "title": "Acceso por API",
-          "body": "Crea claves de API con permisos acotados para que tus herramientas y automatizaciones trabajen junto al equipo."
-        }
-      }
-    },
-    "navigation": {
-      "home": "Inicio",
-      "privacy": "Política de privacidad",
-      "signIn": "Iniciar sesión",
-      "terms": "Términos del servicio"
-    },
-    "privacy": {
-      "changes": {
-        "body": "Podemos actualizar esta política cuando cambie el servicio o la normativa. Publicaremos aquí la versión vigente y daremos un aviso adicional cuando un cambio afecte de forma relevante a tus derechos.",
-        "title": "Cambios en esta política"
-      },
-      "children": {
-        "body": "El servicio es una herramienta empresarial y no está dirigido a menores de 16 años.",
-        "title": "Menores"
-      },
-      "contactLabel": "Contacta con el operador del espacio de trabajo para solicitudes de privacidad.",
-      "controller": {
-        "body": "El operador del espacio de trabajo es responsable de los datos personales descritos en esta política. El servicio es un espacio de trabajo empresarial usado por equipos autorizados.",
-        "title": "Quién es responsable de tus datos"
-      },
-      "cookies": {
-        "body": "El servicio usa cookies esenciales y almacenamiento del navegador para mantener tu sesión iniciada, proteger el servicio, recordar tus preferencias de idioma y tema y guardar en caché datos de la aplicación para un rendimiento fiable. Estas tecnologías son necesarias para ofrecer el espacio de trabajo. Si se introduce analítica opcional, daremos cualquier aviso u opción que exija la ley antes de usarla.",
-        "title": "Cookies y almacenamiento local"
-      },
-      "data": {
-        "account": "Datos de cuenta e identidad, como nombre, correo de trabajo, foto de perfil, proveedor de autenticación y pertenencia a organizaciones.",
-        "content": "Contenido introducido o subido por tu organización, incluidos notas, mensajes y archivos adjuntos cuando se usan esas funciones.",
-        "integrations": "Datos de conexión y tokens de servicios de terceros que un usuario autorizado decida conectar.",
-        "intro": "Los datos que tratamos dependen de cómo tú y tu organización utilicéis el servicio. Pueden incluir:",
-        "socialSignIn": "Los datos de perfil de un servicio con el que eliges iniciar sesión: tu nombre, dirección de correo, foto de perfil e identificadores del proveedor. Los usamos solo para autenticarte, proteger el acceso y crear o vincular tu perfil, y no los vendemos ni los usamos para publicidad.",
-        "socialSignInConsent": "Iniciar sesión con otro servicio no da acceso a tu correo, tus archivos ni a ningún otro servicio de ese proveedor. Si tu organización activa más adelante una integración compatible con él, pedimos los permisos correspondientes mediante una pantalla de consentimiento separada y usamos esos datos solo para ofrecer la integración que elegiste.",
-        "technical": "Datos técnicos y de seguridad, incluidos dirección IP, información del navegador, marcas de tiempo, sesiones, registros de errores y eventos de seguridad.",
-        "title": "Datos que tratamos",
-        "workspace": "Datos del espacio de trabajo, incluidos roles, permisos, ajustes, eventos de auditoría y actividad necesaria para prestar el servicio."
-      },
-      "eyebrow": "Legal",
-      "lastUpdated": "Última actualización: 27 de agosto de 2026.",
-      "purposes": {
-        "body": "Tratamos datos para prestar y administrar el servicio, autenticar usuarios, facilitar la colaboración, mantener la seguridad, responder solicitudes y cumplir la ley. Según el contexto, la base jurídica es la ejecución de un contrato, nuestro interés legítimo en operar y proteger el servicio, el consentimiento cuando sea necesario o el cumplimiento de una obligación legal.",
-        "title": "Finalidades y bases jurídicas"
-      },
-      "retention": {
-        "body": "Conservamos los datos de cuenta y del espacio mientras la cuenta u organización correspondiente siga activa y durante el periodo limitado necesario para seguridad, recuperación, resolución de disputas y obligaciones legales. Los datos eliminados pueden permanecer en copias cifradas hasta que expiren en su ciclo normal. Las credenciales de integraciones se eliminan al borrar la conexión, sin perjuicio de copias operativas de corta duración.",
-        "title": "Durante cuánto tiempo conservamos los datos"
-      },
-      "rights": {
-        "authority": "También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD) o tu autoridad de control local.",
-        "body": "Cuando corresponda, puedes solicitar acceso, rectificación, supresión, limitación o portabilidad de tus datos personales, oponerte a determinados tratamientos o retirar tu consentimiento sin afectar al tratamiento lícito anterior. Escríbenos desde el correo asociado a tu cuenta para que podamos verificar y responder a tu solicitud.",
-        "title": "Tus derechos de privacidad"
-      },
-      "security": {
-        "body": "Aplicamos medidas técnicas y organizativas diseñadas para proteger los datos, como conexiones cifradas, controles de acceso, infraestructura aislada, gestión de secretos, registros de seguridad y acceso administrativo restringido. Ningún sistema garantiza una seguridad absoluta, pero revisamos y mejoramos estas medidas conforme evoluciona el servicio.",
-        "title": "Seguridad"
-      },
-      "sharing": {
-        "body": "Compartimos datos solo cuando es necesario para operar el servicio, cumplir la ley o seguir las instrucciones de tu organización. Los proveedores pueden incluir los de alojamiento, almacenamiento, autenticación, correo e integraciones que tu organización active. Algunos proveedores pueden tratar datos fuera del Espacio Económico Europeo con las garantías aplicables, como decisiones de adecuación o cláusulas contractuales tipo. No vendemos datos personales.",
-        "title": "Proveedores y transferencias internacionales"
-      },
-      "summary": "Esta política explica qué datos personales trata el servicio, por qué los usamos y las opciones y derechos que tienes.",
-      "title": "Política de privacidad"
-    },
-    "terms": {
-      "acceptableUse": {
-        "body": "No puedes usar el servicio de forma ilegal; infringir derechos de terceros; enviar spam o contenido dañino; introducir malware; eludir controles de acceso; interrumpir el servicio; extraer datos de forma abusiva; ni intentar acceder sin autorización a datos, cuentas o infraestructura.",
-        "title": "3. Uso aceptable"
-      },
-      "accounts": {
-        "body": "Debes facilitar información exacta, proteger tus credenciales y usar únicamente cuentas y espacios a los que estés autorizado. Eres responsable de la actividad realizada desde tu cuenta y debes avisarnos si sospechas un acceso no autorizado. Los administradores de la organización controlan los miembros, roles y contenido del espacio.",
-        "title": "2. Cuentas y acceso"
-      },
-      "availability": {
-        "body": "Trabajamos para mantener el servicio seguro y disponible, pero el mantenimiento, los fallos y los eventos fuera de nuestro control razonable pueden interrumpir el acceso. Podemos cambiar o retirar funciones e intentaremos avisar con antelación razonable cuando un cambio importante afecte negativamente a clientes activos.",
-        "title": "6. Disponibilidad y cambios"
-      },
-      "changes": {
-        "body": "Podemos actualizar estos términos para reflejar cambios del servicio, negocio o normativa. La versión vigente se publicará aquí. Avisaremos con antelación razonable antes de aplicar cambios sustancialmente perjudiciales a clientes activos.",
-        "title": "11. Cambios en estos términos"
-      },
-      "contact": {
-        "body": "Las preguntas sobre estos términos pueden enviarse al operador del espacio de trabajo.",
-        "title": "12. Contacto"
-      },
-      "content": {
-        "body": "Tú y tu organización conserváis la propiedad del contenido enviado al servicio. Nos concedéis el permiso limitado necesario para alojar, tratar, transmitir y respaldar ese contenido únicamente para prestar, proteger y dar soporte al servicio. Sois responsables de disponer de los derechos y la base jurídica necesarios para aportar y usar ese contenido.",
-        "title": "4. Tu contenido"
-      },
-      "eyebrow": "Legal",
-      "intellectualProperty": {
-        "body": "El servicio, su software, diseño, marca y documentación pertenecen al operador del espacio de trabajo o a sus licenciantes. Estos términos te otorgan un derecho limitado, no exclusivo e intransferible a usar el servicio durante tu acceso autorizado; no transfieren la propiedad.",
-        "title": "7. Nuestra propiedad intelectual"
-      },
-      "lastUpdated": "Última actualización: 27 de agosto de 2026.",
-      "law": {
-        "body": "Estos términos se rigen por la ley española. Los conflictos se someterán a los tribunales competentes de España, sin afectar a los derechos o fueros imperativos disponibles para consumidores conforme a la ley aplicable.",
-        "title": "10. Ley aplicable"
-      },
-      "liability": {
-        "body": "Prestamos el servicio con diligencia y competencia razonables. En la medida máxima permitida por la ley, no respondemos de pérdidas indirectas o imprevisibles, lucro cesante ni fallos causados por terceros o hechos fuera de nuestro control razonable. Nada en estos términos excluye responsabilidades que legalmente no puedan excluirse ni limita derechos obligatorios de consumidores.",
-        "title": "9. Garantías y responsabilidad"
-      },
-      "service": {
-        "body": "El servicio ofrece herramientas de colaboración en equipo, gestión de accesos e integraciones compatibles. Las funciones pueden cambiar a medida que mejoramos el servicio. También se aplica el acuerdo comercial independiente de tu organización, si existe; en caso de conflicto con estos términos públicos, prevalece el acuerdo firmado.",
-        "title": "1. El servicio"
-      },
-      "summary": "Estos términos regulan el acceso autorizado y el uso del servicio, un espacio de trabajo empresarial operado por su propietario.",
-      "termination": {
-        "body": "Puedes dejar de usar el servicio en cualquier momento. Podemos restringir o suspender el acceso cuando sea razonablemente necesario ante un riesgo de seguridad, actividad ilegal, incumplimiento grave o impago conforme a un acuerdo aplicable. Usaremos medidas proporcionales y avisaremos cuando las circunstancias lo permitan.",
-        "title": "8. Suspensión y terminación"
-      },
-      "thirdParties": {
-        "body": "El servicio puede conectarse a productos de terceros si lo solicitas. Se aplican sus propios términos y políticas de privacidad, y su disponibilidad o actuación queda fuera de nuestro control. Puedes desconectar las integraciones opcionales desde el espacio cuando esté disponible.",
-        "title": "5. Servicios de terceros"
-      },
-      "title": "Términos del servicio"
-    }
-  },
-  "settings": {
-    "general": {
-      "description": "Cómo se llama tu espacio de trabajo y cómo lo ve todo el equipo.",
-      "logo": "Logotipo",
-      "logoHint": "PNG o SVG cuadrado, de al menos 128×128",
-      "logoUrl": "URL del logotipo",
-      "name": "Nombre de la organización",
-      "nameHint": "Se muestra en la barra lateral y a todos los miembros del espacio de trabajo",
-      "remove": "Quitar",
-      "save": "Guardar cambios",
-      "saveSuccess": "Configuración de la organización guardada",
-      "title": "General"
-    },
-    "nav": {
-      "general": "General",
-      "integrations": "Integraciones",
-      "label": "Secciones de configuración",
-      "notifications": "Notificaciones",
-      "security": "Seguridad"
-    },
-    "security": {
-      "description": "Todos los dispositivos con sesión iniciada en tu cuenta, y una forma de cerrar cualquiera de ellas.",
-      "sessions": "Sesiones activas",
-      "title": "Seguridad"
-    },
-    "subtitle": "Tu cuenta y su seguridad.",
-    "title": "Configuración"
-  },
-  "table": {
-    "clearFilter": "Quitar el filtro",
-    "clearSelection": "Quitar la selección",
-    "nextPage": "Página siguiente",
-    "page": "Página {{page}} de {{totalPages}}",
-    "previousPage": "Página anterior",
-    "range": "{{first}}–{{last}} de {{total}}",
-    "rowActions": "Acciones de la fila",
-    "selectPage": "Seleccionar todas las filas de esta página",
-    "selectRow": "Seleccionar fila",
-    "selected_one": "{{count}} seleccionado",
-    "selected_other": "{{count}} seleccionados"
   },
   "theme": {
     "toggle": "Cambiar tema"
   },
   "toasts": {
-    "copied": "Copiado al portapapeles.",
-    "memberRemoved": "Miembro eliminado.",
-    "membersInvited": "Invitaciones enviadas.",
-    "passwordChanged": "Contraseña actualizada. Se ha cerrado la sesión en tus otros dispositivos.",
-    "twoFactorEnabled": "La verificación en dos pasos está activada.",
-    "twoFactorDisabled": "La verificación en dos pasos está desactivada."
+    "copied": "Copiado al portapapeles."
   },
   "emails": {
     "common": {
       "brandName": "Dopaminita",
-      "footer": "Recibes este correo porque tienes una cuenta en Dopaminita.",
-      "pasteLink": "O pega este enlace en tu navegador:"
+      "footer": "Recibes esto porque tienes una cuenta en Dopaminita.",
+      "pasteLink": "Si el botón no hace nada, abre esta dirección:"
     },
     "passwordReset": {
-      "subject": "Restablece tu contraseña",
-      "preview": "Restablece tu contraseña de Dopaminita; el enlace funciona una vez y caduca pronto.",
-      "heading": "Restablece tu contraseña",
-      "body": "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta. Elige una nueva y podrás volver a tu espacio de trabajo.",
-      "action": "Restablecer contraseña",
-      "helper": "Este enlace solo puede usarse una vez y caduca pronto. Si ya ha caducado, solicita otro desde la pantalla de inicio de sesión.",
-      "closing": "¿No lo has solicitado? Ignora este correo; tu contraseña seguirá siendo la misma.",
-      "footerNote": "Este es un correo de seguridad, por eso siempre lo recibirás."
+      "subject": "Elige una contraseña nueva",
+      "preview": "El enlace funciona una sola vez, durante la próxima hora.",
+      "heading": "Elige una contraseña nueva",
+      "body": "Me has pedido una contraseña nueva. Cuando la elijas, habrá que volver a entrar en cada navegador y en cada móvil.",
+      "action": "Elegir una contraseña nueva",
+      "helper": "El enlace funciona una sola vez, durante la próxima hora. Después, pide otro donde inicias sesión.",
+      "closing": "Si no has sido tú, no hagas nada. Tu contraseña sigue siendo la misma."
     },
     "emailVerification": {
-      "subject": "Verifica tu correo",
-      "preview": "Verifica tu dirección de correo de Dopaminita para terminar de configurar tu cuenta.",
-      "heading": "Verifica tu correo",
-      "body": "Confirma esta dirección para terminar de configurar tu cuenta y mantenerla segura.",
-      "action": "Verificar correo",
-      "helper": "Este enlace de verificación caduca pronto y solo sirve para esta cuenta.",
-      "closing": "¿No has creado una cuenta? Puedes ignorar este correo.",
-      "footerNote": "Este es un correo de seguridad, por eso siempre lo recibirás."
+      "subject": "Confirma tu correo",
+      "preview": "Con él podrás volver a entrar si olvidas tu contraseña.",
+      "heading": "¡Hola, {{name}}! ¿Es este tu correo?",
+      "body": "Soy Dopaminita. Guardo lejos de ti las apps que se comen tu día, y tus amigos tienen la llave. Dime que esta dirección es tuya: con ella podrás volver a entrar si olvidas tu contraseña.",
+      "action": "Sí, es el mío",
+      "helper": "El enlace funciona durante un día.",
+      "closing": "Si no has creado una cuenta, no hagas nada."
     },
-    "welcome": {
-      "subject": "Te damos la bienvenida a Dopaminita",
-      "preview": "Tu cuenta de Dopaminita está lista.",
-      "eyebrow": "Cuenta lista",
-      "heading": "Te damos la bienvenida a Dopaminita",
-      "greeting": "Hola, {{name}}:",
-      "body": "Tu cuenta se ha creado correctamente. Nos alegra tenerte a bordo.",
-      "support": "Si tienes alguna pregunta, responde a este correo y nuestro equipo te ayudará.",
-      "signoff": "— El equipo de Dopaminita"
+    "guardianNote": {
+      "footer": "Recibes esto porque guardas una llave en Dopaminita.",
+      "lastFooter": "Recibes esto porque guardabas una llave en Dopaminita. Es el último.",
+      "closing": "Puedes devolver la llave cuando quieras, en los ajustes de esa página."
+    }
+  },
+  "guardian": {
+    "app": {
+      "name": "La llave de {{owner}}",
+      "shortName": "{{owner}}"
     },
-    "invitation": {
-      "subject": "Te han invitado a {{organizationName}}",
-      "preview": "{{inviterName}} te ha invitado al espacio {{organizationName}}; configura tu cuenta.",
-      "hero": "Te han invitado",
-      "heading": "Únete al espacio {{organizationName}}",
-      "body": "Acepta la invitación para empezar a trabajar con tu equipo.",
-      "inviterLine": "{{inviterName}} te ha invitado",
-      "roleLine": "Te unirás como {{role}}",
-      "roles": {
-        "owner": "Propietario",
-        "admin": "Administrador",
-        "member": "Miembro"
+    "notes": {
+      "action": "Abrir mi página",
+      "helper": "Ábrelo donde aceptaste la llave.",
+      "asked": {
+        "title": "{{owner}} quiere abrir {{things}}",
+        "body": "Durante {{time}}: «{{reason}}»"
       },
-      "benefitsTitle": "Qué tendrás:",
-      "benefitWorkspace": "Todo lo que tu equipo ha guardado en este espacio, en un solo lugar",
-      "benefitCollaboration": "Un lugar donde trabajar con las personas que te han invitado",
-      "benefitAccount": "Una sola cuenta para todos los espacios a los que pertenezcas",
-      "action": "Aceptar invitación",
-      "helper": "Esta invitación caduca en 2 días.",
-      "ignore": "¿No esperabas esta invitación? Puedes ignorar este correo."
+      "askedBare": {
+        "title": "{{owner}} quiere abrir {{things}}",
+        "body": "Durante {{time}}. ¿Le das un PIN?"
+      },
+      "askedChange": {
+        "title": "{{owner}} quiere cambiar las reglas",
+        "body": "«{{reason}}»"
+      },
+      "askedChangeBare": {
+        "title": "{{owner}} quiere cambiar las reglas",
+        "body": "¿Le das un PIN?"
+      },
+      "nudged": {
+        "title": "{{owner}} sigue esperándote",
+        "body": "Para abrir {{things}} durante {{time}}."
+      },
+      "nudgedChange": {
+        "title": "{{owner}} sigue esperándote",
+        "body": "Para cambiar las reglas."
+      },
+      "opened": {
+        "title": "{{owner}} ha abierto {{things}}",
+        "body": "{{guardian}} le ha dado el PIN. Se vuelve a bloquear en {{time}}."
+      },
+      "openedChange": {
+        "title": "{{owner}} puede cambiar las reglas",
+        "body": "{{guardian}} le ha dado el PIN. Se vuelven a bloquear en {{time}}."
+      },
+      "openedAlone": {
+        "title": "{{owner}} ha abierto {{things}} sin PIN",
+        "body": "Nadie ha contestado en un día. Se vuelve a bloquear en {{time}}."
+      },
+      "openedAloneChange": {
+        "title": "{{owner}} puede cambiar las reglas",
+        "body": "Nadie ha contestado en un día, así que no ha hecho falta un PIN."
+      },
+      "lockOn": {
+        "title": "Ya tienes la llave de {{owner}}",
+        "body": "Cuando {{owner}} quiera abrir algo, te avisaré aquí."
+      },
+      "lockOff": {
+        "title": "{{owner}} ha quitado el candado",
+        "body": "Ya no hay nada bloqueado."
+      },
+      "blockRemoved": {
+        "title": "{{owner}} ya no bloquea {{things}}",
+        "body": "A partir de ahora se abre sin PIN."
+      },
+      "guardianJoined": {
+        "title": "{{guardian}} también tiene una llave",
+        "body": "Cualquiera de vosotros puede darle un PIN a {{owner}}."
+      },
+      "guardianLeft": {
+        "title": "{{guardian}} ha devuelto la llave",
+        "body": "Los demás aún podéis darle un PIN a {{owner}}."
+      },
+      "guardianRemoved": {
+        "title": "{{guardian}} ya no tiene una llave",
+        "body": "{{owner}} se la ha retirado."
+      },
+      "deviceOn": {
+        "title": "{{device}} vuelve a bloquear",
+        "body": "Todo lo que {{owner}} bloqueó vuelve a estar bloqueado ahí."
+      },
+      "deviceOff": {
+        "title": "{{owner}} ha desactivado el bloqueo",
+        "body": "No hay nada bloqueado en {{device}}."
+      },
+      "deviceQuiet": {
+        "title": "Sin noticias de {{device}}",
+        "body": "Lleva dos días sin decir nada. Puede que {{owner}} haya borrado la app."
+      },
+      "deviceGone": {
+        "title": "{{owner}} ha quitado Dopaminita",
+        "body": "Ya no hay nada bloqueado en {{device}}."
+      },
+      "link": {
+        "title": "Tu enlace a la llave de {{owner}}",
+        "body": "Ábrelo donde quieras contestar a {{owner}}. Funciona una sola vez, durante los próximos 7 días.",
+        "action": "Abrir mi página"
+      },
+      "farewell": {
+        "title": "{{owner}} ha eliminado su cuenta",
+        "body": "Ya no hay nada bloqueado, y tu llave se ha ido con ella. Gracias por guardarla."
+      }
+    }
+  },
+  "lock": {
+    "nav": {
+      "chat": "Chat",
+      "apps": "Apps",
+      "guardians": "Guardianes",
+      "devices": "Dispositivos",
+      "settings": "Ajustes"
+    },
+    "status": {
+      "setup": "se está preparando",
+      "guard": "está de guardia",
+      "waiting": "espera una respuesta",
+      "pin": "espera el PIN",
+      "open": "ha dejado abierto {{things}}",
+      "change": "te deja cambiar las reglas",
+      "offline": "no llega al servidor"
+    },
+    "time": {
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minutos",
+      "hours_one": "{{count}} hora",
+      "hours_other": "{{count}} horas"
+    },
+    "chat": {
+      "title": "Chat con Dopaminita",
+      "loadEarlier": "Ver lo anterior",
+      "failed": "Dopaminita no ha podido cargar tu chat."
+    },
+    "story": {
+      "request": {
+        "created": "¿Puedo abrir {{things}} {{time}}?",
+        "createdChange": "¿Puedo cambiar las reglas?",
+        "nudged": "¿Hay alguien?",
+        "approved": "Vale. Tengo un PIN para ti: pídemelo.",
+        "declined": "Ahora no.",
+        "opened": "El PIN de {{guardian}} es correcto. {{things}} queda abierto {{time}} y luego lo cierro.",
+        "openedMany": "El PIN de {{guardian}} es correcto. {{things}} quedan abiertos {{time}} y luego los cierro.",
+        "openedChange": "El PIN de {{guardian}} es correcto. Tienes {{time}} para cambiar las reglas.",
+        "openedAlone": "Ha pasado un día y nadie ha contestado, así que he abierto {{things}} {{time}}.",
+        "openedAloneChange": "Ha pasado un día y nadie ha contestado, así que tienes {{time}} para cambiar las reglas.",
+        "closed": "Listo. Ya puedes cerrar {{things}}.",
+        "closedReply": "¡Antes de tiempo! Así se hace.",
+        "cancelled": "Déjalo."
+      },
+      "lock": {
+        "on": "Tus guardianes ya tienen las llaves. A partir de ahora solo su PIN abre algo.",
+        "off": "El candado está quitado. No estoy bloqueando nada."
+      },
+      "block": {
+        "added": "Ahora te mantengo lejos de {{things}}.",
+        "changed": "He actualizado lo que es {{things}}.",
+        "removed": "Ya no bloqueo {{things}}."
+      },
+      "guardian": {
+        "invited": "{{guardian}} tiene una invitación. Tendrá una llave en cuanto la acepte.",
+        "joined": "Me apunto. Ya tengo una de tus llaves.",
+        "left": "{{guardian}} ha devuelto la llave.",
+        "removed": "{{guardian}} ya no tiene llave."
+      },
+      "device": {
+        "added": "Ya estoy en {{device}}.",
+        "on": "Vuelvo a bloquear en {{device}}.",
+        "off": "El bloqueo está apagado en {{device}}. Se lo he dicho a tus guardianes.",
+        "quiet": "Llevo dos días sin noticias de {{device}}. Se lo he dicho a tus guardianes.",
+        "gone": "Ya no estoy en {{device}}. Se lo he dicho a tus guardianes."
+      },
+      "someone": "Tu guardián"
+    },
+    "replies": {
+      "later": "Ahora no. Pídemelo más tarde.",
+      "breathe": "Respira primero. No lo necesitas.",
+      "walk": "Sal a dar una vuelta y me cuentas.",
+      "call": "Mejor llámame."
+    },
+    "setup": {
+      "hello": "¡Hola, {{name}}! Soy Dopaminita. Guardo lejos de ti las apps que se comen tu día, y tus amigos tienen la llave.",
+      "helloBare": "¡Hola! Soy Dopaminita. Guardo lejos de ti las apps que se comen tu día, y tus amigos tienen la llave.",
+      "apps": "Primero: ¿qué tengo que mantener lejos de ti?",
+      "guardians": "Ahora, ¿quién guarda la llave? Elige a alguien que te quiera lo bastante como para decirte que no.",
+      "devices": "Ponme donde haces scroll: en tu iPhone y en Chrome.",
+      "handOver": "¿Todo listo? Cuando entregues las llaves, solo el PIN de un guardián abrirá tus apps, y cambiar estas reglas también necesitará un PIN.",
+      "missingBlocks": "Primero elige algo que bloquear.",
+      "missingHolder": "Primero alguien tiene que aceptar tu invitación.",
+      "handOverButton": "Entregar las llaves",
+      "handOverTitle": "¿Entregar las llaves?",
+      "handOverBody_one": "{{names}} tendrá la llave. Para abrir una app, o cambiar las reglas, necesitarás un PIN suyo.",
+      "handOverBody_other": "{{names}} tendrán las llaves. Para abrir una app, o cambiar las reglas, necesitarás el PIN de alguno.",
+      "handOverAlone": "Si nadie contesta en un día, puedes abrirlo tú. Nunca te quedas fuera para siempre.",
+      "handOverConfirm": "Entregarlas"
+    },
+    "ask": {
+      "button": "Pedir abrir algo",
+      "what": "¿Qué quieres abrir?",
+      "rules": "Cambiar las reglas",
+      "minutes": "¿Cuánto rato?",
+      "minutesShort": "{{count}} min",
+      "why": "¿Para qué lo quieres?",
+      "whyPlaceholder": "Cuéntales por qué",
+      "send": "Pedírselo a mis guardianes",
+      "nothingLocked": "Ahora mismo está todo abierto.",
+      "rulesNote": "Tendrás {{time}} para cambiarlas."
+    },
+    "request": {
+      "waitingTitle": "Esperando a {{names}}",
+      "asked": "Avisado",
+      "saidYes": "Tiene un PIN para ti",
+      "unreachable": "No recibe notificaciones",
+      "pinTitle": "Pídele el PIN a {{names}}",
+      "pinHint": "Cuatro números. Valen hasta las {{time}}.",
+      "pinLabel": "PIN",
+      "pinWrong_one": "No es ese. Te queda {{count}} intento.",
+      "pinWrong_other": "No es ese. Te quedan {{count}} intentos.",
+      "pinBurned": "Demasiados intentos. Pide un PIN nuevo.",
+      "whatsapp": "Enviar por WhatsApp",
+      "whatsappText": "Quiero abrir {{things}} {{time}}. ¿Me das un PIN? {{url}}",
+      "whatsappTextChange": "Quiero cambiar las reglas de mi candado. ¿Me das un PIN? {{url}}",
+      "nudge": "Recordárselo",
+      "nudgeWait": "Recordárselo en {{time}}",
+      "cancel": "Déjalo",
+      "alone": "Si nadie contesta, podrás abrirlo tú en {{time}}.",
+      "aloneReady": "Ha pasado un día y nadie ha contestado. Puedes abrirlo tú.",
+      "aloneButton": "Abrirlo sin PIN",
+      "waitingAny_one": "Puede abrirlo con un PIN.",
+      "waitingAny_other": "Cualquiera puede abrirlo con un PIN.",
+      "refused_one": "{{names}} ha dicho que no. Los demás aún pueden decir que sí.",
+      "refused_other": "{{names}} han dicho que no. Los demás aún pueden decir que sí."
+    },
+    "open": {
+      "title": "{{things}} está abierto",
+      "titleMany": "{{things}} están abiertos",
+      "left": "Lo cierro en",
+      "closeNow": "Cerrarlo ya",
+      "rulesTitle": "Puedes cambiar las reglas",
+      "rulesLeft": "Se cierran en",
+      "rulesDone": "He terminado, ciérralas"
+    },
+    "apps": {
+      "title": "Apps bloqueadas",
+      "description": "Fuera de tu alcance en el iPhone y en Chrome. El PIN de un guardián abre una durante un rato.",
+      "descriptionSetup": "Nada se bloquea hasta que entregues las llaves. Cambia esta lista cuanto quieras hasta entonces.",
+      "empty": "Aún no hay nada. ¿Qué se come tu día?",
+      "locked": "Bloqueada",
+      "ready": "Lista para bloquear",
+      "open": "Abierta, quedan {{time}}",
+      "onPhone": "En tu iPhone",
+      "notOnPhone": "Elige su app en tu iPhone",
+      "add": "Añadir",
+      "addTitle": "Añade algo que bloquear",
+      "custom": "Otra cosa",
+      "customTitle": "Bloquear otra cosa",
+      "editTitle": "Cambiar {{name}}",
+      "name": "Nombre",
+      "namePlaceholder": "Noticias de fútbol",
+      "sites": "Webs",
+      "sitesPlaceholder": "marca.com",
+      "sitesHint": "Una por línea. Cada una incluye sus subdominios.",
+      "sitesInvalid": "{{site}} no es una web.",
+      "save": "Bloquear",
+      "saveChanges": "Guardar",
+      "edit": "Cambiar las webs",
+      "remove": "Dejar de bloquear",
+      "removeTitle": "¿Dejar de bloquear {{name}}?",
+      "removeBody": "A partir de ahora se abrirá sin PIN. Se lo diré a tus guardianes.",
+      "removeBodySetup": "Puedes volver a añadirla cuando quieras.",
+      "lockedNote": "Añadir es libre. Para quitar algo hace falta el PIN de un guardián.",
+      "askRules": "Pedir cambiar las reglas",
+      "addDescription": "Toca lo que quieras tener lejos.",
+      "editDescription": "Su nombre y las webs que abarca."
+    },
+    "guardians": {
+      "title": "Guardianes",
+      "description": "Las personas que tienen tus llaves. Cualquiera puede darte un PIN.",
+      "empty": "Nadie tiene tus llaves todavía.",
+      "emptyBody": "Un amigo, tu pareja, tu madre. No instalan nada: reciben un enlace.",
+      "invite": "Invitar a un guardián",
+      "holds": "Tiene una llave desde el {{date}}",
+      "invited": "Aún no ha aceptado",
+      "inviteExpired": "La invitación ha caducado",
+      "reachPush": "Recibe notificaciones",
+      "reachEmail": "Recibe un correo",
+      "reachNone": "No recibe notificaciones: dile que las active",
+      "browsers": "Contesta desde {{browsers}}",
+      "newLink": "Crear un enlace nuevo",
+      "sendAgain": "Enviar la invitación otra vez",
+      "edit": "Cambiar nombre o peluche",
+      "remove": "Quitarle la llave",
+      "removeTitle": "¿Quitarle la llave a {{name}}?",
+      "removeBody": "{{name}} ya no podrá darte un PIN. Se lo diré a los demás.",
+      "removeInvited": "El enlace que enviaste dejará de funcionar.",
+      "lockedNote": "Mientras tus guardianes tienen las llaves, invitar a alguien, crear un enlace nuevo o quitar una llave necesita un PIN: el siguiente guardián podrías ser tú.",
+      "form": {
+        "title": "Invitar a un guardián",
+        "editTitle": "Cambiar a {{name}}",
+        "name": "¿Cómo le llamas?",
+        "namePlaceholder": "Mamá",
+        "character": "Elige su peluche",
+        "language": "Su idioma",
+        "submit": "Crear el enlace",
+        "save": "Guardar",
+        "editDescription": "Tus otros guardianes también ven este nombre y este peluche."
+      },
+      "link": {
+        "title": "Envíale esto a {{name}}",
+        "body": "Quien lo abra primero será tu guardián. Sirve una vez, hasta el {{date}}.",
+        "newTitle": "Un enlace nuevo para {{name}}",
+        "newBody": "Abre su página en otro móvil u ordenador. Sirve una vez, hasta el {{date}}.",
+        "copy": "Copiar el enlace",
+        "copied": "Copiado",
+        "share": "Compartir",
+        "whatsapp": "Enviar por WhatsApp",
+        "message": "Te doy la llave de las apps que quiero dejar de abrir. Cuando te lo pida, tú decides: {{url}}",
+        "newMessage": "Tu enlace a mi llave: {{url}}",
+        "warning": "No lo abras tú: nadie puede ser su propio guardián.",
+        "done": "Hecho",
+        "renewBody": "Funciona una sola vez, y el enlace de antes deja de funcionar."
+      }
+    },
+    "devices": {
+      "title": "Dispositivos",
+      "description": "Dónde vigila la puerta Dopaminita.",
+      "iphone": "iPhone",
+      "chrome": "Chrome",
+      "iphoneBody": "Bloquea las propias apps. Entra allí con esta misma cuenta.",
+      "chromeBody": "Bloquea las webs. Añade la extensión y entra con esta misma cuenta.",
+      "getIphone": "Conseguir la app de iPhone",
+      "getChrome": "Añadir a Chrome",
+      "states": {
+        "on": "Bloqueando",
+        "off": "Apagado",
+        "quiet": "Dos días sin noticias",
+        "gone": "Eliminado"
+      },
+      "ready": "Listo",
+      "lastSeen": "Visto {{when}}",
+      "remove": "Olvidarlo",
+      "removeTitle": "¿Olvidar {{name}}?",
+      "removeBody": "Desaparece de esta lista. Se lo diré a tus guardianes.",
+      "none": "Aún no está",
+      "seenNow": "Visto ahora mismo"
+    },
+    "rules": {
+      "lockedBody": "Tus guardianes tienen las llaves desde el {{date}}. Para quitar algo necesitas el PIN de alguno.",
+      "turnOff": "Quitar el candado",
+      "turnOffTitle": "¿Quitar el candado?",
+      "turnOffBody": "Se abre todo, en todos los dispositivos, hasta que vuelvas a entregar las llaves. Se lo diré a tus guardianes.",
+      "waiting": "Ver tu petición",
+      "turnOffHint": "Todo se abre hasta que vuelvas a entregar las llaves.",
+      "turnOffShort": "Quitarlo",
+      "finishSetup": "Terminar de prepararlo",
+      "lockedHint": "Para quitarlo hace falta el PIN de un guardián.",
+      "offBody": "Está quitado: no hay nada bloqueado hasta que entregues las llaves."
+    },
+    "goodbye": {
+      "title": "Dopaminita ya no está en este navegador",
+      "body": "Aquí ya no se bloquea nada. Se lo he dicho a tus guardianes.",
+      "again": "¿Has cambiado de idea? Vuelve a añadirla y entra con tu cuenta.",
+      "addAgain": "Volver a añadirla",
+      "openApp": "Abrir Dopaminita",
+      "bodyBare": "Aquí ya no se bloquea nada."
+    },
+    "options": "Opciones de {{name}}"
+  },
+  "guardianship": {
+    "join": {
+      "title": "{{owner}} te confía la llave",
+      "intro": "{{owner}} quiere pasar menos tiempo en algunas apps y te ha elegido para guardarlas.",
+      "how": {
+        "ask": "Cuando {{owner}} quiera abrir una, te llega un mensaje con el motivo.",
+        "decide": "Tú dices sí o no. Si dices que sí, ves un PIN para {{owner}}.",
+        "nothing": "No instalas nada ni necesitas cuenta."
+      },
+      "youAre": "Eres «{{name}}»",
+      "insideTitle": "Ábrelo antes en tu navegador",
+      "insideBody": "Sigues dentro de otra app, y ahí no te puedo enviar notificaciones. Busca «Abrir en el navegador» en su menú, o copia el enlace y pégalo en tu navegador.",
+      "accept": "Guardaré la llave",
+      "expires": "Esta invitación sirve hasta el {{date}}.",
+      "loading": "Abriendo tu invitación",
+      "missingTitle": "Este enlace no está completo",
+      "missingBody": "Ábrelo tal como te lo han enviado, o pide uno nuevo.",
+      "goneTitle": "Este enlace ya no funciona",
+      "ownTitle": "Nadie puede ser su propio guardián",
+      "ownBody": "Envía este enlace a otra persona. En este navegador está abierta la cuenta de este candado."
+    },
+    "page": {
+      "holds": "Tienes la llave de {{owner}}",
+      "holdsSetup": "Tendrás la llave de {{owner}}",
+      "quiet": "Todo tranquilo. Cuando {{owner}} pida algo, lo verás aquí.",
+      "quietSetup": "{{owner}} aún lo está preparando. Todavía no hay nada que guardar.",
+      "blocks": "Fuera del alcance de {{owner}}",
+      "blocksSetup": "Lo que {{owner}} quiere tener lejos",
+      "blocksEmpty": "Nada todavía.",
+      "others": "Quién más tiene una llave",
+      "onlyYou": "Solo tú tienes una llave.",
+      "devices": "Dónde se bloquea",
+      "history": "Qué ha pasado",
+      "historyEmpty": "Nada todavía.",
+      "failed": "No se ha podido cargar tu página."
+    },
+    "request": {
+      "wants": "{{owner}} quiere abrir",
+      "wantsChange": "{{owner}} quiere cambiar las reglas",
+      "changeNote": "Con tu PIN, {{owner}} tendrá {{time}} para quitar apps o guardianes, o el candado entero.",
+      "noReason": "{{owner}} no ha dicho para qué.",
+      "covers": "Incluye {{sites}}",
+      "give": "Dar un PIN",
+      "decline": "Ahora no",
+      "changedMind": "¿Has cambiado de idea? Dale un PIN",
+      "youSaidNo": "Has dicho que no.",
+      "now": "Ahora mismo",
+      "otherYes_one": "{{names}} ya ha dado un PIN.",
+      "otherYes_other": "{{names}} ya han dado un PIN.",
+      "otherNo_one": "{{names}} ha dicho que no.",
+      "otherNo_other": "{{names}} han dicho que no."
+    },
+    "pin": {
+      "title": "Dale este PIN a {{owner}}",
+      "hint": "Díselo o envíaselo. Sirve una vez, hasta las {{time}}.",
+      "expired": "Este PIN ya no sirve.",
+      "again": "Crear otro",
+      "share": "Enviarlo",
+      "shareText": "Tu PIN es {{pin}}",
+      "takeBack": "Retirarlo",
+      "elsewhere": "Ya has dado un PIN. Solo se enseña una vez, donde lo diste."
+    },
+    "decline": {
+      "title": "¿Qué le quieres decir a {{owner}}?",
+      "description": "Le aparecerá en su chat.",
+      "custom": "O escribe algo",
+      "customPlaceholder": "Cenamos en diez minutos",
+      "send": "Decir que no",
+      "justNo": "Solo decir que no"
+    },
+    "replies": {
+      "later": "Pídemelo más tarde",
+      "breathe": "Respira primero",
+      "walk": "Sal a dar una vuelta",
+      "call": "Mejor llámame"
+    },
+    "alerts": {
+      "title": "Entérate cuando {{owner}} te pida algo",
+      "body": "Activa las notificaciones para que {{owner}} no tenga que perseguirte.",
+      "turnOn": "Activar las notificaciones",
+      "on": "Las notificaciones están activadas en este navegador",
+      "off": "Desactivar aquí",
+      "blocked": "Las notificaciones están bloqueadas para esta página. Permítelas en los ajustes del navegador, junto a la dirección.",
+      "blockedOnIos": "Las notificaciones están bloqueadas para esta página. Permítelas en Ajustes, en Notificaciones.",
+      "failed": "Este navegador no ha podido activar las notificaciones.",
+      "unsupported": "No puedo enviar notificaciones a este navegador.",
+      "installTitle": "Un paso más en el iPhone",
+      "installBody": "El iPhone solo permite notificaciones de las páginas que están en la pantalla de inicio.",
+      "installShare": "Toca Compartir. Si no lo ves, está en el menú junto a la dirección",
+      "installAdd": "Elige «Añadir a pantalla de inicio». Puede estar en «Ver más»",
+      "installOpen": "Ábrela desde ahí y actívalas",
+      "emailTitle": "O recibe un correo",
+      "emailInstead": "Recibe un correo en su lugar",
+      "emailBody": "Te escribo cuando {{owner}} te pida algo.",
+      "email": "Tu correo",
+      "emailPlaceholder": "tu@ejemplo.com",
+      "emailSave": "Escríbeme",
+      "emailOn": "Te escribo a {{email}}",
+      "emailRemove": "Dejar de recibirlos"
+    },
+    "settings": {
+      "title": "Tu llave",
+      "language": "Idioma",
+      "another": "Usar otro móvil u ordenador",
+      "anotherBody": "Pídele a {{owner}} un enlace nuevo, o que te llegue uno al correo.",
+      "anotherSend": "Enviarme un enlace",
+      "anotherSent": "Enviado. Ábrelo en el otro dispositivo.",
+      "resign": "Devolver la llave",
+      "resignTitle": "¿Devolver la llave?",
+      "resignBody": "Ya no podrás ayudar a {{owner}}. Se lo diré, también a los demás guardianes.",
+      "resignConfirm": "Devolverla"
+    },
+    "gone": {
+      "title": "Has devuelto la llave",
+      "body": "Gracias por guardarla. Ya puedes cerrar esta página."
+    },
+    "unknown": {
+      "title": "Este navegador aún no te conoce",
+      "body": "Tu página solo se abre donde aceptaste la llave. Si dejaste tu correo, te puede llegar un enlace nuevo.",
+      "send": "Enviarme un enlace",
+      "sent": "Si dejaste tu correo, el enlace está en camino. Sirve una vez.",
+      "ask": "Si no, pide uno nuevo a quien te dio la llave."
+    },
+    "story": {
+      "request": {
+        "created": "{{owner}} pidió abrir {{things}} {{time}}",
+        "createdChange": "{{owner}} pidió cambiar las reglas",
+        "nudged": "{{owner}} volvió a pedirlo",
+        "approved": "{{guardian}} dijo que sí",
+        "declined": "{{guardian}} dijo que no",
+        "opened": "El PIN de {{guardian}} abrió {{things}} {{time}}",
+        "openedChange": "El PIN de {{guardian}} abrió las reglas",
+        "openedAlone": "{{things}} se abrió sin PIN: nadie contestó en un día",
+        "openedAloneChange": "Las reglas se abrieron sin PIN: nadie contestó en un día",
+        "closed": "{{owner}} cerró {{things}} antes de tiempo",
+        "cancelled": "{{owner}} retiró la petición",
+        "closedChange": "{{owner}} volvió a cerrar las reglas antes de tiempo"
+      },
+      "lock": {
+        "on": "{{owner}} entregó las llaves",
+        "off": "{{owner}} quitó el candado"
+      },
+      "block": {
+        "added": "{{owner}} bloqueó {{things}}",
+        "changed": "{{owner}} cambió {{things}}",
+        "removed": "{{owner}} dejó de bloquear {{things}}"
+      },
+      "guardian": {
+        "invited": "{{owner}} invitó a {{guardian}}",
+        "joined": "{{guardian}} tiene una llave",
+        "left": "{{guardian}} devolvió la llave",
+        "removed": "{{owner}} le quitó la llave a {{guardian}}"
+      },
+      "device": {
+        "added": "{{owner}} puso Dopaminita en {{device}}",
+        "on": "{{device}} vuelve a bloquear",
+        "off": "Se apagó el bloqueo en {{device}}",
+        "quiet": "Dos días sin noticias de {{device}}",
+        "gone": "{{owner}} quitó Dopaminita de {{device}}"
+      }
+    }
+  },
+  "iphone": {
+    "welcome": {
+      "title": "Tus amigos tienen la llave",
+      "body": "Duermo las apps que se comen tu día. Solo las despierta un PIN de alguien en quien confías.",
+      "start": "Crear una cuenta",
+      "signIn": "Ya tengo cuenta",
+      "stillLocked": "Tus apps siguen dormidas aunque cierres sesión. Entra para pedir un PIN."
+    },
+    "another": {
+      "title": "Este iPhone tiene otros guardianes",
+      "body": "Lo bloqueó otra cuenta, y una segunda no lo abre. Entra con la primera para pedir un PIN."
+    },
+    "screenTime": {
+      "title": "Déjame ponerme en la puerta",
+      "body": "Para dormir una app, iOS te pide que permitas Tiempo de uso. Nunca veo lo que haces en tus apps.",
+      "allow": "Permitir Tiempo de uso",
+      "denied": "iOS no lo ha permitido. Prueba otra vez y elige Permitir.",
+      "offTitle": "No puedo bloquear este iPhone",
+      "offBody": "Tiempo de uso está desactivado para Dopaminita, así que todo se abre. Tus guardianes ya lo saben."
+    },
+    "choose": {
+      "header": "Elige {{name}}. Solo tu iPhone sabe lo que escoges.",
+      "button": "Elegir la app",
+      "change": "Cambiar la app",
+      "here": "En este iPhone",
+      "loosens": "Eso deja fuera una app bloqueada. Pide antes cambiar las reglas.",
+      "tooMany": "iOS duerme como mucho 50 apps. Elige mejor una categoría entera.",
+      "againTitle": "Enséñame tus apps",
+      "againBody": "Cuáles son es un secreto de cada iPhone, y este no lo sabe. Hasta que las elijas se abren, y tus guardianes ven este iPhone como apagado."
+    },
+    "shield": {
+      "title": "{{name}} está durmiendo",
+      "titleBare": "Esta app está durmiendo",
+      "body": "{{names}} puede despertarla con un PIN.",
+      "bodyBare": "Tus guardianes tienen la llave.",
+      "ask": "Pedir un PIN",
+      "leave": "Dejarla dormir",
+      "tapped": "Toca la notificación para pedir un PIN."
+    },
+    "notes": {
+      "yes": "{{name}} ha dicho que sí",
+      "yesBody": "Pídele el PIN a {{name}} y escríbelo.",
+      "no": "{{name}} ha dicho que no",
+      "soon": "{{things}} se cierra en 2 minutos",
+      "soonMany": "{{things}} se cierran en 2 minutos",
+      "soonBody": "Acaba lo que venías a hacer.",
+      "shut": "{{things}} vuelve a dormir",
+      "shutMany": "{{things}} vuelven a dormir",
+      "shutBody": "Hasta el próximo PIN.",
+      "alone": "Ha pasado un día",
+      "ask": "Pedir abrir {{name}}",
+      "askBare": "Pedir un PIN",
+      "askBody": "Toca aquí para escribir a tus guardianes."
+    },
+    "bar": {
+      "setup": "Termina de prepararme",
+      "ask": "Pedir abrir algo",
+      "waiting": "Esperando a {{names}}",
+      "pin": "Escribe el PIN de {{names}}",
+      "alone": "Ábrelo sin PIN",
+      "open": "{{things}} abierto",
+      "rules": "Reglas abiertas"
+    },
+    "opened": {
+      "title_one": "{{things}} está despierto",
+      "title_other": "{{things}} están despiertos",
+      "body": "Hasta las {{time}}. Luego vuelve a dormir.",
+      "done": "Listo"
+    },
+    "home": {
+      "locked_one": "{{count}} app dormida",
+      "locked_other": "{{count}} apps dormidas"
+    },
+    "widget": {
+      "name": "El candado",
+      "description": "Qué está dormido y cuánto rato queda algo abierto.",
+      "guard": "De guardia",
+      "off": "Aún sin bloquear",
+      "until": "Vuelve a dormir a las {{time}}",
+      "askName": "Pedir un PIN",
+      "askDescription": "Escribe a tus guardianes para abrir una app."
+    },
+    "live": {
+      "waiting": "Esperando a un guardián",
+      "left": "Vuelve a dormir en",
+      "over": "Durmiendo otra vez"
+    },
+    "settings": {
+      "thisPhone": "Este iPhone",
+      "screenTime": "Tiempo de uso",
+      "on": "Activado",
+      "off": "Desactivado",
+      "notifications": "Notificaciones",
+      "keepsApps": "No borrar apps",
+      "keepsAppsHint": "Mientras tus guardianes tengan las llaves, no se puede borrar ninguna app de este iPhone. Ni siquiera a mí.",
+      "keepsAppsLocked": "Para desactivarlo hace falta el PIN de un guardián.",
+      "otherDevices": "Otros dispositivos",
+      "password": "Contraseña y sesiones",
+      "onTheWeb": "Se abre en la web",
+      "privacy": "Privacidad",
+      "terms": "Condiciones",
+      "signOutBody": "Tus apps siguen dormidas. Para pedir un PIN tendrás que volver a entrar.",
+      "version": "Versión {{version}}"
     }
   }
 }

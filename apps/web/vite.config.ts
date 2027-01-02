@@ -1,19 +1,37 @@
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import en from '@dopaminita/translations/en/index.json' with { type: 'json' };
+import es from '@dopaminita/translations/es/index.json' with { type: 'json' };
 import { vendorChunks } from '@dopaminita/tsconfig/vite-chunks.mjs';
 import tailwindcss from '@tailwindcss/vite';
 import { TanStackRouterVite } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
-import { defaultClientConditions, defineConfig } from 'vite';
+import { defaultClientConditions, defineConfig, loadEnv } from 'vite';
 import pkg from './package.json' with { type: 'json' };
+import { sideBySide } from './vite-side-by-side';
+
+/** What the server lets a page do, so that a test runs into it before a visitor does. */
+const policy = /Content-Security-Policy "([^"]+)"/.exec(
+  readFileSync(path.resolve(import.meta.dirname, 'nginx.conf'), 'utf8'),
+)?.[1];
+if (!policy) throw new Error('nginx.conf has no Content-Security-Policy');
+
+// There is one .env, at the monorepo root; a .env placed in apps/web is
+// deliberately not read.
+const envDir = path.resolve(import.meta.dirname, '../..');
+const { FRONTEND_URL } = loadEnv('development', envDir, 'FRONTEND_URL');
+const { hostname } = new URL(FRONTEND_URL || 'http://localhost:3000');
 
 export default defineConfig({
-  // There is one .env, at the monorepo root; a .env placed in apps/web is
-  // deliberately not read. Only VITE_-prefixed values reach the client bundle.
-  envDir: path.resolve(import.meta.dirname, '../..'),
+  // Only VITE_-prefixed values reach the client bundle.
+  envDir,
   // Busts the persisted query cache on release: a version bump drops entries
   // that may not match the new response shapes.
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
+    // For `index.html`, which speaks before the app and its catalogs are there.
+    'import.meta.env.LATE_EN': JSON.stringify(en.public.late),
+    'import.meta.env.LATE_ES': JSON.stringify(es.public.late),
   },
   plugins: [
     // Options in `tsr.config.json`, which `pnpm routes` reads as well.
@@ -26,16 +44,16 @@ export default defineConfig({
       compiler: true,
     }),
     tailwindcss(),
+    sideBySide(),
   ],
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),
     },
-    // One i18next, the one main.tsx initializes. i18next declares TypeScript as
-    // a peer; this app compiles with TypeScript 7 while @dopaminita/frontend-core
-    // (shared with apps/mobile, which pins 6) resolves 6, so pnpm installs two
-    // copies. Without this a package's useTranslation() finds no instance:
-    // `t` returns keys and `i18n.exists` is undefined.
+    // One i18next, the one main.tsx initializes. It declares TypeScript as a
+    // peer, and packages that compile with different versions of it each get a
+    // copy. Without this a package's useTranslation() finds no instance: `t`
+    // returns keys and `i18n.exists` is undefined.
     dedupe: ['i18next', 'react-i18next'],
     // `@dopaminita/shared` builds to CommonJS for the API's sake, and a CommonJS
     // `require('zod')` drags in all of Zod 4 (every locale) beside the copy the
@@ -47,14 +65,16 @@ export default defineConfig({
     // Workspace packages are linked, not installed, so dev has to be told to
     // pre-bundle this CommonJS entrypoint into ESM.
     include: [
+      '@dopaminita/shared/constants/lock',
       '@dopaminita/shared/schemas/auth',
-      '@dopaminita/shared/schemas/organization',
+      '@dopaminita/shared/schemas/domain-name',
+      '@dopaminita/shared/schemas/guardian',
+      '@dopaminita/shared/schemas/lock',
       '@dopaminita/shared/schemas/profile',
-      '@dopaminita/shared/schemas/role',
-      '@dopaminita/shared/permissions',
     ],
   },
   build: {
+    modulePreload: { polyfill: false },
     rollupOptions: {
       // One chunk per library instead of one chunk for all of them, so a
       // release invalidates app code and leaves the dependencies cached. See
@@ -70,6 +90,10 @@ export default defineConfig({
   },
   server: {
     port: 3000,
+    // With the name this computer has in its network, phones there can open it
+    // as well, which is how an iPhone and a guardian try it without a server.
+    host: hostname !== 'localhost',
+    allowedHosts: [hostname],
     proxy: {
       '/api': {
         // Reuse the API's canonical URL when development needs isolated ports
@@ -80,4 +104,5 @@ export default defineConfig({
       },
     },
   },
+  preview: { headers: { 'Content-Security-Policy': policy } },
 });

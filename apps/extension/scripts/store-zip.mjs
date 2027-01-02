@@ -13,8 +13,9 @@
  * - no source maps — they would publish the source, and the store would
  *   review them as code.
  *
- * It refuses a development build: one that would try to reach the reload
- * server on the reviewer's machine.
+ * It refuses a development build, one that would try to reach the reload
+ * server on the reviewer's machine, and one that talks to an API without
+ * https: everybody who installs it would be signing in to their own computer.
  */
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -42,6 +43,13 @@ try {
   manifest = JSON.parse(readFileSync(join(DIST, 'manifest.json'), 'utf8'));
 } catch {
   fail('no dist/manifest.json — run `pnpm --filter @dopaminita/extension build` first');
+}
+
+const insecure = manifest.host_permissions.find((host) => host.startsWith('http://'));
+if (insecure) {
+  fail(
+    `built against ${insecure}: set EXTENSION_PUBLIC_API_URL and EXTENSION_PUBLIC_WEB_URL, and build again`,
+  );
 }
 
 const files = [];

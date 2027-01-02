@@ -1,0 +1,22 @@
+{
+  "name": "@dopaminita/mascots",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dopaminita and her guardians: the pictures, and the studio that renders them.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./dopaminita": "./src/dopaminita.ts",
+    "./guardians": "./src/guardians.ts",
+    "./faces": "./src/faces.ts",
+    "./assets/*": "./assets/*",
+    "./large/*": "./large/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@dopaminita/tsconfig": "workspace:^",
+    "typescript": "^7.0.2"
+  }
+}

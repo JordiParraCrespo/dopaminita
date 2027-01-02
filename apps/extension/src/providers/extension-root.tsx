@@ -4,13 +4,17 @@ import { ThemeProvider, useTheme } from '@dopaminita/frontend-web';
 import { QueryClient } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { app } from '@/lib/dopaminita';
 import { queryPersistOptions } from '@/lib/query';
 
 /** Sonner reads `next-themes`, which this app does not run: hand it the kit's theme. */
 function ThemedToaster() {
   const { theme } = useTheme();
-  return <Toaster theme={theme} position="bottom-center" />;
+  const { t } = useTranslation();
+  return (
+    <Toaster theme={theme} position="bottom-center" containerAriaLabel={t('common.notices')} />
+  );
 }
 
 /**

@@ -4,10 +4,13 @@ import {
   type EntityQueryOptions,
   type HookMutationOptions,
   useEntityQuery,
-  usersKeys,
   withCacheOnSuccess,
 } from '@dopaminita/frontend-core/react';
-import type { ChangeOwnPasswordDto, UpdateProfileDto } from '@dopaminita/shared/schemas/profile';
+import type {
+  ChangeOwnPasswordDto,
+  DeleteAccountDto,
+  UpdateProfileDto,
+} from '@dopaminita/shared/schemas/profile';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { ProfileEntity, UserSessionEntity } from '../modules/profile/profile.entity';
 import { useConsumerApp } from './context';
@@ -41,10 +44,6 @@ export function useMyProfile(options?: EntityQueryOptions<ProfileEntity>) {
  * under `/profile` answers with the whole document, so the screen can show the
  * saved state without a second round trip, and the value it shows is the
  * server's, not an optimistic guess.
- *
- * `usersKeys.me()` is invalidated alongside it because the shell reads the
- * user's name from the directory's "me" query — leaving it alone would rename
- * the profile card and not the sidebar.
  */
 function useProfileWrite<TVariables>(
   mutationFn: (variables: TVariables) => Promise<ProfileEntity>,
@@ -58,7 +57,6 @@ function useProfileWrite<TVariables>(
       // A read that left before the write would land on top of its answer.
       await queryClient.cancelQueries({ queryKey: profileKeys.me() });
       queryClient.setQueryData(profileKeys.me(), profile);
-      queryClient.invalidateQueries({ queryKey: usersKeys.me() });
     }),
   });
 }
@@ -69,18 +67,6 @@ export function useUpdateMyProfile(
   const app = useConsumerApp();
 
   return useProfileWrite((dto: UpdateProfileDto) => app.profile.update(dto), options);
-}
-
-export function useUploadAvatar(options?: HookMutationOptions<ProfileEntity, Error, Blob>) {
-  const app = useConsumerApp();
-
-  return useProfileWrite((file: Blob) => app.profile.uploadAvatar(file), options);
-}
-
-export function useDeleteAvatar(options?: HookMutationOptions<ProfileEntity, Error, void>) {
-  const app = useConsumerApp();
-
-  return useProfileWrite(() => app.profile.deleteAvatar(), options);
 }
 
 /**
@@ -101,6 +87,19 @@ export function useChangeOwnPassword(
     ...withCacheOnSuccess(options, () => {
       queryClient.invalidateQueries({ queryKey: profileKeys.sessions() });
     }),
+  });
+}
+
+/**
+ * Deletes the account and all that hangs from it. It leaves this browser signed
+ * in to nothing: whoever calls it signs out next.
+ */
+export function useDeleteAccount(options?: HookMutationOptions<void, Error, DeleteAccountDto>) {
+  const app = useConsumerApp();
+
+  return useMutation({
+    mutationFn: (dto: DeleteAccountDto) => app.profile.deleteAccount(dto),
+    ...options,
   });
 }
 

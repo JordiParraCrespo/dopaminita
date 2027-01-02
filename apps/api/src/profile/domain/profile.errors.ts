@@ -5,9 +5,8 @@ import type { ErrorDefinition } from '@dopaminita/backend-ddd';
  * global `AllExceptionsFilter` via `AppError`; `httpStatus` is a plain status
  * code so the domain stays free of any HTTP framework.
  *
- * Every code here also needs a row in `apps/docs/docs/errors.md` and a message
- * in each locale — `src/__tests__/error-catalog-coverage.spec.ts` fails the
- * build otherwise.
+ * Every code here also needs a message in each locale:
+ * `src/__tests__/error-catalog-coverage.spec.ts` fails the build otherwise.
  */
 export const ProfileErrors = {
   NOT_FOUND: {
@@ -28,16 +27,6 @@ export const ProfileErrors = {
     code: 'PROFILE_003',
     message: 'Session not found',
     httpStatus: 404,
-  },
-  UNSUPPORTED_IMAGE_TYPE: {
-    code: 'PROFILE_004',
-    message: 'That file type is not supported for an avatar',
-    httpStatus: 415,
-  },
-  IMAGE_TOO_LARGE: {
-    code: 'PROFILE_005',
-    message: 'That image is too large',
-    httpStatus: 413,
   },
   WEAK_PASSWORD: {
     code: 'PROFILE_006',

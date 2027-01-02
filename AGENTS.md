@@ -1,7 +1,8 @@
 # Dopaminita — Agent Instructions
 
 Dopaminita blocks distracting apps and sites, and only a guardian's PIN opens
-them again. It is a Turborepo + pnpm monorepo in TypeScript.
+them again. It is a Turborepo + pnpm monorepo in TypeScript, with an iPhone app
+in Swift.
 
 ## Structure
 
@@ -10,20 +11,44 @@ dopaminita/
 ├── apps/
 │   ├── api/              # NestJS REST API
 │   ├── web/              # Vite + TanStack Router SPA: the owner's dashboard, the guardians' pages
-│   └── extension/        # Manifest V3 Chrome extension
+│   ├── extension/        # Manifest V3 Chrome extension
+│   ├── ios/              # SwiftUI iPhone app and its Screen Time extensions
+│   └── landing/          # Astro, static
 ├── packages/
 │   ├── auth/             # Better Auth config + client helpers
-│   ├── backend/          # NestJS building blocks: authz, cache, core, ddd, email, i18n, queue, storage
+│   ├── backend/          # NestJS building blocks: authz, cache, core, ddd, email, i18n, queue
 │   ├── env/              # Root .env loader
 │   ├── frontend/         # core (kernel), consumer (the product), api-client (generated), web (kit), react-hooks, design-system
+│   ├── mascots/          # The plushes: pictures, clips, and the studio that makes them
 │   ├── shared/           # Zod schemas, types, permissions, scopes
 │   ├── translations/     # en and es
 │   └── tsconfig/
 ├── docker/               # Compose files for development and production
+├── docs/                 # How to put it on a server
 └── e2e/                  # Playwright suites
 ```
 
 Every `CLAUDE.md` is a symlink to the `AGENTS.md` beside it: edit `AGENTS.md`.
+
+## What has to stay true
+
+People hand over their keys because these hold. A change that bends one is a
+decision for the owner of the product, not for whoever writes the code.
+
+- **Silence opens nothing.** Signed out, another account, no network, a wrong
+  clock, an answer nobody understands: everything stays asleep. Only a right
+  PIN opens something, or a day in which nobody answered, or deleting the
+  account, which the guardians are told about.
+- **Adding is free, taking away needs a PIN.** That includes removing an app or
+  a guardian, inviting one more, and turning the lock off.
+- **The owner never gets a PIN from us.** It is shown once, to the guardian who
+  gave it. No answer to the owner, no email, no notification and no log carries
+  it, and the database only keeps its digest. An invitation link is shown once
+  as well.
+- **Nobody is their own guardian**, and the guardians hear when a device goes
+  away or stops blocking.
+- **What is picked on an iPhone stays there.** iOS gives us tokens that mean
+  nothing elsewhere, and they are never sent.
 
 ## Conventions
 
@@ -59,7 +84,8 @@ file scoped to the code it governs.
 - Reach for the design system before writing markup:
   `.agents/rules/frontend-ui.md`.
 - Copy goes in `packages/translations/{locale}/{area}.json`, then
-  `pnpm --filter @dopaminita/translations assemble`.
+  `pnpm --filter @dopaminita/translations assemble`, and
+  `pnpm --filter @dopaminita/ios resources` for the iPhone.
 
 ## Commands
 

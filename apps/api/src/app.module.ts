@@ -2,14 +2,13 @@ import { AuthzModule as AuthzKernelModule } from '@dopaminita/backend-authz';
 import { CacheModule } from '@dopaminita/backend-cache';
 import {
   AllExceptionsFilter,
-  createAuthRouteLoggingMiddleware,
+  createAuthRouteMiddleware,
   LoggingModule,
   MetricsModule,
   RequestContextMiddleware,
 } from '@dopaminita/backend-core';
 import { EmailModule } from '@dopaminita/backend-email';
 import { I18nModule } from '@dopaminita/backend-i18n';
-import { StorageModule } from '@dopaminita/backend-storage';
 // The JSON files directly, not the package root: that entry is a TypeScript
 // source the API's CommonJS build cannot require at runtime.
 import en from '@dopaminita/translations/en/index.json';
@@ -22,6 +21,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AuthModule as BetterAuthModule } from '@thallesp/nestjs-better-auth';
+import { ActivityModule } from './activity/activity.module';
 import { AuthModule } from './auth/auth.module';
 import { ScopesGuard } from './auth/guards/scopes.guard';
 import { withAuthClientIp } from './auth/infrastructure/auth-client-ip.util';
@@ -33,12 +33,18 @@ import { CapabilitiesModule } from './capabilities/capabilities.module';
 import { configs } from './config';
 import { resolveLogFile } from './config/app.config';
 import { emailDrivers } from './config/email.config';
-import { storageDrivers } from './config/storage.config';
 import { TypeOrmQueryLogger } from './config/typeorm-query.logger';
+import { DevicesModule } from './devices/devices.module';
+import { FarewellModule } from './farewell/farewell.module';
+import { GuardiansModule } from './guardians/guardians.module';
 import { HealthModule } from './health/health.module';
+import { HomeModule } from './home/home.module';
+import { LocksModule } from './locks/locks.module';
+import { NotificationsModule } from './notifications/notifications.module';
 import { OutboxModule } from './outbox/outbox.module';
 import { ProfileModule } from './profile/profile.module';
 import { QueueModule } from './queue/queue.module';
+import { RequestsModule } from './requests/requests.module';
 import { RolesModule } from './roles/roles.module';
 import { CredentialThrottlerGuard } from './throttling/guards/credential-throttler.guard';
 import { RedisThrottlerStorage } from './throttling/infrastructure/redis-throttler.adapter';
@@ -81,10 +87,6 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        // Under the test runner, skip migrations entirely: TypeORM would load
-        // the .ts migration files through vitest's module system and crash.
-        // Migrations are exercised separately against a real database.
-        const isTest = configService.get('app.nodeEnv') === 'test';
         // Building the OpenAPI document only needs the module graph, not a
         // live database, so `pnpm generate:openapi` runs anywhere.
         const isSchemaOnly = process.env.OPENAPI_GENERATION === 'true';
@@ -97,10 +99,9 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
           password: configService.get('database.password'),
           database: configService.get('database.database'),
           autoLoadEntities: true,
-          // Schema is managed through versioned migrations, never auto-sync.
+          // The schema is what the migrations make of it, and `main.ts` runs
+          // them before it loads this module.
           synchronize: false,
-          migrations: isTest ? [] : [`${__dirname}/migrations/*{.ts,.js}`],
-          migrationsRun: !isTest,
           // Opt-in query logging (`DB_LOG_QUERIES=true`), off by default. The
           // custom logger drops bound parameters — they carry user data.
           ...(configService.get('database.logQueries')
@@ -132,13 +133,15 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
           host: configService.get('redis.host'),
           port: configService.get('redis.port'),
           password: configService.get('redis.password'),
+          // What is added while Redis is away waits for it, however long that is:
+          // BullMQ's own limit of twenty tries gives up after four minutes.
+          maxRetriesPerRequest: null,
         },
       }),
     }),
     EventEmitterModule.forRoot(),
     CapabilitiesModule,
     EmailModule.register(emailDrivers),
-    StorageModule.register(storageDrivers),
     // Every read is counted (`cache_reads_total`), for the hit rate.
     CacheModule.registerAsync({
       imports: [CacheMetricsModule],
@@ -148,10 +151,9 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     // `bodyParser.rawBody` attaches the raw request buffer to `req.rawBody`,
     // which a webhook controller needs to verify the sender's signature.
     //
-    // `middleware` is what gets `/api/auth/*` into the request log: Better
-    // Auth mounts its handler straight onto the HTTP adapter before Nest
-    // binds consumer middleware, so the `nestjs-pino` logger never sees those
-    // routes. The wrapper logs them with the same hardened defaults.
+    // `middleware` does for `/api/auth/*` what Nest does for every other
+    // route: Better Auth mounts its handler straight onto the HTTP adapter,
+    // where neither the request log nor the exception filter sees it.
     BetterAuthModule.forRoot({
       auth,
       disableGlobalAuthGuard: true,
@@ -160,7 +162,7 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
       // Wrapped so Better Auth's rate limit keys on the address `TRUST_PROXY`
       // trusts, never on a forwarded header as sent (`auth-client-ip.util.ts`).
       middleware: withAuthClientIp(
-        createAuthRouteLoggingMiddleware({
+        createAuthRouteMiddleware({
           pretty: process.env.NODE_ENV !== 'production',
           file: logFile,
         }),
@@ -186,6 +188,14 @@ const logFile = resolveLogFile(process.env.LOG_FILE);
     RolesModule,
     HealthModule,
     QueueModule,
+    LocksModule,
+    GuardiansModule,
+    RequestsModule,
+    DevicesModule,
+    ActivityModule,
+    NotificationsModule,
+    HomeModule,
+    FarewellModule,
   ],
   providers: [
     // Keyed on the calling credential, not the source IP — see the guard.

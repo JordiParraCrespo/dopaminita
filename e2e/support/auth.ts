@@ -73,7 +73,7 @@ export async function getSession(api: APIRequestContext): Promise<APIResponse> {
 export async function requestPasswordReset(
   api: APIRequestContext,
   email: string,
-  redirectTo = 'http://localhost:3000/reset-password',
+  redirectTo = `${WEB_URL}/reset-password`,
 ): Promise<APIResponse> {
   return api.post('/api/auth/request-password-reset', {
     data: { email, redirectTo },
@@ -132,10 +132,4 @@ export async function expectProblemDocument(
   expect(body.type, 'a problem document carries a type URI').toBeTruthy();
   if (expected.code) expect(body.code).toBe(expected.code);
   return body;
-}
-
-/** The session cookie as the browser would see it, for attribute assertions. */
-export async function sessionCookie(api: APIRequestContext) {
-  const { cookies } = await api.storageState();
-  return cookies.find((cookie) => cookie.name.includes('session_token'));
 }

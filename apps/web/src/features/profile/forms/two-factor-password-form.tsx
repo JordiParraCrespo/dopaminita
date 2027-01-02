@@ -35,7 +35,7 @@ export function TwoFactorPasswordForm({
   return (
     <form id={id} onSubmit={handleSubmit(onSubmit)} noValidate>
       <Field data-invalid={Boolean(errors.password)}>
-        <FieldLabel htmlFor={`${id}-password`}>{t('profile.twoFactor.password')}</FieldLabel>
+        <FieldLabel htmlFor={`${id}-password`}>{t('settings.twoFactor.password')}</FieldLabel>
         <Input
           {...register('password')}
           id={`${id}-password`}

@@ -154,16 +154,15 @@ may add methods beyond the three interface ones for these cross-boundary shapes.
 
 ## Pluggable service pattern (backend packages)
 
-Pluggable backend packages (`@dopaminita/backend-email`, `-storage`, `-cache`,
-`-queue`) put an abstract class in front of what they do, and a service that
-can run on more than one driver (`email`, `storage`) follows this pattern:
+Pluggable backend packages (`@dopaminita/backend-email`, `-cache`, `-queue`)
+put an abstract class in front of what they do, and a service that can run on
+more than one driver (`email`) follows this pattern:
 
-1. **Abstract class** is the port (`EmailService`, `StorageService`)
-2. **One driver ships in the package** (`ConsoleEmailService`,
-   `LocalStorageService`); any other driver is a file of the app's
+1. **Abstract class** is the port (`EmailService`)
+2. **One driver ships in the package** (`ConsoleEmailService`); any other driver
+   is a file of the app's
 3. **`register(drivers)`** — the `@Global` DynamicModule takes the app's
-   driver map (`emailDrivers`, `storageDrivers` in `apps/api/src/config/`),
-   binds the port to the driver `<name>.provider` names and throws on a name
+   driver map (`emailDrivers` in `apps/api/src/config/`), binds the port to the driver `<name>.provider` names and throws on a name
    no driver answers to. The config schema accepts exactly the map's keys
 
 When adding a new pluggable service, follow this same pattern. Never hardcode a
@@ -238,22 +237,21 @@ design).
 
 ### Wrapping a third-party service
 
-When a module delegates to something with its own error vocabulary — as the
-organization and admin façades do with Better Auth — **do not pass the upstream
-error through**. Fold its code onto a catalog entry with a mapper, and keep the
+When a module delegates to something with its own error vocabulary — as
+`profile` does with Better Auth — **do not pass the upstream error through**. Fold its code onto a catalog entry with a mapper, and keep the
 original as an `upstreamCode` extension member. The vendor's sentence never
 goes in `detail`: that field is our own words, or absent. It goes in
 `AppError`'s `upstreamMessage`, which the filter logs, 4xx included, and never
 sends:
 
 ```typescript
-// organizations/infrastructure/organization-error.util.ts
-export const invokeOrganizationApi = betterAuthInvoker(mapOrganizationError);
+// profile/profile-error.mapper.ts
+export const invokeProfileApi = betterAuthInvoker(mapProfileError);
 ```
 
 Group upstream codes by **what a client would do about them**, not one-to-one:
-Better Auth has ~60 organization codes distinguished by the wording of an
-English sentence. A mapper must be **total** — match the codes worth branching
+Better Auth tells many of its codes apart only by the wording of an English
+sentence. A mapper must be **total** — match the codes worth branching
 on, then fall back on the HTTP status — so a code added by a future release
 still produces a documented problem instead of an unhandled 500.
 
@@ -276,15 +274,13 @@ success status the route does not answer, on a route with an id that documents
 no refusal, and on an error its own controller or handler raises and nobody
 documented. One raised deeper (a policy, a repository) is yours to add.
 
-### A new code needs four things
+### A new code needs three things
 
 A catalog entry alone is not enough. Adding one means:
 
 1. the entry in `apps/api/src/<module>/domain/<module>.errors.ts`;
 2. an `@ApiProblemResponse` on the endpoint that can raise it;
-3. a row in `apps/docs/docs/errors.md` — the problem `type` URI is an anchor on
-   that page, so an undocumented code points at a dead link;
-4. a message under `errors.byCode.<CODE>` in **every** locale in
+3. a message under `errors.byCode.<CODE>` in **every** locale in
    `packages/translations`, or the apps fall back to a generic sentence
    (`error-code-translations.spec.ts` fails without it).
 
@@ -312,12 +308,18 @@ what makes the pattern safe under horizontal scaling — and delivers them:
 - `channel: 'queue'` rows (staged with `OutboxService.stageJob`) → added to the
   BullMQ queue named by `topic`.
 
-Delivery failures retry with exponential backoff and park as `failed` after
-`maxAttempts` — kept for inspection, never dropped. Leases expire
-(`lockedUntil`), so rows owned by a dead process are reclaimed rather than
-stuck; before each row of a batch the relay renews the lease on the rows still
-waiting (`extendLease`), skips one it lost, and the marks that end a delivery
-only touch rows the relay still owns. One publisher slower than the lease is
+**No answer waits for Redis.** A write waits for its events for a moment, so that
+what the listeners write is there when it is read next, and then answers
+without them (`OutboxService.wake`). BullMQ's `add` ends only when Redis is
+back, so outside the relay it goes through `briefly`, or nobody waits for it
+(`queueEmail`). What was added meanwhile is there when Redis returns.
+
+A delivered row is deleted. Delivery failures retry with exponential backoff
+and park as `failed` after `maxAttempts` — kept for inspection, never dropped.
+Leases expire (`lockedUntil`), so rows owned by a dead process are reclaimed
+rather than stuck; before each row of a batch the relay renews the lease on the
+rows still waiting (`extendLease`), skips one it lost, and what ends a delivery
+only touches rows the relay still owns. One publisher slower than the lease is
 still delivered twice, so listeners must be idempotent. Every row records a human-readable **reason** (pass `reason` when raising
 the event) so the table is self-explaining at 2am.
 
@@ -328,6 +330,12 @@ to the relay, which delivers the event again, to every listener of it. The plain
 `@OnEvent(X.name)` accepts the loss, which suits a listener that only logs. An
 event can arrive minutes late, so a listener checks that what it reports still
 holds before it acts, or it undoes what a person did since.
+
+**Nothing that names a person outlives their account.** A delivered row and a
+finished job are deleted at once, and deleting an account discards the rows
+about it that were not delivered (`OutboxService.discard`), so a payload that
+names somebody carries `ownerId`. `guardian-lock.integration.spec.ts` looks
+through every table and every Redis key after a deletion.
 
 This does **not** replace BullMQ: BullMQ still owns retries, delayed jobs and
 concurrency for queued work. The outbox sits in front of it and solves exactly
@@ -346,5 +354,5 @@ DeleteUserCommand → UserEntity.delete() raises UserDeletedDomainEvent (with re
 - DDD building blocks (entity/value-object/aggregate/event/command/query bases,
   ports, mapper interface, domain exceptions) live in `@dopaminita/backend-ddd`
 - Filters, interceptors, pipes, and shared interfaces go in `@dopaminita/backend-core`, not in `apps/api`
-- Email templates go in `packages/backend/email/src/templates/` as React components
+- Every email has the one look of `packages/backend/email`; a new one is words in `packages/translations` and a case in `apps/api/src/queue/email-job.mapper.ts`
 - Shared types/schemas go in `packages/shared`, not duplicated in apps

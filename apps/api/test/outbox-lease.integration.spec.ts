@@ -6,11 +6,11 @@ import { loadMigrations } from './run-migrations';
 /**
  * The relay's lease against a real Postgres, across two relays on one table: a
  * batch slower than the lease keeps the rows still waiting because each row
- * renews them first, and a relay that lost a row cannot mark or release the new
- * claim.
+ * renews them first, and a relay that lost a row cannot delete or release the
+ * new claim.
  */
 describe('the outbox lease (integration)', () => {
-  // A renewal lands one delivery plus two round trips (mark, renew) after the
+  // A renewal lands one delivery plus two round trips (delete, renew) after the
   // last, so the lease must outlast a row by more than a slow runner's round
   // trips: half the lease leaves room for 250 ms of them.
   const LEASE_MS = 1_000;
@@ -99,20 +99,14 @@ describe('the outbox lease (integration)', () => {
     await sleep(200);
     await b.stop();
 
-    const all = await rows();
-    expect(deliveries.filter((entry) => entry.startsWith('relay:b'))).toEqual([]);
-    expect(all.map((row) => [row.status, row.attempts])).toEqual([
-      ['processed', 1],
-      ['processed', 1],
-      ['processed', 1],
-      ['processed', 1],
-    ]);
+    expect(deliveries.map((entry) => entry.split(':')[1])).toEqual(['a', 'a', 'a', 'a']);
+    expect(await rows()).toEqual([]);
   });
 
   it('when a publisher outlasts the lease, the stale relay leaves the new claim alone', async () => {
     // One publisher slower than the lease is the accepted duplicate; what the
-    // fence guarantees is that `a` finishing late does not mark `b`'s claim
-    // processed or release it.
+    // fence guarantees is that `a` finishing late neither deletes `b`'s claim
+    // nor releases it.
     await seed(1);
     const deliveries: string[] = [];
     const a = relay('relay:a', deliveries, SLOW_MS, LEASE_MS);
@@ -138,6 +132,6 @@ describe('the outbox lease (integration)', () => {
     expect((await rows())[0]).toMatchObject({ status: 'pending', lockedBy: 'relay:b' });
 
     await slowB.stop();
-    expect((await rows())[0].status).toBe('processed');
+    expect(await rows()).toEqual([]);
   }, 20_000);
 });

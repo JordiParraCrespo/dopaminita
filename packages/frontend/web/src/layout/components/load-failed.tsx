@@ -3,8 +3,8 @@ import { useErrorMessage } from '@dopaminita/frontend-core/react';
 import { useTranslation } from 'react-i18next';
 
 /**
- * A read that failed, with a way to ask again. Drawn where the answer would
- * be, or above the last good one, so a failure never reads as an empty screen.
+ * A read that failed, with a way to ask again. Drawn where the answer would be,
+ * or above the last good one, so a failure never reads as an empty screen.
  */
 export function LoadFailed({
   error,
@@ -14,7 +14,7 @@ export function LoadFailed({
   className,
 }: {
   error: Error;
-  /** What could not be read, for a failure with no copy of its own. */
+  /** What could not be read, for a failure with no words of its own. */
   fallback?: string;
   isRetrying: boolean;
   onRetry: () => void;
@@ -32,7 +32,7 @@ export function LoadFailed({
         size="sm"
         onClick={onRetry}
         disabled={isRetrying}
-        className="mt-3.5 w-fit"
+        className="mt-3 w-fit"
       >
         {t('common.retry')}
       </Button>

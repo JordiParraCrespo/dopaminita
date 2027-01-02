@@ -6,9 +6,6 @@ import { UserSettingsEntity, type UserSettingsProps } from '../domain/user-setti
 const SAVED: UserSettingsProps = {
   theme: 'dark',
   locale: 'en',
-  density: 'compact',
-  weeklyDigest: false,
-  productUpdates: true,
 };
 
 describe('UserSettingsEntity', () => {
@@ -23,9 +20,6 @@ describe('UserSettingsEntity', () => {
 
     expect(settings.theme).toBe(DEFAULT_USER_SETTINGS.theme);
     expect(settings.locale).toBe(DEFAULT_USER_SETTINGS.locale);
-    expect(settings.density).toBe(DEFAULT_USER_SETTINGS.density);
-    expect(settings.weeklyDigest).toBe(DEFAULT_USER_SETTINGS.weeklyDigest);
-    expect(settings.productUpdates).toBe(DEFAULT_USER_SETTINGS.productUpdates);
   });
 
   it('does not share its props with the defaults object', () => {
@@ -44,9 +38,6 @@ describe('UserSettingsEntity', () => {
 
     expect(settings.theme).toBe('dark');
     expect(settings.locale).toBe('en');
-    expect(settings.density).toBe('compact');
-    expect(settings.weeklyDigest).toBe(false);
-    expect(settings.productUpdates).toBe(true);
   });
 
   it('touches updatedAt on update', () => {
@@ -65,7 +56,6 @@ describe('UserSettingsEntity', () => {
   it.each([
     ['theme', { ...SAVED, theme: 'solarized' }],
     ['locale', { ...SAVED, locale: 'fr' }],
-    ['density', { ...SAVED, density: 'cosy' }],
   ])('rejects an unknown %s', (_field, props) => {
     const settings = UserSettingsEntity.createDefault('user-uuid');
 

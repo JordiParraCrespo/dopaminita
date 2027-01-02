@@ -18,7 +18,6 @@ function makeUser(): UserEntity {
       lastName: 'User',
       phone: null,
       jobTitle: null,
-      avatarUrl: null,
       role: 'user',
       isActive: true,
       emailVerified: true,

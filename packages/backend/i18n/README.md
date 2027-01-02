@@ -9,7 +9,7 @@ interpolation and plurals, plus `Intl` wrappers for money, dates and relative
 times.
 
 It **owns no copy**. Bundles are supplied by the application, which passes the
-same JSON it already ships to the web and mobile apps, so a string is written
+same JSON the web app, the extension and the iPhone app have, so a string is written
 once and a translator edits one file.
 
 ## Usage
@@ -30,15 +30,12 @@ I18nModule.forRoot({
 class Renderer {
   constructor(private readonly i18n: I18nService) {}
 
-  render(item: InboxItem, locale: string, timeZone: string) {
+  render(request: LockRequest, locale: string, timeZone: string) {
     const t = this.i18n.for(locale, timeZone);
     return {
-      title: t.t("inbox.types.lead.created.title", {
-        domain: item.payload.domain,
-      }),
-      value: t.format(item.payload.value, "currency", { currency: "EUR" }),
-      when: t.relativeShort(item.createdAt),
-      group: t.dayBucket(item.createdAt),
+      title: t.t("lock.request.waitingAny", { count: request.guardians.length }),
+      when: t.relativeShort(request.createdAt),
+      group: t.dayBucket(request.createdAt),
     };
   }
 }
@@ -47,11 +44,11 @@ class Renderer {
 ## Design notes
 
 **`t()` never throws.** A missing key renders its own path. That is ugly in a
-way that gets noticed and fixed; an exception would take down a whole inbox
-page over one untranslated notification.
+way that gets noticed and fixed; an exception would take down a whole page, or a
+queued email, over one untranslated sentence.
 
 **Locale negotiation is a chain, not a header read.**
-`negotiate('?locale=', acceptLanguage, user.locale, org.defaultLocale)` returns
+`negotiate('?locale=', acceptLanguage, user.locale)` returns
 the first candidate that has a bundle, matching `es-ES` onto an `es` bundle.
 
 **Timezone is bound alongside locale.** `i18n.for(locale, timeZone)` returns a

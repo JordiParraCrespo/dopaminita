@@ -6,8 +6,9 @@
     "node": ">=22.22.2"
   },
   "scripts": {
+    "postinstall": "node -e \"fs.rmSync('node_modules/.vitest-cache', { recursive: true, force: true })\"",
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "turbo run dev --concurrency 50",
     "lint": "turbo run lint",
     "lint:design": "pnpm -r run lint:design",
     "arch": "turbo run arch",
@@ -30,10 +31,8 @@
     "test:integration": "turbo run test:integration",
     "test:e2e": "pnpm --filter @dopaminita/e2e e2e",
     "clean": "turbo run clean && rm -rf node_modules",
-    "docker:dev": "docker compose -f docker/docker-compose.dev.yml up -d",
+    "docker:dev": "docker compose -f docker/docker-compose.dev.yml up -d --wait",
     "docker:dev:down": "docker compose -f docker/docker-compose.dev.yml down",
-    "docker:up": "docker compose -f docker/docker-compose.dev.yml up -d",
-    "docker:down": "docker compose -f docker/docker-compose.dev.yml down",
     "docker:prod": "docker compose --env-file .env -f docker/docker-compose.prod.yml up -d",
     "docker:prod:down": "docker compose --env-file .env -f docker/docker-compose.prod.yml down",
     "generate:openapi": "pnpm --filter @dopaminita/api generate:openapi",

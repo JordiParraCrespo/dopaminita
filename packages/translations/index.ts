@@ -6,11 +6,10 @@ import { namespaces } from './namespaces';
 /**
  * The eager barrel: importing anything from here pulls in *every* catalog.
  *
- * That is what the API (which renders email in whichever locale the recipient
- * chose) and the Expo apps (bundled ahead of time, no network) want. Browsers
- * want one catalog, so the web apps import metadata from
+ * That is what the API wants, which writes to each person in their own language.
+ * Browsers want one catalog, so they import metadata from
  * `@dopaminita/translations/locales` and catalogs from `@dopaminita/translations/lazy`
- * instead — see the note in `locales.ts`.
+ * instead: see the note in `locales.ts`.
  */
 export { defaultLocale, defaultNS, type Locale, locales, type Messages } from './locales';
 export { type Namespace, namespaces } from './namespaces';

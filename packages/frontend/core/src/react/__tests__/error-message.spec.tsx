@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AppError } from '../../modules/core';
 import { useErrorMessage } from '../error-message';
 
-const failure = (code: string) => new AppError({ code, message: '' }, { status: 503 });
+const failure = (code: string) => new AppError({ code, message: '' }, { status: 409 });
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -8,21 +8,17 @@ import { BASELINE } from './check-react-compiler.baseline.mjs';
 /**
  * Lists the functions the React Compiler leaves uncompiled, and why.
  *
- * Every frontend app builds with the compiler on, and every one of them runs
- * it in a mode that never fails the build: a component or hook it cannot prove
- * safe ships as written, unmemoised, and nothing says so.
+ * Both frontend apps build with `react({ compiler: true })`: the oxc port of
+ * the compiler (`oxc-transform-react`) with `panicThreshold: 'none'`, a mode
+ * that never fails the build. A component or hook it cannot prove safe ships as
+ * written, unmemoised, and nothing says so.
  *
- * - `apps/web` runs `react({ compiler: true })`, the oxc port of the compiler
- *   (`oxc-transform-react`) with `panicThreshold: 'none'`.
- * - `apps/mobile` runs `babel-plugin-react-compiler` through babel-preset-expo
- *   (`experiments.reactCompiler`), with `panicThreshold: 'NONE'` in production.
- *
- * `react-compiler-healthcheck` runs only the Babel compiler, with its own
- * options, and misses what the oxc port bails out on. So this runs, per app,
- * the same compiler its build runs, over every file that build compiles (its
- * own source and every workspace package it bundles: the bundler resolves the
- * workspace links to their real paths, which the `node_modules` exclusions do
- * not match), and prints what the compiler would have warned about.
+ * `react-compiler-healthcheck` runs the Babel compiler, with its own options,
+ * and misses what the oxc port bails out on. So this runs, per app, the
+ * compiler its build runs, over every file that build compiles (its own source
+ * and every workspace package it bundles: the bundler resolves the workspace
+ * links to their real paths, which the `node_modules` exclusions do not match),
+ * and prints what the compiler would have warned about.
  *
  * A bailout is not a bug on its own: it matters when the function sits on a
  * fast clock (a keystroke, a tick, a stream, a poll), where the memoisation it
@@ -52,14 +48,12 @@ const SHARED = [
 ];
 
 /**
- * Each app, the compiler its build runs, and what that build compiles. The
- * compiler is resolved from the app's own `package.json`, so it is the version
- * the build uses.
+ * Each app and what its build compiles. The compiler is resolved from the app's
+ * own `package.json`, so it is the version the build uses.
  */
 export const TARGETS = [
   {
     app: 'apps/web',
-    compiler: 'oxc',
     sources: [
       'apps/web/src',
       'packages/frontend/web/src',
@@ -69,7 +63,6 @@ export const TARGETS = [
   },
   {
     app: 'apps/extension',
-    compiler: 'oxc',
     sources: [
       'apps/extension/src',
       'packages/frontend/web/src',
@@ -80,8 +73,7 @@ export const TARGETS = [
 ];
 
 // The Vite plugin's own filter: a file with no component or hook in it is not
-// compiled. Babel's `infer` mode finds the same set on its own; the filter only
-// saves it the parse.
+// compiled.
 const CODE_FILTER = /forwardRef|memo|\b(?:[A-Z]|use[A-Z0-9])/;
 const SKIP = /(\.d\.ts|\.spec\.tsx?|\.test\.tsx?|routeTree\.gen\.ts)$|\/__tests__\//;
 
@@ -106,8 +98,8 @@ function lineOf(source, offset) {
   return line;
 }
 
-/** oxc: the transform `@vitejs/plugin-react` runs, returning its diagnostics. */
-async function oxcCompiler(require) {
+/** The transform `@vitejs/plugin-react` runs, returning its diagnostics. */
+async function compiler(require) {
   const { transform } = await import(require.resolve('oxc-transform-react'));
   return async (file, source) => {
     const result = await transform(file, source, {
@@ -128,54 +120,11 @@ async function oxcCompiler(require) {
   };
 }
 
-/** Babel: the plugin babel-preset-expo adds, with the options it passes. */
-async function babelCompiler(require) {
-  const babel = require(require.resolve('@babel/core'));
-  const plugin = require(require.resolve('babel-plugin-react-compiler'));
-  return async (file, source) => {
-    const events = [];
-    await babel.transformAsync(source, {
-      filename: file,
-      babelrc: false,
-      configFile: false,
-      code: false,
-      // Metro parses TypeScript with legacy decorators on (the kernel's DI uses them).
-      parserOpts: { plugins: ['typescript', 'jsx', 'decorators-legacy'] },
-      plugins: [
-        [
-          plugin.default ?? plugin,
-          {
-            target: '19',
-            panicThreshold: 'none',
-            logger: { logEvent: (_filename, event) => events.push(event) },
-          },
-        ],
-      ],
-    });
-    return events
-      .filter((event) => event.kind === 'CompileError' || event.kind === 'PipelineError')
-      .map((event) => {
-        // A CompilerDiagnostic keeps its fields under `options`; the older
-        // CompilerErrorDetail has them at the top.
-        const diagnostic = event.detail?.options ?? event.detail ?? {};
-        const first = diagnostic.details?.find((item) => item.loc) ?? null;
-        const loc = first?.loc ?? diagnostic.loc ?? event.fnLoc;
-        return {
-          line: loc?.start?.line ?? null,
-          reason: String(diagnostic.reason ?? event.data ?? event.kind).split('\n')[0],
-          detail: first?.message ?? null,
-        };
-      });
-  };
-}
-
-const COMPILERS = { oxc: oxcCompiler, babel: babelCompiler };
-
 /** Loads a target's compiler, or null when the app's dependencies are not installed. */
 export async function loadCompiler(target, root = ROOT) {
   try {
     const require = createRequire(join(root, target.app, 'package.json'));
-    return await COMPILERS[target.compiler](require);
+    return await compiler(require);
   } catch {
     return null;
   }
@@ -195,7 +144,7 @@ export async function scan(target, compile, root = ROOT) {
       }
     }
   }
-  return { app: target.app, compiler: target.compiler, files, bailouts };
+  return { app: target.app, files, bailouts };
 }
 
 /**
@@ -272,9 +221,8 @@ async function main() {
     console.log(
       JSON.stringify(
         {
-          apps: reports.map(({ app, compiler, files: compiled, bailouts }) => ({
+          apps: reports.map(({ app, files: compiled, bailouts }) => ({
             app,
-            compiler,
             files: compiled,
             bailouts: bailouts.length,
           })),
@@ -301,7 +249,7 @@ async function main() {
     for (const report of reports) {
       const bailed = new Set(report.bailouts.map((found) => found.file)).size;
       console.log(
-        `React Compiler (${report.app}, ${report.compiler}): ${report.files} files compiled, ${bailed} with a function left uncompiled.`,
+        `React Compiler (${report.app}): ${report.files} files compiled, ${bailed} with a function left uncompiled.`,
       );
     }
     for (const { app, file } of gone) {

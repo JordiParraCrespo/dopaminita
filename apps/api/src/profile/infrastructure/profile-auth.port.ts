@@ -20,6 +20,9 @@ export interface ProfileAuthPort {
   /** Change the caller's password, verifying the current one first. */
   changePassword(headers: IncomingHttpHeaders, input: ChangePasswordInput): Promise<void>;
 
+  /** Refuses (`PROFILE_002`) anything but the caller's own password. */
+  confirmPassword(headers: IncomingHttpHeaders, password: string): Promise<void>;
+
   /**
    * Revoke one session by its token. The token is never accepted from a
    * client: the caller names a session by id and the repository resolves it.

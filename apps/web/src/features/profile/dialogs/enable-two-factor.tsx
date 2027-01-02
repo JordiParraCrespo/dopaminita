@@ -8,12 +8,9 @@ import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogHero,
-  DialogHeroPlate,
   DialogTitle,
   toast,
 } from '@dopaminita/design-system-web';
-import { ShieldCheck } from '@dopaminita/design-system-web/icons';
 import { useConfirmTwoFactor, useEnableTwoFactor } from '@dopaminita/frontend-consumer/react';
 import { useCopy, useErrorMessage } from '@dopaminita/frontend-web';
 import { useTranslation } from 'react-i18next';
@@ -31,16 +28,16 @@ type Step = 'password' | 'scan' | 'codes';
 /** What each step tells the reader, and which form its footer button submits, labelled how. */
 const STEPS = {
   password: {
-    description: 'profile.twoFactor.enablePasswordStep',
+    description: 'settings.twoFactor.enablePasswordStep',
     form: PASSWORD_FORM,
-    submit: 'profile.twoFactor.continue',
+    submit: 'settings.twoFactor.continue',
   },
   scan: {
-    description: 'profile.twoFactor.enableScanStep',
+    description: 'settings.twoFactor.enableScanStep',
     form: CODE_FORM,
-    submit: 'profile.twoFactor.verify',
+    submit: 'settings.twoFactor.verify',
   },
-  codes: { description: 'profile.twoFactor.enableCodesStep', form: null, submit: null },
+  codes: { description: 'settings.twoFactor.enableCodesStep', form: null, submit: null },
 } as const satisfies Record<
   Step,
   { description: string; form: string | null; submit: string | null }
@@ -70,7 +67,7 @@ export function EnableTwoFactorDialog({ onClose }: { onClose: () => void }) {
   const { copied, copy } = useCopy();
   const enable = useEnableTwoFactor();
   const confirm = useConfirmTwoFactor({
-    onSuccess: () => toast.success(t('toasts.twoFactorEnabled')),
+    onSuccess: () => toast.success(t('settings.twoFactor.turnedOn')),
   });
 
   const enrolment = enable.data;
@@ -82,13 +79,8 @@ export function EnableTwoFactorDialog({ onClose }: { onClose: () => void }) {
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent>
-        <DialogHero gradient="blueLilac">
-          <DialogHeroPlate>
-            <ShieldCheck />
-          </DialogHeroPlate>
-        </DialogHero>
         <DialogHeader>
-          <DialogTitle>{t('profile.twoFactor.enableTitle')}</DialogTitle>
+          <DialogTitle>{t('settings.twoFactor.enableTitle')}</DialogTitle>
           <DialogDescription>{t(description)}</DialogDescription>
         </DialogHeader>
 
@@ -113,9 +105,9 @@ export function EnableTwoFactorDialog({ onClose }: { onClose: () => void }) {
             {step === 'scan' && enrolment && (
               <>
                 <div className="flex flex-col items-center gap-3">
-                  <TotpQrCode value={enrolment.totpURI} label={t('profile.twoFactor.qrLabel')} />
+                  <TotpQrCode value={enrolment.totpURI} label={t('settings.twoFactor.qrLabel')} />
                   <p className="text-center text-sm text-ink-600">
-                    {t('profile.twoFactor.manualEntry')}
+                    {t('settings.twoFactor.manualEntry')}
                     <br />
                     <code className="font-mono text-ink-900">{groupSecret(secret)}</code>
                   </p>
@@ -141,11 +133,11 @@ export function EnableTwoFactorDialog({ onClose }: { onClose: () => void }) {
         <DialogFooter>
           {form === null || submit === null ? (
             <Button type="button" onClick={onClose}>
-              {t('profile.twoFactor.done')}
+              {t('settings.twoFactor.done')}
             </Button>
           ) : (
             <>
-              <Button type="button" variant="outline" onClick={onClose}>
+              <Button type="button" variant="secondary" onClick={onClose}>
                 {t('common.cancel')}
               </Button>
               <Button type="submit" form={form} disabled={enable.isPending || confirm.isPending}>

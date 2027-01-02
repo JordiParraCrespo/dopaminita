@@ -1,17 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { OutboxService } from '@dopaminita/backend-ddd';
 import type { DataSource } from 'typeorm';
-import { DeleteAvatarCommand } from '../src/profile/commands/delete-avatar/delete-avatar.command';
-import { DeleteAvatarCommandHandler } from '../src/profile/commands/delete-avatar/delete-avatar.command-handler';
 import { UpdateProfileCommand } from '../src/profile/commands/update-profile/update-profile.command';
 import { UpdateProfileCommandHandler } from '../src/profile/commands/update-profile/update-profile.command-handler';
 import { UpdateUserSettingsCommand } from '../src/profile/commands/update-user-settings/update-user-settings.command';
 import { UpdateUserSettingsCommandHandler } from '../src/profile/commands/update-user-settings/update-user-settings.command-handler';
-import { UploadAvatarCommand } from '../src/profile/commands/upload-avatar/upload-avatar.command';
-import { UploadAvatarCommandHandler } from '../src/profile/commands/upload-avatar/upload-avatar.command-handler';
 import { UserSettingsOrmEntity } from '../src/profile/database/user-settings.orm-entity';
 import { UserSettingsRepository } from '../src/profile/database/user-settings.repository';
-import type { AvatarStoragePort } from '../src/profile/infrastructure/avatar-storage.port';
 import { ProfileMapper } from '../src/profile/profile.mapper';
 import type { AccountChangePort } from '../src/users/application/account-change.port';
 import { DeleteUserCommand } from '../src/users/commands/delete-user/delete-user.command';
@@ -36,8 +31,6 @@ describe('Writes to an account (integration)', () => {
 
   let writes: InterleavedWrites;
   let userId: string;
-  let removed: (string | null)[];
-  let uploads: number;
 
   beforeAll(async () => {
     writes = await InterleavedWrites.open([UserOrmEntity, UserSettingsOrmEntity]);
@@ -48,13 +41,11 @@ describe('Writes to an account (integration)', () => {
   });
 
   beforeEach(async () => {
-    removed = [];
-    uploads = 0;
     userId = randomUUID();
     await writes.rival.query(
       `INSERT INTO "user" ("id", "name", "email", "firstName", "lastName", "phone", "image",
                            "role", "isActive", "emailVerified")
-       VALUES ($1, 'Ada Lovelace', $2, 'Ada', 'Lovelace', '+34 600', 'avatars/old.png',
+       VALUES ($1, 'Ada Lovelace', $2, 'Ada', 'Lovelace', '+34 600', 'https://example.com/ada.png',
                'admin', true, false)`,
       [userId, `${userId}@example.com`],
     );
@@ -72,13 +63,6 @@ describe('Writes to an account (integration)', () => {
       new ProfileMapper(),
       outbox,
     );
-    const avatars: AvatarStoragePort = {
-      store: async () => `avatars/new-${++uploads}.png`,
-      remove: async (key) => {
-        removed.push(key);
-      },
-      resolveUrl: async (stored) => stored,
-    };
     return {
       updateUser: (props: { firstName?: string; lastName?: string; isActive?: boolean }) =>
         new UpdateUserCommandHandler(users, accountChange).execute(
@@ -88,17 +72,6 @@ describe('Writes to an account (integration)', () => {
         new UpdateProfileCommandHandler(users).execute(
           new UpdateProfileCommand({ userId, ...props }),
         ),
-      uploadAvatar: () =>
-        new UploadAvatarCommandHandler(users, avatars).execute(
-          new UploadAvatarCommand({
-            userId,
-            buffer: Buffer.from('png'),
-            mimeType: 'image/png',
-            size: 3,
-          }),
-        ),
-      deleteAvatar: () =>
-        new DeleteAvatarCommandHandler(users, avatars).execute(new DeleteAvatarCommand({ userId })),
       deleteAccount: () =>
         new DeleteUserCommandHandler(users, accountChange).execute(
           new DeleteUserCommand({ actorId: null, userId }),
@@ -109,9 +82,6 @@ describe('Writes to an account (integration)', () => {
             userId,
             theme,
             locale: 'es',
-            density: 'compact',
-            weeklyDigest: false,
-            productUpdates: true,
           }),
         ),
     };
@@ -144,9 +114,11 @@ describe('Writes to an account (integration)', () => {
 
   describe('keep a role, deactivation, email and verification written meanwhile', () => {
     it.each([
-      ['a profile edit', () => subject().updateProfile({ phone: null }), { phone: null }],
-      ['an avatar upload', () => subject().uploadAvatar(), { image: 'avatars/new-1.png' }],
-      ['an avatar removal', () => subject().deleteAvatar(), { image: null }],
+      [
+        'a profile edit, the picture of a social sign-in with them',
+        () => subject().updateProfile({ phone: null }),
+        { phone: null, image: 'https://example.com/ada.png' },
+      ],
       [
         'an admin’s rename',
         () => subject().updateUser({ firstName: 'Augusta' }),
@@ -173,34 +145,12 @@ describe('Writes to an account (integration)', () => {
     });
   });
 
-  it('retires every avatar two uploads replace, and never the one the row ends on', async () => {
-    await writes.during(() => subject().uploadAvatar(), {
-      after: READ,
-      skip: 1,
-      write: () => rival().uploadAvatar(),
-    });
-
-    const image = (await row())?.image;
-    const stored = ['avatars/old.png', 'avatars/new-1.png', 'avatars/new-2.png'];
-    expect([...removed].sort()).toEqual(stored.filter((key) => key !== image).sort());
-  });
-
   it('does not bring back an account deleted meanwhile', async () => {
     await writes.during(() => subject().updateProfile({ firstName: 'Augusta' }), {
       after: READ,
       write: () => writes.rival.query(`DELETE FROM "user" WHERE "id" = $1`, [userId]),
     });
 
-    expect(await row()).toBeUndefined();
-  });
-
-  it('answers PROFILE_001 when the account is deleted while its avatar uploads', async () => {
-    const upload = writes.during(() => subject().uploadAvatar(), {
-      after: READ,
-      write: () => writes.rival.query(`DELETE FROM "user" WHERE "id" = $1`, [userId]),
-    });
-
-    await expect(upload).rejects.toMatchObject({ code: 'PROFILE_001' });
     expect(await row()).toBeUndefined();
   });
 

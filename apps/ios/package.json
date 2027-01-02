@@ -1,0 +1,14 @@
+{
+  "name": "@dopaminita/ios",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "project": "node scripts/project.mjs",
+    "resources": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/resources.mjs",
+    "test": "pnpm run resources --check && node --test scripts/*.test.mjs",
+    "test:kit": "swift test --package-path Kit",
+    "format": "swift format --in-place --recursive App Extensions Kit Shared UITests",
+    "lint:swift": "swift format lint --strict --recursive App Extensions Kit Shared UITests"
+  }
+}

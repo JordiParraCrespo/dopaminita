@@ -1,31 +1,23 @@
 import { Injectable, Logger } from '@nestjs/common';
-import {
-  EmailService,
-  type EmailVerificationEmailParams,
-  type InvitationEmailParams,
-  type PasswordResetEmailParams,
-  type WelcomeEmailParams,
-} from './email.service';
+import { ConfigService } from '@nestjs/config';
+import { type EmailContent, type EmailKind, EmailService } from './email.service';
 
 @Injectable()
 export class ConsoleEmailService extends EmailService {
   private readonly logger = new Logger(ConsoleEmailService.name);
 
-  async sendPasswordReset(to: string, params: PasswordResetEmailParams): Promise<void> {
-    this.logger.log(`[PASSWORD RESET] To: ${to} | Locale: ${params.locale} | URL: ${params.url}`);
+  constructor(private readonly configService: ConfigService) {
+    super();
   }
 
-  async sendEmailVerification(to: string, params: EmailVerificationEmailParams): Promise<void> {
-    this.logger.log(
-      `[EMAIL VERIFICATION] To: ${to} | Locale: ${params.locale} | URL: ${params.url}`,
-    );
-  }
-
-  async sendWelcome(to: string, params: WelcomeEmailParams): Promise<void> {
-    this.logger.log(`[WELCOME] To: ${to} | Locale: ${params.locale}`);
-  }
-
-  async sendInvitation(to: string, params: InvitationEmailParams): Promise<void> {
-    this.logger.log(`[INVITATION] To: ${to} | Locale: ${params.locale} | URL: ${params.url}`);
+  async send(kind: EmailKind, to: string, { locale, link }: EmailContent): Promise<void> {
+    const name = kind.replace('-', ' ').toUpperCase();
+    // Whoever reads the log of a server may be who the lock is for, and a
+    // guardian's new link would let them give themselves the PIN.
+    if (this.configService.get<string>('app.nodeEnv') === 'production') {
+      this.logger.warn(`[${name}] Not sent: EMAIL_PROVIDER names nobody who delivers`);
+      return;
+    }
+    this.logger.log(`[${name}] To: ${to} | Locale: ${locale} | URL: ${link?.url ?? '-'}`);
   }
 }

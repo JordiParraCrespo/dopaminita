@@ -1,72 +1,39 @@
 # @dopaminita/extension — Agent Instructions
 
-> Read the root [`CLAUDE.md`](../../CLAUDE.md) first for repo-wide conventions,
-> and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for this app's contexts and layers.
-
-## Stack
-
-- Manifest V3 Chrome extension. The manifest is `manifest.config.ts`, generated
-  at build time — there is no `manifest.json` to edit
-- Vite, one bundle per context (pages, service worker, and a content script
-  once you write `src/content/index.ts`) into `dist/` through
-  `scripts/build.mjs`; `pnpm dev` rebuilds and reloads the extension
-- The base's one feature is signing in; [`ARCHITECTURE.md`](./ARCHITECTURE.md)
-  says how a real extension is built on it
-- React 19 + React Compiler, Tailwind v4, `@dopaminita/design-system-web`, the web kit
-  `@dopaminita/frontend-web`; `@dopaminita/frontend-consumer` is this app's product
-- Copy in `@dopaminita/translations` under `extension.*`; what Chrome itself shows
-  (`_locales/`) is written from `extension.chrome`
-- Config from the **root `.env`**, `EXTENSION_PUBLIC_*` only
+The Manifest V3 Chrome extension. [`ARCHITECTURE.md`](./ARCHITECTURE.md) says
+how a site falls asleep and the ways around it: read it before changing
+`src/background/`. Placement is
+[`.agents/rules/frontend-architecture.md`](../../.agents/rules/frontend-architecture.md)
+and what the markup looks like is
+[`.agents/rules/frontend-ui.md`](../../.agents/rules/frontend-ui.md).
 
 ## Where code goes
 
-- A call to `chrome.*` → a function in `src/runtime/`. Nowhere else but the
-  worker (`src/background/`) and a content script (`src/content/`) may
-  touch `chrome`; `boundaries.spec.ts` fails otherwise.
-- A message between contexts → `src/runtime/protocol.ts` first, then its
-  handler in the context that answers it.
-- Anything persisted → an item declared with `defineItem` in
-  `src/runtime/items.ts` (create it for the first one), with a schema, a
-  fallback and its one writer named.
-- Work that must survive the popup closing → the service worker, asked by
-  message.
-- UI → `src/features/<module>/<kind>/`, mounted by an entrypoint in
-  `src/entrypoints/` that stays under 120 lines.
-- `src/lib/` holds only `dopaminita.ts`, `auth-client.ts`, `nav.ts`, `query.ts`.
-
-## Before pushing
-
-```bash
-pnpm --filter @dopaminita/extension lint
-pnpm --filter @dopaminita/extension test
-pnpm --filter @dopaminita/extension arch
-pnpm --filter @dopaminita/extension build && pnpm --filter @dopaminita/extension e2e
-pnpm check:structure && pnpm check:compiler
-```
+- A call to `chrome.*` → a function in `src/runtime/`, or the worker.
+- A message → a row in `src/runtime/protocol.ts`, then a handler where it is
+  answered.
+- Something to keep → an item in `src/runtime/items.ts`, with its one writer
+  named.
+- A page's piece → `src/features/<module>/<kind>/`. What the web app shows too
+  is in the kit, `@dopaminita/frontend-web`.
+- Copy → `packages/translations/{en,es}/extension.json`. What Chrome itself
+  shows is its `chrome` part.
+- There is no `manifest.json` to edit: it is `manifest.config.ts`.
 
 ## Patterns agents get wrong
 
-- Registering a service-worker listener inside a callback or after an
-  `await`. Chrome delivers the event that woke the worker only to listeners
-  added in its first turn — every `addListener` is at the top level of
-  `src/background/index.ts`.
-- Keeping state in a worker variable. The worker is stopped after thirty idle
-  seconds; the variable is gone and nothing says so. Use an item.
-- `await`ing anything before `chrome.sidePanel.open()` in a click. The user
-  gesture does not survive the `await`; read what you need beforehand
-  (`useCurrentWindow`).
-- Declaring a `content_scripts` entry or a broad `host_permissions` pattern to
-  "make injection work". Read a page through `activeTab` after the person
-  invokes the extension on it; widening that changes the install prompt for
-  everyone.
-- Broadcasting `session/changed` (or anything a sign-in or sign-out owes) from
-  `mutate(…, { onSuccess })`. The sign-in unmounts the screen that started it,
-  and TanStack Query drops the callback; it goes in the hook's options.
-- Reading the profile with `useProfile` (kernel). Its query is persisted, and
-  an entity restored from storage has lost its getters — use `useMyProfile`
-  from `@dopaminita/frontend-consumer/react`.
-- An inline `<script>` in a page's HTML. MV3 forbids it outright; put it in
-  `public/` as a file.
-
-Placement is [`.agents/rules/frontend-architecture.md`](../../.agents/rules/frontend-architecture.md);
-what the markup looks like is [`.agents/rules/frontend-ui.md`](../../.agents/rules/frontend-ui.md).
+- Opening something because an answer is missing. No session, no network and
+  another account all leave the sites asleep (`settle.ts`).
+- Keeping state in a variable of the worker. Chrome stops it after thirty idle
+  seconds, and nothing says so.
+- Adding a listener in the worker after an `await` or inside a callback. The
+  event that woke it only reaches listeners added in its first turn.
+- Asking for access (`askAccess`) after an `await` in a click. Chrome asks the
+  person only while the click lasts.
+- Writing the rules again when they are the same. Each time empties Chrome's
+  memory cache, and this runs every minute.
+- Adding a permission. Chrome disables the extension until each person accepts
+  it, and a disabled extension blocks nothing.
+- Broadcasting what a sign-in owes from `mutate(…, { onSuccess })`. It goes in
+  the hook's options.
+- An inline `<script>` in a page. The manifest forbids it: put it in `public/`.

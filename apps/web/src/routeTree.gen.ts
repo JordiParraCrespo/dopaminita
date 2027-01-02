@@ -12,17 +12,21 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
-import { Route as AboutRouteImport } from './routes/about'
+import { Route as GoodbyeRouteImport } from './routes/goodbye'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthPublicRouteImport } from './routes/_auth/_public'
-import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedAppsRouteImport } from './routes/_authenticated/apps'
+import { Route as AuthenticatedDevicesRouteImport } from './routes/_authenticated/devices'
+import { Route as AuthenticatedGuardiansRouteImport } from './routes/_authenticated/guardians'
+import { Route as AuthenticatedHomeRouteImport } from './routes/_authenticated/home'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as GGuardianIdRouteImport } from './routes/g/$guardianId'
+import { Route as GJoinRouteImport } from './routes/g/join'
 import { Route as AuthPublicForgotPasswordRouteImport } from './routes/_auth/_public/forgot-password'
 import { Route as AuthPublicLoginRouteImport } from './routes/_auth/_public/login'
 import { Route as AuthPublicRegisterRouteImport } from './routes/_auth/_public/register'
 import { Route as AuthPublicResetPasswordRouteImport } from './routes/_auth/_public/reset-password'
-import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,9 +41,9 @@ const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const GoodbyeRoute = GoodbyeRouteImport.update({
+  id: '/goodbye',
+  path: '/goodbye',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -56,15 +60,40 @@ const AuthPublicRoute = AuthPublicRouteImport.update({
   id: '/_public',
   getParentRoute: () => AuthRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthenticatedAppsRoute = AuthenticatedAppsRouteImport.update({
+  id: '/apps',
+  path: '/apps',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
+const AuthenticatedDevicesRoute = AuthenticatedDevicesRouteImport.update({
+  id: '/devices',
+  path: '/devices',
   getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedGuardiansRoute = AuthenticatedGuardiansRouteImport.update({
+  id: '/guardians',
+  path: '/guardians',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedHomeRoute = AuthenticatedHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const GGuardianIdRoute = GGuardianIdRouteImport.update({
+  id: '/g/$guardianId',
+  path: '/g/$guardianId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GJoinRoute = GJoinRouteImport.update({
+  id: '/g/join',
+  path: '/g/join',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthPublicForgotPasswordRoute =
   AuthPublicForgotPasswordRouteImport.update({
@@ -87,108 +116,128 @@ const AuthPublicResetPasswordRoute = AuthPublicResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => AuthPublicRoute,
 } as any)
-const AuthenticatedSettingsIndexRoute =
-  AuthenticatedSettingsIndexRouteImport.update({
-    id: '/settings/',
-    path: '/settings/',
-    getParentRoute: () => AuthenticatedRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/goodbye': typeof GoodbyeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
-  '/dashboard': typeof AuthenticatedDashboardRoute
-  '/profile': typeof AuthenticatedProfileRoute
+  '/apps': typeof AuthenticatedAppsRoute
+  '/devices': typeof AuthenticatedDevicesRoute
+  '/guardians': typeof AuthenticatedGuardiansRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/g/$guardianId': typeof GGuardianIdRoute
+  '/g/join': typeof GJoinRoute
   '/forgot-password': typeof AuthPublicForgotPasswordRoute
   '/login': typeof AuthPublicLoginRoute
   '/register': typeof AuthPublicRegisterRoute
   '/reset-password': typeof AuthPublicResetPasswordRoute
-  '/settings/': typeof AuthenticatedSettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/goodbye': typeof GoodbyeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
-  '/dashboard': typeof AuthenticatedDashboardRoute
-  '/profile': typeof AuthenticatedProfileRoute
+  '/apps': typeof AuthenticatedAppsRoute
+  '/devices': typeof AuthenticatedDevicesRoute
+  '/guardians': typeof AuthenticatedGuardiansRoute
+  '/home': typeof AuthenticatedHomeRoute
+  '/settings': typeof AuthenticatedSettingsRoute
+  '/g/$guardianId': typeof GGuardianIdRoute
+  '/g/join': typeof GJoinRoute
   '/forgot-password': typeof AuthPublicForgotPasswordRoute
   '/login': typeof AuthPublicLoginRoute
   '/register': typeof AuthPublicRegisterRoute
   '/reset-password': typeof AuthPublicResetPasswordRoute
-  '/settings': typeof AuthenticatedSettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_auth': typeof AuthRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/about': typeof AboutRoute
+  '/goodbye': typeof GoodbyeRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/_auth/_public': typeof AuthPublicRouteWithChildren
-  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_authenticated/profile': typeof AuthenticatedProfileRoute
+  '/_authenticated/apps': typeof AuthenticatedAppsRoute
+  '/_authenticated/devices': typeof AuthenticatedDevicesRoute
+  '/_authenticated/guardians': typeof AuthenticatedGuardiansRoute
+  '/_authenticated/home': typeof AuthenticatedHomeRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/g/$guardianId': typeof GGuardianIdRoute
+  '/g/join': typeof GJoinRoute
   '/_auth/_public/forgot-password': typeof AuthPublicForgotPasswordRoute
   '/_auth/_public/login': typeof AuthPublicLoginRoute
   '/_auth/_public/register': typeof AuthPublicRegisterRoute
   '/_auth/_public/reset-password': typeof AuthPublicResetPasswordRoute
-  '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
+    | '/goodbye'
     | '/privacy'
     | '/terms'
-    | '/dashboard'
-    | '/profile'
+    | '/apps'
+    | '/devices'
+    | '/guardians'
+    | '/home'
+    | '/settings'
+    | '/g/$guardianId'
+    | '/g/join'
     | '/forgot-password'
     | '/login'
     | '/register'
     | '/reset-password'
-    | '/settings/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
+    | '/goodbye'
     | '/privacy'
     | '/terms'
-    | '/dashboard'
-    | '/profile'
+    | '/apps'
+    | '/devices'
+    | '/guardians'
+    | '/home'
+    | '/settings'
+    | '/g/$guardianId'
+    | '/g/join'
     | '/forgot-password'
     | '/login'
     | '/register'
     | '/reset-password'
-    | '/settings'
   id:
     | '__root__'
     | '/'
     | '/_auth'
     | '/_authenticated'
-    | '/about'
+    | '/goodbye'
     | '/privacy'
     | '/terms'
     | '/_auth/_public'
-    | '/_authenticated/dashboard'
-    | '/_authenticated/profile'
+    | '/_authenticated/apps'
+    | '/_authenticated/devices'
+    | '/_authenticated/guardians'
+    | '/_authenticated/home'
+    | '/_authenticated/settings'
+    | '/g/$guardianId'
+    | '/g/join'
     | '/_auth/_public/forgot-password'
     | '/_auth/_public/login'
     | '/_auth/_public/register'
     | '/_auth/_public/reset-password'
-    | '/_authenticated/settings/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRouteWithChildren
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  AboutRoute: typeof AboutRoute
+  GoodbyeRoute: typeof GoodbyeRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
+  GGuardianIdRoute: typeof GGuardianIdRoute
+  GJoinRoute: typeof GJoinRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -214,11 +263,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/goodbye': {
+      id: '/goodbye'
+      path: '/goodbye'
+      fullPath: '/goodbye'
+      preLoaderRoute: typeof GoodbyeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -242,19 +291,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthPublicRouteImport
       parentRoute: typeof AuthRoute
     }
-    '/_authenticated/dashboard': {
-      id: '/_authenticated/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+    '/_authenticated/apps': {
+      id: '/_authenticated/apps'
+      path: '/apps'
+      fullPath: '/apps'
+      preLoaderRoute: typeof AuthenticatedAppsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/profile': {
-      id: '/_authenticated/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AuthenticatedProfileRouteImport
+    '/_authenticated/devices': {
+      id: '/_authenticated/devices'
+      path: '/devices'
+      fullPath: '/devices'
+      preLoaderRoute: typeof AuthenticatedDevicesRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/guardians': {
+      id: '/_authenticated/guardians'
+      path: '/guardians'
+      fullPath: '/guardians'
+      preLoaderRoute: typeof AuthenticatedGuardiansRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/home': {
+      id: '/_authenticated/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof AuthenticatedHomeRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/g/$guardianId': {
+      id: '/g/$guardianId'
+      path: '/g/$guardianId'
+      fullPath: '/g/$guardianId'
+      preLoaderRoute: typeof GGuardianIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/g/join': {
+      id: '/g/join'
+      path: '/g/join'
+      fullPath: '/g/join'
+      preLoaderRoute: typeof GJoinRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_auth/_public/forgot-password': {
       id: '/_auth/_public/forgot-password'
@@ -283,13 +367,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/reset-password'
       preLoaderRoute: typeof AuthPublicResetPasswordRouteImport
       parentRoute: typeof AuthPublicRoute
-    }
-    '/_authenticated/settings/': {
-      id: '/_authenticated/settings/'
-      path: '/settings'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof AuthenticatedSettingsIndexRouteImport
-      parentRoute: typeof AuthenticatedRoute
     }
   }
 }
@@ -323,15 +400,19 @@ const AuthRouteChildren: AuthRouteChildren = {
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 interface AuthenticatedRouteChildren {
-  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
-  AuthenticatedSettingsIndexRoute: typeof AuthenticatedSettingsIndexRoute
+  AuthenticatedAppsRoute: typeof AuthenticatedAppsRoute
+  AuthenticatedDevicesRoute: typeof AuthenticatedDevicesRoute
+  AuthenticatedGuardiansRoute: typeof AuthenticatedGuardiansRoute
+  AuthenticatedHomeRoute: typeof AuthenticatedHomeRoute
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
-  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedProfileRoute: AuthenticatedProfileRoute,
-  AuthenticatedSettingsIndexRoute: AuthenticatedSettingsIndexRoute,
+  AuthenticatedAppsRoute: AuthenticatedAppsRoute,
+  AuthenticatedDevicesRoute: AuthenticatedDevicesRoute,
+  AuthenticatedGuardiansRoute: AuthenticatedGuardiansRoute,
+  AuthenticatedHomeRoute: AuthenticatedHomeRoute,
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
 }
 
 const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
@@ -342,9 +423,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRouteWithChildren,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  AboutRoute: AboutRoute,
+  GoodbyeRoute: GoodbyeRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
+  GGuardianIdRoute: GGuardianIdRoute,
+  GJoinRoute: GJoinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

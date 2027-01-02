@@ -27,7 +27,6 @@ export {
 } from './registry/resource-registry';
 export {
   type AccessScope,
-  emptyScope,
   toAbilityScopeContext,
 } from './scope/access-scope';
 export { applyAccessScope } from './scope/apply-access-scope';

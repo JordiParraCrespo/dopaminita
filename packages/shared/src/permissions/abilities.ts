@@ -297,7 +297,6 @@ export function defineAbilitiesFromPermissions(
 }
 
 /** Placeholder for the caller's active organization (see {@link AbilityContext}). */
-// biome-ignore lint/suspicious/noTemplateCurlyInString: this is a condition placeholder, not a template literal
 const ACTIVE_ORGANIZATION_ID = '${activeOrganizationId}';
 
 /**

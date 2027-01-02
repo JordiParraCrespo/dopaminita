@@ -1,8 +1,8 @@
 /**
- * Dependency-cruiser rules for the package below the design systems
- * (`packages/frontend/react-hooks`). It is React and nothing else: both design
- * systems import it, so a DOM, a React Native or a workspace import here would
- * drag one platform into the other, or the kernel under the design system.
+ * Dependency-cruiser rules for the package below the design system
+ * (`packages/frontend/react-hooks`). It is React and nothing else: the design
+ * system imports it, so a workspace import here would put the kernel under the
+ * design system.
  */
 module.exports = function frontendReact() {
   // Specs render with Testing Library and jsdom; only shipped code is held.
@@ -18,7 +18,7 @@ module.exports = function frontendReact() {
       {
         name: 'react-and-nothing-else',
         comment:
-          'Every design system and every app imports this package, so it imports React alone: no workspace package (the kernel, a kit, a design system), no DOM, no React Native, no library. A hook that needs one of those belongs in the layer that already has it.',
+          'The design system and every app import this package, so it imports React alone: no workspace package (the kernel, the kit, the design system), no DOM, no library. A hook that needs one of those belongs in the layer that already has it.',
         severity: 'error',
         from: shipped,
         to: {

@@ -3,9 +3,9 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /**
- * `chrome.*` is called from `src/runtime/`, and from the two programs that
- * are nothing but Chrome event wiring: the service worker and, when an
- * extension adds one, the content script. Pages, features and providers go through the runtime's functions.
+ * `chrome.*` is called from `src/runtime/`, and from the service worker, which
+ * is there to hear Chrome's events. Pages, features and providers go through
+ * the runtime's functions.
  *
  * What breaks if this fails: a feature that calls `chrome.tabs` directly
  * cannot be unit-tested without a browser, and the next person to need the
@@ -13,7 +13,7 @@ import { describe, expect, it } from 'vitest';
  * cannot see this — `chrome` is a global, not an import.
  */
 const SRC = path.resolve(import.meta.dirname, '..');
-const ALLOWED = ['runtime', 'background', 'content', '__tests__'];
+const ALLOWED = ['runtime', 'background', '__tests__'];
 
 function* sources(dir: string): Generator<string> {
   for (const name of readdirSync(dir)) {
@@ -27,7 +27,7 @@ function* sources(dir: string): Generator<string> {
 }
 
 describe('the chrome boundary', () => {
-  it('keeps chrome.* calls inside the runtime, the worker and the content script', () => {
+  it('keeps chrome.* calls inside the runtime and the worker', () => {
     const offenders: string[] = [];
     for (const file of sources(SRC)) {
       const top = path.relative(SRC, file).split(path.sep)[0];

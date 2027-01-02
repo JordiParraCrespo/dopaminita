@@ -12,10 +12,13 @@
     "./es": "./es.ts",
     "./en/index.json": "./en/index.json",
     "./es/index.json": "./es/index.json",
+    "./en/landing.json": "./en/landing.json",
+    "./es/landing.json": "./es/landing.json",
     "./namespaces": "./namespaces.ts"
   },
   "scripts": {
     "assemble": "node scripts/assemble.mjs",
-    "lint": "node scripts/assemble.mjs && biome check ."
+    "lint": "node scripts/assemble.mjs && biome check .",
+    "test": "node --test tests/*.test.mjs"
   }
 }

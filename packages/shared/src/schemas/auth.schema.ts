@@ -37,15 +37,6 @@ export const newPasswordSchema = resetPasswordSchema
   .pick({ password: true })
   .extend({ confirmPassword: z.string().min(8) });
 
-/**
- * Accepting an invitation: the invitee's address is fixed by the invitation
- * itself, so the form only collects a display name and a password.
- */
-export const acceptInvitationSchema = z.object({
-  fullName: z.string().trim().min(1),
-  password: z.string().min(8),
-});
-
 export const changePasswordSchema = z.object({
   currentPassword: z.string().min(1),
   newPassword: z.string().min(8),
@@ -78,10 +69,7 @@ export const twoFactorPasswordSchema = z.object({
 export type LoginDto = z.infer<typeof loginSchema>;
 export type RegisterDto = z.infer<typeof registerSchema>;
 export type ForgotPasswordDto = z.infer<typeof forgotPasswordSchema>;
-export type ResetPasswordDto = z.infer<typeof resetPasswordSchema>;
 export type NewPasswordValues = z.infer<typeof newPasswordSchema>;
-export type AcceptInvitationDto = z.infer<typeof acceptInvitationSchema>;
-export type ChangePasswordDto = z.infer<typeof changePasswordSchema>;
 export type TwoFactorChallengeDto = z.infer<typeof twoFactorChallengeSchema>;
 export type TwoFactorCodeDto = z.infer<typeof twoFactorCodeSchema>;
 export type TwoFactorPasswordDto = z.infer<typeof twoFactorPasswordSchema>;

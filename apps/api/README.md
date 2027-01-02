@@ -1,20 +1,20 @@
 # @dopaminita/api
 
-The NestJS REST API: authentication through Better Auth, organizations and
-invitations, users and roles, and profiles. Every response error is an RFC 7807 problem
-document; every endpoint carries Swagger decorators and a scope, from which
-`@dopaminita/api-client` is generated.
+The NestJS REST API: the lock, what it blocks, the guardians and their PINs, the
+devices that obey it, and the accounts behind them, through Better Auth. Every
+error is an RFC 7807 problem document; every endpoint carries Swagger decorators,
+from which `@dopaminita/api-client` is generated.
 
 ## Running it
 
 ```bash
-pnpm docker:dev                       # Postgres + Redis
-pnpm --filter @dopaminita/api dev          # http://localhost:3001, Swagger at /docs
+pnpm docker:dev                            # Postgres and Redis
+pnpm dev                                   # http://localhost:3001, Swagger at /api/docs
 pnpm --filter @dopaminita/api test
 pnpm --filter @dopaminita/api test:integration
 pnpm --filter @dopaminita/api arch         # dependency-cruiser boundaries
 pnpm --filter @dopaminita/api typecheck    # the source and every spec, which the build leaves out
-pnpm generate:api-client              # after an endpoint changes
+pnpm generate:api-client                   # after an endpoint changes
 ```
 
 Configuration is the root `.env`; `.env.example` documents every variable.

@@ -71,6 +71,20 @@ describe('storage', () => {
     expect(onChange).toHaveBeenCalled();
     unsubscribe();
   });
+
+  it('does not show what an item was the last time somebody followed it', async () => {
+    const item = counter();
+    await item.set(2);
+    const store = storeOf(item);
+    const unsubscribe = store.subscribe(() => {});
+    await vi.waitFor(() => expect(store.getSnapshot()).toBe(2));
+    unsubscribe();
+    await item.set(3);
+
+    expect(store.getSnapshot()).toBeUndefined();
+    store.subscribe(() => {});
+    await vi.waitFor(() => expect(store.getSnapshot()).toBe(3));
+  });
 });
 
 describe('ChromeStorageService', () => {

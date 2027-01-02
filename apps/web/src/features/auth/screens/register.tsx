@@ -1,8 +1,7 @@
 import { useRegister } from '@dopaminita/frontend-consumer/react';
 import {
   AuthFooterNote,
-  AuthSubtitle,
-  AuthTitle,
+  AuthHead,
   OAuthCallbackNotice,
   SocialLoginButtons,
   useErrorMessage,
@@ -21,7 +20,9 @@ export function RegisterScreen({
   const { t } = useTranslation();
   const resolveError = useErrorMessage();
   const navigate = useNavigate();
-  const { mutate, isPending, error } = useRegister();
+  const { mutate, isPending, isSuccess, error } = useRegister();
+  // Until the app is here: on a slow line that takes a while after the account is made.
+  const isBusy = isPending || isSuccess;
 
   const onSubmit = (values: RegisterDto) => {
     // The social banner is about the round-trip that sent them here, not about
@@ -34,22 +35,19 @@ export function RegisterScreen({
       });
     }
 
-    mutate(values, {
-      onSuccess: () => {
-        navigate({ to: '/login' });
-      },
-    });
+    mutate(values, { onSuccess: () => navigate({ to: '/home' }) });
   };
 
   return (
     <>
-      <AuthTitle>{t('auth.register.title')}</AuthTitle>
-      <AuthSubtitle>{t('auth.register.description')}</AuthSubtitle>
+      <AuthHead mood="ask" title={t('auth.register.title')}>
+        {t('auth.register.description')}
+      </AuthHead>
 
       <OAuthCallbackNotice code={oauthError} className="mb-4" />
 
       <RegisterForm
-        isPending={isPending}
+        isPending={isBusy}
         error={error ? resolveError(error, t('auth.register.failed')).message : undefined}
         onSubmit={onSubmit}
       />
@@ -58,11 +56,14 @@ export function RegisterScreen({
           `sign-up`, which is what lifts the API's refusal. Without them the
           person the login screen sent here has no way to finish with the
           provider they started with. */}
-      <SocialLoginButtons disabled={isPending} intent="sign-up" />
+      <SocialLoginButtons disabled={isBusy} intent="sign-up" />
 
       <AuthFooterNote>
         {t('auth.register.hasAccount')}{' '}
-        <Link to="/login" className="text-accent-blue transition-opacity hover:opacity-80">
+        <Link
+          to="/login"
+          className="font-medium text-accent-blue transition-opacity hover:opacity-80"
+        >
           {t('auth.register.signIn')}
         </Link>
       </AuthFooterNote>

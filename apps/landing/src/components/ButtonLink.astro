@@ -1,0 +1,15 @@
+---
+import { buttonVariants } from '@dopaminita/design-system-web/button';
+import { cn } from '@dopaminita/design-system-web/utils';
+
+interface Props {
+  href: string;
+  variant?: 'default' | 'blue' | 'secondary' | 'ghost';
+  size?: 'default' | 'sm' | 'lg';
+  class?: string;
+}
+
+const { href, variant = 'default', size = 'default', class: className } = Astro.props;
+---
+
+<a href={href} class={cn(buttonVariants({ variant, size }), className)}><slot /></a>

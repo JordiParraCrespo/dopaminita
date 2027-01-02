@@ -1,2 +1,2 @@
-export { jobId } from './job-id';
+export { once } from './once';
 export { QueueModule } from './queue.module';

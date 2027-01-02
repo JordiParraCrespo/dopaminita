@@ -1,8 +1,8 @@
 /**
- * Dependency-cruiser rules for a platform kit (`packages/frontend/web`,
- * `packages/frontend/mobile`). A kit is organised by concern; each concern
- * has the kind directories a feature has. The concerns are layered, and the
- * layering is what keeps `shell` from becoming everything's dependency.
+ * Dependency-cruiser rules for the kit (`packages/frontend/web`). It is
+ * organised by concern; each concern has the kind directories a feature has.
+ * The concerns are layered, and the layering is what keeps `shell` from
+ * becoming everything's dependency.
  *
  * @param {object} options
  * @param {string[]} options.leaves concerns that import only the design system and the kernel
@@ -60,10 +60,10 @@ module.exports = function frontendKit({ leaves, middle, top }) {
       {
         name: 'kit-knows-no-product',
         comment:
-          'The kit is shared by both products of its platform and imports only the kernel. A component that needs a product hook is a feature, not kit.',
+          'The kit imports only the kernel. A component that needs a product hook is a feature, not kit.',
         severity: 'error',
         from: {},
-        to: { path: 'packages/frontend/(consumer|admin)/' },
+        to: { path: 'packages/frontend/consumer/' },
       },
       {
         name: 'kit-knows-no-app',

@@ -1,12 +1,7 @@
-# The @gorhom/bottom-sheet fork depends on the @gorhom/portal fork by git
-# commit. pnpm 9+ refuses git-hosted subdependencies unless this is off.
-blockExoticSubdeps: false
-
 packages:
   - "e2e"
   - "apps/*"
   - "packages/*"
-  - "packages/go/*"
   - "packages/backend/*"
   - "packages/frontend/*"
   - "packages/frontend/design-system/*"

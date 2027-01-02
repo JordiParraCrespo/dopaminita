@@ -14,7 +14,7 @@ module builds. Adding a vendor is a class, its id and a place in the list.
 Nothing else in the product changes. The `/integrate-provider` skill is the
 order of work.
 
-The starter ships no module of this shape yet: the first one sets the example,
+No module here has this shape yet: the first one sets the example,
 so keep it to what is written here. This rule sits on top of two others and
 replaces neither:
 
@@ -22,7 +22,7 @@ replaces neither:
   `UpstreamLimiter.exchange` (`@dopaminita/backend-core`), with buckets for what the
   provider counts and a `429` code of its own. Each provider's gateway still
   owes all of that.
-- `backend-packages.md`: a pluggable package (`email`, `storage`) picks **one**
+- `backend-packages.md`: a pluggable package (`email`) picks **one**
   driver per deployment from config. Use that shape for plumbing the whole
   deployment shares. Use this one when the answer depends on the tenant (its
   own sign-in, its own key) or when more than one provider may be tried for one

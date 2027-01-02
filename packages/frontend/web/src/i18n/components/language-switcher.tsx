@@ -1,42 +1,37 @@
 import {
-  Button,
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
+  IconButton,
 } from '@dopaminita/design-system-web';
 import { Languages } from '@dopaminita/design-system-web/icons';
 import { locales } from '@dopaminita/translations/locales';
 import { useTranslation } from 'react-i18next';
 
+/** The language of this page, for somebody without an account to keep it in. */
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { t, i18n } = useTranslation();
-  const current = i18n.resolvedLanguage ?? i18n.language;
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <Button
-            variant="ghost"
-            size="icon"
-            className={className}
-            aria-label={t('language.label')}
-          />
-        }
+        render={<IconButton className={className} aria-label={t('language.label')} />}
       >
-        <Languages className="size-4" />
+        <Languages className="size-5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {locales.map((locale) => (
-          <DropdownMenuItem
-            key={locale}
-            data-active={current === locale}
-            onClick={() => i18n.changeLanguage(locale)}
-          >
-            {t(`language.${locale}`)}
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuRadioGroup
+          value={i18n.resolvedLanguage ?? i18n.language}
+          onValueChange={(locale) => void i18n.changeLanguage(locale)}
+        >
+          {locales.map((locale) => (
+            <DropdownMenuRadioItem key={locale} value={locale}>
+              {t(`language.${locale}`)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

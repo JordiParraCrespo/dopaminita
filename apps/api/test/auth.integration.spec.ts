@@ -143,6 +143,35 @@ describe('Auth (integration)', () => {
     });
   });
 
+  describe('the language of a new account', () => {
+    it.each([
+      ['es-ES,es;q=0.9,en;q=0.8', 'es'],
+      ['en-GB,en;q=0.9,es;q=0.8', 'en'],
+      // Nobody writes in French here.
+      ['fr-FR,fr;q=0.9', 'en'],
+    ])('made with %s is %s', async (header, locale) => {
+      const response = await fetch(`${baseUrl}/api/auth/sign-up/email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept-Language': header },
+        body: JSON.stringify({
+          email: `language-${randomUUID()}@example.com`,
+          password: 'Str0ng!Passw0rd',
+          name: 'Ada Byron',
+          firstName: 'Ada',
+          lastName: 'Byron',
+        }),
+      });
+      expect(response.status).toBe(200);
+
+      const cookie = response.headers
+        .getSetCookie()
+        .map((it) => it.split(';')[0])
+        .join('; ');
+      const settings = await fetch(`${baseUrl}/api/v1/profile/settings`, { headers: { cookie } });
+      expect(await settings.json()).toMatchObject({ theme: 'system', locale });
+    });
+  });
+
   describe('a session’s own update', () => {
     /**
      * `delegated` marks a credential bridge, which "Active sessions" leaves

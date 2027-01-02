@@ -1,7 +1,7 @@
 'use client';
 
 import type { TwoFactorEnrolment } from '@dopaminita/frontend-core';
-import { usersKeys, withCacheOnSuccess } from '@dopaminita/frontend-core/react';
+import { withCacheOnSuccess } from '@dopaminita/frontend-core/react';
 import type { RegisterDto } from '@dopaminita/shared';
 import { type UseMutationOptions, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useConsumerApp } from './context';
@@ -21,10 +21,7 @@ export function useRegister(
 
   return useMutation<void, Error, RegisterDto>({
     mutationFn: (dto: RegisterDto) => app.auth.register(dto),
-    // Both views of the caller: the directory's, which the shell reads, and the
-    // account's own, which Settings reads.
     ...withCacheOnSuccess(options, () => {
-      queryClient.invalidateQueries({ queryKey: usersKeys.me() });
       queryClient.invalidateQueries({ queryKey: profileKeys.me() });
     }),
   });

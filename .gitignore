@@ -4,7 +4,7 @@ node_modules/
 # Build outputs
 dist/
 build/
-.next/
+.astro/
 *.tsbuildinfo
 node-compile-cache/
 
@@ -40,13 +40,20 @@ coverage/
 # Claude Code scratchpad (temp workflow scripts, not part of the repo)
 scratchpad/
 
-
-
 # Redis snapshot, written when a local redis-server is used instead of docker.
 dump.rdb
 
 # Claude Code agent worktrees (isolated checkouts, never repo content)
 .claude/worktrees/
 
-# Local storage (STORAGE_PROVIDER=local, UPLOAD_DIR=./uploads): files the API and the e2e suite write
-uploads/
+# The mascot studio: its Python, and the pictures a clip is made from
+packages/mascots/studio/.venv/
+packages/mascots/studio/.frames
+packages/mascots/studio/__pycache__/
+
+# The iPhone app: XcodeGen writes the project, and the root .env its settings
+apps/ios/*.xcodeproj/
+apps/ios/Generated/
+apps/ios/Config/Local.xcconfig
+apps/ios/Kit/.build/
+apps/ios/Kit/.swiftpm/

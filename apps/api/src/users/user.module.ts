@@ -2,7 +2,6 @@ import { Module, type Provider } from '@nestjs/common';
 import { CqrsModule } from '@nestjs/cqrs';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { AccountChangePolicy } from './application/account-change.policy';
-import { UserDeletedDomainEventHandler } from './application/event-handlers/user-deleted.domain-event-handler';
 import { DeleteUserCommandHandler } from './commands/delete-user/delete-user.command-handler';
 import { DeleteUserHttpController } from './commands/delete-user/delete-user.http.controller';
 import { UpdateUserCommandHandler } from './commands/update-user/update-user.command-handler';
@@ -37,8 +36,6 @@ const queryHandlers: Provider[] = [
   GetMyPermissionsQueryHandler,
 ];
 
-const eventHandlers: Provider[] = [UserDeletedDomainEventHandler];
-
 const policies: Provider[] = [{ provide: ACCOUNT_CHANGE, useClass: AccountChangePolicy }];
 
 const mappers: Provider[] = [UserMapper];
@@ -48,14 +45,7 @@ const repositories: Provider[] = [{ provide: USER_REPOSITORY, useClass: UserRepo
 @Module({
   imports: [CqrsModule, TypeOrmModule.forFeature([UserOrmEntity])],
   controllers: [...httpControllers],
-  providers: [
-    ...commandHandlers,
-    ...queryHandlers,
-    ...eventHandlers,
-    ...policies,
-    ...mappers,
-    ...repositories,
-  ],
+  providers: [...commandHandlers, ...queryHandlers, ...policies, ...mappers, ...repositories],
   exports: [USER_REPOSITORY, ACCOUNT_CHANGE, TypeOrmModule],
 })
 export class UsersModule {}

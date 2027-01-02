@@ -27,6 +27,7 @@ export const CAPABILITIES = {
       (provider === 'resend' && Boolean(config.get('resend.apiKey')))
     );
   },
+  web_push: (config: ConfigService) => Boolean(config.get('push.publicKey')),
 } satisfies Record<string, CapabilityCheck>;
 
 export type DeploymentCapability = keyof typeof CAPABILITIES;

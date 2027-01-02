@@ -1,4 +1,4 @@
-import { useAuthState, useSessionRestore } from '@dopaminita/frontend-core/react';
+import { useAuthState, useSessionEnd, useSessionRestore } from '@dopaminita/frontend-core/react';
 import type { ReactNode } from 'react';
 import { SessionError } from '@/features/auth/components/session-error';
 import { SessionPending } from '@/features/auth/components/session-pending';
@@ -22,6 +22,7 @@ export function SessionGate({
   signedOut: ReactNode;
 }) {
   useSessionSync();
+  useSessionEnd();
   const { isPending, isError, isFetching, refetch } = useSessionRestore();
   const { isAuthenticated } = useAuthState();
 

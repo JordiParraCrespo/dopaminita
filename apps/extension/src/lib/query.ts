@@ -8,10 +8,9 @@ import { ChromeStorageService } from '@/runtime/storage';
  *
  * The popup is a page that lives for seconds and is rebuilt from nothing
  * every time the toolbar button is pressed. Restoring the last answers from
- * storage is what lets it draw the account and the list at once and refetch
- * behind them, rather than open on a spinner every time. The side panel and
- * the options page read the same cache, so whichever opened last warms the
- * others.
+ * storage is what lets it draw the account at once and refetch behind it,
+ * rather than open on a spinner every time. The lock has a store of its own
+ * (`runtime/items.ts`), which the worker writes.
  *
  * The rules are the web app's (`createQueryPersistOptions`): the session and
  * the consumer's sensitive features never reach storage, a cache written for

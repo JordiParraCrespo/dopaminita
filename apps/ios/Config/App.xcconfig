@@ -1,0 +1,8 @@
+// Where this build lives and what it talks to. The project script writes
+// Local.xcconfig from the `IOS_*` of the root `.env`; these are what it is
+// without one. `$()` keeps the two slashes from being a comment.
+DOPAMINITA_BUNDLE_ID = com.dopaminita.app
+DOPAMINITA_API_URL = http:/$()/localhost:3001
+DOPAMINITA_WEB_URL = http:/$()/localhost:3000
+
+#include? "Local.xcconfig"

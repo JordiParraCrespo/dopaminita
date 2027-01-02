@@ -1,7 +1,8 @@
-import { BrandMark, Card, CardContent, CardHeader, CardTitle } from '@dopaminita/design-system-web';
-import { useTranslation } from 'react-i18next';
+import { Card } from '@dopaminita/design-system-web';
 import { SignInScreen } from '@/features/auth/screens/sign-in';
 import { SessionGate } from '@/features/auth/sections/session-gate';
+import { Doorways } from '@/features/locks/sections/doorways';
+import { LockBadge } from '@/features/locks/sections/lock-badge';
 import { AccountCard } from '@/features/profile/sections/account-card';
 import { Appearance } from '@/features/user-settings/sections/appearance';
 import { Privacy } from '@/features/user-settings/sections/privacy';
@@ -14,29 +15,21 @@ import { mount } from '@/providers/mount';
  * extension can and cannot see before it is ever used.
  */
 function Options() {
-  const { t } = useTranslation();
-
   return (
     <main className="mx-auto flex max-w-xl flex-col gap-6 px-6 py-12">
-      <header className="flex items-center gap-3">
-        <BrandMark size={28} />
-        <div>
-          <h1 className="text-2xl font-medium text-ink-900">{t('extension.options.title')}</h1>
-          <p className="text-sm text-ink-600">{t('extension.options.description')}</p>
-        </div>
-      </header>
+      <LockBadge />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('extension.options.accountTitle')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <SessionGate signedOut={<SignInScreen />}>
-            <AccountCard />
-          </SessionGate>
-        </CardContent>
-      </Card>
+      <SessionGate
+        signedOut={
+          <Card size="lg">
+            <SignInScreen />
+          </Card>
+        }
+      >
+        <AccountCard />
+      </SessionGate>
 
+      <Doorways />
       <Appearance />
       <Shortcuts />
       <Privacy />

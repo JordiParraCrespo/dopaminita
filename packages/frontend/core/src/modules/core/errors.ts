@@ -90,7 +90,8 @@ export function toAppError(error: unknown, fallback: ErrorDefinition): AppError 
     candidate?.error ??
     candidate?.response?.data ??
     (typeof candidate?.error === 'object' ? candidate.error : undefined) ??
-    (isProblemDetails(error) ? error : undefined);
+    // The parsed body, thrown as it came. An `Error` with a status is none.
+    (!(error instanceof Error) && isProblemDetails(error) ? error : undefined);
 
   if (isProblemDetails(body)) {
     return new AppError(fallback, {

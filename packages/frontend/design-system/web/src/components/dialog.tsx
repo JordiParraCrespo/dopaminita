@@ -5,7 +5,6 @@ import { XIcon } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "../lib/utils";
-import { AGENT_GRADIENTS, type AgentGradient } from "./agent-card";
 import { Button } from "./button";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -32,7 +31,7 @@ function DialogOverlay({
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 isolate z-50 bg-scrim duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+        "fixed inset-0 isolate z-50 bg-scrim duration-200 data-closed:animate-out data-closed:fade-out-0 data-open:animate-in data-open:fade-in-0",
         className,
       )}
       {...props}
@@ -41,27 +40,12 @@ function DialogOverlay({
 }
 
 /**
- * The dialog card.
+ * The dialog card: a flex column, capped at the viewport, that does not scroll
+ * itself. A tall one puts its middle in a `DialogBody`, the only part that
+ * scrolls. Under 520px of height the pinned parts alone would not fit, so
+ * there the whole card scrolls instead.
  *
- * It is a **flex column that does not scroll itself**, capped at the viewport.
- * A tall dialog puts its middle section in a `DialogBody`, which is the only
- * part that scrolls — the hero, header and footer stay put.
- *
- * Scrolling the card itself is what the `has-[…dialog-body]` rule below turns
- * off, and the reason it exists: a scrollbar on the popup is painted inside the
- * padding box, so it cut across the rounded top-right corner and shaved ~15px
- * off the content box — which is exactly the width `DialogHero`'s `-mx-6`
- * counts on, so the gradient band stopped short of the edge and left a grey
- * gutter beside it. A dialog with no body keeps `overflow-y-auto` as a
- * fallback, so long content is still reachable rather than silently clipped.
- *
- * Below `SHORT_VIEWPORT` the pinning is given up entirely and the card goes
- * back to scrolling, `DialogBody` along with it. There is a height at which the
- * hero, header and footer alone are taller than the cap — a phone in landscape,
- * a desktop window at 400% zoom — and pinned regions that do not fit leave the
- * body nothing to shrink into: it collapses to nothing and takes the form
- * fields with it, behind a card that clips. Below the threshold an ugly
- * scrollbar is the better failure.
+ * On a phone it is a sheet that comes up from the bottom, where the thumb is.
  */
 function DialogContent({
   className,
@@ -77,7 +61,7 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "group/dialog fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100svh-4rem)] w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col gap-5 scrollbar-thin overflow-y-auto rounded-2xl border border-border-default bg-popover p-6 text-sm text-popover-foreground duration-100 outline-none [@media(min-height:520px)]:has-[[data-slot=dialog-body]]:overflow-hidden sm:max-w-[460px] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          "group/dialog fixed inset-x-0 bottom-0 z-50 flex max-h-[calc(100svh-2rem)] w-full flex-col gap-5 scrollbar-thin overflow-y-auto rounded-t-4xl bg-popover p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-base text-popover-foreground shadow-modal duration-300 ease-out outline-none data-closed:animate-out data-closed:duration-150 data-closed:slide-out-to-bottom-10 data-closed:fade-out-0 data-open:animate-in data-open:slide-in-from-bottom-24 data-open:fade-in-0 sm:inset-x-auto sm:top-1/2 sm:bottom-auto sm:left-1/2 sm:max-h-[calc(100svh-4rem)] sm:max-w-120 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-4xl sm:p-7 sm:data-closed:slide-out-to-bottom-0 sm:data-closed:zoom-out-95 sm:data-open:slide-in-from-bottom-0 sm:data-open:zoom-in-95 [@media(min-height:520px)]:has-[[data-slot=dialog-body]]:overflow-hidden",
           className,
         )}
         {...props}
@@ -87,11 +71,7 @@ function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             render={
-              <Button
-                variant="ghost"
-                className="absolute top-3.5 right-3.5 size-7 rounded-full bg-transparent group-has-[[data-slot=dialog-hero]]/dialog:bg-card/60 group-has-[[data-slot=dialog-hero]]/dialog:text-ink-600 group-has-[[data-slot=dialog-hero]]/dialog:hover:bg-card/85"
-                size="icon-sm"
-              />
+              <Button variant="secondary" className="absolute top-5 right-5" size="icon-sm" />
             }
           >
             <XIcon />
@@ -103,66 +83,12 @@ function DialogContent({
   );
 }
 
-/**
- * DialogHero — the aurora band that opens an install-style dialog: a full-bleed
- * gradient strip carrying floating white plates (`AppIcon` for brand marks,
- * `DialogHeroPlate` for a lucide glyph). Render it as the first child of
- * `DialogContent`; the header below it centres itself and the close button
- * switches to a frosted plate so it reads over the gradient.
- */
-function DialogHero({
-  gradient = "blueLilac",
-  className,
-  style,
-  children,
-  ...props
-}: React.ComponentProps<"div"> & {
-  gradient?: AgentGradient;
-}) {
-  return (
-    <div
-      data-slot="dialog-hero"
-      className={cn(
-        "-mx-6 -mt-6 flex h-28 shrink-0 items-center justify-center gap-3 rounded-t-[15px]",
-        className,
-      )}
-      style={{ background: AGENT_GRADIENTS[gradient], ...style }}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-}
-
-/**
- * DialogHeroPlate — the white floating tile a lucide icon sits on inside a
- * `DialogHero`, matching the plate `AppIcon` renders for brand marks.
- */
-function DialogHeroPlate({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="dialog-hero-plate"
-      className={cn(
-        "flex size-11 shrink-0 items-center justify-center rounded-xl bg-card text-ink-600 [&_svg]:size-5",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </span>
-  );
-}
-
 function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
       className={cn(
-        "flex shrink-0 flex-col gap-1.5 group-has-[[data-slot=dialog-hero]]/dialog:items-center group-has-[[data-slot=dialog-hero]]/dialog:text-center",
+        "flex shrink-0 flex-col gap-2 pr-10",
         className,
       )}
       {...props}
@@ -171,36 +97,16 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /**
- * DialogBody — the one scrolling region of a tall dialog.
- *
- * Put the middle of the dialog in it (the form fields, the long list) and leave
- * the hero, header and footer as siblings: they stay pinned while this scrolls,
- * so the submit buttons never walk off the bottom of the screen.
- *
- * `flex-auto` rather than `flex-1`: `flex-1` sets a `0%` basis, which makes the
- * card measure the body as zero-height and collapse it, since the card sizes to
- * its content up to `max-h`. `min-h-0` is what lets it shrink past its content
- * once the cap is hit — without it the body refuses to shrink and the footer
- * gets pushed out of view instead.
- *
- * The negative margin cancels the card's padding so the scrollbar rides the
- * card's edge, while `px-6` puts the content back where it was — and leaves
- * room for a focus ring, which a bare scroll container clips. `scrollbar-thin`
- * is the same 8px bar the product's other in-card panes use; the default 15px
- * one reads as chrome the flat system does not otherwise have.
- *
- * Under 520px of viewport height it stops being a scroll region at all
- * (`min-h-fit`, visible overflow) and the card scrolls instead — the two
- * breakpoints are complements of each other, and the reason is in
- * `DialogContent` above. Nothing between them: a body that keeps `min-h-0`
- * while the card clips is a body that collapses to zero.
+ * The one part of a tall dialog that scrolls. `flex-auto` and not `flex-1`,
+ * whose 0% basis makes a card that sizes to its content collapse it; the
+ * negative margin lets the scrollbar ride the card's edge.
  */
 function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-body"
       className={cn(
-        "-mx-6 min-h-0 flex-auto scrollbar-thin overflow-y-auto overscroll-contain px-6 [@media(max-height:519.98px)]:min-h-fit [@media(max-height:519.98px)]:overflow-visible",
+        "-mx-6 min-h-0 flex-auto scrollbar-thin overflow-y-auto overscroll-contain px-6 sm:-mx-7 sm:px-7 [@media(max-height:519.98px)]:min-h-fit [@media(max-height:519.98px)]:overflow-visible",
         className,
       )}
       {...props}
@@ -220,7 +126,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:justify-end",
+        "flex shrink-0 flex-col-reverse gap-2.5 sm:flex-row sm:justify-end",
         className,
       )}
       {...props}
@@ -239,7 +145,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("cn-font-heading text-2xl font-medium", className)}
+      className={cn("text-xl font-semibold text-pretty", className)}
       {...props}
     />
   );
@@ -253,7 +159,7 @@ function DialogDescription({
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(
-        "text-base text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+        "leading-normal text-pretty text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
         className,
       )}
       {...props}
@@ -269,8 +175,6 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogHero,
-  DialogHeroPlate,
   DialogOverlay,
   DialogPortal,
   DialogTitle,

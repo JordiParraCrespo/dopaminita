@@ -2,51 +2,22 @@
 
 > Read the root [`CLAUDE.md`](../../../CLAUDE.md) first.
 
-The consumer product's domain (`organizations`, `profile`) on
-top of `@dopaminita/frontend-core`. Platform-free logic only; the UI that renders
-it lives in `apps/web`, `apps/mobile` or the platform kits. The layer model
-and the full "add a module" cookbook are
+The product's logic, on top of `@dopaminita/frontend-core`. What draws it lives in
+the apps and in the kit. "Add a module" is in
 [`../ARCHITECTURE.md`](../ARCHITECTURE.md).
 
-## Where things go
+- A product hook reads `useConsumerApp().locks`. `useDopaminitaApp()` only knows
+  the kernel.
+- The lock changes on other people's phones, so its queries poll:
+  `lockPollInterval` says how often, by what is being waited for. A new read of
+  something a guardian changes says how it hears about the change.
+- A PIN is never kept: not in the cache, not in storage, not in a log.
+  `useGivePin` hands it to the screen that shows it and nothing else.
+- Data that must not reach storage: its key in `CONSUMER_NON_PERSISTED_FEATURES`.
+- No component and no DOM: the extension's background script loads this package
+  without a page, and `domain-knows-no-platform` fails.
+- `src/modules/` never imports `src/react/`.
+- Build after changing an export: the apps import `dist/`.
 
-- A new module `things` → `src/modules/things/` with `thing.entity.ts`,
-  `things.errors.ts`, `things.repository.ts`, `things.service.ts`,
-  `things.module.ts` and `index.ts`; then `export * from './things'` in
-  `src/modules/index.ts`, the two symbols in `src/di/tokens.ts`, and
-  `ThingsModule` plus a `get things()` getter in `src/di/consumer-app.ts`.
-  Only after that may `apps/web/src/features/things/` exist —
-  `pnpm check:structure` allows a feature name a module carries.
-- A new query hook → `src/react/things.queries.ts`, keys derived from
-  `thingsKeys.all`, hooks over `useConsumerApp()`, queries that return
-  entities through `useEntityQuery` rather than `useQuery`, mutations invalidating by
-  prefix through `withCacheOnSuccess(options, update)` from
-  `@dopaminita/frontend-core/react`; export both by name from
-  `src/react/index.ts`.
-- Data that must not be written to storage → its key prefix in
-  `CONSUMER_NON_PERSISTED_FEATURES` (`src/react/persistence.ts`).
-- Something the control plane also needs → promote it to
-  `@dopaminita/frontend-core` rather than copying it here.
-
-## Before pushing
-
-```bash
-pnpm --filter @dopaminita/frontend-consumer lint
-pnpm --filter @dopaminita/frontend-consumer test
-pnpm --filter @dopaminita/frontend-consumer arch
-pnpm --filter @dopaminita/frontend-consumer build   # the apps import dist/
-```
-
-## Patterns agents get wrong
-
-- Calling `useDopaminitaApp()` in a product hook. The kernel container getter only
-  knows kernel services; a consumer hook reads `useConsumerApp().organizations`.
-- Importing `@dopaminita/frontend-admin` to reuse a role type or invalidate a list.
-  `products-never-meet` fails; the meeting point is a kernel contract, the way
-  member lists meet on `MEMBER_LISTS_KEY` from `@dopaminita/frontend-core/react`.
-- Putting a component or a React Native/DOM import here. A product package is
-  loaded by both platforms; `domain-knows-no-platform` fails.
-- Importing `src/react/` from `src/modules/`. Services know nothing of React;
-  the bindings sit on top.
-
-See [`.agents/rules/frontend-architecture.md`](../../../.agents/rules/frontend-architecture.md).
+See [`.agents/rules/frontend-architecture.md`](../../../.agents/rules/frontend-architecture.md)
+and [`.agents/rules/client-state.md`](../../../.agents/rules/client-state.md).

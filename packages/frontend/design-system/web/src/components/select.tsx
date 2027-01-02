@@ -7,20 +7,15 @@ import * as React from "react";
 
 import { cn } from "../lib/utils";
 
-/**
- * The trigger sits on the same control ladder as Input and Button — 28 / 36 / 44
- * (h-7 / h-9 / h-11) — with the same per-size padding, so a select and a text
- * field placed on one form row are the same box and line up without either being
- * overridden at the call site. `default` is the default, matching Input.
- */
+/** The same heights and fill as `Input`, so that the two line up in one row. */
 const selectTriggerVariants = cva(
-  "group/select-trigger flex w-fit items-center justify-between gap-1.5 rounded-md border border-border-default bg-card text-base whitespace-nowrap transition-[color,box-shadow,background-color] outline-none data-popup-open:border-ring data-popup-open:ring-3 data-popup-open:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-ink-400 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/select-trigger flex w-fit items-center justify-between gap-1.5 rounded-md border border-transparent bg-surface-sunken text-base hover:bg-surface-hover whitespace-nowrap transition-[color,box-shadow,background-color] outline-none data-popup-open:border-ring data-popup-open:ring-3 data-popup-open:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-ink-600 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       size: {
-        sm: "h-7 px-2.5 text-sm",
-        default: "h-9 px-3",
-        lg: "h-11 px-4",
+        sm: "h-8.5 px-3 text-sm",
+        default: "h-11 px-4",
+        lg: "h-13 px-5 text-lg",
       },
     },
     defaultVariants: {

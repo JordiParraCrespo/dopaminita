@@ -1,5 +1,5 @@
 import type { IStorageService } from '@dopaminita/frontend-core';
-import type { ZodType, ZodTypeDef } from 'zod';
+import type { ZodType } from 'zod';
 
 /**
  * Typed, validated state over `chrome.storage`.
@@ -33,7 +33,7 @@ export interface StorageItem<T> {
 export function defineItem<T>(options: {
   area: StorageArea;
   key: string;
-  schema: ZodType<T, ZodTypeDef, unknown>;
+  schema: ZodType<T>;
   fallback: T;
 }): StorageItem<T> {
   const { area, key, schema, fallback } = options;
@@ -113,6 +113,8 @@ export function storeOf<T>(item: StorageItem<T>): ItemStore<T> {
         if (listeners.size === 0) {
           stopWatching?.();
           stopWatching = null;
+          // Nobody follows the changes now, so this is out of date from here on.
+          snapshot = undefined;
         }
       };
     },

@@ -7,8 +7,6 @@ import {
   DEFAULT_USER_SETTINGS,
   LOCALES,
   type Locale,
-  TABLE_DENSITIES,
-  type TableDensity,
   THEMES,
   type Theme,
 } from '@dopaminita/shared';
@@ -16,9 +14,6 @@ import {
 export interface UserSettingsProps {
   theme: Theme;
   locale: Locale;
-  density: TableDensity;
-  weeklyDigest: boolean;
-  productUpdates: boolean;
 }
 
 /**
@@ -60,18 +55,6 @@ export class UserSettingsEntity extends AggregateRoot<UserSettingsProps> {
     return this.props.locale;
   }
 
-  get density(): TableDensity {
-    return this.props.density;
-  }
-
-  get weeklyDigest(): boolean {
-    return this.props.weeklyDigest;
-  }
-
-  get productUpdates(): boolean {
-    return this.props.productUpdates;
-  }
-
   /**
    * Replace every preference at once. The settings pane always holds the full
    * set, and a wholesale replace means a client cannot half-apply a form it
@@ -80,9 +63,6 @@ export class UserSettingsEntity extends AggregateRoot<UserSettingsProps> {
   update(props: UserSettingsProps): void {
     this.props.theme = props.theme;
     this.props.locale = props.locale;
-    this.props.density = props.density;
-    this.props.weeklyDigest = props.weeklyDigest;
-    this.props.productUpdates = props.productUpdates;
     this.setUpdatedAt(new Date());
     this.validate();
   }
@@ -93,9 +73,6 @@ export class UserSettingsEntity extends AggregateRoot<UserSettingsProps> {
     }
     if (!LOCALES.includes(this.props.locale)) {
       throw new ArgumentInvalidException(`Unknown locale: ${this.props.locale}`);
-    }
-    if (!TABLE_DENSITIES.includes(this.props.density)) {
-      throw new ArgumentInvalidException(`Unknown table density: ${this.props.density}`);
     }
   }
 }

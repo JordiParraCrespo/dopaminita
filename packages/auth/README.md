@@ -1,67 +1,27 @@
 # @dopaminita/auth
 
-Shared Better Auth configuration — the pieces the NestJS API and the web/mobile
-clients must agree on, defined once.
+What the API and the browsers must agree on about Better Auth, said once.
 
-## What lives here
+| Export | Entry | Used by |
+| --- | --- | --- |
+| `userAdditionalFields` | `.` and `./client` | the server's `user.additionalFields` and the client's `inferAdditionalFields` |
+| `sharedClientPlugins()` | `./client` | the `createAuthClient` of `apps/web` and `apps/extension` |
+| `unwrap()`, `toAuthSession()` | `.` and `./client` | their `IAuthClient` adapters |
+| `consumeSessionPreload()` | `./client` | `apps/web`, whose page asks for the session before its script has loaded |
 
-| Export                      | Entry              | Used by                                                                |
-| --------------------------- | ------------------ | ---------------------------------------------------------------------- |
-| `userAdditionalFields`      | `.` and `./client` | Server `user.additionalFields` + client `inferAdditionalFields`        |
-| `organizationSharedOptions` | `.` and `./client` | Server `organization()` + client `organizationClient()` (`teams` flag) |
-| `sharedClientPlugins()`     | `./client`         | Web and mobile `createAuthClient` calls                                |
-| `unwrap()`                  | `.` and `./client` | `IAuthClient` adapters (normalise `{ data, error }` results)           |
-| `toAuthSession()`           | `.` and `./client` | `IAuthClient.getSession` adapters                                      |
+The iPhone app speaks to the same endpoints with a bearer token, and has its own
+client in Swift. Everything only the server knows (the database, the hooks, the
+emails) is in `apps/api/src/auth/infrastructure/better-auth.config.ts`.
 
-Platform-specific pieces stay in the apps: the Expo plugin and SecureStore in
-`apps/mobile`, cookie handling in `apps/web`, and everything server-only
-(database, hooks, email, OAuth providers, admin roles) in
-`apps/api/src/auth/infrastructure/better-auth.config.ts`. The `IAuthClient` boundary itself remains in
-`@dopaminita/frontend`.
+## Two entries, two build modes
 
-## Two entry points, two build modes
+- **`@dopaminita/auth`** is compiled, because Nest's `tsc` cannot compile
+  TypeScript out of `node_modules`. It exports plain, explicitly typed values.
+- **`@dopaminita/auth/client`** ships its TypeScript, on purpose: Better Auth works
+  out the types of the client from its plugins, and that does not survive a
+  `.d.ts`. Vite compiles it. Do not give it a build step.
 
-- **`@dopaminita/auth`** (root) — compiled CJS + `.d.ts`, like the other backend
-  packages. Consumed by the NestJS API, whose `tsc` build cannot compile
-  TypeScript sources out of `node_modules`. It only exports plain, explicitly
-  typed values, so nothing is lost in declaration emit.
-- **`@dopaminita/auth/client`** — **ships TypeScript sources, deliberately.**
-  Better Auth derives the client's endpoint and session types from the plugin
-  tuple via inference chains that do not survive a `.d.ts` rollup. Vite (web)
-  and Metro (mobile) transpile workspace TS sources natively, so the inferred
-  types flow intact into each app's `createAuthClient` call. Do not add a
-  build step for this entry.
-
-## Usage
-
-Server (`apps/api`):
-
-```ts
-import { organizationSharedOptions, userAdditionalFields } from "@dopaminita/auth";
-
-betterAuth({
-  user: { additionalFields: userAdditionalFields },
-  plugins: [
-    organization({
-      teams: {
-        ...organizationSharedOptions.teams,
-        allowRemovingAllTeams: false,
-      },
-      // ...server-only options
-    }),
-  ],
-});
-```
-
-Clients (`apps/web`, `apps/mobile`):
-
-```ts
-import { sharedClientPlugins, toAuthSession, unwrap } from "@dopaminita/auth/client";
-
-const authClient = createAuthClient({
-  baseURL: `${apiBaseUrl}/api/auth`,
-  plugins: [
-    /* platform plugins, e.g. expoClient(...) */ ...sharedClientPlugins(),
-  ],
-});
+```bash
+pnpm --filter @dopaminita/auth test
+pnpm --filter @dopaminita/auth build
 ```

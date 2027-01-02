@@ -60,7 +60,7 @@ in order, so no call site can skip one:
    bucket and returns.
 
 The adapter maps everything else as before. The adapter that owns the system's
-HTTP builds the limiter once; no worked example ships with the starter yet.
+HTTP builds the limiter once. Nothing here uses it yet.
 
 **Buckets are what the provider counts, and the caller passes them.** A token
 minted for an installation is counted against the installation, whatever token
@@ -71,9 +71,7 @@ pauses whichever one the provider named. A credential never becomes a key:
 where only the secret identifies the bucket, use a digest of it.
 
 **A rate limit is its own error code.** Give the module a catalog entry
-(`<MODULE>_0NN`) with a row in `apps/docs/docs/errors.md` (when the `docs`
-plugin is installed), a
-message in every locale, and an `@ApiProblemResponse` with status 429 on every
+(`<MODULE>_0NN`) with a message in every locale, and an `@ApiProblemResponse` with status 429 on every
 route that can reach the system. Never let it fold into the call site's
 mapping of `403`: that is how a rate limit reads as "access revoked"
 and tells the person to reconnect something that works.

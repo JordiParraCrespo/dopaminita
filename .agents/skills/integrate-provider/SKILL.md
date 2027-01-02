@@ -8,9 +8,8 @@ description: Integrate a third-party service into the Dopaminita API as a capabi
 The shape, the fallback rule and the tests it owes are
 `.agents/rules/provider-integrations.md`; the rate-limit half is
 `.agents/rules/integrations.md`. This page is only the order of work. Read both
-rules first. For a deployment-wide pluggable driver, `packages/backend/email`
-and `packages/backend/storage` are the exemplars of the other shape
-(`backend-packages.md`).
+rules first. For a deployment-wide pluggable driver, `packages/backend/email` is
+the exemplar of the other shape (`backend-packages.md`).
 
 ## 1. Decide the shape with the user
 
@@ -48,13 +47,13 @@ rule's "Adding a provider" and stop if it asks for more.
 
 `@RequireScopes`, `@CheckPolicies` and the line in
 `apps/api/src/__tests__/route-scopes.inventory.json`; Swagger decorators; each
-new error code in its module's `domain/*.errors.ts` (and `apps/docs/docs/errors.md`
-when the `docs` plugin is installed); config in `.env.example`;
+new error code in its module's `domain/*.errors.ts`, with a message in every
+locale; config in `.env.example`;
 `pnpm generate:api-client`.
 
 ## 5. Prove it
 
-The tests the rule lists, then `pnpm ci:local`.
+The tests the rule lists, then `pnpm check`, `pnpm typecheck` and `pnpm test`.
 
 ## What goes wrong when this is skipped
 

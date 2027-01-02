@@ -7,6 +7,7 @@ import {
   useQuery,
 } from '@tanstack/react-query';
 import { shareEntities } from './share-entities';
+import { useSteadyError } from './steady-error';
 
 /**
  * What an entity query hook accepts as `options`: everything but the key and
@@ -20,7 +21,8 @@ export type EntityQueryOptions<TData, TError = Error> = Omit<
 
 /**
  * `useQuery` for data made of entities: the same options, with
- * `structuralSharing` fixed to {@link shareEntities}.
+ * `structuralSharing` fixed to {@link shareEntities}, and an error that stays
+ * until there is an answer ({@link useSteadyError}).
  *
  * Every query hook that returns entities goes through this rather than
  * `useQuery`, so the sharing is not a line each hook has to remember — a hook
@@ -49,5 +51,6 @@ export function useEntityQuery<
 ): UseQueryResult<TData, TError> {
   // Last, so a `structuralSharing` that slips into `options` untyped cannot
   // switch it off.
-  return useQuery({ ...options, structuralSharing: shareEntities });
+  const query = useQuery({ ...options, structuralSharing: shareEntities });
+  return useSteadyError(query, options.queryKey);
 }

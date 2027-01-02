@@ -1,0 +1,99 @@
+{
+  "app": {
+    "name": "La llave de {{owner}}",
+    "shortName": "{{owner}}"
+  },
+  "notes": {
+    "action": "Abrir mi página",
+    "helper": "Ábrelo donde aceptaste la llave.",
+    "asked": {
+      "title": "{{owner}} quiere abrir {{things}}",
+      "body": "Durante {{time}}: «{{reason}}»"
+    },
+    "askedBare": {
+      "title": "{{owner}} quiere abrir {{things}}",
+      "body": "Durante {{time}}. ¿Le das un PIN?"
+    },
+    "askedChange": {
+      "title": "{{owner}} quiere cambiar las reglas",
+      "body": "«{{reason}}»"
+    },
+    "askedChangeBare": {
+      "title": "{{owner}} quiere cambiar las reglas",
+      "body": "¿Le das un PIN?"
+    },
+    "nudged": {
+      "title": "{{owner}} sigue esperándote",
+      "body": "Para abrir {{things}} durante {{time}}."
+    },
+    "nudgedChange": {
+      "title": "{{owner}} sigue esperándote",
+      "body": "Para cambiar las reglas."
+    },
+    "opened": {
+      "title": "{{owner}} ha abierto {{things}}",
+      "body": "{{guardian}} le ha dado el PIN. Se vuelve a bloquear en {{time}}."
+    },
+    "openedChange": {
+      "title": "{{owner}} puede cambiar las reglas",
+      "body": "{{guardian}} le ha dado el PIN. Se vuelven a bloquear en {{time}}."
+    },
+    "openedAlone": {
+      "title": "{{owner}} ha abierto {{things}} sin PIN",
+      "body": "Nadie ha contestado en un día. Se vuelve a bloquear en {{time}}."
+    },
+    "openedAloneChange": {
+      "title": "{{owner}} puede cambiar las reglas",
+      "body": "Nadie ha contestado en un día, así que no ha hecho falta un PIN."
+    },
+    "lockOn": {
+      "title": "Ya tienes la llave de {{owner}}",
+      "body": "Cuando {{owner}} quiera abrir algo, te avisaré aquí."
+    },
+    "lockOff": {
+      "title": "{{owner}} ha quitado el candado",
+      "body": "Ya no hay nada bloqueado."
+    },
+    "blockRemoved": {
+      "title": "{{owner}} ya no bloquea {{things}}",
+      "body": "A partir de ahora se abre sin PIN."
+    },
+    "guardianJoined": {
+      "title": "{{guardian}} también tiene una llave",
+      "body": "Cualquiera de vosotros puede darle un PIN a {{owner}}."
+    },
+    "guardianLeft": {
+      "title": "{{guardian}} ha devuelto la llave",
+      "body": "Los demás aún podéis darle un PIN a {{owner}}."
+    },
+    "guardianRemoved": {
+      "title": "{{guardian}} ya no tiene una llave",
+      "body": "{{owner}} se la ha retirado."
+    },
+    "deviceOn": {
+      "title": "{{device}} vuelve a bloquear",
+      "body": "Todo lo que {{owner}} bloqueó vuelve a estar bloqueado ahí."
+    },
+    "deviceOff": {
+      "title": "{{owner}} ha desactivado el bloqueo",
+      "body": "No hay nada bloqueado en {{device}}."
+    },
+    "deviceQuiet": {
+      "title": "Sin noticias de {{device}}",
+      "body": "Lleva dos días sin decir nada. Puede que {{owner}} haya borrado la app."
+    },
+    "deviceGone": {
+      "title": "{{owner}} ha quitado Dopaminita",
+      "body": "Ya no hay nada bloqueado en {{device}}."
+    },
+    "link": {
+      "title": "Tu enlace a la llave de {{owner}}",
+      "body": "Ábrelo donde quieras contestar a {{owner}}. Funciona una sola vez, durante los próximos 7 días.",
+      "action": "Abrir mi página"
+    },
+    "farewell": {
+      "title": "{{owner}} ha eliminado su cuenta",
+      "body": "Ya no hay nada bloqueado, y tu llave se ha ido con ella. Gracias por guardarla."
+    }
+  }
+}

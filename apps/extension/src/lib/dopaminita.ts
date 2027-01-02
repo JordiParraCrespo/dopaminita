@@ -1,12 +1,12 @@
 import { consumerModules } from '@dopaminita/frontend-consumer';
 import { DopaminitaApp } from '@dopaminita/frontend-core/di';
+import { apiBaseUrl } from '@/runtime/env';
 import { ChromeStorageService } from '@/runtime/storage';
-import { apiBaseUrl, extensionAuthClient } from './auth-client';
+import { extensionAuthClient } from './auth-client';
 
 /**
- * The kernel, one per extension page. The popup, the side panel and the
- * options page each build their own — they are separate documents — and
- * agree through what they share: the cookie jar, `chrome.storage` and the
+ * The kernel, one per extension page: they are separate documents, and agree
+ * through what they share, which is the cookie jar, `chrome.storage` and the
  * `session/changed` message. The service worker builds none.
  */
 export const app = DopaminitaApp.create({

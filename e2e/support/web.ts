@@ -1,11 +1,20 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { type Browser, test as base, devices, expect, type Page } from '@playwright/test';
 import { signedUpContext, type TestUser } from './auth';
 
 /**
- * Helpers for the `web` project: the journeys every browser spec starts from.
- * {@link provisionedUser} signs up through the API, so a spec spends its time
- * on the screen it is about rather than on the ones before it.
+ * What every browser spec starts from. A test opens a window for each person in
+ * it, and an open window goes on asking for news: whatever one test leaves open
+ * slows down all that come after it.
  */
+export const test = base.extend<{ closesWhatItOpened: undefined }>({
+  closesWhatItOpened: [
+    async ({ browser }, use) => {
+      await use(undefined);
+      await Promise.all(browser.contexts().map((context) => context.close()));
+    },
+    { auto: true },
+  ],
+});
 
 export async function registerThroughUi(page: Page, user: TestUser): Promise<void> {
   await page.goto('/register');
@@ -23,59 +32,62 @@ export async function loginThroughUi(page: Page, email: string, password: string
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
 
-/** Signs in through the real form and waits for the workspace shell. */
+/**
+ * Signs in through the real form and waits for the home page, all of it: a test
+ * goes elsewhere at once, Safari's engine drops what is still on its way then,
+ * and the app takes that for a file that got lost and loads the page again.
+ */
 export async function signInAs(
   page: Page,
   user: { email: string; password: string },
 ): Promise<void> {
   await loginThroughUi(page, user.email, user.password);
-  await expect(page).toHaveURL(/\/dashboard/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/home/, { timeout: 30_000 });
+  await page.waitForLoadState('networkidle');
 }
 
-/** A fresh account the shell opens for, with a session cookie to match. */
+/** An account made through the API, so a spec spends its time on its own screen. */
 export async function provisionedUser(prefix = 'user') {
   const { api, user, userId } = await signedUpContext(prefix);
   return { api, user, userId };
 }
 
+/** Somebody else's phone: its own cookies, its own storage, and a small screen. */
+export async function phone(browser: Browser, options: { locale?: string } = {}): Promise<Page> {
+  const engine = browser.browserType().name();
+  const { defaultBrowserType: _, ...model } =
+    devices[engine === 'webkit' ? 'iPhone 15' : 'Pixel 7'];
+  // Playwright's Firefox plays no phones, only a window of that size.
+  const device = engine === 'firefox' ? { viewport: model.viewport, hasTouch: true } : model;
+  const context = await browser.newContext({ ...device, ...options });
+  return context.newPage();
+}
+
 /**
- * Reloads with the persisted query cache thrown away.
+ * Keeps whatever code the page asks for next from arriving, as a slow line
+ * does for seconds. What it gives back lets it through.
+ */
+export async function slowLine(page: Page): Promise<() => void> {
+  let arrives = () => {};
+  const line = new Promise<void>((resolve) => {
+    arrives = resolve;
+  });
+  await page.route('**/assets/**', async (route) => {
+    await line;
+    await route.continue();
+  });
+  return arrives;
+}
+
+/**
+ * Reloads with what the browser remembers thrown away.
  *
- * TanStack Query's cache is persisted to local storage with a 60s stale window,
- * so a plain reload can re-render the values the page itself just wrote. Only a
- * reload with no cache to fall back on proves the value came from the API. The
- * session lives in an httpOnly cookie, so clearing storage does not sign the
- * reader out.
+ * The query cache is kept in local storage and counts as fresh for a minute, so
+ * a plain reload can draw the values the page itself just wrote. Only a reload
+ * with nothing to fall back on proves that they came from the API. The session
+ * is in an httpOnly cookie, so this signs nobody out.
  */
 export async function reloadFromServer(page: Page): Promise<void> {
   await page.evaluate(() => window.localStorage.clear());
   await page.reload();
-}
-
-/**
- * Opens a table row's action menu and clicks one item, surviving a re-render.
- *
- * The two-line version — click the trigger, click the item — is flaky, and not
- * for a reason a longer timeout fixes. The list refetches in the background (a
- * mutation settling, the query cache revalidating), the `<tr>` is replaced, and
- * the open menu goes with it. The only thing that recovers is opening the menu
- * again, which is what this does.
- */
-export async function clickRowAction(
-  page: Page,
-  row: Locator,
-  action: string | RegExp,
-): Promise<void> {
-  const attempts = 2;
-
-  for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    try {
-      await row.getByRole('button', { name: 'Row actions' }).click();
-      await page.getByRole('menuitem', { name: action }).click({ timeout: 10_000 });
-      return;
-    } catch (error) {
-      if (attempt === attempts) throw error;
-      await page.keyboard.press('Escape').catch(() => {});
-    }
-  }
 }

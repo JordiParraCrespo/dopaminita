@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
  * A client shows an API error by its code, from `errors.byCode` in the person's
  * locale, and a code with no message there reads as a generic sentence. The
  * compiler sees the catalog entry and not the message, so a missing one fails
- * here. A code declared twice would show one error's message for the other.
+ * here. A code declared twice would show one error's message for the other, and a
+ * message whose error is gone is translated for nobody.
  */
 
 const REPO_ROOT = resolve(__dirname, '../../../..');
@@ -46,5 +47,14 @@ describe('error code translations', () => {
       codes.filter((code) => !translated.has(code)).map((code) => `${locale}: ${code}`),
     );
     expect(missing).toEqual([]);
+  });
+
+  it('has no message left from an error nothing refuses with', () => {
+    const left = catalogs.flatMap(({ locale, translated }) =>
+      [...translated]
+        .filter((code) => /^[A-Z]+_\d{3}$/.test(code) && !codes.includes(code))
+        .map((code) => `${locale}: ${code}`),
+    );
+    expect(left).toEqual([]);
   });
 });
